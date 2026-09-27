@@ -8,6 +8,7 @@ Uses: Claude Fable 5 (claude-fable-5) / Opus 5 (claude-opus-5) via OmniRoute
 from __future__ import annotations
 import sys, os, json, math
 sys.path.insert(0, "/home/upc/pradeep-workspace/bharat_alpha/src")
+sys.path.insert(0, "/home/upc/pradeep-workspace/bharat_alpha")
 
 import pandas as pd
 from src import universe, data_sources, short_term
@@ -27,12 +28,10 @@ INVESTMENT_PROFILE = {
 }
 
 MID_SMALL_CAP_NSE = [
-    "TATAELXSI.NS", "PAGEIND.NS", "BAJAJ-AUTO.NS", "BOSCHLTD.NS", "Astral.NS",
-    "Polycab.NS", "Dixon.NS", "AartiIndustries.NS", "NavinFluor.NS", "KRBL.NS",
-    "AavasFin.NS", "CanfinHomes.NS", "AUROPHARMA.NS", "Biocon.NS", "MGL.NS",
-    "Trent.NS", "Zomato.NS", "Nykaa.NS", "PolicyBazaar.NS", "DELHIVRY.NS",
-    "Havells.NS", "TATAMOTORS.NS", "BAJAJFINSV.NS", "KOTAKBANK.NS", "INDUSINDBK.NS",
-    "SBIN.NS", "RELIANCE.NS", "INFY.NS", "TCS.NS", "HDFCBANK.NS", "ITC.NS"
+    "RELIANCE.NS", "INFY.NS", "TCS.NS", "HDFCBANK.NS", "ITC.NS",
+    "BAJAJ-AUTO.NS", "BOSCHLTD.NS", "HAVELLS.NS", "TATAMOTORS.NS",
+    "SBIN.NS", "KOTAKBANK.NS", "INDUSINDBK.NS", "BAJAJFINSV.NS",
+    "MGL.NS", "AUROPHARMA.NS", "BIocon.NS", "TRENT.NS"
 ]
 
 def build_universe():
