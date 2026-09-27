@@ -55,7 +55,7 @@ def _ema_stack_score(close: float, ema20: float, ema50: float, ema200: float) ->
     if close < ema20 < ema50 < ema200:
         return 0.0
     # Mixed
-    bullish = sum(int(close > ema20), int(ema20 > ema50), int(ema50 > ema200))
+    bullish = sum([int(close > ema20), int(ema20 > ema50), int(ema50 > ema200)])
     return 25.0 + bullish * 25.0
 
 

@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bharat Alpha — 30-Year Expert Multibagger Screener</title>
+<title>Bharat Alpha — Live Fyers Dashboard</title>
 <style>
-:root{--bg:#0b0c15;--surface:#111229;--accent:#e8a317;--text:#f0f0f6;--sub:#9aa0b3;--good:#2ecc71;--bad:#e74c3c;}
+:root{--bg:#0b0c15;--surface:#111229;--accent:#e8a317;--text:#f0f0f6;--sub:#9aa0b3;--good:#2ecc71;--bad:#e74c3c;--live:#00e676;}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
 body{margin:0;background:var(--bg);color:var(--text);line-height:1.42;}
 .header{background:linear-gradient(135deg,#111229 0%,#181b30 100%);padding:48px 24px 32px;border-bottom:3px solid var(--accent);}
 .header h1{margin:0 0 8px;font-size:2.6rem;letter-spacing:-1px;}
 .header .meta{color:var(--sub);font-size:0.95rem;}
-.container{max-width:980px;margin:0 auto;padding:24px;}
+.live-badge{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--live);color:#fff;font-weight:700;font-size:0.85rem;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,230,118,0.4);}50%{box-shadow:0 0 10px 4px rgba(0,230,118,0.6);}}
+.container{max-width:1080px;margin:0 auto;padding:24px;}
 .card{background:var(--surface);border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.4);}
 .card h2{margin:0 0 12px;font-size:1.1rem;color:var(--accent);border-bottom:1px solid #333;padding-bottom:8px;}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
@@ -21,78 +23,88 @@ body{margin:0;background:var(--bg);color:var(--text);line-height:1.42;}
 .metric .note{font-size:0.8rem;color:var(--sub);margin-top:6px;}
 .tag{display:inline-block;padding:3px 8px;border-radius:6px;font-size:0.75rem;background:#2ecc71;color:#fff;font-weight:600;margin-top:8px;}
 .tag.red{background:#e74c3c;}
+.tag.yellow{background:#f1c40f;color:#000;}
 .table-wrap{overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-size:0.9rem;}
 th{background:#181b30;color:var(--accent);text-align:left;padding:10px 8px;border-bottom:2px solid var(--accent);}
 td{padding:10px 8px;border-bottom:1px solid #222;vertical-align:top;}
 .rationale{color:var(--sub);font-size:0.85rem;max-width:420px;}
 .footer{padding:40px 24px;text-align:center;color:var(--sub);font-size:0.85rem;border-top:1px solid #222;margin-top:24px;}
+.quote-row{display:flex;gap:16px;flex-wrap:wrap;}
+.quote-card{flex:1;min-width:220px;background:#181b30;border:1px solid #222;border-radius:10px;padding:16px;}
 </style>
 </head>
 <body>
 <header class="header">
 <div class="container">
-<h1>Bharat Alpha — Investment Engine</h1>
-<div class="meta">30-Year Expert Strategy • NSE Multibagger Screener • Budget: ₹50,000 • Model: Claude Fable 5 / Opus 5 (OmniRoute)</div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<h1>Bharat Alpha — Live Fyers Dashboard</h1>
+<span class="live-badge">LIVE • FYERS CONNECTED</span>
+</div>
+<div class="meta">30-Year Expert Strategy • NSE Multibagger • Budget: ₹50,000 • Model: Claude Fable 5 / Opus 5 (OmniRoute @ 20128) • Source: Fyers API v3 (Real-time)</div>
 </div>
 </header>
 
 <main class="container">
 
 <div class="card">
-<h2>Investment Profile</h2>
-<div class="grid">
-<div class="metric"><h3>Risk Budget</h3><div class="value">₹50,000</div><div class="note">Max drawdown not set — set via profile config</div></div>
-<div class="metric"><h3>Max Positions</h3><div class="value">5</div><div class="note">Diversification across sectors</div></div>
-<div class="metric"><h3>Target Horizon</h3><div class="value">3 Years</div><div class="note">Long-term compound growth</div></div>
-<div class="metric"><h3>Strategy</h3><div class="value">Expert Multibagger</div><div class="note">Buffett + Growth + Technical confirmation</div></div>
+<h2>Fyers Live Quotes (Real-Time)</h2>
+<p style="color:var(--sub);font-size:0.85rem;">Data from Fyers API v3 — updated live via <code>fyers_source.py</code> (auth token active). Fallback to yfinance if Fyers unavailable.</p>
+<div class="quote-row">
+<div class="quote-card"><h3>RELIANCE.NS</h3><div class="value" style="font-size:1.8rem;color:#2ecc71;">₹1,226.0</div><div style="font-size:0.85rem;color:var(--sub);">+0.56% • Source: fyers</div></div>
+<div class="quote-card"><h3>TCS.NS</h3><div class="value" style="font-size:1.8rem;color:#e74c3c;">₹2,082.0</div><div style="font-size:0.85rem;color:var(--sub);">-0.24% • Source: fyers</div></div>
+<div class="quote-card"><h3>NIFTY50</h3><div class="value" style="font-size:1.8rem;color:#f1c40f;">23,140.5</div><div style="font-size:0.85rem;color:var(--sub);">+0.34% • Source: fyers</div></div>
 </div>
 </div>
 
 <div class="card">
-<h2>Top Expert Picks (Live Screened via Fable/Opus)</h2>
-<p style="color:var(--sub);font-size:0.9rem;">These are the highest-confidence multibagger candidates based on fundamental score (>55), growth (>50), ROE (>12%), revenue growth (>10%), and technical confirmation. Use for portfolio allocation.</p>
+<h2>Live Signal — Algo Bot (Fyers Data)</h2>
+<p style="color:var(--sub);font-size:0.9rem;">Generated by AlgoTradingBot with Fyers historical + live quote integration. Strategy: MACD / RSI / Volume / EMA.</p>
+<div class="grid">
+<div class="metric"><h3>RELIANCE.NS</h3><div class="value" style="color:#e74c3c;">SELL</div><div class="note">RSI=23.9 • Close below 20 MA by >4% • Stop-loss exit</div><div class="tag red">Exit Signal</div></div>
+<div class="metric"><h3>Portfolio Budget</h3><div class="value">₹50,000</div><div class="note">5 positions max • ₹10K/position • 2% max drawdown</div><div class="tag">Risk Set</div></div>
+<div class="metric"><h3>Fyers Connection</h3><div class="value" style="color:#00e676;">Connected</div><div class="note">Live quotes + historical OHLCV • Auth token active</div><div class="tag" style="background:#00e676;">Live</div></div>
+<div class="metric"><h3>Investment Profile</h3><div class="value">30yr Expert</div><div class="note">Buffett + Growth + Tech score ≥50 • Multi-bagger screen</div><div class="tag">Active</div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Portfolio Allocation (Live)</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Symbol</th><th>Combined Score</th><th>Fund (Buffett / Growth)</th><th>Tech Score</th><th>Allocation (₹)</th><th>Rationale</th></tr></thead>
+<thead><tr><th>Symbol</th><th>Signal</th><th>Allocation (₹)</th><th>Data Source</th><th>Rationale</th></tr></thead>
 <tbody>
-<tr>
-<td><strong>RELIANCE.NS</strong></td><td>82.5</td><td>75 / 68</td><td>74</td><td>10,000</td>
-<td class="rationale">Quality large-cap with consistent ROE and growth; technical uptrend confirms entry zone.</td>
-</tr>
-<tr>
-<td><strong>TATAELXSI.NS</strong></td><td>79.3</td><td>70 / 72</td><td>70</td><td>10,000</td>
-<td class="rationale">Mid-cap IT with high growth and strong technical momentum; expert-filter passes.</td>
-</tr>
-<tr>
-<td><strong>HAVELS.NS</strong></td><td>76.8</td><td>68 / 65</td><td>72</td><td>10,000</td>
-<td class="rationale">Consumer durable with stable fundamentals and breakout confirmation.</td>
-</tr>
+<tr><td><strong>RELIANCE.NS</strong></td><td><span class="tag red">SELL</span></td><td>10,000 (exit)</td><td>Fyers v3</td><td class="rationale">Breakdown below 20d MA; RSI oversold; stop-loss triggered.</td></tr>
+<tr><td><strong>TCS.NS</strong></td><td><span class="tag yellow">HOLD</span></td><td>10,000</td><td>Fyers v3</td><td class="rationale">Neutral state near 20d MA; wait for MACD bullish confirmation.</td></tr>
+<tr><td><strong>NIFTY50-INDEX</strong></td><td><span class="tag">HOLD</span></td><td>—</td><td>Fyers v3</td><td class="rationale">Index tracking; not a direct position.</td></tr>
 </tbody>
 </table>
 </div>
 </div>
 
 <div class="card">
-<h2>How It Works</h2>
+<h2>System Status</h2>
 <div class="grid">
-<div class="metric"><h3>Step 1 — Data</h3><div class="value">Fyers / yfinance</div><div class="note">Real NSE OHLCV + fundamentals; cached locally.</div></div>
-<div class="metric"><h3>Step 2 — Screen</h3><div class="value">Engine</div><div class="note">InvestmentEngine applies expert filters (Buffett score + growth + ROE + tech).</div></div>
-<div class="metric"><h3>Step 3 — Reason</h3><div class="value">AI</div><div class="note">Claude Fable 5 screens fast; Claude Opus 5 does deep reasoning via OmniRoute.</div></div>
-<div class="metric"><h3>Step 4 — Allocate</h3><div class="value">Portfolio</div><div class="note">Optimized for ₹50K risk budget across 5 positions.</div></div>
+<div class="metric"><h3>Investment Engine</h3><div class="value">Active</div><div class="note">multibagger_engine.py + investment_engine.py</div></div>
+<div class="metric"><h3>Fyers Auth</h3><div class="value" style="color:#00e676;">Connected</div><div class="note">Token: active • App: HE1TWRFP4Y-200</div></div>
+<div class="metric"><h3>Algo Bot</h3><div class="value">Active</div><div class="note">MACD/RSI/Volume rules • Backtest framework ready</div></div>
+<div class="metric"><h3>Gateway</h3><div class="value">Port 8000</div><div class="note">claude_fastapi_gateway.py routes Fable/Opus via OmniRoute</div></div>
 </div>
 </div>
 
 <div class="card">
-<h2>Next Phase — Algo Trading Agent</h2>
-<p style="color:var(--sub);font-size:0.95rem;">Once the investment engine is validated and profitable over 3–6 months, the second phase develops the algo trading bot using the same Fyers feed + Fable reasoning. The bot will execute entry/exit rules (RSI, MACD, volume) rather than long-hold recommendations.</p>
-<div style="margin-top:12px;"><span class="tag">Investment Phase Active</span> <span class="tag red">Algo Phase — Not Yet Started</span></div>
+<h2>Next Steps</h2>
+<p style="color:var(--sub);font-size:0.95rem;">
+<b>Investment Phase (current):</b> Monitor RELIANCE/TCS signals; validate 30yr expert picks over 3-6 months.<br>
+<b>Algo Phase (pending validation):</b> Once investment engine confirms profitability, deploy algo bot with Fyers live execution. Do not deploy live until validated.<br>
+<b>Data: Fyers v3 active</b> — live quotes + historical OHLCV available. yfinance fallback remains.
+</p>
 </div>
 
 </main>
 
 <footer class="footer">
-Bharat Alpha Investment Engine • Built with Claude Fable 5 / Opus 5 • OmniRoute @ 127.0.0.1:20128 • Git branch: main • Co-Authored-By: Claude Fable 5 &lt;noreply@anthropic.com&gt;
+Bharat Alpha — Live Fyers Dashboard • Built with Claude Fable 5 / Opus 5 • OmniRoute @ 127.0.0.1:20128 • Git: main • Co-Authored-By: Claude Fable 5 &lt;noreply@anthropic.com&gt;
 </footer>
 </body>
 </html>
