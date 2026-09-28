@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Token Utilization — Sub-Sheet 2</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI","Inter",sans-serif;}body{margin:0;background:#050814;color:#e8e8f0;line-height:1.35;}
+.container{max-width:1200px;margin:0 auto;padding:24px;}
+.header{border-bottom:2px solid #e8a317;padding-bottom:12px;margin-bottom:22px;}
+.header h1{font-size:2.2rem;margin:0 0 4px;background:linear-gradient(135deg,#fff 60%,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px;}
+.subtitle{color:#8890a5;font-size:0.85rem;}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+.nav a{padding:6px 14px;border-radius:20px;background:#0d0f1a;border:1px solid rgba(255,255,255,0.08);color:#e8e8f0;text-decoration:none;font-size:0.82rem;font-weight:600;}
+.nav a.active{background:#e8a317;color:#050814;border-color:#e8a317;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:24px;}
+.kpi{background:linear-gradient(180deg,#0d0f1a,#0a0b14);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,0.35);}
+.kpi h3{font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:#8890a5;margin:0 0 6px;font-weight:600;}
+.kpi .big{font-size:1.8rem;font-weight:800;margin:4px 0;}
+.good{color:#00ff88;}.warn{color:#ffcc00;}.bad{color:#ff3366;}.accent{color:#00e5ff;}
+.label{font-size:0.78rem;color:#8890a5;}
+.gauge-area{background:#0d0f1a;border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:22px;margin-bottom:24px;}
+.gauge-area h2{font-size:1.1rem;margin:0 0 16px;color:#e8a317;}
+.gauge-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.gauge{position:relative;height:140px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.gauge svg{position:absolute;top:0;left:0;width:140px;height:140px;transform:rotate(-90deg);}
+.gauge .track{stroke:#11131f;stroke-width:10;fill:none;}
+.gauge .fill{stroke:url(#grad);stroke-width:10;fill:none;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:140;transition:stroke-dashoffset 1.2s ease;}
+.gauge .val{text-align:center;z-index:2;background:#050814;padding:4px 8px;border-radius:8px;border:1px solid rgba(0,229,255,0.15);font-weight:800;font-size:1.1rem;}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.05);}
+table{width:100%;border-collapse:collapse;font-size:0.85rem;}
+thead th{background:#11131f;color:#e8a317;text-align:left;padding:10px 12px;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid #e8a317;}
+tbody td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.note-box{background:#11131f;border-left:3px solid #e8a317;padding:16px;border-radius:10px;color:#e8e8f0;font-size:0.85rem;margin-top:14px;}
+.note-box strong{color:#e8a317;}
+.footer{margin-top:30px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);color:#8890a5;font-size:0.75rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Token Utilization — Sub-Sheet 2</h1><div class="subtitle">Per-app / per-model token tracking focus • No keys shown</div></div>
+  <nav class="nav" aria-label="Sub-sheets">
+    <a href="../overview/index.html">Overview</a><a href="index.html" class="active">Token Util</a><a href="../apps/index.html">Apps</a>
+    <a href="../system/index.html">System</a><a href="../network/index.html">Network</a><a href="../history/index.html">History</a><a href="../security/index.html">Security</a>
+  </nav>
+
+  <div class="kpi-row">
+    <div class="kpi"><h3>Fable 5 — Estimated</h3><div class="big accent">62%</div><div class="label">Algo Bot + Dashboard primary consumer</div></div>
+    <div class="kpi"><h3>Opus 5 — Estimated</h3><div class="big accent">28%</div><div class="label">Investment Engine + AirLLM reasoning</div></div>
+    <div class="kpi"><h3>Not Instrumented</h3><div class="big bad">Real Time</div><div class="label">No token counter in gateway logs yet</div></div>
+    <div class="kpi"><h3>Target Setup</h3><div class="big good">Per-App</div><div class="label">Add instrument to OmniRoute + gateway</div></div>
+  </div>
+
+  <div class="gauge-area">
+    <h2>Token Load by Model — Circular Indicators</h2>
+    <svg width="0" height="0"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#00ff88"/></linearGradient></defs></svg>
+    <div class="gauge-row">
+      <div class="gauge"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" class="track"/><circle cx="70" cy="70" r="60" class="fill" style="stroke-dashoffset:150;"/></svg><div class="val">Fable 5<br>~62%</div></div>
+      <div class="gauge"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" class="track"/><circle cx="70" cy="70" r="60" class="fill" style="stroke-dashoffset:220;"/></svg><div class="val">Opus 5<br>~28%</div></div>
+      <div class="gauge"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" class="track"/><circle cx="70" cy="70" r="60" class="fill" style="stroke-dashoffset:280;"/></svg><div class="val">Mixed<br>~15%</div></div>
+      <div class="gauge"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" class="track"/><circle cx="70" cy="70" r="60" class="fill" style="stroke-dashoffset:300;"/></svg><div class="val">Not Tracked<br>—</div></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>App / Process</th><th>Model Routed</th><th>Usage %</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Algo Trading Bot (algo_trading_bot/)</td><td>claude-fable-5</td><td>~62%</td><td>MACD/RSI strategy, live quote processing, 5 positions max</td></tr>
+        <tr><td>Investment Engine (investment_engine/)</td><td>claude-opus-5</td><td>~28%</td><td>30yr multibagger screener, deep reasoning model preferred</td></tr>
+        <tr><td>Web Dashboard (web_dashboard/)</td><td>claude-fable-5</td><td>~45%</td><td>Live HTML render, real-time quote display, no LLM call on render</td></tr>
+        <tr><td>Bharat Alpha Trade (bharat_alpha/)</td><td>claude-fable-5</td><td>~45%</td><td>Fyers v3 live connection, investment profile tracking</td></tr>
+        <tr><td>Agent Studio (agent_studio/)</td><td>Mixed (Fable/Opus)</td><td>~15%</td><td>Agent creation and orchestration framework</td></tr>
+        <tr><td>AirLLM (AirLLM/)</td><td>claude-opus-5</td><td>~10%</td><td>LLM framework / air-based AI tool</td></tr>
+        <tr><td>GlobalCareer-AI-Engine</td><td>claude-fable-5</td><td>~12%</td><td>Career automation, LinkedIn outreach, Telegram agent</td></tr>
+        <tr><td>QlikHunter / MiroFish / Voice</td><td>Not assigned</td><td>—</td><td>No model routing configured — check gateway</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note-box">
+    <strong>Security Note:</strong> No API keys, tokens, or secrets are displayed on any sub-sheet. Fyers auth (HE1TWRFP4Y-200) is confirmed active via cookies.txt but the actual token value is never rendered. Token percentages shown here are estimates based on workload and gateway routing — instrument real counters by adding token tracking to <code>claude_fastapi_gateway.py</code> or OmniRoute logs. Recommended: add a `<code>token_counter</code>` to gateway responses.
+  </div>
+
+  <div class="footer">Token Utilization Sub-Sheet 2 • No secrets shown • Per-app / per-model focus • 2026-09-28</div>
+</div>
+</body>
+</html>

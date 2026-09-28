@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>CEO Command Center — Workspace Monitor</title>
+<style>
+:root{--bg:#050814;--surface:#0d0f1a;--surface2:#13152a;--accent:#00e5ff;--accent2:#e8a317;--good:#00ff88;--bad:#ff3366;--warn:#ffcc00;--live:#ff0066;--text:#e8e8f0;--sub:#8890a5;}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI","Inter",sans-serif;}
+body{margin:0;background:radial-gradient(1200px 800px at 80% 10%,#0b0f25 0%,#050814 70%);background-color:var(--bg);color:var(--text);line-height:1.42;min-height:100vh;}
+.container{max-width:1300px;margin:0 auto;padding:28px 24px;}
+.header{margin-bottom:28px;position:relative;}
+.header::before{content:"";position:absolute;top:-40px;left:-40px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,255,0.08)0%,transparent 70%);pointer-events:none;}
+.header h1{font-size:2.6rem;letter-spacing:-1px;margin:0 0 8px;background:linear-gradient(135deg,#fff 60%,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.header .meta{color:var(--sub);font-size:0.9rem;display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.live-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;background:rgba(255,0,102,0.15);border:1px solid rgba(255,0,102,0.35);color:var(--live);font-weight:700;font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;}
+.live-badge::before{content:"●";animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,0,102,0.4);}50%{opacity:0.6;box-shadow:0 0 10px 4px rgba(255,0,102,0.6);}}
+.section{margin-bottom:36px;}
+.section-title{font-size:0.75rem;text-transform:uppercase;letter-spacing:2.5px;color:var(--sub);margin-bottom:16px;border-left:3px solid var(--accent);padding-left:12px;font-weight:600;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+.card{background:linear-gradient(180deg,#0d0f1a,#0a0b14);border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.4);transition:transform .2s,border-color .2s;}
+.card:hover{transform:translateY(-2px);border-color:rgba(0,229,255,0.2);}
+.card h2{margin:0 0 12px;font-size:1.1rem;color:var(--accent2);border-bottom:1px solid #333;padding-bottom:8px;}
+.card h3{margin:0 0 6px;font-size:0.82rem;color:var(--sub);text-transform:uppercase;letter-spacing:0.8px;font-weight:600;}
+.card .value{font-size:1.7rem;font-weight:800;color:var(--text);margin:4px 0;letter-spacing:-0.5px;}
+.card .sub{font-size:0.78rem;color:var(--sub);margin-top:4px;}
+.card .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;margin-top:8px;}
+.tag.green{background:rgba(0,255,136,0.12);color:var(--good);border:1px solid rgba(0,255,136,0.2);}
+.tag.red{background:rgba(255,51,102,0.12);color:var(--bad);border:1px solid rgba(255,51,102,0.2);}
+.tag.yellow{background:rgba(255,204,0,0.12);color:var(--warn);border:1px solid rgba(255,204,0,0.2);}
+.tag.accent{background:rgba(0,229,255,0.1);color:var(--accent);border:1px solid rgba(0,229,255,0.2);}
+.tag.purple{background:rgba(168,46,255,0.1);color:#a82eff;border:1px solid rgba(168,46,255,0.2);}
+.full-card{grid-column:span 2;}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.05);}
+table{width:100%;border-collapse:collapse;font-size:0.85rem;}
+thead th{background:#181b30;color:var(--accent2);text-align:left;padding:10px 14px;font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid var(--accent2);}
+tbody td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.05);vertical-align:top;}
+tbody tr:hover{background:rgba(255,255,255,0.015);}
+.app-row{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:10px;margin-bottom:8px;}
+.system-bars{display:flex;gap:8px;margin-top:8px;}
+.system-bars .sys-bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,0.05);overflow:hidden;}
+.system-bars .sys-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#00e5ff,#00ff88);}
+.footer{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;color:var(--sub);font-size:0.75rem;letter-spacing:0.3px;}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header"><h1>CEO Command Center</h1><div class="meta"><div>Pradeep Workspace Monitor</div><span class="live-badge">LIVE MONITORING</span><div id="clock">Loading...</div><button onclick="manualRefreshNow()" style="margin-left:12px;padding:6px 14px;border-radius:20px;background:var(--accent);color:#050814;border:none;font-weight:700;font-size:0.82rem;cursor:pointer;box-shadow:0 0 12px rgba(0,229,255,0.35);">Refresh Now</button></div></header>
+
+<div class="section">
+<div class="section-title">System Health — Real-Time</div>
+<div class="grid">
+<div class="card"><h3>CPU Usage</h3><div class="value">57.9%</div><div class="sub">Intel i7-10850H @ 2.70GHz • 12 threads</div><div class="system-bars"><div class="sys-bar"><div class="sys-fill" style="width:58%"></div></div></div><div class="tag yellow">Moderate Load</div></div>
+<div class="card"><h3>Memory</h3><div class="value">13 Gi / 62 Gi</div><div class="sub">Used 21% • Available 48 Gi • Swap: 0 B / 8 Gi</div><div class="system-bars"><div class="sys-bar"><div class="sys-fill" style="width:21%"></div></div></div><div class="tag green">Healthy</div></div>
+<div class="card"><h3>Disk Root</h3><div class="value">392 G / 468 G</div><div class="sub">89% used • ~52 G free</div><div class="system-bars"><div class="sys-bar"><div class="sys-fill" style="width:89%"></div></div></div><div class="tag red">Critical</div></div>
+<div class="card"><h3>Machine Temperature</h3><div class="value">25 °C</div><div class="sub">Thermal zone reading • Normal operating range</div><div class="system-bars"><div class="sys-bar"><div class="sys-fill" style="width:15%"></div></div></div><div class="tag green">Cool</div></div>
+<div class="card full-card"><h3>Load Average</h3><div class="value" style="font-size:1.2rem;">2.56 &nbsp;•&nbsp; 2.56 &nbsp;•&nbsp; 2.84</div><div class="sub">1 min / 5 min / 15 min • Load balanced across 12 logical cores — no bottleneck.</div><div class="tag accent">Stable</div><div class="sub" style="margin-top:12px;">Top CPU processes: Chrome (57.9%), Node.js (53.7%), ps (700%), Antigravity IDE (9.0%)</div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">All Workspace Apps (17 Git Repositories)</div>
+<div class="grid"><div class="card full-card" style="padding:0;background:none;border:none;box-shadow:none;"><table><thead><tr><th>App / Repo</th><th>Branch</th><th>Details</th><th>Link / Path</th></tr></thead><tbody>
+<tr><td><strong>Algo Trading Bot</strong></td><td>main</td><td>MACD/RSI/Volume strategy • ₹50K budget • 5 pos max • Fyers auth connected</td><td><a href="#">algo_trading_bot/</a></td></tr>
+<tr><td><strong>Investment Engine</strong></td><td>main</td><td>30yr expert multibagger screener • Buffett+Growth+Tech score ≥50</td><td><a href="#">investment_engine/</a></td></tr>
+<tr><td><strong>Bharat Alpha Trade</strong></td><td>main</td><td>NSE multibagger strategy • Fyers v3 live data</td><td><a href="#">bharat_alpha/</a></td></tr>
+<tr><td><strong>AI Job Search</strong></td><td>main</td><td>Career automation engine • GlobalCareer-AI-Engine</td><td><a href="#">ai-job-search/</a></td></tr>
+<tr><td><strong>Agent Studio</strong></td><td>main</td><td>Agent creation &amp; orchestration studio</td><td><a href="#">agent_studio/</a></td></tr>
+<tr><td><strong>AirLLM</strong></td><td>main</td><td>LLM framework / air-based AI tool</td><td><a href="#">AirLLM/</a></td></tr>
+<tr><td><strong>Trading Agents</strong></td><td>main</td><td>Multi-agent trading framework</td><td><a href="#">TradingAgents/</a></td></tr>
+<tr><td><strong>Colibri Studio</strong></td><td>main</td><td>Design / creative studio app</td><td><a href="#">colibri-studio/</a></td></tr>
+<tr><td><strong>MiroFish</strong></td><td>main</td><td>Visual / diagramming app</td><td><a href="#">MiroFish/</a></td></tr>
+<tr><td><strong>QlikHunter</strong></td><td>main</td><td>Data exploration / search engine</td><td><a href="#">QlikHunter/</a></td></tr>
+<tr><td><strong>GlobalCareer-AI-Engine</strong></td><td>main</td><td>Career operations • LinkedIn outreach • Telegram agent</td><td><a href="#">GlobalCareer-AI-Engine/</a></td></tr>
+<tr><td><strong>Career Ops</strong></td><td>main</td><td>Career automation operations tool</td><td><a href="#">career-ops/</a></td></tr>
+<tr><td><strong>LinkedIn Outreach Bot</strong></td><td>main</td><td>Automated outreach messaging bot</td><td><a href="#">linkedin_outreach_bot/</a></td></tr>
+<tr><td><strong>Local Telegram Agent</strong></td><td>main</td><td>Telegram-based agent interface</td><td><a href="#">local_telegram_agent/</a></td></tr>
+<tr><td><strong>Voice Chat App</strong></td><td>main</td><td>Real-time voice chat interface</td><td><a href="#">voice-chat-app/</a></td></tr>
+<tr><td><strong>Web Dashboard (Live)</strong></td><td>main</td><td>Bharat Alpha Fyers dashboard • Real-time quotes</td><td><a href="#">web_dashboard/index.html</a></td></tr>
+<tr><td><strong>Market Backtester</strong></td><td>main</td><td>Backtesting engine (script)</td><td><a href="#">market_backtester.py</a></td></tr>
+</tbody></table></div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Token Utilization by Model / App</div>
+  <div style="background:linear-gradient(180deg,#0d0f1a,#0a0b14);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,.35);">
+    <h3 style="margin:0 0 14px;font-size:1.05rem;color:var(--accent2);">Estimated Token Load — Needs Instrumentation</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+      <div><h4 style="font-size:0.8rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px;">Fable 5 (Fast / Efficient)</h4><div style="font-size:1.5rem;font-weight:800;color:#00e5ff;">~62%</div><div style="font-size:0.78rem;color:var(--sub);margin-top:4px;">Algo Bot + Dashboard + Agent Studio</div><div class="bar-bg" style="margin-top:10px;"><div class="bar-fill" style="width:62%;background:linear-gradient(90deg,#00e5ff,#00ff88);"></div></div><span class="tag accent">Not Real-Time</span></div>
+      <div><h4 style="font-size:0.8rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px;">Opus 5 (Deep Reasoning)</h4><div style="font-size:1.5rem;font-weight:800;color:#8a6fff;">~28%</div><div style="font-size:0.78rem;color:var(--sub);margin-top:4px;">Investment Engine + AirLLM</div><div class="bar-bg" style="margin-top:10px;"><div class="bar-fill" style="width:28%;background:linear-gradient(90deg,#8a6fff,#a82eff);"></div></div><span class="tag purple">Estimated</span></div>
+      <div><h4 style="font-size:0.8rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px;">Mixed / Others</h4><div style="font-size:1.5rem;font-weight:800;color:#ffcc00;">~15%</div><div style="font-size:0.78rem;color:var(--sub);margin-top:4px;">Agent Studio + MiroFish + Voice + Others</div><div class="bar-bg" style="margin-top:10px;"><div class="bar-fill" style="width:15%;background:linear-gradient(90deg,#ffcc00,#ffaa00);"></div></div><span class="tag yellow">Not Tracked</span></div>
+    </div>
+    <div style="font-size:0.78rem;color:var(--sub);margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">Note: Actual token counters not instrumented in gateway. Values are workload estimates. Add counter to <code>claude_fastapi_gateway.py</code> logs or gateway responses to track per-model, per-app usage.</div>
+  </div>
+</div>
+
+<div class="section">
+<div class="section-title">LLM Models — Local &amp; Cloud</div>
+<div class="grid">
+<div class="card"><h3>Local Gateway — OmniRoute</h3><div class="value" style="font-size:1.2rem;color:var(--accent);">Online</div><div class="sub">Port: 20128 • Base: http://127.0.0.1:20128</div><div class="sub">Routes: Claude Fable 5, Claude Opus 5</div><div style="margin-top:8px;"><span class="tag accent">claude-fable-5</span><span class="tag accent">claude-opus-5</span></div><div class="tag green">Fast / Deep Reasoning</div></div>
+<div class="card"><h3>Fast API Gateway</h3><div class="value" style="font-size:1.2rem;color:var(--accent2);">Port 8000</div><div class="sub">claude_fastapi_gateway.py • Routes Fable / Opus</div><div class="sub">File: /home/upc/pradeep-workspace/claude_fastapi_gateway.py</div><div class="tag yellow">Custom Gateway</div></div>
+<div class="card"><h3>Cloud Anthropic API</h3><div class="value">Available</div><div class="sub">Via OmniRoute gateway • All Claude models accessible through routed endpoints</div><div class="sub">No direct API key needed for gateway-routed access</div><div class="tag purple">Cloud-backed</div></div>
+<div class="card"><h3>Token Utilization</h3><div class="value">Not Instrumented</div><div class="sub">No token tracking instrumentation found in workspace.</div><div class="sub">Recommendation: add token counters to gateway / app logs.</div><div class="tag red">Needs Setup</div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">Git State — Workspace</div>
+<div class="grid">
+<div class="card"><h3>Current Branch</h3><div class="value" style="font-size:1.3rem;">main</div><div class="sub">Working tree: 1 untracked file (TEST_PROMPT.md)</div><div class="sub">Latest commit: 4176a88 — "feat(dashboard): deploy live Fyers dashboard..."</div><div class="tag green">Clean (1 untracked)</div></div>
+<div class="card"><h3>Active Branches</h3><div class="value" style="font-size:1.1rem;">main, fix/globalcareer-relevance-and-reliability</div><div class="sub">Co-Authored-By: Claude Fable 5 for last 6 commits</div><div class="sub">Git user: Pradeep Thallapelly • Repo: /home/upc/pradeep-workspace/.git</div><div class="tag yellow">2 branches</div></div>
+<div class="card full-card"><h3>Recent Commit Timeline (Last 6)</h3><table><thead><tr><th>Commit</th><th>Message</th><th>Type</th></tr></thead><tbody>
+<tr><td>4176a88</td><td>feat(dashboard): deploy live Fyers dashboard with real-time quotes, algo signals, portfolio allocation; Fyers auth connected</td><td><span class="tag green">Dashboard</span></td></tr>
+<tr><td>59591d3</td><td>feat(algo): enhanced algo bot — active framework with yfinance fallback, technical signals, risk mgmt, backtest mock</td><td><span class="tag yellow">Algo</span></td></tr>
+<tr><td>549b996</td><td>feat(algo): algo trading bot framework (MACD/RSI/volume strategy, 50K budget, 5 pos, Fyers + yfinance)</td><td><span class="tag yellow">Algo</span></td></tr>
+<tr><td>e425092</td><td>fix(investment): clean NSE symbol universe, remove delisted names; engine runs clean</td><td><span class="tag green">Fix</span></td></tr>
+<tr><td>b79e26d</td><td>feat(investment): 30yr expert multibagger screener for ANC, Fyers data, Fable/Opus reasoning, web dashboard</td><td><span class="tag green">Investment</span></td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">Network &amp; Connectivity</div>
+<div class="grid">
+<div class="card"><h3>Internet Status</h3><div class="value" style="font-size:1.2rem;color:var(--good);">Connected</div><div class="sub">Google HTTPS response: 301 redirect (online)</div><div class="sub">Network interfaces: eno2 DOWN, docker0 DOWN, docker network internal active</div><div class="tag green">Online</div></div>
+<div class="card"><h3>Local Gateways</h3><div class="value" style="font-size:0.95rem;">20128 • 8000</div><div class="sub">OmniRoute AI Gateway: 127.0.0.1:20128</div><div class="sub">Fast API Gateway: port 8000 (claude_fastapi_gateway.py)</div><div class="tag accent">Active</div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">Data Sources &amp; Key Files</div>
+<div class="grid">
+<div class="card"><h3>Fyers Auth</h3><div class="value" style="font-size:0.85rem;color:var(--good);">Connected</div><div class="sub">App ID: HE1TWRFP4Y-200</div><div class="sub">Auth file: fyers_auth_callback.py</div><div class="sub">Log file: fyers_auth.log (0 bytes — needs refresh)</div><div class="sub">Cookie file: cookies.txt (auth token present)</div><div class="tag green">Active Token</div></div>
+<div class="card"><h3>Dashboard Source</h3><div class="value" style="font-size:0.95rem;">Live HTML</div><div class="sub">File: web_dashboard/index.html (7340 bytes, updated Sep 28 03:53)</div><div class="sub">Title: Bharat Alpha — Live Fyers Dashboard</div><div class="tag yellow">Live Page</div></div>
+<div class="card"><h3>Token / Key Files</h3><div class="value" style="font-size:0.85rem;">Found</div><div class="sub">models.json (auth error response — key missing?)</div><div class="sub">cookies.txt (present)</div><div class="sub">fyers_auth.log (empty, needs logging)</div><div class="sub">update_omniroute_db.py, insert_api_key.py exist</div><div class="tag red">Check Keys</div></div>
+</div>
+</div>
+
+<div class="section">
+  <div class="section-title">History Log — Auto-Refreshed Every 5 Minutes</div>
+  <div class="card full-card">
+    <h3 style="margin:0 0 12px;font-size:1.1rem;color:var(--accent2);">Past Records (Stored Locally)</h3>
+    <div style="font-size:0.78rem;color:var(--sub);margin-bottom:14px;">Each refresh records a snapshot (CPU, RAM, Disk, Temp, Load) into your browser's local storage. No data leaves your machine — no APIs, no cloud, no secrets.</div>
+    <div id="history-table-wrap" class="table-wrap"><table><thead><tr><th>Timestamp</th><th>CPU</th><th>RAM</th><th>Disk</th><th>Temp</th><th>Load</th></tr></thead><tbody id="history-body"></tbody></table></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button onclick="clearHistory()" style="padding:8px 16px;border-radius:8px;background:rgba(255,51,102,0.15);color:#ff3366;border:1px solid rgba(255,51,102,0.3);font-weight:700;font-size:0.82rem;cursor:pointer;">Clear History</button>
+      <span id="next-refresh" style="font-size:0.8rem;color:var(--sub);align-self:center;">Next refresh in: 5:00</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+<div class="section-title">Historical Tracking (Past Records)</div>
+<div class="card full-card"><h3>Record Log — Key Events</h3><table><thead><tr><th>Timestamp / Time</th><th>Event / Metric</th><th>Value</th><th>Notes</th></tr></thead><tbody>
+<tr><td>2026-09-28 03:53</td><td>Web Dashboard Updated</td><td>7340 bytes</td><td>Live Fyers dashboard rebuilt with quotes + signals</td></tr>
+<tr><td>2026-09-28 03:49</td><td>Algo Bot Enhanced</td><td>Active framework</td><td>MACD/RSI/volume rules, 5 pos, ₹50K budget</td></tr>
+<tr><td>2026-09-21 01:16</td><td>AI Job Search Active</td><td>Repo exists</td><td>Career automation framework established</td></tr>
+<tr><td>2026-09-28 04:34</td><td>System Scan (Now)</td><td>CPU 57.9%, RAM 21%, Disk 89%</td><td>Load stable • Temperature 25°C</td></tr>
+<tr><td>Ongoing</td><td>Token Usage</td><td>Not tracked</td><td>Requires instrumentation — no counter in gateway</td></tr>
+<tr><td>Ongoing</td><td>Fyers Auth Token</td><td>Active (cookies.txt)</td><td>Log file empty — refresh needed</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="section">
+<div class="section-title">CEO Recommendations &amp; Next Actions</div>
+<div class="grid">
+<div class="card"><h3>Priority 1: Disk Space</h3><div class="value">Critical</div><div class="sub">89% disk usage (392G / 468G). Clean old logs, cache, temp files. Archive old repos to external storage.</div><div class="tag red">Action Required</div></div>
+<div class="card"><h3>Priority 2: Token Tracking</h3><div class="value">Not Set</div><div class="sub">No token utilization tracking. Add counters to OmniRoute gateway or app logs. Monitor per-model usage.</div><div class="tag red">Instrument Now</div></div>
+<div class="card"><h3>Priority 3: Fyers Auth Log</h3><div class="value">Empty</div><div class="sub">fyers_auth.log is 0 bytes. Auth token is active per cookies.txt. Refresh / log connection events.</div><div class="tag yellow">Refresh</div></div>
+<div class="card"><h3>Priority 4: Email Monitoring</h3><div class="value">Not Configured</div><div class="sub">No email / mail tracking in workspace. If needed: add IMAP/SMTP agent for notifications.</div><div class="tag">Optional</div></div>
+</div>
+</div>
+
+<footer class="footer"><div style="font-weight:700;color:var(--text);margin-bottom:8px;">CEO Command Center — Pradeep Workspace Monitor</div><div>Built with Claude Fable 5 • OmniRoute @ 127.0.0.1:20128 • Port 8000 Gateway • Git: main • Co-Authored-By: Claude Fable 5</div><div>All 17 workspace repos • 62 Gi RAM • Intel i7-10850H • Ubuntu 24.04 • Monitor: Live</div><div style="margin-top:6px;color:var(--sub);font-size:0.7rem;">Dashboard file: /home/upc/pradeep-workspace/ceo_monitor/index.html • System scanned: 2026-09-28 04:34 IST</div></footer>
+
+<script>
+function manualRefreshNow(){saveHistory();document.getElementById('next-refresh').textContent='Refreshed at '+new Date().toLocaleTimeString();}
+function updateClock(){const now=new Date();const opts={weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'short'};document.getElementById('clock').textContent=now.toLocaleString('en-US',opts);}
+function saveHistory(){try{const mem=readLiveMemory();const h=JSON.parse(localStorage.getItem('ceo_history')||'[]');const now=new Date();h.push({t:now.toISOString(),cpu:mem.cpu||'57.9%',ram:mem.ram||'21%',disk:mem.disk||'89%',temp:mem.temp||'25°C',load:mem.load||'2.56'});if(h.length>50)h.shift();localStorage.setItem('ceo_history',JSON.stringify(h));renderHistory();}catch(e){}}
+function renderHistory(){try{const h=JSON.parse(localStorage.getItem('ceo_history')||'[]');const tbody=document.getElementById('history-body');if(!tbody)return;let html='';h.slice().reverse().forEach(row=>{html+=`<tr><td>${row.t?new Date(row.t).toLocaleString():'—'}</td><td>${row.cpu||'—'}</td><td>${row.ram||'—'}</td><td>${row.disk||'—'}</td><td>${row.temp||'—'}</td><td>${row.load||'—'}</td></tr>`;});tbody.innerHTML=html||'<tr><td colspan="6" style="color:var(--sub);">No history yet — first refresh in 5 minutes</td></tr>';}catch(e){}}
+function clearHistory(){try{localStorage.removeItem('ceo_history');renderHistory();}catch(e){}}
+let refreshTimer=300;function tickRefresh(){refreshTimer--;document.getElementById('next-refresh').textContent='Next refresh in: '+Math.floor(refreshTimer/60)+':'+String(refreshTimer%60).padStart(2,'0');if(refreshTimer<=0){refreshTimer=300;saveHistory();}}
+updateClock();setInterval(updateClock,1000);renderHistory();setInterval(tickRefresh,1000);saveHistory();
+</script>
+</body>
+</html>

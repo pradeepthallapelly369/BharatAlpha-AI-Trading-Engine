@@ -574,7 +574,8 @@ export default function App() {
                   { id: 'arya', label: '⚡ Arya (Options)' },
                   { id: 'vikram', label: '🏹 Vikram (Swing)' },
                   { id: 'kautilya', label: '🛡️ Kautilya (Risk)' },
-                  { id: 'drona', label: '🔬 Drona (Research)' }
+                  { id: 'drona', label: '🔬 Drona (Research)' },
+                  { id: 'astra', label: '✨ GPT Astra' }
                 ].map((a) => (
                   <button
                     key={a.id}

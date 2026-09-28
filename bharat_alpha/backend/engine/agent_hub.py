@@ -19,6 +19,29 @@ import urllib.request
 import json
 
 class MultiAgentEngine:
+    def _call_astra(self, prompt: str, system: str = "") -> str:
+        url = "http://127.0.0.1:20128/v1/chat/completions"
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+        data = {"model": "chatgpt-astra", "messages": messages, "stream": False}
+        request = urllib.request.Request(
+            url,
+            data=json.dumps(data).encode("utf-8"),
+            headers={
+                "Authorization": "Bearer sk-ant-api03-dummy-key-for-local-routing-to-work-properly-with-omniroute-AAAAAAAAAAAAAAAAAAAAAAA",
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                result = json.loads(response.read().decode("utf-8"))
+                return result["choices"][0]["message"]["content"]
+        except Exception as error:
+            print(f"Astra Error: {error}")
+            return f"GPT Astra is currently unavailable. Error: {error}"
+
     def _call_ollama(self, prompt: str, system: str = "") -> str:
         url = "http://localhost:11434/api/generate"
         data = {
@@ -73,6 +96,13 @@ class MultiAgentEngine:
                 "specialty": "TauricResearch TradingAgents — Fundamental, Technical, Sentiment & News Analysts with Bull/Bear Debate",
                 "avatar_color": "#9C27B0",
                 "badge": "RESEARCH"
+            },
+            "astra": {
+                "name": "GPT Astra",
+                "role": "OpenAI Reasoning Model ✨",
+                "specialty": "Long-context reasoning and general analysis",
+                "avatar_color": "#7C4DFF",
+                "badge": "GPT ASTRA"
             }
         }
 
@@ -125,6 +155,15 @@ class MultiAgentEngine:
         profile = self.agent_profiles[agent_id]
         
         system_prompt = f"You are {profile['name']}, {profile['role']}. Specialty: {profile['specialty']}. Keep your response concise, professional, and use markdown formatting. Answer the user's query intelligently."
+
+        if agent_id == "astra":
+            return {
+                "status": "success",
+                "reply": self._call_astra(user_query, system=system_prompt),
+                "actionable_trade": None,
+                "proactive_suggestions": [],
+                "agent_info": profile,
+            }
         
         reply_text = self._call_ollama(user_query, system=system_prompt)
 
