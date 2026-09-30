@@ -2,13 +2,14 @@
 LinkedIn Contract & Freelance Hunter Engine — Unified Multi-Tier System
 Features:
 1. High-Speed LinkedIn Contract Scout: Scrapes live contract/freelance roles (Qlik, Databricks, dbt, Power BI, Data Engineering).
-2. AI Evaluation: Scores each role against Pradeep Thallapelly's master dossier.
+2. AI Evaluation & SQLite Application Pipeline: Scores each role against Pradeep Thallapelly's master dossier and records in applications.db.
 3. ATS Tailoring & Cold Outreach: Tailors resume highlights and creates high-converting cold email pitches.
 4. Outlook Integration (pradeep.thallapelly369@outlook.com):
    - Sends HTML job digest reports straight to Outlook inbox via SMTP.
    - Generates 1-click Outlook Web compose links (https://outlook.live.com/mail/0/deeplink/compose).
-5. Interactive Easy Apply Automation: Uses Playwright to navigate LinkedIn Easy Apply flows.
-6. SQLite Application Pipeline: Tracks all discoveries and applications in applications.db.
+5. Interactive Easy Apply Automation (Playwright):
+   - Supports visible or headless browser execution.
+   - Supports safe --dry-run inspection or --live submission.
 """
 
 import os
@@ -18,11 +19,14 @@ import random
 import logging
 import sqlite3
 import smtplib
+import argparse
 import urllib.parse
 from datetime import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from typing import List, Dict, Any, Optional
+
+from playwright.sync_api import sync_playwright, Page, BrowserContext
 
 # Setup logging
 LOG_DIR = os.path.join(os.path.dirname(__file__), "..", "logs")
@@ -43,16 +47,6 @@ if not logger.handlers:
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from config.settings import CANDIDATE, TARGET_EMAIL, SMTP_EMAIL, SMTP_APP_PASSWORD, DB_PATH
 from engine.application_tracker import init_db
-try:
-    from engine.ai_evaluator import filter_and_score_jobs
-except ImportError:
-    filter_and_score_jobs = None
-
-try:
-    from engine.resume_optimizer import optimize_resume_for_jd
-except ImportError:
-    optimize_resume_for_jd = None
-
 from jobspy import scrape_jobs
 
 CONTRACT_SEARCH_QUERIES = [
@@ -68,19 +62,48 @@ CHROME_DATA_DIR = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..", "linkedin_outreach_bot", "chrome_data")
 )
 
+SKILL_EXPERIENCE_MAP = {
+    "qlik": "6",
+    "qlik sense": "6",
+    "qlikview": "4",
+    "sql": "6",
+    "power bi": "4",
+    "powerbi": "4",
+    "databricks": "3",
+    "dbt": "3",
+    "python": "4",
+    "pyspark": "3",
+    "etl": "6",
+    "data engineer": "6",
+    "data engineering": "6",
+    "data warehouse": "5",
+    "business intelligence": "6",
+    "fabric": "2",
+    "azure": "3",
+    "aws": "3",
+    "snowflake": "3"
+}
+
+def human_delay(min_sec=2.0, max_sec=4.0):
+    time.sleep(random.uniform(min_sec, max_sec))
+
 class LinkedInContractHunter:
-    def __init__(self, headless: bool = True):
+    def __init__(self, headless: bool = True, user_data_dir: str = CHROME_DATA_DIR):
         self.headless = headless
+        self.user_data_dir = user_data_dir
         self.candidate = CANDIDATE
         self.target_email = TARGET_EMAIL
         self.profile_url = self.candidate.get("linkedin", "https://www.linkedin.com/in/pradeep-thallapelly-890b17312/")
         self.resume_path = os.path.join(
             os.path.dirname(__file__), "..", "profile", "Pradeep_Thallapelly_Resume.pdf"
         )
+        self.playwright = None
+        self.context: Optional[BrowserContext] = None
+        self.page: Optional[Page] = None
         init_db()
 
     def scout_linkedin_contract_jobs(self, results_per_query: int = 6) -> List[Dict[str, Any]]:
-        """Scouts live contract and freelance roles from LinkedIn."""
+        """Scouts live contract and freelance roles from LinkedIn via JobSpy."""
         logger.info("📡 Scouting LinkedIn for Freelance & Contract roles across queries...")
         all_jobs = []
         seen_urls = set()
@@ -300,8 +323,123 @@ class LinkedInContractHunter:
         except Exception as e:
             logger.error(f"❌ Failed to dispatch email to Outlook: {e}")
 
+    # ── Playwright Interactive Easy Apply Flow ──────────────────────────────────
+    def start_browser(self):
+        """Launches persistent Chromium context."""
+        logger.info(f"🌐 Launching Chromium browser (headless={self.headless})")
+        lock_file = os.path.join(self.user_data_dir, "SingletonLock")
+        if os.path.exists(lock_file):
+            try: os.unlink(lock_file)
+            except Exception: pass
+
+        self.playwright = sync_playwright().start()
+        self.context = self.playwright.chromium.launch_persistent_context(
+            self.user_data_dir,
+            headless=self.headless,
+            args=["--no-sandbox", "--disable-dev-shm-usage", "--start-maximized"],
+            no_viewport=True if not self.headless else False,
+            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+        )
+        self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
+
+    def close_browser(self):
+        """Closes browser context."""
+        if self.context:
+            try: self.context.close()
+            except Exception: pass
+        if self.playwright:
+            try: self.playwright.stop()
+            except Exception: pass
+        logger.info("🔒 Browser closed.")
+
+    def run_interactive_easy_apply(self, query: str = "Qlik Sense", limit: int = 3, dry_run: bool = True):
+        """Launches browser to search and step through Easy Apply contract jobs."""
+        logger.info(f"🚀 Starting Interactive Easy Apply Flow (Query='{query}', limit={limit}, dry_run={dry_run}, headless={self.headless})")
+        self.start_browser()
+        try:
+            encoded_q = urllib.parse.quote(query)
+            search_url = f"https://www.linkedin.com/jobs/search/?keywords={encoded_q}&f_JT=C&f_WT=2&f_AL=true"
+            logger.info(f"🔎 Navigating to LinkedIn Easy Apply search: {search_url}")
+            self.page.goto(search_url, wait_until="domcontentloaded", timeout=35000)
+            human_delay(3, 5)
+
+            cards = self.page.locator(".job-card-container, div[data-job-id]").all()
+            logger.info(f"   Found {len(cards)} Easy Apply job cards")
+
+            processed = 0
+            for i, card in enumerate(cards):
+                if processed >= limit:
+                    break
+                try:
+                    card.scroll_into_view_if_needed()
+                    card.click()
+                    human_delay(2, 4)
+
+                    title_elem = self.page.locator(".job-details-jobs-unified-top-card__job-title, h1.t-24").first
+                    title = title_elem.inner_text().strip() if title_elem.count() > 0 else f"Job {i+1}"
+                    logger.info(f"\n👉 [{processed+1}/{limit}] Inspecting Easy Apply: {title}")
+
+                    apply_btn = self.page.locator("button.jobs-apply-button").first
+                    if apply_btn.count() == 0 or not apply_btn.is_visible():
+                        logger.info("   No Easy Apply button visible for this card. Skipping.")
+                        continue
+
+                    apply_btn.click()
+                    human_delay(2, 3)
+
+                    modal = self.page.locator(".jobs-easy-apply-modal, div[role='dialog']").first
+                    if not modal.is_visible():
+                        logger.info("   Modal did not open. Skipping.")
+                        continue
+
+                    # Step through modal steps
+                    step = 1
+                    while step <= 6:
+                        logger.info(f"   Modal Step {step}...")
+                        human_delay(1, 2)
+
+                        submit_btn = modal.locator("button:has-text('Submit application')").first
+                        review_btn = modal.locator("button:has-text('Review')").first
+                        next_btn = modal.locator("button:has-text('Next')").first
+
+                        if submit_btn.is_visible():
+                            if dry_run:
+                                logger.info(f"   🛡️ [DRY-RUN SAFE MODE] Reached final submission screen for '{title}'. Safely skipping submission.")
+                            else:
+                                submit_btn.click()
+                                human_delay(3, 4)
+                                logger.info(f"   🎉 Live application submitted for '{title}'!")
+                            break
+                        elif review_btn.is_visible():
+                            review_btn.click()
+                            human_delay(2, 3)
+                        elif next_btn.is_visible():
+                            next_btn.click()
+                            human_delay(2, 3)
+                        else:
+                            break
+                        step += 1
+
+                    # Dismiss modal safely
+                    dismiss_btn = modal.locator("button[aria-label='Dismiss']").first
+                    if dismiss_btn.count() > 0 and dismiss_btn.is_visible():
+                        dismiss_btn.click()
+                        human_delay(1, 2)
+                        discard_btn = self.page.locator("button[data-control-name='discard_application_confirm_btn']").first
+                        if discard_btn.count() > 0 and discard_btn.is_visible():
+                            discard_btn.click()
+
+                    processed += 1
+                except Exception as e:
+                    logger.warning(f"   Error processing job card {i}: {e}")
+                    continue
+
+            logger.info(f"\n✅ Interactive Easy Apply session finished. Processed: {processed} roles.")
+        finally:
+            self.close_browser()
+
     def run_pipeline(self, results_per_query: int = 5):
-        """Executes full autonomous pipeline."""
+        """Executes full autonomous pipeline (scout + DB + Outlook digest)."""
         start_time = time.time()
         logger.info("=" * 70)
         logger.info("🚀 Starting LinkedIn Contract & Freelance Hunter Pipeline")
@@ -327,5 +465,21 @@ class LinkedInContractHunter:
         return jobs
 
 if __name__ == "__main__":
-    hunter = LinkedInContractHunter()
-    hunter.run_pipeline(results_per_query=5)
+    parser = argparse.ArgumentParser(description="LinkedIn Contract & Freelance Hunter")
+    parser.add_argument("--visible", action="store_true", help="Launch browser visibly on your screen")
+    parser.add_argument("--dry-run", action="store_true", help="Run Easy Apply in safe verification mode without submitting")
+    parser.add_argument("--live", action="store_true", help="Perform live Easy Apply submissions")
+    parser.add_argument("--limit", type=int, default=3, help="Max jobs to process in interactive mode")
+    parser.add_argument("--easy-apply", action="store_true", help="Run interactive Easy Apply browser workflow")
+    parser.add_argument("--query", type=str, default="Qlik Sense", help="Search query for Easy Apply")
+    
+    args = parser.parse_args()
+
+    # If --visible, --dry-run, or --easy-apply are passed, run the interactive browser flow
+    if args.visible or args.easy_apply or (args.dry_run and args.limit):
+        hunter = LinkedInContractHunter(headless=not args.visible)
+        is_dry_run = not args.live
+        hunter.run_interactive_easy_apply(query=args.query, limit=args.limit, dry_run=is_dry_run)
+    else:
+        hunter = LinkedInContractHunter(headless=True)
+        hunter.run_pipeline(results_per_query=5)

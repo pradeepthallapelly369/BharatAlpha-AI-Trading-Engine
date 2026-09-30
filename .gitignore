@@ -54,3 +54,5 @@ logs/
 *.log
 .DS_Store
 Thumbs.db
+linkedin_outreach_bot/chrome_data/
+chrome_data/
