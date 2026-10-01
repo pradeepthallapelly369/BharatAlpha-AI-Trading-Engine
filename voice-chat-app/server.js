@@ -1,11 +1,16 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const { execSync } = require('child_process');
 require('dotenv').config();
+
+const UsageDB = require('./usage.db');
 
 const app = express();
 const PORT = process.env.PORT || 3030;
 const OLLAMA_HOST = process.env.OLLAMA_HOST || 'http://127.0.0.1:11434';
+const CLOUD_GATEWAY_URL = process.env.CLOUD_GATEWAY_URL || 'http://localhost:8008/v1/chat/completions';
+const OMNIROUTE_URL = process.env.OMNIROUTE_URL || 'http://127.0.0.1:20128/api/v1/chat/completions';
 
 app.use(cors());
 app.use(express.json());
@@ -17,6 +22,34 @@ function getValidServerKey() {
   const trimmed = k.trim();
   if (trimmed.length < 10 || trimmed.includes('your_gemini_api_key')) return null;
   return trimmed;
+}
+
+// Live system telemetry helper
+function getLiveSystemContext(userMsg) {
+  const lower = userMsg.toLowerCase();
+  if (lower.includes('health') || lower.includes('disk') || lower.includes('ram') || lower.includes('memory') || lower.includes('uptime') || lower.includes('load') || lower.includes('status')) {
+    try {
+      const out = execSync(
+        '/home/upc/every_thing_claude/local_telegram_agent/venv/bin/python -c "import sys; sys.path.insert(0, \'/home/upc/every_thing_claude/master_agent\'); from tools import get_system_health; print(get_system_health())"',
+        { timeout: 4000, encoding: 'utf-8' }
+      );
+      return '\n[LIVE SYSTEM TELEMETRY]:\n' + out;
+    } catch (e) {
+      return '';
+    }
+  }
+  if (lower.includes('service') || lower.includes('daemon') || lower.includes('running')) {
+    try {
+      const out = execSync(
+        '/home/upc/every_thing_claude/local_telegram_agent/venv/bin/python -c "import sys; sys.path.insert(0, \'/home/upc/every_thing_claude/master_agent\'); from tools import list_running_services; print(list_running_services())"',
+        { timeout: 4000, encoding: 'utf-8' }
+      );
+      return '\n[ACTIVE SERVICES]:\n' + out;
+    } catch (e) {
+      return '';
+    }
+  }
+  return '';
 }
 
 // Check available local Ollama models
@@ -33,6 +66,21 @@ async function getOllamaModels() {
   return [];
 }
 
+// Cloud Model Catalog
+const CLOUD_CATALOG = [
+  { id: 'claude-sonnet', name: 'Claude Sonnet 4.6 (Anthropic)', provider: 'cloud', speed: 'Smart & Fast' },
+  { id: 'claude-haiku', name: 'Claude Haiku 4.5 (Anthropic)', provider: 'cloud', speed: 'Ultra-Fast' },
+  { id: 'claude-opus', name: 'Claude Opus 4.8 (Anthropic)', provider: 'cloud', speed: 'Deep Reasoning' },
+  { id: 'claude-fable-5', name: 'Claude Fable 5 (Anthropic)', provider: 'cloud', speed: 'Mythos-Class Frontier' },
+  { id: 'claude-fable-5.1', name: 'Claude Fable 5.1 (Anthropic)', provider: 'cloud', speed: 'Mythos-Class Frontier' },
+  { id: 'gpt-4o', name: 'OpenAI GPT-4o', provider: 'cloud', speed: 'Flagship' },
+  { id: 'gpt-4o-mini', name: 'OpenAI GPT-4o Mini', provider: 'cloud', speed: 'Fast' },
+  { id: 'gpt-6-astra', name: 'ChatGPT Astra (GPT-6 Astra)', provider: 'cloud', speed: 'Reasoning Flagship' },
+  { id: 'grok-4.6', name: 'xAI Grok 4.6', provider: 'cloud', speed: 'Real-time' },
+  { id: 'gemini-2.5-flash', name: 'Google Gemini 2.5 Flash', provider: 'gemini', speed: 'Ultra-Fast Voice' },
+  { id: 'gemini-2.5-pro', name: 'Google Gemini 2.5 Pro', provider: 'gemini', speed: 'Deep Multimodal' }
+];
+
 // Configuration status endpoint
 app.get('/api/config', async (req, res) => {
   const serverKey = getValidServerKey();
@@ -42,23 +90,87 @@ app.get('/api/config', async (req, res) => {
     hasServerKey: Boolean(serverKey),
     ollamaAvailable: ollamaModels.length > 0,
     ollamaModels: ollamaModels,
-    defaultProvider: ollamaModels.length > 0 ? 'ollama' : (serverKey ? 'gemini' : 'ollama'),
-    defaultOllamaModel: ollamaModels.includes('llama3.2:latest') 
-      ? 'llama3.2:latest' 
-      : (ollamaModels[0] || 'llama3.2')
+    cloudModels: CLOUD_CATALOG,
+    defaultModel: ollamaModels.includes('llama3.2:latest') ? 'llama3.2:latest' : (ollamaModels[0] || 'llama3.2:latest'),
+    defaultProvider: 'ollama'
   });
 });
+
+// --- Usage tracking helpers ---
+// Extracts token counts from upstream responses.
+// Returns { promptTokens, completionTokens, totalTokens, reported, source }
+// - reported = true ONLY if both promptTokens and completionTokens were provided by upstream
+// - If upstream omits usage, returns null values with reported=false (never invents numbers)
+function extractUsage(data, provider, model) {
+  if (!data || typeof data !== 'object') {
+    return { promptTokens: null, completionTokens: null, totalTokens: null, reported: false, source: provider };
+  }
+
+  let promptTokens = null;
+  let completionTokens = null;
+  let totalTokens = null;
+  let source = provider;
+
+  // OpenAI-style responses (cloud gateway, OmniRoute)
+  if (data.usage && typeof data.usage === 'object') {
+    promptTokens = typeof data.usage.prompt_tokens === 'number' ? data.usage.prompt_tokens : null;
+    completionTokens = typeof data.usage.completion_tokens === 'number' ? data.usage.completion_tokens : null;
+    totalTokens = typeof data.usage.total_tokens === 'number' ? data.usage.total_tokens : null;
+    source = provider;
+  }
+
+  // Ollama response
+  if (data.prompt_eval_count !== undefined && typeof data.prompt_eval_count === 'number') {
+    promptTokens = data.prompt_eval_count;
+    source = 'ollama';
+  }
+  if (data.eval_count !== undefined && typeof data.eval_count === 'number') {
+    completionTokens = data.eval_count;
+    source = 'ollama';
+  }
+
+  // Gemini response
+  if (data.usageMetadata && typeof data.usageMetadata === 'object') {
+    promptTokens = typeof data.usageMetadata.promptTokenCount === 'number' ? data.usageMetadata.promptTokenCount : null;
+    completionTokens = typeof data.usageMetadata.candidatesTokenCount === 'number' ? data.usageMetadata.candidatesTokenCount : null;
+    totalTokens = typeof data.usageMetadata.totalTokenCount === 'number' ? data.usageMetadata.totalTokenCount : null;
+    source = 'gemini';
+  }
+
+  // Determine if reported: both prompt and completion must be present
+  const reported = promptTokens !== null && completionTokens !== null;
+
+  return { promptTokens, completionTokens, totalTokens, reported, source };
+}
+
+function recordUsage(provider, model, usageData) {
+  if (!provider || !model) return;
+  try {
+    UsageDB.record({
+      provider,
+      model,
+      promptTokens: usageData.promptTokens,
+      completionTokens: usageData.completionTokens,
+      totalTokens: usageData.totalTokens,
+      reported: usageData.reported,
+      source: usageData.source || provider
+    });
+  } catch (err) {
+    console.error('Failed to record usage:', err);
+  }
+}
 
 // Clean text for speech synthesis
 function cleanForSpeech(raw) {
   return raw
-    .replace(/<think>[\s\S]*?<\/think>/gi, '') // Strip reasoning tags if model has them
+    .replace(/<think>[\s\S]*?<\/think>/gi, '') // Strip reasoning tags
     .replace(/[*_~`#]/g, '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
-// Chat endpoint supporting both Local Ollama (Free) and Gemini
+// Chat endpoint supporting Local Ollama, Cloud Gateways (Claude/GPT/Grok/Astra), and Gemini
 app.post('/api/chat', async (req, res) => {
   try {
     const { 
@@ -66,7 +178,7 @@ app.post('/api/chat', async (req, res) => {
       history = [], 
       provider = 'auto', 
       apiKey: clientApiKey, 
-      model: requestedModel, 
+      model: requestedModel = 'llama3.2:latest', 
       persona = 'helpful' 
     } = req.body;
 
@@ -81,10 +193,16 @@ app.post('/api/chat', async (req, res) => {
     const ollamaModels = await getOllamaModels();
     const isOllamaUsable = ollamaModels.length > 0;
 
-    // Determine target provider
-    let targetProvider = provider;
-    if (targetProvider === 'auto') {
-      targetProvider = isOllamaUsable ? 'ollama' : 'gemini';
+    // Detect provider based on model selection
+    let activeProvider = provider;
+    if (activeProvider === 'auto') {
+      if (requestedModel.startsWith('gemini-')) {
+        activeProvider = 'gemini';
+      } else if (CLOUD_CATALOG.some(c => c.id === requestedModel)) {
+        activeProvider = 'cloud';
+      } else {
+        activeProvider = 'ollama';
+      }
     }
 
     // Persona instructions optimized for voice speech output
@@ -94,13 +212,158 @@ app.post('/api/chat', async (req, res) => {
       casual: 'You are Aura, a warm, enthusiastic voice companion. Talk casually like a good friend on a voice call.',
       technical: 'You are Aura, a sharp technical software engineer. Provide accurate, clear spoken explanations without unnecessary fluff.'
     };
-    const systemInstruction = personaInstructions[persona] || personaInstructions.helpful;
+    
+    const liveContext = getLiveSystemContext(message);
+    const systemInstruction = (personaInstructions[persona] || personaInstructions.helpful) + liveContext;
 
-    // --- Provider 1: Local Ollama (100% Free, Local) ---
-    if (targetProvider === 'ollama') {
+    // --- Provider 1: Cloud Models (Claude / GPT / Grok / Astra via FastAPI Gateway / OmniRoute) ---
+    if (activeProvider === 'cloud') {
+      try {
+        const messages = [{ role: 'system', content: systemInstruction }];
+        if (Array.isArray(history)) {
+          for (const turn of history.slice(-8)) {
+            if (turn.role && turn.text) {
+              messages.push({
+                role: turn.role === 'user' ? 'user' : 'assistant',
+                content: turn.text
+              });
+            }
+          }
+        }
+        messages.push({ role: 'user', content: message });
+
+        const cloudRes = await fetch(CLOUD_GATEWAY_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer sk-ant-api03-dummy-key-for-local-routing-to-work-properly-with-omniroute-AAAAAAAAAAAAAAAAAAAAAAA'
+          },
+          body: JSON.stringify({
+            model: requestedModel,
+            messages: messages,
+            max_tokens: 250
+          })
+        });
+
+        const cloudData = await cloudRes.json();
+        
+        if (cloudRes.ok && cloudData.choices?.[0]?.message?.content) {
+          const raw = cloudData.choices[0].message.content;
+
+          // Record usage from cloud gateway response
+          const usage = extractUsage(cloudData, 'cloud', requestedModel);
+          recordUsage('cloud', requestedModel, usage);
+
+          return res.json({
+            success: true,
+            reply: cleanForSpeech(raw),
+            model: requestedModel,
+            provider: 'cloud'
+          });
+        }
+
+        // If cloud returns 429 or cooldown, failover gracefully to local model
+        if (cloudData.error && cloudData.error.code === 'model_cooldown') {
+          console.log(`Cloud model ${requestedModel} is on cooldown. Failing over to local Ollama...`);
+          if (isOllamaUsable) {
+            const fallbackModel = ollamaModels.includes('llama3.2:latest') ? 'llama3.2:latest' : ollamaModels[0];
+            const fallbackRes = await fetch(`${OLLAMA_HOST}/api/chat`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                model: fallbackModel,
+                messages: [{ role: 'system', content: systemInstruction }, { role: 'user', content: message }],
+                stream: false,
+                options: { temperature: 0.7, num_predict: 150 }
+              })
+            });
+            const fallbackData = await fallbackRes.json();
+            const reply = cleanForSpeech(fallbackData.message?.content || "I'm sorry, I couldn't generate a response.");
+            return res.json({
+              success: true,
+              reply: `Cloud gateway is currently cooling down on the free tier. Answering via Local Llama: ${reply}`,
+              model: fallbackModel,
+              provider: 'ollama (Auto-failover)'
+            });
+          }
+        }
+
+        return res.status(cloudRes.status || 500).json({ error: cloudData.error?.message || 'Cloud provider error' });
+
+      } catch (cloudErr) {
+        console.warn('Cloud gateway unreachable, attempting local fallback:', cloudErr.message);
+        activeProvider = 'ollama'; // Fallback
+      }
+    }
+
+    // --- Provider 2: Google Gemini (Cloud API) ---
+    if (activeProvider === 'gemini') {
+      if (!geminiKey) {
+        return res.status(401).json({
+          error: 'No Gemini API key provided. Add your key in Settings or choose a Local Ollama model.'
+        });
+      }
+
+      const model = requestedModel.startsWith('gemini-') ? requestedModel : 'gemini-2.5-flash';
+      const contents = [];
+
+      if (Array.isArray(history)) {
+        for (const turn of history.slice(-8)) {
+          if (turn.role && turn.text) {
+            contents.push({
+              role: turn.role === 'user' ? 'user' : 'model',
+              parts: [{ text: turn.text }]
+            });
+          }
+        }
+      }
+
+      contents.push({ role: 'user', parts: [{ text: message }] });
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+
+      const geminiResponse = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemInstruction }] },
+          contents: contents,
+          generationConfig: {
+            temperature: 0.7,
+            topP: 0.95,
+            maxOutputTokens: 200
+          }
+        })
+      });
+
+      if (!geminiResponse.ok) {
+        const errorData = await geminiResponse.json().catch(() => ({}));
+        return res.status(geminiResponse.status).json({
+          error: errorData.error?.message || `Gemini API error: HTTP ${geminiResponse.status}`
+        });
+      }
+
+      const data = await geminiResponse.json();
+      const rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I'm sorry, I couldn't generate a response.";
+      const reply = cleanForSpeech(rawReply);
+
+      // Record usage from Gemini response
+      const usage = extractUsage(data, 'gemini', model);
+      recordUsage('gemini', model, usage);
+
+      return res.json({
+        success: true,
+        reply: reply,
+        model: model,
+        provider: 'gemini'
+      });
+    }
+
+    // --- Provider 3: Local Ollama (100% Free, Private, Local) ---
+    if (activeProvider === 'ollama') {
       if (!isOllamaUsable) {
         return res.status(503).json({ 
-          error: 'Local Ollama is not running. Please start Ollama or switch to Gemini in Settings.' 
+          error: 'Local Ollama is not running. Please start Ollama or switch to Cloud in Settings.' 
         });
       }
 
@@ -112,7 +375,6 @@ app.post('/api/chat', async (req, res) => {
         { role: 'system', content: systemInstruction }
       ];
 
-      // Add recent history
       if (Array.isArray(history)) {
         for (const turn of history.slice(-8)) {
           if (turn.role && turn.text) {
@@ -124,7 +386,6 @@ app.post('/api/chat', async (req, res) => {
         }
       }
 
-      // Add current user message
       messages.push({ role: 'user', content: message });
 
       const ollamaRes = await fetch(`${OLLAMA_HOST}/api/chat`, {
@@ -149,79 +410,82 @@ app.post('/api/chat', async (req, res) => {
       const ollamaData = await ollamaRes.json();
       const reply = cleanForSpeech(ollamaData.message?.content || "I'm sorry, I couldn't generate a response.");
 
+      // Record usage from Ollama response
+      const usage = extractUsage(ollamaData, 'ollama', activeModel);
+      recordUsage('ollama', activeModel, usage);
+
       return res.json({
         success: true,
         reply: reply,
         model: activeModel,
-        provider: 'ollama (100% Free Local)'
-      });
-    }
-
-    // --- Provider 2: Google Gemini ---
-    if (targetProvider === 'gemini') {
-      if (!geminiKey) {
-        return res.status(401).json({
-          error: 'No Gemini API key provided. You can switch Provider to "Local Ollama (Free)" in Settings to chat without an API key.'
-        });
-      }
-
-      const model = requestedModel || process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-      const contents = [];
-
-      if (Array.isArray(history)) {
-        for (const turn of history.slice(-8)) {
-          if (turn.role && turn.text) {
-            contents.push({
-              role: turn.role === 'user' ? 'user' : 'model',
-              parts: [{ text: turn.text }]
-            });
-          }
-        }
-      }
-
-      contents.push({
-        role: 'user',
-        parts: [{ text: message }]
-      });
-
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
-
-      const geminiResponse = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemInstruction }] },
-          contents: contents,
-          generationConfig: {
-            temperature: 0.7,
-            topP: 0.95,
-            maxOutputTokens: 200
-          }
-        })
-      });
-
-      if (!geminiResponse.ok) {
-        const errorData = await geminiResponse.json().catch(() => ({}));
-        return res.status(geminiResponse.status).json({ 
-          error: errorData.error?.message || `Gemini API error: HTTP ${geminiResponse.status}` 
-        });
-      }
-
-      const data = await geminiResponse.json();
-      const rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I'm sorry, I couldn't generate a response.";
-      const reply = cleanForSpeech(rawReply);
-
-      return res.json({
-        success: true,
-        reply: reply,
-        model: model,
-        provider: 'gemini'
+        provider: 'ollama (Local)'
       });
     }
 
   } catch (err) {
     console.error('Server error during chat:', err);
     res.status(500).json({ error: 'Internal error: ' + err.message });
+  }
+});
+
+// Usage tracking endpoints
+app.post('/api/usage/record', (req, res) => {
+  try {
+    const {
+      provider,
+      model,
+      promptTokens,
+      completionTokens,
+      totalTokens,
+      reported,
+      source
+    } = req.body;
+
+    if (!provider || !model) {
+      return res.status(400).json({ error: 'Provider and model are required' });
+    }
+
+    UsageDB.record({
+      provider,
+      model,
+      promptTokens: promptTokens !== null && promptTokens !== undefined ? promptTokens : null,
+      completionTokens: completionTokens !== null && completionTokens !== undefined ? completionTokens : null,
+      totalTokens: totalTokens !== null && totalTokens !== undefined ? totalTokens : null,
+      reported: !!reported,
+      source: source || 'unknown'
+    });
+
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Error recording usage:', err);
+    res.status(500).json({ error: 'Failed to record usage' });
+  }
+});
+
+app.get('/api/usage/history', (req, res) => {
+  try {
+    const {
+      since,
+      until,
+      provider,
+      model,
+      limit,
+      offset
+    } = req.query;
+
+    const options = {};
+    if (since) options.since = parseInt(since, 10);
+    if (until) options.until = parseInt(until, 10);
+    if (provider) options.provider = provider;
+    if (model) options.model = model;
+    if (limit) options.limit = parseInt(limit, 10);
+    if (offset) options.offset = parseInt(offset, 10);
+
+    const history = UsageDB.history(options);
+    res.json({ success: true, data: history });
+  } catch (err) {
+    console.error('Error fetching usage history:', err);
+    res.status(500).json({ error: 'Failed to fetch usage history' });
   }
 });
 

@@ -119,7 +119,7 @@ class LinkedInContractHunter:
                     location=loc,
                     results_wanted=results_per_query,
                     is_remote=True,
-                    hours_old=720
+                    hours_old=72
                 )
                 if df is not None and not df.empty:
                     count = 0

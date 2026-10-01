@@ -32,6 +32,15 @@
 
       <div class="header-actions">
         <!-- Engine Badge -->
+        
+        <!-- Fast Model Selector Dropdown -->
+        <div class="header-model-control" title="Choose AI Model">
+          <span class="model-control-icon">🧠</span>
+          <select id="quick-model-select" class="header-model-dropdown" aria-label="Select AI Model">
+            <option value="" disabled selected>Loading models...</option>
+          </select>
+        </div>
+
         <span class="engine-badge" id="engine-badge" title="AI Engine currently in use">
           🖥️ Local AI (Free)
         </span>
@@ -162,8 +171,9 @@
           <div class="setting-group">
             <label for="provider-select">AI Engine Provider</label>
             <select id="provider-select" class="styled-select">
-              <option value="ollama" selected>🖥️ Local Ollama (100% Free, No API Key Needed!)</option>
-              <option value="gemini">☁️ Google Gemini (Cloud API)</option>
+              <option value="ollama" selected>🖥️ Local Ollama (100% Free, Private, Offline)</option>
+              <option value="cloud">☁️ Cloud Gateway (Claude / GPT / Grok / Astra)</option>
+              <option value="gemini">☁️ Google Gemini Cloud API</option>
             </select>
             <span class="setting-hint" id="provider-hint">Using local models on your computer with zero cost.</span>
           </div>

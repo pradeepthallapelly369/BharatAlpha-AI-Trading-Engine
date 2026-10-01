@@ -20,6 +20,7 @@
     history: [],
     availableVoices: [],
     ollamaModels: [],
+    cloudModels: [],
     audioContext: null,
     analyser: null,
     audioDataArray: null,
@@ -63,6 +64,7 @@
     apiKeyInput: document.getElementById('api-key-input'),
     toggleKeyVisibility: document.getElementById('toggle-key-visibility'),
     keyStatusHint: document.getElementById('key-status-hint'),
+    quickModelSelect: document.getElementById('quick-model-select'),
     modelSelect: document.getElementById('model-select'),
     personaSelect: document.getElementById('persona-select'),
     ttsVoiceSelect: document.getElementById('tts-voice-select'),
@@ -101,8 +103,11 @@
       if (res.ok) {
         const config = await res.json();
         state.ollamaModels = config.ollamaModels || [];
+        state.cloudModels = config.cloudModels || [];
 
-        // If user hasn't chosen a provider yet, default to Ollama (since it is free and ready)
+        if (!state.model) {
+          state.model = config.defaultModel || 'llama3.2:latest';
+        }
         if (!localStorage.getItem('auravoice_provider')) {
           state.provider = config.defaultProvider || 'ollama';
         }
@@ -112,11 +117,87 @@
           elements.keyStatusHint.style.color = '#10b981';
         }
 
+        populateQuickModelDropdown();
         populateModelList();
+        updateEngineUI();
       }
     } catch (e) {
       console.warn('Could not fetch server config:', e);
     }
+  }
+
+  function populateQuickModelDropdown() {
+    if (!elements.quickModelSelect) return;
+    elements.quickModelSelect.innerHTML = '';
+
+    // Group 1: Local Models
+    const localGroup = document.createElement('optgroup');
+    localGroup.label = '⚡ Local Models (100% Free & Fast)';
+    const localModels = state.ollamaModels.length > 0 
+      ? state.ollamaModels 
+      : ['llama3.2:latest', 'llama3.1:8b', 'gemma3:latest', 'gemma4:12b', 'qwen2.5:latest'];
+
+    localModels.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      let label = m;
+      if (m.includes('llama3.2')) label = '⚡ Llama 3.2 (3.2B) - Fastest';
+      else if (m.includes('llama3.1:8b')) label = '🦙 Llama 3.1 (8B)';
+      else if (m.includes('gemma3')) label = '💎 Gemma 3 (4.3B)';
+      else if (m.includes('gemma4:12b')) label = '💎 Gemma 4 (12B)';
+      else if (m.includes('qwen2.5')) label = '🌐 Qwen 2.5 (7.6B)';
+      else if (m.includes('qwen3.6')) label = '🧠 Qwen 3.6 (36B MoE)';
+      else if (m.includes('glm-4.7')) label = '⚡ GLM 4.7 Flash (MoE)';
+      else if (m.includes('gpt-oss')) label = '🤖 GPT-OSS (20B)';
+      opt.textContent = label;
+      if (m === state.model) opt.selected = true;
+      localGroup.appendChild(opt);
+    });
+    elements.quickModelSelect.appendChild(localGroup);
+
+    // Group 2: Cloud Models
+    const cloudGroup = document.createElement('optgroup');
+    cloudGroup.label = '☁️ Cloud Models (Claude / GPT / Grok / Gemini)';
+    const cloudList = state.cloudModels.length > 0 ? state.cloudModels : [
+      { id: 'claude-sonnet', name: 'Claude Sonnet 4.6 (Anthropic)' },
+      { id: 'claude-haiku', name: 'Claude Haiku 4.5 (Anthropic)' },
+      { id: 'claude-opus', name: 'Claude Opus 4.8 (Anthropic)' },
+      { id: 'claude-fable-5', name: 'Claude Fable 5 (Anthropic)' },
+      { id: 'claude-fable-5.1', name: 'Claude Fable 5.1 (Anthropic)' },
+      { id: 'gpt-4o', name: 'OpenAI GPT-4o' },
+      { id: 'gpt-4o-mini', name: 'OpenAI GPT-4o Mini' },
+      { id: 'gpt-6-astra', name: 'ChatGPT Astra (GPT-6 Astra)' },
+      { id: 'grok-4.6', name: 'xAI Grok 4.6' },
+      { id: 'gemini-2.5-flash', name: 'Google Gemini 2.5 Flash' },
+      { id: 'gemini-2.5-pro', name: 'Google Gemini 2.5 Pro' }
+    ];
+
+    cloudList.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = '☁️ ' + c.name;
+      if (c.id === state.model) opt.selected = true;
+      cloudGroup.appendChild(opt);
+    });
+    elements.quickModelSelect.appendChild(cloudGroup);
+
+    elements.quickModelSelect.onchange = (e) => {
+      const selected = e.target.value;
+      state.model = selected;
+      localStorage.setItem('auravoice_model', selected);
+
+      if (selected.startsWith('gemini-')) {
+        state.provider = 'gemini';
+      } else if (cloudList.some(c => c.id === selected)) {
+        state.provider = 'cloud';
+      } else {
+        state.provider = 'ollama';
+      }
+      localStorage.setItem('auravoice_provider', state.provider);
+
+      updateEngineUI();
+      populateModelList();
+    };
   }
 
   function populateModelList() {
@@ -128,7 +209,7 @@
 
       const models = state.ollamaModels.length > 0 
         ? state.ollamaModels 
-        : ['llama3.2:latest', 'llama3.1:latest', 'qwen2.5:latest'];
+        : ['llama3.2:latest', 'llama3.1:8b', 'gemma3:latest', 'qwen2.5:latest'];
 
       models.forEach(m => {
         const opt = document.createElement('option');
@@ -140,14 +221,37 @@
         }
         elements.modelSelect.appendChild(opt);
       });
+    } else if (state.provider === 'cloud') {
+      elements.geminiKeyGroup.style.display = 'none';
+      elements.providerHint.textContent = 'Cloud Gateways (Claude / GPT / Grok / Astra) via local router.';
+
+      const cloudList = state.cloudModels.length > 0 ? state.cloudModels : [
+        { id: 'claude-sonnet', name: 'Claude Sonnet 4.6' },
+        { id: 'claude-haiku', name: 'Claude Haiku 4.5' },
+        { id: 'claude-opus', name: 'Claude Opus 4.8' },
+        { id: 'claude-fable-5', name: 'Claude Fable 5' },
+        { id: 'claude-fable-5.1', name: 'Claude Fable 5.1' },
+        { id: 'gpt-4o', name: 'OpenAI GPT-4o' },
+        { id: 'gpt-4o-mini', name: 'OpenAI GPT-4o Mini' },
+        { id: 'gpt-6-astra', name: 'ChatGPT Astra (GPT-6 Astra)' },
+        { id: 'grok-4.6', name: 'xAI Grok 4.6' }
+      ];
+
+      cloudList.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `☁️ ${c.name}`;
+        if (c.id === state.model) opt.selected = true;
+        elements.modelSelect.appendChild(opt);
+      });
     } else {
       elements.geminiKeyGroup.style.display = 'flex';
       elements.providerHint.textContent = 'Cloud AI via Google Gemini. Requires an API key.';
 
       const geminiModels = [
         { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash (Fastest Voice)' },
-        { id: 'gemini-1.5-flash', name: 'Gemini 1.5 Flash' },
-        { id: 'gemini-1.5-pro', name: 'Gemini 1.5 Pro' }
+        { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro' },
+        { id: 'gemini-2.0-flash', name: 'Gemini 2.0 Flash' }
       ];
 
       geminiModels.forEach(m => {
@@ -160,18 +264,37 @@
         elements.modelSelect.appendChild(opt);
       });
     }
+
+    if (elements.providerSelect) {
+      elements.providerSelect.value = state.provider;
+    }
   }
 
   function updateEngineUI() {
     if (state.provider === 'ollama') {
       const shortName = state.model.split(':')[0] || 'llama3.2';
-      elements.engineBadge.textContent = `🖥️ Free Local AI (${shortName})`;
+      elements.engineBadge.textContent = `🖥️ Local (${shortName})`;
       elements.engineBadge.className = 'engine-badge';
-      elements.statusLabel.textContent = `Free Local AI (${shortName}) Ready`;
-    } else {
-      elements.engineBadge.textContent = `☁️ Gemini Cloud`;
+      elements.statusLabel.textContent = `Free Local (${shortName}) Ready`;
+    } else if (state.provider === 'gemini') {
+      elements.engineBadge.textContent = `☁️ Gemini`;
       elements.engineBadge.className = 'engine-badge cloud';
       elements.statusLabel.textContent = `Gemini Online`;
+    } else {
+      let displayName = state.model;
+      if (displayName.includes('claude-sonnet')) displayName = 'Claude Sonnet';
+      else if (displayName.includes('claude-haiku')) displayName = 'Claude Haiku';
+      else if (displayName.includes('claude-opus')) displayName = 'Claude Opus';
+      else if (displayName.includes('astra')) displayName = 'Astra GPT-6';
+      else if (displayName.includes('gpt-4o')) displayName = 'GPT-4o';
+      else if (displayName.includes('grok')) displayName = 'Grok 4.6';
+      elements.engineBadge.textContent = `☁️ ${displayName}`;
+      elements.engineBadge.className = 'engine-badge cloud';
+      elements.statusLabel.textContent = `${displayName} Cloud Ready`;
+    }
+
+    if (elements.quickModelSelect && elements.quickModelSelect.value !== state.model) {
+      elements.quickModelSelect.value = state.model;
     }
   }
 

@@ -29,8 +29,8 @@ if ENV_PATH.exists():
 
 class FyersSource:
     def __init__(self):
-        self.app_id = os.getenv("FYERS_APP_ID", "HE1TWRFP4Y-200")
-        self.secret_id = os.getenv("FYERS_SECRET_ID", "r1ocfg67e91g6mt6")
+        self.app_id = os.getenv("FYERS_APP_ID", "")
+        self.secret_id = os.getenv("FYERS_SECRET_ID", "")
         self.primary_ip = os.getenv("FYERS_PRIMARY_IP", "103.57.133.235")
         self.redirect_uri = os.getenv("FYERS_REDIRECT_URI", "http://localhost:8001/api/broker/callback")
         self.auth_token = os.getenv("FYERS_AUTH_TOKEN", "")

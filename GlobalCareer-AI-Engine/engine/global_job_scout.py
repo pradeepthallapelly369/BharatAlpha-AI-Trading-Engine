@@ -21,13 +21,10 @@ TARGET_KEYWORDS = [
 
 def fetch_curated_target_roles():
     """
-    Scouts active global remote & visa sponsorship opportunities explicitly aligned with:
-    - Business Intelligence Engineer
-    - Business Intelligence Developer
-    - Qlik Sense Developer / QlikView Developer / Qlik Cloud Developer
-    - Data Migration Engineer
-    - Qlik to Power BI Migration Specialist
+    Scouts active global remote & visa sponsorship opportunities.
+    Mock jobs removed to eliminate stale/broken 404 links.
     """
+    return []
     curated = [
         {
             "id": "qlik_global_01",

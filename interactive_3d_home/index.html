@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LUXE VILLA 3D - Senior Architectural & Interactive Engineering Walkthrough</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>" />
+</head>
+<body>
+  <!-- 3D WebGL Canvas Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-nav">
+    <div class="brand-section">
+      <div class="brand-logo">V</div>
+      <div class="brand-text">
+        <h1>LUXE VILLA 3D <span style="font-size: 0.65rem; background: rgba(229, 185, 92, 0.2); color: var(--accent-gold); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(229, 185, 92, 0.4);">ARCHITECTURAL CAD</span></h1>
+        <div class="brand-subtitle">4BHK Contemporary Luxury Residence • 2,180 Sq.Ft Built-Up</div>
+      </div>
+    </div>
+
+    <!-- Mode Selector Tabs -->
+    <div class="view-mode-tabs">
+      <button id="tabOrbit" class="mode-tab active" title="3D Isometric Cutaway Mode">
+        <span>🏛️</span> 3D Dollhouse
+      </button>
+      <button id="tabFPS" class="mode-tab" title="First-Person Walking Walkthrough">
+        <span>🚶</span> Walkthrough (FPS)
+      </button>
+      <button id="tabPlan" class="mode-tab" title="Top-Down 2D Architectural Plan">
+        <span>📐</span> Blueprint Plan
+      </button>
+      <button id="tabTour" class="mode-tab" title="360° Photorealistic Room Tour">
+        <span>📷</span> 360° Photo Tour
+      </button>
+    </div>
+
+    <!-- Quick Utilities -->
+    <div class="nav-actions">
+      <button id="btnMeasure" class="action-btn" title="Laser Measurement Tool">
+        <span>📏</span> Measure
+      </button>
+      <button id="btnMaterials" class="action-btn" title="Interior Finishes & Material Studio">
+        <span>🎨</span> Finishes
+      </button>
+      <button id="btnMasterLight" class="action-btn" title="Toggle Interior Lighting">
+        <span>💡</span> Lights
+      </button>
+      <button id="btnAudio" class="action-btn" title="Toggle Ambient Audio">
+        <span>🎵</span> Sound
+      </button>
+      <button id="btnDiagnostics" class="action-btn diag-btn" title="Run Senior Engineer & Architect Validation Suite">
+        <span>✓</span> Diagnostics
+      </button>
+    </div>
+  </header>
+
+  <!-- FPS INSTRUCTION OVERLAY -->
+  <div id="fpsInstructions" class="fps-instructions" style="display: none;">
+    <div>Move: <span class="key-badge">W</span> <span class="key-badge">A</span> <span class="key-badge">S</span> <span class="key-badge">D</span></div>
+    <div>Sprint: <span class="key-badge">Shift</span></div>
+    <div>Look: <span class="key-badge">Mouse</span> (Click to lock)</div>
+    <div>Open Doors: <span class="key-badge">Click Door</span></div>
+    <div>Exit FPS: <span class="key-badge">Esc</span></div>
+  </div>
+
+  <!-- MEASUREMENT TOOL HUD -->
+  <div id="measureHud" class="measure-hud" style="display: none;">
+    <h3><span>📏</span> Architectural Laser Tape</h3>
+    <div id="measureStatus" class="measure-tip">Click two points in 3D to measure exact distance.</div>
+    <div id="measureResult" class="measure-result">-- ' -- \" (0.00 m)</div>
+    <button id="measureClearBtn" class="room-btn secondary" style="width: 100%; margin-top: 6px;">Clear Measurement</button>
+  </div>
+
+  <!-- MATERIAL STUDIO DRAWER -->
+  <aside id="materialDrawer" class="drawer-panel hidden">
+    <div class="drawer-header">
+      <h3>Interior Finishes Studio</h3>
+      <button id="closeMaterialDrawer" class="drawer-close">✕</button>
+    </div>
+
+    <div class="option-group">
+      <div class="option-label">Living & Hall Flooring</div>
+      <div class="mat-grid">
+        <div class="mat-card active" data-floor="marble">Crema Marfil Marble</div>
+        <div class="mat-card" data-floor="wood_oak">European Teak Wood</div>
+        <div class="mat-card" data-floor="wood_dark">Smoked Walnut</div>
+        <div class="mat-card" data-floor="concrete">Polished Grigio Stone</div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-label">Interior Wall Paint</div>
+      <div class="color-swatches">
+        <div class="color-swatch active" style="background: #f3f0e8;" data-color="0xf3f0e8" title="Alabaster White"></div>
+        <div class="color-swatch" style="background: #e8e3d5;" data-color="0xe8e3d5" title="Warm Greige"></div>
+        <div class="color-swatch" style="background: #d5dbd3;" data-color="0xd5dbd3" title="Nordic Sage"></div>
+        <div class="color-swatch" style="background: #474b52;" data-color="0x474b52" title="Architectural Slate"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ROOM HUD CARD (BOTTOM LEFT) -->
+  <div id="roomHud" class="room-hud-card">
+    <div class="room-hud-header">
+      <span id="roomHudBadge" class="room-number-badge">ROOM 1</span>
+      <span style="font-size: 0.72rem; color: var(--text-dim);">CLICK ROOM TO ENTER</span>
+    </div>
+    <h2 id="roomHudTitle" class="room-hud-title">Living Area / Open Hall</h2>
+    <div id="roomHudDims" class="room-hud-dims">10'0\" x 15'6\" • 155 Sq.Ft</div>
+    <p id="roomHudDesc" class="room-hud-desc">
+      Spacious formal living lounge featuring L-shaped modular sectional sofa, solid walnut coffee table, and floating TV console.
+    </p>
+    <div id="roomHudTags" class="room-hud-tags">
+      <span class="room-hud-tag">L-Sofa</span>
+      <span class="room-hud-tag">Coffee Table</span>
+      <span class="room-hud-tag">75\" OLED TV</span>
+    </div>
+    <div class="room-hud-actions">
+      <button id="btnEnterRoomFPS" class="room-btn primary">
+        <span>🚶</span> Walk In
+      </button>
+      <button id="btnOpenPhotoTour" class="room-btn secondary">
+        <span>📷</span> 360° Photo
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTTOM CONTROL BAR -->
+  <div class="bottom-control-bar">
+    <!-- Time of Day / Environment Lighting -->
+    <div class="control-group">
+      <span class="control-label">Atmosphere</span>
+      <div class="btn-toggle-group">
+        <button class="toggle-btn active" data-light="day">Day</button>
+        <button class="toggle-btn" data-light="golden_hour">Sunset</button>
+        <button class="toggle-btn" data-light="night">Night</button>
+        <button class="toggle-btn" data-light="midnight">Midnight</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Wall Height & Cutaway Section -->
+    <div class="control-group">
+      <span class="control-label">Wall Cut</span>
+      <div class="btn-toggle-group">
+        <button id="btnCutaway" class="toggle-btn active">Cutaway (1.2m)</button>
+        <button id="btnFullWalls" class="toggle-btn">Full Height (2.9m)</button>
+        <button id="btnCeiling" class="toggle-btn">Roof Slab</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Room Quick Selector -->
+    <div class="control-group">
+      <span class="control-label">Jump To</span>
+      <select id="roomQuickSelect" style="background: rgba(0,0,0,0.5); border: 1px solid var(--border-glass); color: #fff; padding: 6px 10px; border-radius: 6px; font-family: inherit; font-size: 0.8rem; cursor: pointer; outline: none;">
+        <!-- Populated dynamically -->
+      </select>
+    </div>
+  </div>
+
+  <!-- MINIMAP RADAR (BOTTOM RIGHT) -->
+  <div class="minimap-container">
+    <div class="minimap-header">
+      <span>ARCHITECTURAL RADAR</span>
+      <span id="minimapZoom" style="color: var(--accent-cyan);">1:100</span>
+    </div>
+    <canvas id="minimap-canvas" width="190" height="150"></canvas>
+  </div>
+
+  <!-- DIAGNOSTIC TEST MODAL -->
+  <div id="diagModal" class="diag-modal hidden">
+    <div class="tour-backdrop" id="diagBackdrop"></div>
+    <div class="diag-content">
+      <div class="diag-header">
+        <h2>Senior Architect, Engineer & IT Test Harness</h2>
+        <button id="closeDiagBtn" class="tour-close-btn">✕</button>
+      </div>
+      <div class="diag-body" id="diagResultsBody">
+        <!-- Results injected dynamically -->
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="btnReRunDiag" class="room-btn primary" style="max-width: 180px;">Rerun All Tests</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

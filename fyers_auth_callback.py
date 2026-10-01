@@ -18,8 +18,8 @@ INVESTMENT_ENV = BASE_DIR / "investment_engine" / ".env"
 BHARAT_ALPHA_ENV = BASE_DIR / "bharat_alpha_trade" / ".env"
 BHARAT_ALPHA_TOKEN_FILE = BASE_DIR / "bharat_alpha_trade" / "backend" / "broker" / ".fyers_token"
 
-CLIENT_ID = "HE1TWRFP4Y-200"
-SECRET_KEY = "r1ocfg67e91g6mt6"
+CLIENT_ID = os.getenv("FYERS_APP_ID", "")
+SECRET_KEY = os.getenv("FYERS_SECRET_KEY", "")
 REDIRECT_URI = "http://localhost:8001/api/broker/callback"
 
 def update_env_file(filepath: Path, key: str, value: str):

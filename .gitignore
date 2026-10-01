@@ -56,3 +56,11 @@ logs/
 Thumbs.db
 linkedin_outreach_bot/chrome_data/
 chrome_data/
+
+# Local databases & standalone nested projects
+*.sqlite
+*.sqlite3
+*.db
+cookies.txt
+colibri/
+job-autopilot/

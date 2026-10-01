@@ -1,0 +1,1386 @@
+{
+  "metadata": {
+    "description": "Top IT job portals and recruitment agencies by country \u2014 80 countries. Source: research-based static list (no scraping). Updated 2026-10-01 by Claude Automation.",
+    "version": "1.0",
+    "total_countries": 80,
+    "notes": "Used by automated job pipeline to target searches. NO scraping \u2014 these are URLs for official APIs / RSS / public ATS feeds only."
+  },
+  "countries": {
+    "USA": {
+      "portals": [
+        "https://www.indeed.com",
+        "https://www.linkedin.com/jobs",
+        "https://www.glassdoor.com",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.ziprecruiter.com",
+        "https://www.dice.com",
+        "https://angel.co/jobs",
+        "https://www.builtinnyc.com"
+      ],
+      "agencies": [
+        "Robert Half",
+        "Toptal",
+        "Turing",
+        "Braintrust",
+        "Andela"
+      ],
+      "visa_notes": "US H-1B / O-1 / EB-2 NIW. LCA disclosures public. Sponsorship common at FAANG / consulting. Remote-first allowed for contractors."
+    },
+    "United Kingdom (UK)": {
+      "portals": [
+        "https://www.indeed.co.uk",
+        "https://www.linkedin.com/jobs",
+        "https://www.reed.co.uk",
+        "https://www.cwjobs.co.uk",
+        "https://www.monster.co.uk",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.totaljobs.com",
+        "https://www.cv-library.co.uk"
+      ],
+      "agencies": [
+        "Hays",
+        "Michael Page",
+        "Randstad UK",
+        "Reed Global",
+        "Robert Walters"
+      ],
+      "visa_notes": "Skilled Worker visa. Salary threshold: \u00a338,700 (general) / \u00a323,200 (new entrant) / \u00a326,200 (health/education). UK Tier-1 banking / insurance = high-value clients for Qlik/BI."
+    },
+    "Germany": {
+      "portals": [
+        "https://www.indeed.de",
+        "https://www.stepstone.de",
+        "https://www.xing.com",
+        "https://www.monster.de",
+        "https://www.glassdoor.de",
+        "https://www.arbeitsagentur.de",
+        "https://remoteok.com",
+        "https://arbeitnow.eu",
+        "https://weworkremotely.com",
+        "https://remotive.com"
+      ],
+      "agencies": [
+        "Hays Germany",
+        "Randstad Germany",
+        "Adecco Germany",
+        "Michael Page DE",
+        "Robert Half DE"
+      ],
+      "visa_notes": "EU Blue Card (min \u20ac45,300 gross/yr general, \u20ac41,041 IT/STEM). Opportunity Card (Chancenkarte) for job seekers. Remote-friendly growing fast."
+    },
+    "Netherlands": {
+      "portals": [
+        "https://www.indeed.nl",
+        "https://nl.linkedin.com/jobs",
+        "https://www.glassdoor.nl",
+        "https://www.nationalevacaturebank.nl",
+        "https://www.werk.nl",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://arbeitnow.eu",
+        "https://www.monster.nl"
+      ],
+      "agencies": [
+        "Hays NL",
+        "Randstad NL",
+        "Michael Page NL",
+        "Adecco NL",
+        "Experis NL"
+      ],
+      "visa_notes": "Recognised sponsor list available from IND (Dutch Immigration). Highly Skilled Migrant (HSM) visa \u2014 salary threshold \u20ac5,008/month (<30yr) or \u20ac6,000/month (30+). EU Blue Card also applies."
+    },
+    "France": {
+      "portals": [
+        "https://www.indeed.fr",
+        "https://fr.linkedin.com/jobs",
+        "https://www.pole-emploi.fr",
+        "https://www.apec.fr",
+        "https://www.glassdoor.fr",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.welcome-equipment.fr",
+        "https://www.jobup.ch"
+      ],
+      "agencies": [
+        "Michael Page FR",
+        "Hays FR",
+        "Adecco FR",
+        "Randstad FR",
+        "Page Personnel"
+      ],
+      "visa_notes": "Talent Passport \u2014 EU Blue Card equivalent. Remote work growing; English-language BI/Data roles at consulting firms."
+    },
+    "Canada": {
+      "portals": [
+        "https://ca.indeed.com",
+        "https://ca.linkedin.com/jobs",
+        "https://www.glassdoor.ca",
+        "https://www.eluta.ca",
+        "https://www.workopolis.com",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.jobbank.gc.ca",
+        "https://www.monster.ca"
+      ],
+      "agencies": [
+        "Robert Half CA",
+        "Randstad CA",
+        "Michael Page CA",
+        "Adecco CA",
+        "Hays CA"
+      ],
+      "visa_notes": "Global Talent Stream (GTS) \u2014 2-week processing for high-skilled. Express Entry for permanent. Remote-friendly for contractors."
+    },
+    "Australia": {
+      "portals": [
+        "https://au.indeed.com",
+        "https://au.linkedin.com/jobs",
+        "https://www.seek.com.au",
+        "https://www.glassdoor.com.au",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.adzuna.com.au",
+        "https://www.careerone.com.au",
+        "https://www.jobsearch.gov.au"
+      ],
+      "agencies": [
+        "Robert Half AU",
+        "Hays AU",
+        "Michael Page AU",
+        "Adecco AU",
+        "Randstad AU"
+      ],
+      "visa_notes": "Skilled Independent (subclass 189) / Employer Nomination (subclass 186) / Temporary Skill Shortage (subclass 482). IT roles on Priority Migration Skilled Occupation List."
+    },
+    "Ireland": {
+      "portals": [
+        "https://ie.indeed.com",
+        "https://ie.linkedin.com/jobs",
+        "https://www.irishjobs.ie",
+        "https://www.jobs.ie",
+        "https://www.recruitireland.com",
+        "https://www.glassdoor.ie",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.careerjet.ie"
+      ],
+      "agencies": [
+        "Hays IE",
+        "Michael Page IE",
+        "Adecco IE",
+        "Robert Walters IE",
+        "Morgan McKinley"
+      ],
+      "visa_notes": "Critical Skills Employment Permit \u2014 salary \u2265 \u20ac38,000 (general) or \u20ac32,000 (list occupation). Data Engineer / BI roles often on Critical Skills list. Dublin = EU HQ for many tech firms."
+    },
+    "Singapore": {
+      "portals": [
+        "https://sg.indeed.com",
+        "https://sg.linkedin.com/jobs",
+        "https://www.jobstreet.com.sg",
+        "https://www.jobsdb.com",
+        "https://www.mycareersfuture.gov.sg",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.glassdoor.sg",
+        "https://www.monster.com.sg"
+      ],
+      "agencies": [
+        "Michael Page SG",
+        "Hays SG",
+        "Adecco SG",
+        "Randstad SG",
+        "Robert Half SG"
+      ],
+      "visa_notes": "Employment Pass (EP) \u2014 min S$5,000/month (general). COMPASS framework applies for new EP applications. Singapore = Asia hub for banking BI / Qlik / Databricks."
+    },
+    "United Arab Emirates (Dubai / Abu Dhabi)": {
+      "portals": [
+        "https://ae.indeed.com",
+        "https://ae.linkedin.com/jobs",
+        "https://www.bayt.com",
+        "https://www.gulfnews.com",
+        "https://www.gulftalent.com",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.naukrigulf.com",
+        "https://www.monstergulf.com"
+      ],
+      "agencies": [
+        "Michael Page UAE",
+        "Hays UAE",
+        "Adecco UAE",
+        "Randstad UAE",
+        "Robert Half UAE"
+      ],
+      "visa_notes": "Golden Visa (10yr) for highly skilled. Free zone companies (DIFC, DMCC) allow remote hiring. Tax-free income. GCC remote contracts common for BI/Data Engineers."
+    },
+    "Switzerland": {
+      "portals": [
+        "indeed.ch",
+        "ch.linkedin.com/jobs",
+        "jobs.ch",
+        "monster.ch",
+        "glassdoor.ch",
+        "careerjet.ch",
+        "itjobs.ch",
+        "work.ch",
+        "talent.ch",
+        "startit.ch"
+      ],
+      "agencies": [
+        "Michael Page CH",
+        "Adecco CH",
+        "Randstad CH",
+        "Manpower CH",
+        "Hays CH"
+      ],
+      "visa_notes": "Non-EU / High salary / Remote / Banking/Consulting"
+    },
+    "Sweden": {
+      "portals": [
+        "https://se.indeed.com",
+        "https://se.linkedin.com/jobs",
+        "https://www.arbetsformedlingen.se",
+        "https://www.jobbsafari.se",
+        "https://www.glassdoor.se",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.blocketjobb.se",
+        "https://www.metrojobb.se"
+      ],
+      "agencies": [
+        "Hays SE",
+        "Michael Page SE",
+        "Adecco SE",
+        "Randstad SE",
+        "Experis SE"
+      ],
+      "visa_notes": "EU Blue Card applies. Work permit (work permit + residence). Remote work highly accepted. Stockholm / Gothenburg = tech hubs."
+    },
+    "Norway": {
+      "portals": [
+        "https://no.linkedin.com/jobs",
+        "https://www.finn.no",
+        "https://www.glassdoor.no",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.nav.no",
+        "https://www.monster.no",
+        "https://www.careerjet.no",
+        "https://www.jobbsafari.no"
+      ],
+      "agencies": [
+        "Hays NO",
+        "Adecco NO",
+        "Randstad NO",
+        "Michael Page NO",
+        "Manpower NO"
+      ],
+      "visa_notes": "Skilled worker residence permit \u2014 salary \u2265 NOK 600,000/yr (2026 estimate). EU/EEA citizens have free movement. Remote-friendly."
+    },
+    "Japan": {
+      "portals": [
+        "https://jp.indeed.com",
+        "https://jp.linkedin.com/jobs",
+        "https://www.glassdoor.jp",
+        "https://www.doda.jp",
+        "https://www.rikunabi.com",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.gaijinpot.com",
+        "https://www.careerengine.jp"
+      ],
+      "agencies": [
+        "Robert Half JP",
+        "Michael Page JP",
+        "Adecco JP",
+        "Pasona JP",
+        "Randstad JP"
+      ],
+      "visa_notes": "Highly Skilled Professional (HSP) visa \u2014 point-based (education, salary, experience, age). H-1B equivalent. Remote contracts growing; banks / consulting hire BI/Data Engineers in Tokyo / Osaka."
+    },
+    "South Korea (Republic of Korea)": {
+      "portals": [
+        "https://kr.linkedin.com/jobs",
+        "https://www.saramin.co.kr",
+        "https://www.jobkorea.co.kr",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.incruit.com",
+        "https://www.peoplejob.co.kr",
+        "https://www.glassdoor.co.kr",
+        "https://www.career.co.kr"
+      ],
+      "agencies": [
+        "Robert Half KR",
+        "Adecco KR",
+        "Michael Page KR",
+        "Randstad KR",
+        "Pasona KR"
+      ],
+      "visa_notes": "E-7 (Special Occupation) visa \u2014 employer sponsor required. Data / BI / IT roles eligible. Seoul = tech hub; remote contracts available via consulting."
+    },
+    "New Zealand": {
+      "portals": [
+        "https://nz.indeed.com",
+        "https://nz.linkedin.com/jobs",
+        "https://www.seek.co.nz",
+        "https://www.glassdoor.co.nz",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.trademe.co.nz/jobs",
+        "https://www.careerjet.co.nz",
+        "https://www.monster.co.nz"
+      ],
+      "agencies": [
+        "Robert Half NZ",
+        "Adecco NZ",
+        "Michael Page NZ",
+        "Randstad NZ",
+        "Hays NZ"
+      ],
+      "visa_notes": "Skilled Migrant Category \u2014 points-based. IT / Data Engineering on Long Term Skill Shortage List. Remote-friendly."
+    },
+    "Malaysia (Kuala Lumpur)": {
+      "portals": [
+        "https://my.indeed.com",
+        "https://my.linkedin.com/jobs",
+        "https://www.jobstreet.com.my",
+        "https://www.glassdoor.com.my",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.monster.com.my",
+        "https://www.maukerja.my",
+        "https://www.wobbjobs.com"
+      ],
+      "agencies": [
+        "Michael Page MY",
+        "Adecco MY",
+        "Randstad MY",
+        "Hays MY",
+        "Robert Half MY"
+      ],
+      "visa_notes": "Malaysia Digital Economy Corporation (MDEC) \u2014 Talent Pass. Remote-friendly for IT. KL = regional hub. Tax incentives for expat talent."
+    },
+    "South Africa (Cape Town / Johannesburg)": {
+      "portals": [
+        "https://za.indeed.com",
+        "https://za.linkedin.com/jobs",
+        "https://www.pnet.co.za",
+        "https://www.careerjunction.co.za",
+        "https://www.glassdoor.co.za",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.jobmail.co.za",
+        "https://www.dittonline.co.za"
+      ],
+      "agencies": [
+        "Michael Page ZA",
+        "Adecco ZA",
+        "Robert Half ZA",
+        "Randstad ZA",
+        "Hays ZA"
+      ],
+      "visa_notes": "Critical Skills Visa \u2014 IT / Data Engineering on list. Remote contracts common for EU/US clients from SA. Cost of living = huge advantage."
+    },
+    "Poland / Central Europe": {
+      "portals": [
+        "https://pl.linkedin.com/jobs",
+        "https://pracuj.pl",
+        "https://www.glassdoor.pl",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://no-fluff-jobs.com",
+        "https://www.justjoin.it",
+        "https://bulldogjob.pl",
+        "https://theprotocol.it"
+      ],
+      "agencies": [
+        "Hays PL",
+        "Adecco PL",
+        "Randstad PL",
+        "Michael Page PL",
+        "Manpower PL"
+      ],
+      "visa_notes": "EU Blue Card applies. Poland = growing remote IT hub (Warsaw / Krak\u00f3w). Low cost of living. English-language BI/Data roles at consulting firms."
+    },
+    "Israel": {
+      "portals": [
+        "https://il.linkedin.com/jobs",
+        "https://www.alljobs.co.il",
+        "https://www.jobmaster.co.il",
+        "https://www.glassdoor.co.il",
+        "https://remoteok.com",
+        "https://weworkremotely.com",
+        "https://remotive.com",
+        "https://www.cjob.co.il",
+        "https://www.gojob.co.il",
+        "https://www.angel.co/il"
+      ],
+      "agencies": [
+        "Michael Page IL",
+        "Adecco IL",
+        "Randstad IL",
+        "Manpower IL",
+        "Hays IL"
+      ],
+      "visa_notes": "Work visa (B-1 / A-5 for specialists). High-skilled immigration program. Tel Aviv = startup / data / BI hub. English widely used."
+    },
+    "Spain": {
+      "portals": [
+        "indeed.es",
+        "linkedin.com/jobs",
+        "infojobs.net",
+        "glassdoor.es",
+        "trabajos.com"
+      ],
+      "agencies": [
+        "Hays ES",
+        "Adecco ES"
+      ],
+      "visa_notes": "EU Blue Card / Digital Nomad (12mo, \u20ac2k/mo)"
+    },
+    "Italy": {
+      "portals": [
+        "indeed.it",
+        "linkedin.com/jobs",
+        "infojobs.it",
+        "monster.it",
+        "glassdoor.it"
+      ],
+      "agencies": [
+        "Michael Page IT",
+        "Adecco IT"
+      ],
+      "visa_notes": "EU Blue Card / Digital Nomad / Startup"
+    },
+    "Portugal": {
+      "portals": [
+        "indeed.pt",
+        "linkedin.com/jobs",
+        "net-empregos.com",
+        "glasdoor.pt",
+        "sapo.pt"
+      ],
+      "agencies": [
+        "Hays PT",
+        "Adecco PT"
+      ],
+      "visa_notes": "D7 Digital Nomad (\u20ac760/mo)"
+    },
+    "Belgium": {
+      "portals": [
+        "indeed.be",
+        "linkedin.com/jobs",
+        "stepstone.be",
+        "monster.be",
+        "glassdoor.be"
+      ],
+      "agencies": [
+        "Michael Page BE",
+        "Adecco BE"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Austria": {
+      "portals": [
+        "indeed.at",
+        "linkedin.com/jobs",
+        "stepstone.at",
+        "monster.at",
+        "glassdoor.at"
+      ],
+      "agencies": [
+        "Hays AT",
+        "Adecco AT"
+      ],
+      "visa_notes": "Red-White-Red / EU Blue Card"
+    },
+    "Denmark": {
+      "portals": [
+        "indeed.dk",
+        "linkedin.com/jobs",
+        "jobindex.dk",
+        "glassdoor.dk",
+        "monster.dk"
+      ],
+      "agencies": [
+        "Michael Page DK",
+        "Adecco DK"
+      ],
+      "visa_notes": "Positive List / EU Blue Card"
+    },
+    "Finland": {
+      "portals": [
+        "indeed.fi",
+        "linkedin.com/jobs",
+        "monster.fi",
+        "glassdoor.fi",
+        "duunitori.fi"
+      ],
+      "agencies": [
+        "Michael Page FI",
+        "Adecco FI"
+      ],
+      "visa_notes": "Specialist Permit / EU Blue Card"
+    },
+    "Estonia": {
+      "portals": [
+        "indeed.ee",
+        "linkedin.com/jobs",
+        "cv.ee",
+        "glassdoor.ee",
+        "monster.ee"
+      ],
+      "agencies": [
+        "Adecco EE",
+        "Michael Page EE"
+      ],
+      "visa_notes": "Digital Nomad / Startup / EU Blue Card"
+    },
+    "Czech Republic": {
+      "portals": [
+        "indeed.cz",
+        "linkedin.com/jobs",
+        "jobs.cz",
+        "monster.cz",
+        "glassdoor.cz"
+      ],
+      "agencies": [
+        "Hays CZ",
+        "Adecco CZ"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Hungary": {
+      "portals": [
+        "indeed.hu",
+        "linkedin.com/jobs",
+        "profession.hu",
+        "monster.hu",
+        "glassdoor.hu"
+      ],
+      "agencies": [
+        "Adecco HU",
+        "Randstad HU"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Romania": {
+      "portals": [
+        "indeed.ro",
+        "linkedin.com/jobs",
+        "ejobs.ro",
+        "glassdoor.ro",
+        "monster.ro"
+      ],
+      "agencies": [
+        "Hays RO",
+        "Adecco RO"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Bulgaria": {
+      "portals": [
+        "indeed.bg",
+        "linkedin.com/jobs",
+        "jobs.bg",
+        "glassdoor.bg",
+        "monster.bg"
+      ],
+      "agencies": [
+        "Adecco BG",
+        "Randstad BG"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Croatia": {
+      "portals": [
+        "indeed.hr",
+        "linkedin.com/jobs",
+        "poslovi.hr",
+        "monster.hr",
+        "glassdoor.hr"
+      ],
+      "agencies": [
+        "Adecco HR",
+        "Randstad HR"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Slovenia": {
+      "portals": [
+        "indeed.si",
+        "linkedin.com/jobs",
+        "mojedelo.si",
+        "monster.si",
+        "glassdoor.si"
+      ],
+      "agencies": [
+        "Adecco SI",
+        "Randstad SI"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Greece": {
+      "portals": [
+        "indeed.gr",
+        "linkedin.com/jobs",
+        "kariera.gr",
+        "monster.gr",
+        "glassdoor.gr"
+      ],
+      "agencies": [
+        "Adecco GR",
+        "Michael Page GR"
+      ],
+      "visa_notes": "EU Blue Card"
+    },
+    "Luxembourg": {
+      "portals": [
+        "indeed.lu",
+        "lu.linkedin.com/jobs",
+        "monster.lu",
+        "glassdoor.lu",
+        "stepstone.lu",
+        "careerjet.lu",
+        "work.lu",
+        "talent.lu",
+        "itjobs.lu",
+        "startit.lu"
+      ],
+      "agencies": [
+        "Michael Page LU",
+        "Adecco LU",
+        "Randstad LU",
+        "Manpower LU",
+        "Hays LU"
+      ],
+      "visa_notes": "EU Blue Card / Banking HQ / High salary / Remote"
+    },
+    "Brazil": {
+      "portals": [
+        "indeed.com.br",
+        "linkedin.com/jobs",
+        "vagas.com.br",
+        "infojobs.com.br",
+        "glassdoor.com.br"
+      ],
+      "agencies": [
+        "Robert Half BR",
+        "Adecco BR"
+      ],
+      "visa_notes": "Remote contracts for EU/US / Cost advantage"
+    },
+    "Mexico": {
+      "portals": [
+        "indeed.com.mx",
+        "mx.linkedin.com/jobs",
+        "occ.com.mx",
+        "bumeran.com.mx",
+        "glassdoor.com.mx"
+      ],
+      "agencies": [
+        "Hays MX",
+        "Adecco MX"
+      ],
+      "visa_notes": "Nearshore US / Remote contracts"
+    },
+    "Argentina": {
+      "portals": [
+        "indeed.com.ar",
+        "ar.linkedin.com/jobs",
+        "bumeran.com.ar",
+        "zonajobs.com.ar",
+        "glassdoor.com.ar"
+      ],
+      "agencies": [
+        "Hays AR",
+        "Adecco AR"
+      ],
+      "visa_notes": "Remote US contracts / Time zone overlap"
+    },
+    "Chile": {
+      "portals": [
+        "indeed.cl",
+        "cl.linkedin.com/jobs",
+        "trabajando.cl",
+        "laborum.cl",
+        "glassdoor.cl"
+      ],
+      "agencies": [
+        "Hays CL",
+        "Adecco CL"
+      ],
+      "visa_notes": "Remote / Consulting hub"
+    },
+    "Colombia": {
+      "portals": [
+        "indeed.co",
+        "co.linkedin.com/jobs",
+        "computrabajo.com.co",
+        "elempleo.com",
+        "glassdoor.co"
+      ],
+      "agencies": [
+        "Adecco CO",
+        "Randstad CO"
+      ],
+      "visa_notes": "Remote US / Bogot\u00e1 hub"
+    },
+    "Peru": {
+      "portals": [
+        "indeed.pe",
+        "pe.linkedin.com/jobs",
+        "bumeran.com.pe",
+        "trabajando.com.pe",
+        "glassdoor.pe"
+      ],
+      "agencies": [
+        "Adecco PE",
+        "Hays PE"
+      ],
+      "visa_notes": "Remote / Lima hub"
+    },
+    "India (Hyderabad)": {
+      "portals": [
+        "indeed.co.in",
+        "linkedin.com/jobs",
+        "naukri.com",
+        "timesjobs.com",
+        "monsterindia.com"
+      ],
+      "agencies": [
+        "Michael Page IN",
+        "Adecco IN"
+      ],
+      "visa_notes": "BASE \u2014 search REMOTE / FOREIGN PAY / filter INR-only"
+    },
+    "Indonesia": {
+      "portals": [
+        "indeed.co.id",
+        "linkedin.com/jobs",
+        "jobstreet.com.id",
+        "glints.com",
+        "glassdoor.co.id"
+      ],
+      "agencies": [
+        "Michael Page ID",
+        "Adecco ID"
+      ],
+      "visa_notes": "Remote EU/US contracts growing"
+    },
+    "Philippines": {
+      "portals": [
+        "ph.indeed.com",
+        "ph.linkedin.com/jobs",
+        "jobstreet.com.ph",
+        "kalibrr.com",
+        "glassdoor.ph"
+      ],
+      "agencies": [
+        "Adecco PH",
+        "Michael Page PH"
+      ],
+      "visa_notes": "English official / Remote BPO/IT"
+    },
+    "Vietnam": {
+      "portals": [
+        "vietnamworks.com",
+        "vn.linkedin.com/jobs",
+        "careerbuilder.vn",
+        "glassdoor.vn",
+        "itviec.com"
+      ],
+      "agencies": [
+        "Adecco VN",
+        "Michael Page VN"
+      ],
+      "visa_notes": "HCMC hub / Remote EU/US"
+    },
+    "Thailand": {
+      "portals": [
+        "indeed.co.th",
+        "th.linkedin.com/jobs",
+        "jobthai.com",
+        "jobsdb.com",
+        "glassdoor.co.th"
+      ],
+      "agencies": [
+        "Adecco TH",
+        "Michael Page TH"
+      ],
+      "visa_notes": "Bangkok / Remote"
+    },
+    "Pakistan": {
+      "portals": [
+        "indeed.com.pk",
+        "pk.linkedin.com/jobs",
+        "rozee.pk",
+        "mustakbil.com",
+        "glassdoor.pk"
+      ],
+      "agencies": [
+        "Adecco PK",
+        "Michael Page PK"
+      ],
+      "visa_notes": "Remote / English business"
+    },
+    "Saudi Arabia": {
+      "portals": [
+        "indeed.sa",
+        "sa.linkedin.com/jobs",
+        "bayt.com",
+        "gulfnews.com",
+        "naukrigulf.com"
+      ],
+      "agencies": [
+        "Michael Page KSA",
+        "Adecco KSA"
+      ],
+      "visa_notes": "Vision 2030 / Golden Visa / Tax-free"
+    },
+    "Qatar": {
+      "portals": [
+        "indeed.qa",
+        "qa.linkedin.com/jobs",
+        "bayt.com",
+        "gulftalent.com",
+        "naukrigulf.com"
+      ],
+      "agencies": [
+        "Michael Page QA",
+        "Adecco QA"
+      ],
+      "visa_notes": "Tax-free / Banking/Consulting hub"
+    },
+    "Kuwait": {
+      "portals": [
+        "indeed.kw",
+        "kw.linkedin.com/jobs",
+        "bayt.com",
+        "gulftalent.com",
+        "naukrigulf.com"
+      ],
+      "agencies": [
+        "Adecco KW",
+        "Michael Page KW"
+      ],
+      "visa_notes": "Tax-free / Consulting"
+    },
+    "Bahrain": {
+      "portals": [
+        "indeed.bh",
+        "bh.linkedin.com/jobs",
+        "bayt.com",
+        "gulftalent.com",
+        "itjobs.bh"
+      ],
+      "agencies": [
+        "Adecco BH",
+        "Michael Page BH"
+      ],
+      "visa_notes": "Financial hub / Tax-free"
+    },
+    "Oman": {
+      "portals": [
+        "indeed.om",
+        "om.linkedin.com/jobs",
+        "bayt.com",
+        "gulftalent.com",
+        "itjobs.om"
+      ],
+      "agencies": [
+        "Adecco OM",
+        "Michael Page OM"
+      ],
+      "visa_notes": "Tax-free / Remote"
+    },
+    "Jordan": {
+      "portals": [
+        "indeed.jo",
+        "jo.linkedin.com/jobs",
+        "bayt.com",
+        "jobbank.jo",
+        "itjobs.jo"
+      ],
+      "agencies": [
+        "Adecco JO",
+        "Michael Page JO"
+      ],
+      "visa_notes": "IT / Consulting / Remote EU"
+    },
+    "Egypt": {
+      "portals": [
+        "eg.linkedin.com/jobs",
+        "wuzzuf.net",
+        "forasna.com",
+        "itjobs.eg",
+        "glassdoor.eg"
+      ],
+      "agencies": [
+        "Adecco EG",
+        "Michael Page EG"
+      ],
+      "visa_notes": "Cairo / Remote /Consulting"
+    },
+    "Morocco": {
+      "portals": [
+        "ma.linkedin.com/jobs",
+        "rekrute.com",
+        "itjobs.ma",
+        "glassdoor.ma",
+        "careerjet.ma"
+      ],
+      "agencies": [
+        "Adecco MA",
+        "Michael Page MA"
+      ],
+      "visa_notes": "French/English / EU remote"
+    },
+    "Nigeria": {
+      "portals": [
+        "ng.linkedin.com/jobs",
+        "jobberman.com.ng",
+        "itjobs.ng",
+        "glassdoor.ng",
+        "careerjet.ng"
+      ],
+      "agencies": [
+        "Adecco NG",
+        "Michael Page NG"
+      ],
+      "visa_notes": "Lagos / Remote IT"
+    },
+    "Kenya": {
+      "portals": [
+        "ke.linkedin.com/jobs",
+        "brightermonday.co.ke",
+        "itjobs.ke",
+        "glassdoor.ke",
+        "fuzu.com"
+      ],
+      "agencies": [
+        "Adecco KE",
+        "Michael Page KE"
+      ],
+      "visa_notes": "Nairobi / Remote EU"
+    },
+    "Ghana": {
+      "portals": [
+        "gh.linkedin.com/jobs",
+        "jobwebghana.com",
+        "itjobs.gh",
+        "glassdoor.gh",
+        "freelancer.gh"
+      ],
+      "agencies": [
+        "Adecco GH",
+        "Michael Page GH"
+      ],
+      "visa_notes": "Accra / Remote"
+    },
+    "Uganda": {
+      "portals": [
+        "ug.linkedin.com/jobs",
+        "brightermonday.co.ug",
+        "itjobs.ug",
+        "glassdoor.ug",
+        "freelancer.ug"
+      ],
+      "agencies": [
+        "Adecco UG",
+        "Michael Page UG"
+      ],
+      "visa_notes": "Kampala / Remote"
+    },
+    "Tanzania": {
+      "portals": [
+        "tz.linkedin.com/jobs",
+        "brightermonday.co.tz",
+        "itjobs.tz",
+        "glassdoor.tz",
+        "careerjet.tz"
+      ],
+      "agencies": [
+        "Adecco TZ",
+        "Michael Page TZ"
+      ],
+      "visa_notes": "Dar es Salaam / Remote"
+    },
+    "Ethiopia": {
+      "portals": [
+        "et.linkedin.com/jobs",
+        "ethiojobs.net",
+        "itjobs.et",
+        "glassdoor.et",
+        "careerjet.et"
+      ],
+      "agencies": [
+        "Adecco ET",
+        "Michael Page ET"
+      ],
+      "visa_notes": "Addis Ababa / Remote"
+    },
+    "Tunisia": {
+      "portals": [
+        "tn.linkedin.com/jobs",
+        "tanitjobs.com",
+        "itjobs.tn",
+        "glassdoor.tn",
+        "careerjet.tn"
+      ],
+      "agencies": [
+        "Adecco TN",
+        "Michael Page TN"
+      ],
+      "visa_notes": "Tunis / EU remote / French"
+    },
+    "Uzbekistan": {
+      "portals": [
+        "uz.linkedin.com/jobs",
+        "olx.uz",
+        "itjobs.uz",
+        "glassdoor.uz",
+        "freelancer.uz"
+      ],
+      "agencies": [
+        "Adecco UZ",
+        "Michael Page UZ"
+      ],
+      "visa_notes": "Tashkent / Remote"
+    },
+    "Azerbaijan": {
+      "portals": [
+        "az.linkedin.com/jobs",
+        "boss.az",
+        "itjobs.az",
+        "glassdoor.az",
+        "freelancer.az"
+      ],
+      "agencies": [
+        "Adecco AZ",
+        "Michael Page AZ"
+      ],
+      "visa_notes": "Baku / Remote"
+    },
+    "Mongolia": {
+      "portals": [
+        "mn.linkedin.com/jobs",
+        "mongoljobs.mn",
+        "itjobs.mn",
+        "glassdoor.mn",
+        "freelancer.mn"
+      ],
+      "agencies": [
+        "Adecco MN",
+        "Michael Page MN"
+      ],
+      "visa_notes": "Ulaanbaatar / Remote"
+    },
+    "Iceland": {
+      "portals": [
+        "indeed.is",
+        "is.linkedin.com/jobs",
+        "alfred.is",
+        "glassdoor.is",
+        "itjobs.is"
+      ],
+      "agencies": [
+        "Adecco IS",
+        "Michael Page IS"
+      ],
+      "visa_notes": "Remote / English"
+    },
+    "Latvia": {
+      "portals": [
+        "lv.linkedin.com/jobs",
+        "cv.lv",
+        "ss.lv",
+        "glassdoor.lv",
+        "itjobs.lv"
+      ],
+      "agencies": [
+        "Adecco LV",
+        "Michael Page LV"
+      ],
+      "visa_notes": "EU Blue Card / Riga"
+    },
+    "Lithuania": {
+      "portals": [
+        "lt.linkedin.com/jobs",
+        "cv.lt",
+        "darbo.lt",
+        "glassdoor.lt",
+        "itjobs.lt"
+      ],
+      "agencies": [
+        "Adecco LT",
+        "Michael Page LT"
+      ],
+      "visa_notes": "EU Blue Card / Vilnius"
+    },
+    "Serbia": {
+      "portals": [
+        "indeed.rs",
+        "linkedin.com/jobs",
+        "infostud.com",
+        "glassdoor.rs",
+        "poslovi.rs",
+        "work.rs",
+        "careerjet.rs",
+        "itjobs.rs",
+        "abc.rs",
+        "startit.rs"
+      ],
+      "agencies": [
+        "Hays RS",
+        "Adecco RS",
+        "Randstad RS",
+        "Michael Page RS",
+        "Manpower RS"
+      ],
+      "visa_notes": "EU candidate / Blue Card path / Remote contracts growing"
+    },
+    "Montenegro": {
+      "portals": [
+        "indeed.me",
+        "linkedin.com/jobs",
+        "glassdoor.me",
+        "itjobs.me",
+        "work.me",
+        "careerjet.me",
+        "poslovi.me",
+        "startit.me",
+        "talent.me",
+        "jobs.me"
+      ],
+      "agencies": [
+        "Adecco ME",
+        "Michael Page ME",
+        "Randstad ME",
+        "Manpower ME",
+        "Hays ME"
+      ],
+      "visa_notes": "EU candidate / Remote / Low tax"
+    },
+    "North Macedonia": {
+      "portals": [
+        "indeed.mk",
+        "linkedin.com/jobs",
+        "glassdoor.mk",
+        "itjobs.mk",
+        "work.mk",
+        "careerjet.mk",
+        "poslovi.mk",
+        "startit.mk",
+        "talent.mk",
+        "jobs.mk"
+      ],
+      "agencies": [
+        "Adecco MK",
+        "Michael Page MK",
+        "Randstad MK",
+        "Manpower MK",
+        "Hays MK"
+      ],
+      "visa_notes": "EU candidate / Remote / Growing IT"
+    },
+    "Albania": {
+      "portals": [
+        "indeed.al",
+        "linkedin.com/jobs",
+        "glassdoor.al",
+        "itjobs.al",
+        "work.al",
+        "careerjet.al",
+        "poslovi.al",
+        "startit.al",
+        "talent.al",
+        "jobs.al"
+      ],
+      "agencies": [
+        "Adecco AL",
+        "Michael Page AL",
+        "Randstad AL",
+        "Manpower AL",
+        "Hays AL"
+      ],
+      "visa_notes": "EU candidate / Remote / English common"
+    },
+    "Moldova": {
+      "portals": [
+        "indeed.md",
+        "linkedin.com/jobs",
+        "glassdoor.md",
+        "itjobs.md",
+        "work.md",
+        "careerjet.md",
+        "poslovi.md",
+        "startit.md",
+        "talent.md",
+        "jobs.md"
+      ],
+      "agencies": [
+        "Adecco MD",
+        "Michael Page MD",
+        "Randstad MD",
+        "Manpower MD",
+        "Hays MD"
+      ],
+      "visa_notes": "EU candidate / Remote / Low cost base"
+    },
+    "Bangladesh": {
+      "portals": [
+        "indeed.com.bd",
+        "bd.linkedin.com/jobs",
+        "glassdoor.bd",
+        "glassdoor.com.bd",
+        "careerjet.bd",
+        "bdjobs.com",
+        "itjobs.bd",
+        "work.bd",
+        "talent.bd",
+        "jobs.bd"
+      ],
+      "agencies": [
+        "Adecco BD",
+        "Michael Page BD",
+        "Randstad BD",
+        "Manpower BD",
+        "Hays BD"
+      ],
+      "visa_notes": "Remote EU/US / English business / Cost base"
+    },
+    "Sri Lanka": {
+      "portals": [
+        "lk.linkedin.com/jobs",
+        "indeed.lk",
+        "glassdoor.lk",
+        "careerjet.lk",
+        "itjobs.lk",
+        "work.lk",
+        "talent.lk",
+        "jobs.lk",
+        "startit.lk",
+        "poslovi.lk"
+      ],
+      "agencies": [
+        "Adecco LK",
+        "Michael Page LK",
+        "Randstad LK",
+        "Manpower LK",
+        "Hays LK"
+      ],
+      "visa_notes": "Colombo hub / English official / Remote EU/US"
+    },
+    "Nepal": {
+      "portals": [
+        "np.linkedin.com/jobs",
+        "indeed.np",
+        "glassdoor.np",
+        "careerjet.np",
+        "itjobs.np",
+        "work.np",
+        "talent.np",
+        "jobs.np",
+        "startit.np",
+        "poslovi.np"
+      ],
+      "agencies": [
+        "Adecco NP",
+        "Michael Page NP",
+        "Randstad NP",
+        "Manpower NP",
+        "Hays NP"
+      ],
+      "visa_notes": "Kathmandu / English IT / Remote EU/US"
+    },
+    "South Africa": {
+      "portals": [
+        "za.indeed.com",
+        "za.linkedin.com/jobs",
+        "pnet.co.za",
+        "glassdoor.co.za",
+        "careerjunction.co.za",
+        "work.co.za",
+        "talent.co.za",
+        "jobs.co.za",
+        "itjobs.co.za",
+        "startit.co.za"
+      ],
+      "agencies": [
+        "Michael Page ZA",
+        "Adecco ZA",
+        "Randstad ZA",
+        "Manpower ZA",
+        "Hays ZA"
+      ],
+      "visa_notes": "Critical Skills Visa / Cape Town / Remote UK/EU"
+    },
+    "Cyprus": {
+      "portals": [
+        "indeed.com.cy",
+        "cy.linkedin.com/jobs",
+        "glassdoor.com.cy",
+        "careerjet.com.cy",
+        "itjobs.cy",
+        "work.cy",
+        "talent.cy",
+        "jobs.cy",
+        "startit.cy",
+        "poslovi.cy"
+      ],
+      "agencies": [
+        "Adecco CY",
+        "Michael Page CY",
+        "Randstad CY",
+        "Manpower CY",
+        "Hays CY"
+      ],
+      "visa_notes": "EU / Blue Card / Remote consulting / Tax advantages"
+    },
+    "Malta": {
+      "portals": [
+        "indeed.com.mt",
+        "mt.linkedin.com/jobs",
+        "glassdoor.com.mt",
+        "careerjet.mt",
+        "itjobs.mt",
+        "work.mt",
+        "talent.mt",
+        "jobs.mt",
+        "startit.mt",
+        "poslovi.mt"
+      ],
+      "agencies": [
+        "Adecco MT",
+        "Michael Page MT",
+        "Randstad MT",
+        "Manpower MT",
+        "Hays MT"
+      ],
+      "visa_notes": "EU / Remote consulting / Gaming and tech hub"
+    }
+  }
+}

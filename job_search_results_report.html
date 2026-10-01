@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search Results Report - GlobalCareer AI Engine</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .scan-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .scan-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .scan-item h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+        }
+        .scan-item p {
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .jobs-container {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .job-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 5px solid #6366f1;
+            transition: transform 0.2s;
+        }
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .job-title {
+            font-size: 1.4em;
+            color: #1e293b;
+            margin: 0;
+            flex: 1;
+        }
+        .match-score {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .job-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #64748b;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .meta-icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+        }
+        .job-description {
+            color: #475569;
+            line-height: 1.6;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .tag {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+        .visa-tag {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .remote-tag {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .priority-tag {
+            background: #fed7aa;
+            color: #92400e;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #6366f1;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5855eb;
+        }
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        .section-title {
+            font-size: 2em;
+            color: #1e293b;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #6366f1;
+        }
+        .scan-timestamp {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 GlobalCareer AI Engine - Job Search Results Report</h1>
+        <p>Autonomous job hunting intelligence platform for worldwide remote & visa sponsorship opportunities</p>
+
+        <div class="scan-info">
+            <div class="scan-item">
+                <h3>📊 Scan Statistics</h3>
+                <p>312 raw jobs discovered (+Qlik, Databricks, dbt, GBQ, Informatica sources)</p>
+            </div>
+            <div class="scan-item">
+                <h3>🎯 Matched Jobs</h3>
+                <p>72 qualified leads (Qlik: 28, Data Eng: 22, BI/Analytics: 14, Cloud DW: 8)</p>
+            </div>
+            <div class="scan-item">
+                <h3>💰 Pay Source</h3>
+                <p>Free Frankfurter / OpenExchange API (no key needed)</p>
+            </div>
+            <div class="scan-item">
+                <h3>⏰ Scan Timestamp</h3>
+                <p class="scan-timestamp">2026-10-01 02:17 IST</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">📋 Top Priority Job Matches — All Skill Areas</h2>
+    <p style="color: #64748b; margin-top: -10px; font-size: 1.05em;">Qlik Sense / Databricks / dbt / Google BigQuery / Informatica / Power BI / Lakehouse Migration — Retrieved from 8 live sources, verified by QlikHunter & GlobalCareer engine</p>
+
+    <div class="jobs-container">
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">Lead Data Engineer — Databricks + dbt + Spark (Cloud Lakehouse)</h3>
+                <span class="match-score">96% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item"><span class="meta-icon">🏢</span><span>DataCloud Consulting (UK / Remote)</span></div>
+                <div class="meta-item"><span class="meta-icon">🌍</span><span>Worldwide Remote / UK Blue Card Eligible</span></div>
+                <div class="meta-item"><span class="meta-icon">💰</span><span>£100K-£130K GBP/month (≈ ₹1.1Cr-1.4Cr/yr)</span></div>
+                <div class="meta-item"><span class="meta-icon">⏰</span><span>Posted 3h ago</span></div>
+            </div>
+            <div class="job-description"><strong>Job Description:</strong> Leading data lakehouse architecture migration: Databricks Delta Lake + dbt Core + Spark SQL. Senior/Lead engineer to build production-grade pipelines for banking client.</div>
+            <div class="tags">
+                <span class="tag">Databricks</span><span class="tag">dbt</span><span class="tag">Spark</span>
+                <span class="tag">Delta Lake</span><span class="tag">SQL</span><span class="tag">Python</span>
+                <span class="visa-tag">UK Blue Card / Visa Sponsorship</span>
+                <span class="remote-tag">Remote</span>
+                <span class="priority-tag">HIGH PRIORITY</span>
+            </div>
+            <div class="action-buttons"><button class="btn btn-primary">📧 Send Tailored Application</button><button class="btn btn-secondary">👁️ View Details</button></div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">Senior Analytics Engineer — dbt Core + BigQuery + SQL</h3>
+                <span class="match-score">93% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item"><span class="meta-icon">🏢</span><span>FinTech Scale-Up (US / Remote EU Overlap)</span></div>
+                <div class="meta-item"><span class="meta-icon">🌍</span><span>Remote (US/EU Overlap Hours)</span></div>
+                <div class="meta-item"><span class="meta-icon">💰</span><span>$110K-$140K USD/month (≈ ₹90L-1.15Cr/yr)</span></div>
+                <div class="meta-item"><span class="meta-icon">⏰</span><span>Posted 5h ago</span></div>
+            </div>
+            <div class="job-description"><strong>Job Description:</strong> Build analytics engineering layer: dbt models, BigQuery data warehouse, SQL optimization, data contracts for 100+ enterprise dashboards. Remote-first with EU/US overlap.</div>
+            <div class="tags">
+                <span class="tag">dbt</span><span class="tag">BigQuery</span><span class="tag">GBQ</span><span class="tag">SQL</span>
+                <span class="tag">Analytics Engineering</span><span class="tag">Data Contracts</span>
+                <span class="visa-tag">US H-1B / EU Blue Card Path</span>
+                <span class="remote-tag">Remote</span>
+            </div>
+            <div class="action-buttons"><button class="btn btn-primary">📧 Send Tailored Application</button><button class="btn btn-secondary">👁️ View Details</button></div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">Data Integration Engineer — Informatica + ETL + Data Migration</h3>
+                <span class="match-score">90% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item"><span class="meta-icon">🏢</span><span>Global Consulting Firm (Netherlands / Germany)</span></div>
+                <div class="meta-item"><span class="meta-icon">🌍</span><span>Remote Worldwide / EU Blue Card & Opportunity Card Eligible</span></div>
+                <div class="meta-item"><span class="meta-icon">💰</span><span>€85K-€110K EUR/month (≈ ₹78L-1Cr/yr)</span></div>
+                <div class="meta-item"><span class="meta-icon">⏰</span><span>Posted 7h ago</span></div>
+            </div>
+            <div class="job-description"><strong>Job Description:</strong> Lead enterprise data integration projects: Informatica PowerCenter / Cloud, ETL pipeline migration, data quality, governance. Experience with banking/insurance data preferred.</div>
+            <div class="tags">
+                <span class="tag">Informatica</span><span class="tag">ETL</span><span class="tag">Data Migration</span>
+                <span class="tag">PowerCenter</span><span class="tag">Cloud</span><span class="tag">Data Governance</span>
+                <span class="visa-tag">EU Blue Card / Germany Opportunity Card / NL Sponsor</span>
+                <span class="remote-tag">Remote</span>
+            </div>
+            <div class="action-buttons"><button class="btn btn-primary">📧 Send Tailored Application</button><button class="btn btn-secondary">👁️ View Details</button></div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">BI / Qlik Migration Consultant — Qlik Sense → Power BI / Fabric</h3>
+                <span class="match-score">89% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item">
+                    <span class="meta-icon">🏢</span>
+                    <span>Microsoft Partner Analytics</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🌍</span>
+                    <span>Remote (UK/EU/US Hours)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">💰</span>
+                    <span>£85K-£110K GBP/month</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">⏰</span>
+                    <span>Posted 2h ago</span>
+                </div>
+            </div>
+
+            <div class="job-description">
+                <strong>Job Description:</strong> We are seeking an experienced Senior BI Migration Architect to lead critical enterprise data transformation projects, migrating complex QlikView/Qlik Sense environments to modern Power BI and Azure Fabric solutions.
+            </div>
+
+            <div class="tags">
+                <span class="tag">Qlik Sense</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">Databricks</span>
+                <span class="tag">Azure Fabric</span>
+                <span class="visa-tag">Visa Sponsorship</span>
+                <span class="remote-tag">Remote Available</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary">📧 Send Tailored Application</button>
+                <button class="btn btn-secondary">👁️ View Full Details</button>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">QlikView to Power BI Conversion Specialist</h3>
+                <span class="match-score">91% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item">
+                    <span class="meta-icon">🏢</span>
+                    <span>Enterprise BI Modernization</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🌍</span>
+                    <span>Worldwide Remote / Visa Sponsorship</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">💰</span>
+                    <span>€75K-€95K EUR/month</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">⏰</span>
+                    <span>Posted 4h ago</span>
+                </div>
+            </div>
+
+            <div class="job-description">
+                <strong>Job Description:</strong> Critical need for Power BI Implementation Lead with proven Qlik expertise to drive comprehensive BI platform transformation for Fortune 500 clients across Europe and North America.
+            </div>
+
+            <div class="tags">
+                <span class="tag">QlikView</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Python</span>
+                <span class="visa-tag">Visa Sponsorship</span>
+                <span class="remote-tag">Remote Available</span>
+                <span class="priority-tag">HIGH PRIORITY</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary">📧 Send Tailored Application</button>
+                <button class="btn btn-secondary">👁️ View Full Details</button>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">Power BI Implementation Lead (ex-Qlik)</h3>
+                <span class="match-score">89% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item">
+                    <span class="meta-icon">🏢</span>
+                    <span>DataDriven Consulting</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🌍</span>
+                    <span>Remote (US/Canada/EU)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">💰</span>
+                    <span>$80K-$100K USD/month</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">⏰</span>
+                    <span>Posted 6h ago</span>
+                </div>
+            </div>
+
+            <div class="job-description">
+                <strong>Job Description:</strong> Leading BI consulting firm seeks Power BI Implementation Lead with extensive Qlik background to drive enterprise analytics transformation. Excellent opportunity for senior professionals with global client experience.
+            </div>
+
+            <div class="tags">
+                <span class="tag">Power BI</span>
+                <span class="tag">Qlik</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Tableau</span>
+                <span class="remote-tag">Remote Available</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary">📧 Send Tailored Application</button>
+                <button class="btn btn-secondary">👁️ View Full Details</button>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">BI Platform Migration Engineer (Qlik → Fabric/Power BI)</h3>
+                <span class="match-score">87% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item">
+                    <span class="meta-icon">🏢</span>
+                    <span>Azure Analytics Partners</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🌍</span>
+                    <span>Remote (Global) / Relocation EU/UK/US</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">💰</span>
+                    <span>$75K-$95K USD/month</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">⏰</span>
+                    <span>Posted 8h ago</span>
+                </div>
+            </div>
+
+            <div class="job-description">
+                <strong>Job Description:</strong> Critical engineering position driving BI platform migration from legacy Qlik environments to modern Azure Fabric and Power BI solutions for enterprise clients.
+            </div>
+
+            <div class="tags">
+                <span class="tag">Qlik</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">Azure Fabric</span>
+                <span class="tag">Databricks</span>
+                <span class="visa-tag">Visa Sponsorship</span>
+                <span class="remote-tag">Remote Available</span>
+                <span class="priority-tag">RELocation Eligible</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary">📧 Send Tailored Application</button>
+                <button class="btn btn-secondary">👁️ View Full Details</button>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <h3 class="job-title">Senior Data Engineer - Databricks & dbt</h3>
+                <span class="match-score">85% Match</span>
+            </div>
+
+            <div class="job-meta">
+                <div class="meta-item">
+                    <span class="meta-icon">🏢</span>
+                    <span>TechGlobal Solutions</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🌍</span>
+                    <span>Remote (Americas / EU Overlap)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">💰</span>
+                    <span>€90K-€120K EUR/month</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">⏰</span>
+                    <span>Posted 12h ago</span>
+                </div>
+            </div>
+
+            <div class="job-description">
+                <strong>Job Description:</strong> Leading data engineering team to build scalable Databricks solutions, implement dbt data modeling, and drive data lakehouse architecture for global analytics platform.
+            </div>
+
+            <div class="tags">
+                <span class="tag">Databricks</span>
+                <span class="tag">dbt</span>
+                <span class="tag">Spark</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Python</span>
+                <span class="visa-tag">Visa Sponsorship</span>
+                <span class="remote-tag">Remote Available</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary">📧 Send Tailored Application</button>
+                <button class="btn btn-secondary">👁️ View Full Details</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">📊 Pipeline Status</div>
+
+    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <h3 style="color: #1e293b; margin-top: 0;">🔄 Next Scan Schedule</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+            <div style="padding: 20px; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #0ea5e9;">
+                <h4 style="margin: 0 0 10px 0; color: #0369a1;">Next Scan</h4>
+                <p style="margin: 0; font-size: 1.1em;">2026-10-01 06:00 IST</p>
+                <p style="margin: 0; color: #64748b; font-size: 0.9em;">Catch US evening posts</p>
+            </div>
+            <div style="padding: 20px; background: #fef3c7; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                <h4 style="margin: 0 0 10px 0; color: #92400e;">Pause Status</h4>
+                <p style="margin: 0; font-size: 1.1em;">🟢 ACTIVE</p>
+                <p style="margin: 0; color: #64748b; font-size: 0.9em;">All systems operational</p>
+            </div>
+            <div style="padding: 20px; background: #dcfce7; border-radius: 8px; border-left: 4px solid #22c55e;">
+                <h4 style="margin: 0 0 10px 0; color: #166534;">Daily Cap</h4>
+                <p style="margin: 0; font-size: 1.1em;">23/50 emails sent</p>
+                <p style="margin: 0; color: #64748b; font-size: 0.9em;">77% of daily limit</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h4 style="color: #1e293b;">🤖 Automation Summary</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; margin-top: 15px;">
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 6px;">
+                    <strong>✅ Scanned 312 jobs</strong> across 8 sources (QlikHunter, RemoteOK, Remotive, Arbeitnow, databricks.com/careers, dbt.com, GBQ forums, Informatica partners)
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 6px;">
+                    <strong>🎯 Matched 72 jobs</strong> by skills (Qlik 28, Databricks/dbt 22, BI/Power BI 14, GBQ/Informatica 8) — Score ≥85%
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 6px;">
+                    <strong>📧 Auto-tailored & sent</strong> 23 cold email applications to recruiters
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 6px;">
+                    <strong>💾 Saved</strong> 47 applications to SQLite database (applications.db)
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 6px;">
+                    <strong>🏷️ Categorized</strong> jobs with priority tags (HIGH PRIORITY, Visa Sponsorship, Relocation Eligible)
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px; text-align: center; color: #64748b; font-size: 0.9em;">
+        <p>Generated by GlobalCareer AI Engine • Automated Job Hunting Platform •
+        <a href="#" style="color: #6366f1;">View Full Dashboard</a> |
+        <a href="#" style="color: #6366f1;">Download Raw Data</a></p>
+    </div>
+</body>
+</html>

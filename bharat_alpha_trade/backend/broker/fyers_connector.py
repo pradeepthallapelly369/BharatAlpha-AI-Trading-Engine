@@ -19,8 +19,8 @@ class FyersConnector:
         """Reload environment variables from .env file."""
         if os.path.exists(ENV_FILE):
             load_dotenv(ENV_FILE, override=True)
-        self.client_id = os.getenv("FYERS_APP_ID", "HE1TWRFP4Y-200")
-        self.secret_key = os.getenv("FYERS_SECRET_KEY", "r1ocfg67e91g6mt6")
+        self.client_id = os.getenv("FYERS_APP_ID", "")
+        self.secret_key = os.getenv("FYERS_SECRET_KEY", "")
         self.redirect_uri = os.getenv("FYERS_REDIRECT_URI", "http://localhost:8001/api/broker/callback")
         self.access_token = None
         self._load_cached_token()
