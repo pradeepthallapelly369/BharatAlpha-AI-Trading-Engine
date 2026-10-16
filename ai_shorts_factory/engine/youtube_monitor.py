@@ -227,3 +227,25 @@ class YouTubeAgent:
                 status_badge = "🟢 LIVE" if s["is_live"] else f"⏳ Scheduled ({s['publish_at'][:16]})"
                 print(f"  • [{status_badge}] {s['title'][:48]}... | Views: {s['views']} | Likes: {s['likes']}")
         print("=" * 68)
+
+if __name__ == "__main__":
+    import sys
+    agent = YouTubeAgent()
+    arg = sys.argv[1] if len(sys.argv) > 1 else "dashboard"
+    if arg in ["dashboard", "status"]:
+        agent.print_daily_dashboard()
+    elif arg == "virality":
+        print("🔥 Analyzing viral shorts across niche...")
+        outliers = agent.analyze_niche_virality()
+        print(f"Found {len(outliers)} viral inspirations.")
+        for o in outliers[:5]:
+            print(f"  • {o['title']} ({o['views']:,} views) -> {o['url']}")
+    elif arg == "queue":
+        shorts = agent.get_tracked_shorts_status()
+        print(f"📋 Currently Monitored Shorts Queue ({len(shorts)} items):")
+        for s in shorts:
+            badge = "🟢 PUBLIC" if s["is_live"] else f"⏳ Scheduled for {s['publish_at']}"
+            print(f"  • [{badge}] {s['title']} -> {s['url']}")
+    else:
+        agent.print_daily_dashboard()
+
