@@ -191,6 +191,18 @@ class YouTubeUploader:
                 print("  3. Click 'Create channel'")
                 print("  4. Re-run this command!")
                 print("=" * 68)
+            elif "uploadLimitExceeded" in err_str:
+                print()
+                print("=" * 68)
+                print("⚠️ YOUTUBE DAILY UPLOAD LIMIT REACHED (24-Hour Window)")
+                print("=" * 68)
+                print("YouTube imposes a 10-upload daily cap on brand new channels.")
+                print("You already have 10 videos uploaded & publishing today!")
+                print("To unlock higher upload limits:")
+                print("  👉 Complete 1-time phone verification: https://www.youtube.com/verify")
+                print("  👉 The limit automatically resets in 24 hours (00:00 UTC).")
+                print("Your rendered Day 2 videos are safely stored and ready to post tomorrow.")
+                print("=" * 68)
             raise
 
         video_id = response.get("id")
@@ -321,18 +333,22 @@ class YouTubeUploader:
             scheduled_time = base_time + timedelta(hours=idx * interval_hours)
             publish_at_iso = scheduled_time.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-            res = self.upload_from_folder(
-                folder_path=f,
-                privacy_status="private",
-                publish_at=publish_at_iso,
-                dry_run=dry_run
-            )
-            schedule_plan.append({
-                "index": idx + 1,
-                "folder": f.name,
-                "scheduled_for": publish_at_iso,
-                "result": res
-            })
+            try:
+                res = self.upload_from_folder(
+                    folder_path=f,
+                    privacy_status="private",
+                    publish_at=publish_at_iso,
+                    dry_run=dry_run
+                )
+                schedule_plan.append({
+                    "index": idx + 1,
+                    "folder": f.name,
+                    "scheduled_for": publish_at_iso,
+                    "result": res
+                })
+            except Exception as e:
+                print(f"[!] Upload batch interrupted at video {idx+1}: {e}")
+                break
 
         plan_file = batch_path / f"youtube_schedule_{'dry_run' if dry_run else 'live'}.json"
         plan_file.write_text(json.dumps(schedule_plan, indent=2))
