@@ -22,6 +22,7 @@ NICHE_CATEGORY_MAP = {
     "kids_dinos": "27",      # Education
     "kids_space": "27",      # Education
     "kids_ocean": "15",      # Pets & Animals
+    "kids_stories": "27",    # Education / Bedtime Stories
     "kids_riddles": "24",    # Entertainment
     "did_you_know": "27",    # Education
     "reddit_stories": "24",  # Entertainment

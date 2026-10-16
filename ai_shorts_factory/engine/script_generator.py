@@ -176,6 +176,43 @@ VIRAL_DATABASE = {
             "cta": "What sea creature would you transform into if you were an octopus? Comment below and subscribe!"
         }
     ],
+    "kids_stories": [
+        {
+            "image_topic": "Baby dinosaur cartoon",
+            "scene_topics": ["Cute cartoon baby dinosaur", "Glowing forest night cartoon", "Baby dinosaur happy cartoon"],
+            "hook": "Once upon a time, there was a tiny baby T-Rex named Leo who was afraid of the dark!",
+            "body": "Every night when the moon came out, Leo hid behind his mama's giant tail. But one night, a magical glowing firefly landed on his little green nose. Leo giggled and followed the friendly light into the glowing jungle, discovering that the night was full of dancing stars and singing owls! Leo puffed out his little chest and roared his first proud roar!",
+            "cta": "Have you ever been brave like little Leo? Tell me in the comments, and subscribe for cute bedtime adventures!"
+        },
+        {
+            "image_topic": "Cute cartoon rabbit",
+            "scene_topics": ["Cute cartoon rabbit meadow", "Cartoon rabbit and chipmunk", "Cute cartoon animals sharing"],
+            "hook": "Barnaby the bunny found the biggest, crunchiest golden carrot in the whole enchanted meadow!",
+            "body": "Barnaby wanted to eat the giant carrot all by himself. But as he sat down, he saw his best friend, a little shivering chipmunk who had no food. Barnaby smiled, snapped the giant carrot right in half, and shared! The chipmunk danced with joy, and Barnaby realized that sharing made his carrot taste twice as sweet!",
+            "cta": "Who is your best friend that you love to share with? Drop their name below and follow for cute stories!"
+        },
+        {
+            "image_topic": "Cute cartoon elephant",
+            "scene_topics": ["Cute cartoon baby elephant jungle", "Cartoon monkey and elephant friends", "Happy cartoon elephant family"],
+            "hook": "Little Pippin the baby elephant was chasing a purple butterfly and got lost in the deep jungle!",
+            "body": "Pippin started to sniffle with giant teardrops, but high up in the coconut tree, Coco the clever monkey swung down with a bright banana! Coco climbed onto Pippin's big floppy ears and whistled to the treetops, spotting Pippin's mama by the sparkling river. Together, they skipped back to the herd singing a cheerful jungle song!",
+            "cta": "Would you want a friendly monkey friend to guide you? Comment below and subscribe for more stories!"
+        },
+        {
+            "image_topic": "Cute cartoon bear",
+            "scene_topics": ["Cute cartoon bear forest", "Cartoon bees and honeycomb", "Sleeping cute cartoon bear"],
+            "hook": "Barnaby the fluffy brown bear woke up with a giant tummy rumble, but his honey pot was completely empty!",
+            "body": "He tiptoed through the whispering pine forest asking the chattering squirrels and singing bluebirds for help. The friendly bees saw how polite Barnaby was, so they gathered golden wildflowers and poured fresh sweet honey right into his acorn cup! With a full belly and a happy heart, Barnaby curled up for the coziest winter nap.",
+            "cta": "What is your favorite bedtime snack? Let me know below and subscribe for cozy tales!"
+        },
+        {
+            "image_topic": "Glowing star galaxy cartoon",
+            "scene_topics": ["Cute cartoon glowing star", "Glowing ocean waves night cartoon", "Dolphin jumping starry night cartoon"],
+            "hook": "Twinkle was the smallest baby star in the galaxy, and every night, she dreamed of touching the ocean!",
+            "body": "With a magical whoosh, Twinkle slid down a silver rainbow beam to Earth. She gently touched the calm ocean waves, and the water began to sparkle with thousands of glowing bioluminescent lights! The dolphins leapt through the glowing sea to greet her. When it was time to go home, the ocean waves lifted Twinkle right back to the starry sky.",
+            "cta": "Make a wish on Twinkle the little star right now! Double tap and subscribe for magical stories!"
+        }
+    ],
     "kids_riddles": [
         {
             "image_topic": "Clock",

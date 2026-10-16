@@ -154,6 +154,7 @@ def index():
         <button class="btn-primary" id="btn-gen" onclick="generateShort()">⚡ Generate 1 Short</button>
         <button class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="generateBatch(5)">🚀 Batch (5)</button>
         <button class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #d97706);" onclick="generateKidsPack(10)">👶 10 Kids Pack</button>
+        <button class="btn-primary" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);" onclick="generateDaily15Pack()">✨ 15 Daily Pack (10 Facts + 5 Stories)</button>
         <button class="btn-primary" style="background: linear-gradient(135deg, #ec4899, #be185d);" onclick="viewYouTubeSchedule()">📅 YouTube Schedule</button>
         <span id="loading-msg" style="color: #a855f7; font-weight: 600; display: none;">⏳ Generating... please wait (~25s)</span>
     </div>
@@ -261,6 +262,15 @@ def index():
                 method: 'POST',
                 headers: {{'Content-Type': 'application/json'}},
                 body: JSON.stringify({{niche: 'kids_pack', count}})
+            }});
+        }}
+
+        async function generateDaily15Pack() {{
+            alert(`✨ Starting 15-video daily batch (10 Edutainment Facts + 5 Animated Moral Stories) in the background!\nRefresh in 4-5 minutes to view rendered videos.`);
+            await fetch('/api/generate-batch', {{
+                method: 'POST',
+                headers: {{'Content-Type': 'application/json'}},
+                body: JSON.stringify({{niche: 'daily_15_pack', count: 15}})
             }});
         }}
 

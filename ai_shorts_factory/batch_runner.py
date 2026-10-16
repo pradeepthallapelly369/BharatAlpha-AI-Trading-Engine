@@ -39,6 +39,15 @@ def run_batch(count=5, niche="random", voice=DEFAULT_VOICE, use_ai=False):
         space_count = count // 2
         ocean_count = count - space_count
         plan = [("kids_space", i) for i in range(space_count)] + [("kids_ocean", j) for j in range(ocean_count)]
+    elif niche == "daily_15_pack":
+        # 10 Daily Edutainment Facts + 5 Animated Kids Stories
+        edutainment = [("kids_animals", 0), ("kids_dinos", 0), ("kids_space", 0), ("kids_ocean", 0),
+                       ("kids_animals", 1), ("kids_dinos", 1), ("kids_space", 1), ("kids_ocean", 1),
+                       ("kids_animals", 2), ("kids_dinos", 2)]
+        stories = [("kids_stories", i % 5) for i in range(count - 10 if count > 10 else 5)]
+        plan = (edutainment[:min(10, count)] + stories)[:count]
+    elif niche == "kids_stories":
+        plan = [("kids_stories", i % 5) for i in range(count)]
     else:
         plan = None
 
