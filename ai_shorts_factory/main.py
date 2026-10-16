@@ -56,6 +56,15 @@ def main():
     # youtube auth
     subparsers.add_parser("youtube-auth", help="Authorize Google account for YouTube Data API")
 
+    # youtube monitor
+    subparsers.add_parser("youtube-monitor", help="Monitor live channel statistics and tracked Shorts performance")
+
+    # youtube virality analysis
+    yt_vir = subparsers.add_parser("youtube-virality", help="Analyze top viral Shorts in a niche for high-CTR hooks")
+    yt_vir.add_argument("--niche", type=str, default="kids_animals", help="Niche to analyze")
+    yt_vir.add_argument("--query", type=str, default=None, help="Custom search query")
+    yt_vir.add_argument("--count", type=int, default=5, help="Number of viral shorts to analyze")
+
     args = parser.parse_args()
 
     if args.command == "create":
@@ -106,6 +115,26 @@ def main():
         from ai_shorts_factory.engine.youtube_uploader import YouTubeUploader
         uploader = YouTubeUploader()
         uploader.authenticate(headless=False)
+
+    elif args.command == "youtube-monitor":
+        from ai_shorts_factory.engine.youtube_monitor import YouTubeAgent
+        agent = YouTubeAgent()
+        agent.print_daily_dashboard()
+
+    elif args.command == "youtube-virality":
+        from ai_shorts_factory.engine.youtube_monitor import YouTubeAgent
+        agent = YouTubeAgent()
+        results = agent.analyze_virality(niche=args.niche, query=args.query, max_results=args.count)
+        print("=" * 68)
+        print(f"🔥 TOP VIRAL SHORTS IN NICHE: '{args.niche}' (Query: {args.query or 'Default'})")
+        print("=" * 68)
+        for idx, r in enumerate(results, 1):
+            print(f"{idx}. {r['title']}")
+            print(f"   Views: {r['views']:,} | Likes: {r['likes']:,} | Engagement: {r['engagement_rate']}")
+            print(f"   Channel: {r['channel']} | URL: {r['url']}")
+            if r['tags']:
+                print(f"   Tags: {', '.join(r['tags'])}")
+            print("-" * 50)
 
     else:
         parser.print_help()
