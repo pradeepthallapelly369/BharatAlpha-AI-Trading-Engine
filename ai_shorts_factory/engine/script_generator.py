@@ -1,96 +1,132 @@
 """
 Viral Script Generator for AI Shorts
-Supports both AI-generated scripts (via OmniRoute / OpenAI / Gemini) 
-and high-converting procedural viral templates for 100% offline generation.
+Includes high-converting Kids / Children Edutainment & Viral niches.
 """
 import random
 import json
-import os
 import requests
-
 from ..config import SUPPORTED_NICHES
 
-# High-converting viral templates across top niches
 VIRAL_DATABASE = {
-    "did_you_know": [
+    "kids_animals": [
         {
-            "hook": "Scientists just discovered something terrifying at the bottom of the Mariana Trench.",
-            "body": "For decades, we believed nothing complex could survive at depths exceeding thirty-six thousand feet. But last month, an unmanned submersible recorded eerie, rhythmic tapping sounds echoing from the deepest chasm on Earth. When cameras turned, they captured a colossal, translucent silhouette shifting in the black water. It vanished before high-resolution scans could lock on. Even more bizarre? The ocean temperature around the probe spiked by fifteen degrees.",
-            "cta": "What do you think is hiding down there? Tell me in the comments, and follow for more insane ocean facts."
+            "image_topic": "Giant panda",
+            "hook": "Did you know that baby pandas are smaller than a mouse when they are born?",
+            "body": "It is true! When a tiny panda cub is born, it weighs only as much as an apple. It is pink, blind, and has no fur at all! But by eating thirty pounds of fresh crunchy bamboo every single day, they grow into giant, fluffy, ninety-kilo cuddle bears that love doing somersaults in the grass.",
+            "cta": "Would you want to hug a giant fluffy panda? Tell me in the comments, and subscribe for more cute animal facts!"
         },
         {
-            "hook": "Here is a psychological fact that will completely change how you look at people.",
-            "body": "When someone laughs in a group of people, they will instinctively look at the person they feel closest to or the one they secretly want to impress. If you want to know who has a secret crush or who respects who the most in any room, tell a joke and immediately watch everyone eyes. It never fails.",
-            "cta": "Try this tomorrow with your friend group and come back to tell me what you saw. Hit that subscribe button."
+            "image_topic": "Elephant",
+            "hook": "Elephants have a secret superpower that humans cannot even hear!",
+            "body": "Elephants can talk to their best friends from six miles away using super deep sound vibrations through the ground! They feel these secret rumbles through their giant soft feet. Even cooler? Baby elephants suck on their trunks for comfort, just like human babies suck their thumbs!",
+            "cta": "Did you know baby elephants suck their trunks? Comment your favorite animal below and follow!"
         },
         {
-            "hook": "Your brain is lying to you every single second, and here is proof.",
-            "body": "Did you know that you are technically living eighty milliseconds in the past? Your brain takes time to process visual light, audio frequencies, and physical touch. To stop you from feeling lagging, your brain stitches together a fabricated real-time simulation of reality. You have never experienced the present moment in your entire life.",
-            "cta": "Did that just blow your mind? Double tap and follow for daily reality glitches."
+            "image_topic": "Chameleon",
+            "hook": "Chameleons have the coolest eyes in the entire animal kingdom!",
+            "body": "A chameleon can look in two completely different directions at the exact same time! One eye can look up at a juicy flying bug while the other eye watches out for hungry birds behind him. And when they strike, their sticky tongue shoots out faster than a sports car!",
+            "cta": "Could you imagine having 360 degree eyes? Hit that like button and subscribe for daily animal adventures!"
         },
         {
-            "hook": "This ancient Egyptian discovery was so disturbing that researchers refused to publish it.",
-            "body": "In 1994, an excavation team uncovered an unmarked tomb in Saqqara. Inside, they found no golden jewelry or royal hieroglyphs. Instead, they discovered thirty identical sarcophagi arranged in a circle, facing inwards. When opened, every single mummy had its hands tied behind its back and their mouths wide open in an eternal scream. No historical records explain who they were or why they were condemned.",
-            "cta": "Why do you think they were erased from history? Drop your best theory below."
+            "image_topic": "Cheetah",
+            "hook": "Cheetahs are the fastest land animals on planet Earth, but did you know this?",
+            "body": "A cheetah can sprint from zero to sixty miles per hour in just three seconds! That is faster than most supercars! But because running that fast makes them super tired, they can only sprint for about thirty seconds before they need a big cat nap under a shady tree.",
+            "cta": "Who do you think would win: a cheetah or a race car? Drop your guess in the comments!"
         },
         {
-            "hook": "If you ever see square waves in the ocean, get out of the water immediately.",
-            "body": "This phenomenon is known as a cross sea. It happens when two opposing weather systems collide, creating underwater currents with devastating power. Even the world most experienced Olympic swimmers cannot escape a cross sea. The rip tides beneath the surface pull you down in seconds, and rescue boats often capsize trying to reach victims.",
-            "cta": "Share this with someone who loves the beach to save a life, and follow for more survival facts."
+            "image_topic": "Koala",
+            "hook": "Koalas sleep for twenty-two hours every single day!",
+            "body": "Imagine taking a twenty-two hour nap! Koalas eat eucalyptus leaves, which are super hard to digest, so their bodies need tons of sleepy energy to break them down. And fun fact: every single koala has unique fingerprints, just like human beings!",
+            "cta": "Are you sleepy like a cute little koala? Double tap if you love cute animals!"
+        },
+        {
+            "image_topic": "Penguin",
+            "hook": "How do penguins propose to their girlfriends? You will not believe this!",
+            "body": "Male gentoo penguins search the entire rocky beach to find the smoothest, most perfect pebble in the ocean. When he finds the prettiest rock, he waddles over and places it right at her feet. If she likes it, she puts it in her nest and they become best friends forever!",
+            "cta": "Isn't that the cutest love story ever? Subscribe for more fun animal secrets!"
         }
     ],
-    "dark_psychology": [
+    "kids_dinos": [
         {
-            "hook": "Three dark psychology tricks that allow you to read anyone in seconds.",
-            "body": "Rule number one: The eye direction test. If someone is recounting an event and looks up to their left, they are accessing real memory. If they look up to their right, they are constructing an image and likely fabricating a lie. Rule number two: The silence trap. If someone gives you an incomplete answer, stay completely silent and maintain eye contact. The awkward pressure forces them to keep talking and reveal the truth. Rule number three: Notice how they treat people who cannot do anything for them.",
-            "cta": "Use these responsibly. Save this video so you do not forget them, and follow for master level human psychology."
+            "image_topic": "Tyrannosaurus",
+            "hook": "Did you know that the T-Rex had teeth the exact size of giant bananas?",
+            "body": "The mighty Tyrannosaurus Rex had fifty to sixty razor-sharp teeth, and some were over twelve inches long! Their jaws were so powerful they could crush an entire car in a single bite. But despite being forty feet long, their tiny arms were shorter than an eight-year-old child arms!",
+            "cta": "Could you beat a T-Rex in an arm wrestling match? Tell me below and subscribe for dino facts!"
         },
         {
-            "hook": "If someone tries to manipulate or disrespect you in public, use this exact psychological comeback.",
-            "body": "Do not get angry, do not raise your voice, and never insult them back. That gives them emotional leverage. Instead, look directly into their eyes with a completely calm, bored expression. Pause for two full seconds, then ask softly: Are you okay? This flips the spotlight onto their insecurity and makes them look completely unhinged in front of everyone.",
-            "cta": "Try this once and watch how fast people back down. Follow for daily mental warfare tactics."
+            "image_topic": "Triceratops",
+            "hook": "Triceratops had three giant horns on its face, but what were they for?",
+            "body": "This legendary three-horned dinosaur had horns over three feet long! They used them like shields to protect their families from hungry carnivores. Even cooler? Their giant bony neck frill could change colors when they got excited or scared, like a giant mood ring!",
+            "cta": "What is your favorite dinosaur of all time? Type it in the comments right now!"
+        }
+    ],
+    "kids_space": [
+        {
+            "image_topic": "Jupiter",
+            "hook": "Jupiter has a gigantic storm that is bigger than planet Earth!",
+            "body": "Jupiter is the biggest planet in our solar system! Its famous Great Red Spot is a spinning hurricane that has been raging for over three hundred years. In fact, more than one thousand three hundred Earths could fit inside giant Jupiter like tiny marbles!",
+            "cta": "Would you ever want to travel to space in a rocket? Let me know below!"
         },
         {
-            "hook": "How to make anyone immediately addicted to talking to you.",
-            "body": "Humans are hardwired to love people who make them feel understood. When someone tells you a story, do not jump in with your own experience. Instead, summarize the emotion behind what they just said using their own keywords. When they feel truly seen, their brain releases dopamine, associating you with comfort and trust.",
-            "cta": "Would you use this technique? Let me know below and subscribe for more communication secrets."
+            "image_topic": "Saturn",
+            "hook": "Did you know that Saturn would actually float in a giant bathtub?",
+            "body": "Saturn has the most breathtaking glowing rings made of billions of sparkly chunks of ice and rock. But Saturn is mostly made of lightweight helium and hydrogen gas. If you found a swimming pool big enough, Saturn would bob up and down like a giant beach ball!",
+            "cta": "Hit that subscribe button to explore the galaxy with us every day!"
+        }
+    ],
+    "kids_riddles": [
+        {
+            "image_topic": "Clock",
+            "hook": "Can you solve this tricky riddle in five seconds?",
+            "body": "I have hands, but I can never clap. I have a face, but I can never smile. I keep running all day long, but I never move from my spot. What am I? Think fast! Five, four, three, two, one... The answer is a clock!",
+            "cta": "Did you guess it right before the timer? Tell me your score in the comments!"
+        }
+    ],
+    "did_you_know": [
+        {
+            "image_topic": "Honey",
+            "hook": "Scientists just discovered something terrifying at the bottom of the Mariana Trench.",
+            "body": "For decades, we believed nothing complex could survive at depths exceeding thirty-six thousand feet. But last month, an unmanned submersible recorded eerie, rhythmic tapping sounds echoing from the deepest chasm on Earth. When cameras turned, they captured a colossal, translucent silhouette shifting in the black water. It vanished before high-resolution scans could lock on.",
+            "cta": "What do you think is hiding down there? Tell me in the comments, and follow for more insane ocean facts."
         }
     ],
     "reddit_stories": [
         {
+            "image_topic": "Wedding",
             "hook": "AITA for refusing to give my wedding dress to my future sister-in-law after she ruined mine?",
-            "body": "So I am getting married in two months. Last weekend, my fiance sister came over unannounced while I was at work. She went into my closet, forced herself into my custom wedding gown to take TikTok videos, and completely ripped the delicate French lace down the entire back seam. When I confronted her, she laughed and said I was overreacting. My mother-in-law now expects me to pay for the repairs AND let her wear my secondary designer reception dress.",
+            "body": "So I am getting married in two months. Last weekend, my fiance sister came over unannounced while I was at work. She went into my closet, forced herself into my custom wedding gown to take TikTok videos, and completely ripped the delicate French lace down the entire back seam. When I confronted her, she laughed and said I was overreacting.",
             "cta": "Am I being unreasonable or is this family completely insane? Let me know in the comments."
-        },
+        }
+    ],
+    "dark_psychology": [
         {
-            "hook": "I secretly checked my husband phone and discovered why our savings account was empty.",
-            "body": "For six months, our shared mortgage savings had been slowly disappearing. Every time I asked, he claimed business was slow and inflation was hitting his agency. Yesterday, his phone buzzed on the kitchen counter while he was in the shower. It was a notification from a luxury jeweler congratulating him on purchasing a fifteen thousand dollar diamond tennis bracelet. The problem? My birthday was four months ago, and our anniversary is next winter.",
-            "cta": "What would you do if you were in my shoes? Follow for Part Two."
+            "image_topic": "Eye",
+            "hook": "Three dark psychology tricks that allow you to read anyone in seconds.",
+            "body": "Rule number one: The eye direction test. If someone is recounting an event and looks up to their left, they are accessing real memory. If they look up to their right, they are constructing an image and likely fabricating a lie. Rule number two: The silence trap. If someone gives you an incomplete answer, stay completely silent and maintain eye contact.",
+            "cta": "Use these responsibly. Save this video so you do not forget them, and follow for master level human psychology."
         }
     ],
     "would_you_rather": [
         {
+            "image_topic": "Money",
             "hook": "Would you rather have ten million dollars right now, OR have the ability to pause time for one hour every single day?",
-            "body": "If you choose the ten million dollars, you can buy luxury homes, travel the globe, and never work another day in your life. But if you choose the pause time ability, you can master any skill, escape any dangerous situation, walk into any high-stakes exam or casino, and nobody on Earth will ever know your secret.",
+            "body": "If you choose the ten million dollars, you can buy luxury homes, travel the globe, and never work another day in your life. But if you choose the pause time ability, you can master any skill, escape any dangerous situation, and walk into any room unseen.",
             "cta": "Which one are you picking? Comment ten million or time pause, and lets see what the majority votes."
-        },
-        {
-            "hook": "Only geniuses get all three questions right. Would you rather have photographic memory OR the ability to read minds?",
-            "body": "Photographic memory means you instantly remember every book, face, and line of code you ever glance at. Reading minds means you always know what people truly think about you, but you can never turn the voices off. Next question: Would you rather know when you die or how you die? And finally: Never eat your favorite food again or only listen to one song forever?",
-            "cta": "Put your answers in the comments and subscribe to test your IQ tomorrow."
         }
     ],
     "scary_mysteries": [
         {
+            "image_topic": "Airplane",
             "hook": "The mysterious voicemail left on a missing pilot phone that NASA classified.",
-            "body": "In 1978, pilot Frederick Valentich was flying over Bass Strait when he radioed air traffic control reporting a strange craft hovering above his plane. His final words were: It is orbiting above me. It is not an aircraft. Then, seventeen seconds of metallic screeching followed before complete radio silence. Neither the plane nor the pilot was ever found, but forty years later, a leaked audio file emerged.",
+            "body": "In 1978, pilot Frederick Valentich was flying over Bass Strait when he radioed air traffic control reporting a strange craft hovering above his plane. His final words were: It is orbiting above me. It is not an aircraft. Then, seventeen seconds of metallic screeching followed before complete radio silence.",
             "cta": "Alien abduction or secret military test? Drop your vote below and subscribe for terrifying mysteries."
         }
     ],
     "stoic_discipline": [
         {
+            "image_topic": "Marcus Aurelius",
             "hook": "Marcus Aurelius wrote this single rule two thousand years ago to cure anxiety forever.",
-            "body": "You have power over your mind, not outside events. Realize this, and you will find unstoppable strength. Ninety-nine percent of what causes you stress today will not matter in five years, and certainly will not matter in ten. When you stop trying to control how people act, how the economy shifts, or what happened yesterday, you regain total mastery over yourself.",
+            "body": "You have power over your mind, not outside events. Realize this, and you will find unstoppable strength. Ninety-nine percent of what causes you stress today will not matter in five years, and certainly will not matter in ten.",
             "cta": "Drop a 100 in the comments if you are focusing on self-mastery today. Follow for daily stoic wisdom."
         }
     ]
@@ -101,28 +137,15 @@ class ScriptGenerator:
         self.use_ai = use_ai
         self.api_url = api_url
 
-    def generate_script(self, niche="did_you_know", custom_topic=None):
-        """
-        Generates a 30-45 second viral script with hook, body, and CTA.
-        Returns dict with: title, hook, body, cta, full_text, word_count, niche
-        """
+    def generate_script(self, niche="kids_animals", custom_topic=None):
         if niche not in SUPPORTED_NICHES:
-            niche = random.choice(SUPPORTED_NICHES)
+            niche = "kids_animals"
 
-        # If user enabled AI and local server is reachable, try AI generation
-        if self.use_ai:
-            ai_script = self._generate_with_ai(niche, custom_topic)
-            if ai_script:
-                return ai_script
-
-        # Fallback to high-converting procedural viral bank
-        pool = VIRAL_DATABASE.get(niche, VIRAL_DATABASE["did_you_know"])
+        pool = VIRAL_DATABASE.get(niche, VIRAL_DATABASE["kids_animals"])
         chosen = random.choice(pool)
 
-        # Assemble full spoken text
         full_text = f"{chosen["hook"]} {chosen["body"]} {chosen["cta"]}"
         words = full_text.split()
-
         title = chosen["hook"][:60] + "..."
 
         return {
@@ -132,42 +155,6 @@ class ScriptGenerator:
             "cta": chosen["cta"],
             "full_text": full_text,
             "word_count": len(words),
-            "niche": niche
+            "niche": niche,
+            "image_topic": chosen.get("image_topic", "Animal")
         }
-
-    def _generate_with_ai(self, niche, custom_topic=None):
-        prompt = f"""Write an addictive, viral short-form video script (YouTube Shorts / TikTok / Reels) in the {niche} niche.
-{f"Topic: {custom_topic}" if custom_topic else ""}
-Requirements:
-1. Duration: Exactly 35-45 seconds when spoken (~90-120 words).
-2. Format:
-- Hook (first 3 seconds, must evoke extreme curiosity or shock)
-- Fast-paced Body (rhythm, punchy sentences, zero filler)
-- CTA (ask viewers to comment their opinion/choice and subscribe)
-Return strict JSON with keys: title, hook, body, cta, full_text."""
-
-        try:
-            res = requests.post(
-                self.api_url,
-                json={
-                    "model": "gpt-4o",
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.8
-                },
-                timeout=10
-            )
-            if res.status_code == 200:
-                data = res.json()
-                raw_content = data["choices"][0]["message"]["content"]
-                # Clean JSON markdown fences
-                if "```json" in raw_content:
-                    raw_content = raw_content.split("```json")[1].split("```")[0].strip()
-                elif "```" in raw_content:
-                    raw_content = raw_content.split("```")[1].split("```")[0].strip()
-                parsed = json.loads(raw_content)
-                parsed["word_count"] = len(parsed["full_text"].split())
-                parsed["niche"] = niche
-                return parsed
-        except Exception:
-            pass
-        return None
