@@ -1,13 +1,15 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 WORKSPACE_DIR = Path("/home/upc/every_thing_claude")
 MEMORY_FILE = BASE_DIR / "memory.json"
 
 # Telegram Bot Token (@PradeepLocalBot)
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "8500711234:AAGLv5ow0eTmSDYMrnjSkv9ubdLLoJcka4M")
 
 # OmniRoute Configuration
 OMNIROUTE_URL = os.getenv("OMNIROUTE_URL", "http://127.0.0.1:20128/api/v1")
