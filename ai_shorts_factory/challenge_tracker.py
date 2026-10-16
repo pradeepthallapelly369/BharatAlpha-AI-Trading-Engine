@@ -85,6 +85,11 @@ def print_dashboard():
     print(sep)
     print()
 
+def record_videos_created(count):
+    state = load_state()
+    state["metrics"]["total_videos_created"] = state["metrics"].get("total_videos_created", 0) + count
+    save_state(state)
+
 def log_progress(day, videos, views, subs=0, income=0.0, note=""):
     state = load_state()
     state["current_day"] = max(state["current_day"], day)

@@ -25,6 +25,11 @@ class GenerateRequest(BaseModel):
     voice: str = DEFAULT_VOICE
     custom_topic: str = None
 
+class BatchRequest(BaseModel):
+    niche: str = "kids_pack"
+    count: int = 5
+    voice: str = DEFAULT_VOICE
+
 class LogRequest(BaseModel):
     day: int
     videos: int
@@ -54,6 +59,22 @@ def generate_short(req: GenerateRequest, background_tasks: BackgroundTasks):
     pipeline = ShortsPipeline(voice=req.voice)
     meta = pipeline.generate(niche=req.niche, custom_topic=req.custom_topic)
     return {"status": "success", "video": meta}
+
+@app.post("/api/generate-batch")
+def generate_batch_endpoint(req: BatchRequest, background_tasks: BackgroundTasks):
+    from ai_shorts_factory.batch_runner import run_batch
+    background_tasks.add_task(run_batch, count=req.count, niche=req.niche, voice=req.voice)
+    return {"status": "batch_started", "niche": req.niche, "count": req.count}
+
+@app.get("/api/youtube/schedule-plan")
+def get_youtube_schedule():
+    from ai_shorts_factory.engine.youtube_uploader import YouTubeUploader
+    batches = sorted([b for b in OUTPUT_DIR.glob("batch_*") if b.is_dir()], key=os.path.getmtime, reverse=True)
+    if not batches:
+        return {"status": "no_batches", "plan": []}
+    uploader = YouTubeUploader()
+    plan = uploader.schedule_batch(batches[0], start_hour=11, interval_hours=3, dry_run=True)
+    return {"status": "success", "batch": batches[0].name, "plan": plan}
 
 @app.get("/api/challenge")
 def get_challenge():
@@ -131,8 +152,23 @@ def index():
             {niches_opts}
         </select>
         <button class="btn-primary" id="btn-gen" onclick="generateShort()">⚡ Generate 1 Short</button>
-        <button class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="generateBatch(5)">🚀 Batch Generate (5)</button>
-        <span id="loading-msg" style="color: #a855f7; font-weight: 600; display: none;">⏳ Generating video... please wait (~20s)</span>
+        <button class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="generateBatch(5)">🚀 Batch (5)</button>
+        <button class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #d97706);" onclick="generateKidsPack(10)">👶 10 Kids Pack</button>
+        <button class="btn-primary" style="background: linear-gradient(135deg, #ec4899, #be185d);" onclick="viewYouTubeSchedule()">📅 YouTube Schedule</button>
+        <span id="loading-msg" style="color: #a855f7; font-weight: 600; display: none;">⏳ Generating... please wait (~25s)</span>
+    </div>
+
+    <!-- YouTube Schedule Modal -->
+    <div id="schedule-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; padding: 32px; overflow-y: auto;">
+        <div style="max-width: 800px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="font-size: 20px; font-weight: 800;">📅 YouTube Automated Posting Matrix</h3>
+                <button onclick="document.getElementById('schedule-modal').style.display='none'" style="cursor: pointer; padding: 6px 14px; background: #374151; border: none; border-radius: 8px;">✕ Close</button>
+            </div>
+            <div id="schedule-content" style="font-size: 14px; line-height: 1.6; color: var(--text-muted);">
+                Loading schedule matrix...
+            </div>
+        </div>
     </div>
 
     <h2 style="font-size: 20px; margin-bottom: 18px; font-weight: 800;">🔥 Video Library (Ready to Upload)</h2>
@@ -141,6 +177,8 @@ def index():
     </div>
 
     <script>
+        let videosCache = [];
+
         async function loadData() {{
             // Challenge metrics
             const cRes = await fetch('/api/challenge');
@@ -151,12 +189,12 @@ def index():
 
             // Videos
             const vRes = await fetch('/api/videos');
-            const vData = await vRes.json();
-            document.getElementById('vids-val').innerText = vData.length;
+            videosCache = await vRes.json();
+            document.getElementById('vids-val').innerText = videosCache.length;
 
             const grid = document.getElementById('videos-grid');
             grid.innerHTML = '';
-            vData.forEach(v => {{
+            videosCache.forEach((v, idx) => {{
                 const card = document.createElement('div');
                 card.className = 'video-card';
                 card.innerHTML = `
@@ -166,15 +204,23 @@ def index():
                             <span class="badge">${{v.niche}} • ${{v.duration_seconds}}s</span>
                             <div class="video-title">${{v.title}}</div>
                         </div>
-                        <div>
-                            <button class="copy-btn" onclick="navigator.clipboard.writeText('${{v.title}}')">📋 Copy Title</button>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <button class="copy-btn" onclick="navigator.clipboard.writeText('${{v.title.replace(/'/g, "\\'")}}')">📋 Copy Title</button>
                             <button class="copy-btn" onclick="navigator.clipboard.writeText('${{v.hashtags_str}}')">🏷️ Copy Hashtags</button>
-                            <button class="copy-btn" onclick="navigator.clipboard.writeText('${{v.pin_comment}}')">💬 Copy Pin Comment</button>
+                            <button class="copy-btn" onclick="navigator.clipboard.writeText('${{v.pin_comment.replace(/'/g, "\\'")}}')">💬 Copy Pin Comment</button>
+                            <button class="copy-btn" style="background: #312e81; color: #c7d2fe;" onclick="copyFullKit(${{idx}})">📦 Copy Full YouTube Kit</button>
                         </div>
                     </div>
                 `;
                 grid.appendChild(card);
             }});
+        }}
+
+        function copyFullKit(idx) {{
+            const v = videosCache[idx];
+            const kit = `=== TITLE ===\n${{v.title}}\n\n=== DESCRIPTION ===\n${{v.description}}\n\n=== TAGS ===\n${{v.hashtags.join(', ')}}\n\n=== PIN COMMENT ===\n${{v.pin_comment}}`;
+            navigator.clipboard.writeText(kit);
+            alert('✅ Copied complete YouTube / TikTok upload kit to clipboard!');
         }}
 
         async function generateShort() {{
@@ -200,13 +246,51 @@ def index():
         }}
 
         async function generateBatch(count) {{
-            alert(`Batch generating ${{count}} videos in the background. Check back in a couple minutes!`);
-            for(let i=0; i<count; i++) {{
-                fetch('/api/generate', {{
-                    method: 'POST',
-                    headers: {{'Content-Type': 'application/json'}},
-                    body: JSON.stringify({{niche: 'did_you_know'}})
+            const niche = document.getElementById('niche-select').value;
+            alert(`🚀 Starting batch of ${{count}} videos (${{niche}}) in the background!\nRefresh in 2-3 minutes to view rendered videos.`);
+            await fetch('/api/generate-batch', {{
+                method: 'POST',
+                headers: {{'Content-Type': 'application/json'}},
+                body: JSON.stringify({{niche, count}})
+            }});
+        }}
+
+        async function generateKidsPack(count) {{
+            alert(`👶 Starting batch of ${{count}} Kids Edutainment videos (5 Animals + 5 Dinosaurs) in the background!\nRefresh in 3-4 minutes to view rendered videos.`);
+            await fetch('/api/generate-batch', {{
+                method: 'POST',
+                headers: {{'Content-Type': 'application/json'}},
+                body: JSON.stringify({{niche: 'kids_pack', count}})
+            }});
+        }}
+
+        async function viewYouTubeSchedule() {{
+            const modal = document.getElementById('schedule-modal');
+            const content = document.getElementById('schedule-content');
+            modal.style.display = 'block';
+            content.innerHTML = 'Fetching automated schedule...';
+
+            try {{
+                const res = await fetch('/api/youtube/schedule-plan');
+                const data = await res.json();
+                if(data.status === 'no_batches') {{
+                    content.innerHTML = '<p>No batches found yet. Generate a batch first!</p>';
+                    return;
+                }}
+                let html = `<p style="margin-bottom: 12px; color: #fff;"><strong>Latest Batch:</strong> <code>${{data.batch}}</code> (${{data.plan.length}} videos)</p>`;
+                html += '<div style="display: flex; flex-direction: column; gap: 10px;">';
+                data.plan.forEach(p => {{
+                    html += `
+                        <div style="background: #1a1d30; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);">
+                            <div style="color: #818cf8; font-weight: 700; font-size: 13px;">#${{p.index}} • Scheduled: ${{p.scheduled_for}} UTC</div>
+                            <div style="color: #fff; font-weight: 600; margin-top: 4px;">${{p.result.title}}</div>
+                        </div>
+                    `;
                 }});
+                html += '</div>';
+                content.innerHTML = html;
+            }} catch(e) {{
+                content.innerHTML = '<p style="color: #ef4444;">Error loading schedule: ' + e + '</p>';
             }}
         }}
 

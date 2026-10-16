@@ -4,6 +4,10 @@ Generates viral titles, SEO descriptions, hashtags, and engagement pin comments 
 """
 
 NICHE_TAGS = {
+    "kids_animals": ["#shorts", "#animalsforkids", "#cuteanimals", "#wildlifefacts", "#funfacts", "#learnontiktok", "#edutainment", "#kidsoftiktok"],
+    "kids_dinos": ["#shorts", "#dinosaurs", "#dinosaurfacts", "#jurassic", "#kidslearning", "#trex", "#funfacts", "#edutainment"],
+    "kids_space": ["#shorts", "#spacefacts", "#kidslearning", "#astronomyforkids", "#solarsystem", "#planets", "#funfacts", "#edutainment"],
+    "kids_riddles": ["#shorts", "#riddlesforkids", "#brainteasers", "#quiztime", "#smartkids", "#kidsriddles", "#puzzle", "#trivia"],
     "did_you_know": ["#shorts", "#facts", "#didyouknow", "#mindblowing", "#interestingfacts", "#curiosity", "#learnontiktok", "#viral"],
     "reddit_stories": ["#shorts", "#reddit", "#redditstories", "#storytime", "#askreddit", "#aita", "#confession", "#viralvideo"],
     "dark_psychology": ["#shorts", "#psychology", "#darkpsychology", "#manipulation", "#bodylanguage", "#mindset", "#humanbehavior", "#tips"],
@@ -25,7 +29,13 @@ class MetadataEngine:
         tags = NICHE_TAGS.get(niche, NICHE_TAGS["did_you_know"])
         hashtags_str = " ".join(tags[:5])
 
-        emojis = ["🤯", "😱", "⚠️", "🔥", "👀", "🤫"]
+        if niche.startswith("kids"):
+            emojis = ["🦁", "🦕", "✨", "🌟", "🐾", "🎈", "🦖"]
+            sub_cta = "🔔 Subscribe for daily fun & educational adventures! 🎈"
+        else:
+            emojis = ["🤯", "😱", "⚠️", "🔥", "👀", "🤫"]
+            sub_cta = "🔔 Subscribe for daily mind-blowing shorts!"
+
         clean_hook = hook.rstrip(".!?")
         title = f"{clean_hook} {emojis[hash(hook) % len(emojis)]} #shorts"
         if len(title) > 95:
@@ -36,7 +46,7 @@ class MetadataEngine:
             "",
             body,
             "",
-            "🔔 Subscribe for daily mind-blowing shorts!",
+            sub_cta,
             "",
             " ".join(tags)
         ]

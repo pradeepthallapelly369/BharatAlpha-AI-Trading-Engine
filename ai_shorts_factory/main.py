@@ -40,6 +40,22 @@ def main():
     dl_parser = subparsers.add_parser("download-assets", help="Download preset gameplay backgrounds")
     dl_parser.add_argument("--preset", type=str, default="minecraft_parkour", help="Preset gameplay")
 
+    # youtube schedule
+    yt_sched = subparsers.add_parser("youtube-schedule", help="Schedule batch upload to YouTube Shorts")
+    yt_sched.add_argument("--batch-dir", type=str, required=True, help="Path to batch directory")
+    yt_sched.add_argument("--start-hour", type=int, default=11, help="Hour to start posting (UTC)")
+    yt_sched.add_argument("--interval", type=int, default=3, help="Hours between posts")
+    yt_sched.add_argument("--days-offset", type=int, default=0, help="Days in future to begin schedule (e.g. 1 for tomorrow)")
+    yt_sched.add_argument("--live", action="store_true", help="Perform live uploads instead of dry-run")
+
+    # youtube upload single
+    yt_up = subparsers.add_parser("youtube-upload", help="Upload a single short to YouTube")
+    yt_up.add_argument("--folder", type=str, required=True, help="Video directory containing metadata.json")
+    yt_up.add_argument("--privacy", type=str, default="private", choices=["public", "unlisted", "private"])
+    yt_up.add_argument("--publish-at", type=str, default=None, help="Scheduled publish time (ISO 8601)")
+    # youtube auth
+    subparsers.add_parser("youtube-auth", help="Authorize Google account for YouTube Data API")
+
     args = parser.parse_args()
 
     if args.command == "create":
@@ -69,6 +85,27 @@ def main():
         from ai_shorts_factory.download_backgrounds import download_background, PRESET_SOURCES
         url = PRESET_SOURCES.get(args.preset)
         download_background(url, args.preset)
+
+    elif args.command == "youtube-schedule":
+        from ai_shorts_factory.engine.youtube_uploader import YouTubeUploader
+        uploader = YouTubeUploader()
+        uploader.schedule_batch(
+            args.batch_dir,
+            start_hour=args.start_hour,
+            interval_hours=args.interval,
+            days_offset=args.days_offset,
+            dry_run=not args.live
+        )
+
+    elif args.command == "youtube-upload":
+        from ai_shorts_factory.engine.youtube_uploader import YouTubeUploader
+        uploader = YouTubeUploader()
+        uploader.upload_from_folder(args.folder, privacy_status=args.privacy, publish_at=args.publish_at, dry_run=args.dry_run)
+
+    elif args.command == "youtube-auth":
+        from ai_shorts_factory.engine.youtube_uploader import YouTubeUploader
+        uploader = YouTubeUploader()
+        uploader.authenticate(headless=False)
 
     else:
         parser.print_help()

@@ -31,7 +31,7 @@ class ShortsPipeline:
         self.compositor = VideoCompositor()
         self.metadata_gen = MetadataEngine()
 
-    def generate(self, niche="kids_animals", custom_topic=None, output_folder=None):
+    def generate(self, niche="kids_animals", custom_topic=None, topic_index=None, output_folder=None):
         start_time = time.time()
         timestamp = int(start_time)
         
@@ -46,7 +46,7 @@ class ShortsPipeline:
         work_dir.mkdir(exist_ok=True)
 
         print(f"[*] Step 1/6: Generating script for niche '{niche}'...")
-        script_info = self.script_gen.generate_script(niche=niche, custom_topic=custom_topic)
+        script_info = self.script_gen.generate_script(niche=niche, custom_topic=custom_topic, topic_index=topic_index)
 
         # Voice selection (Kids niches get cute Ana voice by default)
         voice = self.custom_voice
@@ -66,24 +66,31 @@ class ShortsPipeline:
         ass_path = work_dir / "subtitles.ass"
         self.subtitles.generate_ass_subtitles(boundaries, ass_path)
 
-        print("[*] Step 4/6: Preparing visual background (Image or Video)...")
+        print("[*] Step 4/6: Preparing visual background (Multi-Scene Cuts)...")
         bg_clip_path = work_dir / "background_clip.mp4"
         image_topic = script_info.get("image_topic")
+        scene_queries = script_info.get("scene_topics", [])
         motion_created = False
+        scene_count = 0
 
         if image_topic:
-            print(f"    Searching & downloading HD image for: '{image_topic}'...")
-            img_file = work_dir / f"{image_topic.lower().replace(' ', '_')}.jpg"
-            downloaded = self.img_fetcher.fetch_image_for_topic(image_topic, img_file)
-            if downloaded:
-                print(f"    Applying Ken Burns smooth zoom motion to {img_file.name}...")
-                motion_video = self.img_fetcher.create_motion_video(img_file, duration, bg_clip_path)
+            print(f"    Fetching multi-scene HD images for: '{image_topic}'...")
+            image_paths = self.img_fetcher.fetch_multi_scene_images(
+                topic=image_topic,
+                scene_queries=scene_queries,
+                work_dir=work_dir / "images",
+                count=3
+            )
+            if image_paths:
+                scene_count = len(image_paths)
+                print(f"    Creating {scene_count}-scene dynamic Ken Burns cuts...")
+                motion_video = self.img_fetcher.create_multi_scene_video(image_paths, duration, bg_clip_path)
                 if motion_video:
                     motion_created = True
 
         if not motion_created:
             # Fallback to background loop
-            print("    Using video background loop...")
+            print("    Using video background loop fallback...")
             self.bg_mgr.get_or_create_background(duration, bg_clip_path)
 
         print("[*] Step 5/6: Preparing ducked background music...")
@@ -104,6 +111,7 @@ class ShortsPipeline:
         metadata = self.metadata_gen.generate_metadata(script_info)
         metadata["duration_seconds"] = round(duration, 2)
         metadata["generated_at"] = timestamp
+        metadata["scenes_count"] = scene_count
         metadata["video_path"] = str(video_out)
         metadata["thumbnail_path"] = str(thumb_out) if thumb_out else None
         metadata["script"] = script_info

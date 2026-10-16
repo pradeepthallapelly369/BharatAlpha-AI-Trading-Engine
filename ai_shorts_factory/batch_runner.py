@@ -11,6 +11,7 @@ from datetime import datetime
 
 from ai_shorts_factory.config import SUPPORTED_NICHES, DEFAULT_VOICE, OUTPUT_DIR
 from ai_shorts_factory.engine.pipeline import ShortsPipeline
+from ai_shorts_factory.challenge_tracker import record_videos_created
 
 def run_batch(count=5, niche="random", voice=DEFAULT_VOICE, use_ai=False):
     pipeline = ShortsPipeline(voice=voice, use_ai=use_ai)
@@ -29,25 +30,50 @@ def run_batch(count=5, niche="random", voice=DEFAULT_VOICE, use_ai=False):
     summary = []
     start_time = time.time()
 
+    # Pre-calculate plan for structured niches like kids_pack or day2_pack
+    if niche == "kids_pack":
+        animals_count = count // 2
+        dinos_count = count - animals_count
+        plan = [("kids_animals", i) for i in range(animals_count)] + [("kids_dinos", j) for j in range(dinos_count)]
+    elif niche in ("kids_space_ocean", "day2_pack"):
+        space_count = count // 2
+        ocean_count = count - space_count
+        plan = [("kids_space", i) for i in range(space_count)] + [("kids_ocean", j) for j in range(ocean_count)]
+    else:
+        plan = None
+
     for idx in range(1, count + 1):
-        item_niche = random.choice(SUPPORTED_NICHES) if niche == "random" else niche
+        if plan and (idx - 1) < len(plan):
+            item_niche, topic_idx = plan[idx - 1]
+        elif niche == "random":
+            valid_niches = [n for n in SUPPORTED_NICHES if n != "kids_pack"]
+            item_niche = random.choice(valid_niches)
+            topic_idx = None
+        else:
+            item_niche = niche
+            topic_idx = None
+
         print()
         print(f"[Video {idx}/{count}] Generating for niche: '{item_niche}'...")
         v_start = time.time()
         
         item_dir = batch_dir / f"video_{idx:03d}_{item_niche}"
         try:
-            meta = pipeline.generate(niche=item_niche, output_folder=item_dir)
+            meta = pipeline.generate(niche=item_niche, topic_index=topic_idx, output_folder=item_dir)
             meta["batch_index"] = idx
             summary.append(meta)
             elapsed = time.time() - v_start
-            print(f"✅ Video {idx}/{count} completed in {elapsed:.1f}s: {meta["title"]}")
+            print(f"✅ Video {idx}/{count} completed in {elapsed:.1f}s: {meta['title']}")
         except Exception as e:
             print(f"❌ Error generating video {idx}: {e}")
 
     total_time = time.time() - start_time
     summary_path = batch_dir / "batch_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2))
+
+    # Update challenge tracker
+    if summary:
+        record_videos_created(len(summary))
 
     print()
     print("=" * 65)
