@@ -23,6 +23,19 @@ logger = logging.getLogger("GlobalCareer")
 
 app = FastAPI(title="GlobalCareer AI Engine", version="2.0")
 
+SCAN_STATE = {
+    "is_running": False,
+    "status": "idle",
+    "phase": "Ready",
+    "scanned": 0,
+    "matched": 0,
+    "saved": 0,
+    "error": None,
+    "started_at": None,
+    "completed_at": None
+}
+
+
 @app.get("/", response_class=HTMLResponse)
 async def dashboard():
     stats = get_stats()
@@ -505,6 +518,15 @@ async def dashboard():
             </div>
         </div>
 
+        <!-- Live Scan Banner -->
+        <div id="scan-banner" style="display:none;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);font-size:13px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,0.2);">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <span id="scan-spinner" style="font-size:18px;">🔄</span>
+                <span id="scan-banner-text">Global scan running across 149 portals...</span>
+            </div>
+            <span style="font-size:11px;color:var(--text-secondary);background:rgba(255,255,255,0.06);padding:4px 8px;border-radius:4px;">Automated Intelligence</span>
+        </div>
+
         <!-- Stats -->
         <div class="stats-grid">
             <div class="stat-card">
@@ -535,9 +557,10 @@ async def dashboard():
 
         <!-- Tabs -->
         <div class="tabs">
-            <button class="tab active" onclick="showTab('jobs')">🎯 Jobs ({stats.get('total_jobs', 0)})</button>
-            <button class="tab" onclick="showTab('scans')">📡 Scan History</button>
-            <button class="tab" onclick="showTab('portals')">🌐 Portal Coverage</button>
+            <button class="tab active" onclick="showTab('jobs', this)">🎯 Jobs ({stats.get('total_jobs', 0)})</button>
+            <button class="tab" onclick="showTab('scans', this)">📡 Scan History</button>
+            <button class="tab" onclick="showTab('portals', this)">🌐 Portal Coverage</button>
+            <button class="tab" onclick="showTab('linkedin-copilot', this)" style="background:rgba(56,189,248,0.15);color:var(--accent-cyan);border:1px solid rgba(56,189,248,0.3);">💼 LinkedIn Remote USD Hub</button>
         </div>
 
         <!-- Jobs Tab -->
@@ -616,28 +639,390 @@ async def dashboard():
                 </p>
             </div>
         </div>
+
+        <!-- LinkedIn Remote USD Hub Tab -->
+        <div id="tab-linkedin-copilot" class="tab-content">
+            <div class="portal-info" style="background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.95));border:1px solid rgba(56,189,248,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.3);">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+                    <div>
+                        <h2 style="font-size:22px;font-weight:700;color:var(--text-primary);margin-bottom:6px;display:flex;align-items:center;gap:10px;">
+                            💼 LinkedIn Automation & Foreign Currency (USD/EUR) Career Engine
+                        </h2>
+                        <p style="color:var(--text-secondary);font-size:13.5px;max-width:850px;line-height:1.5;">
+                            Autonomous sourcing & conversion system for <strong>Senior Data Engineer & BI Technical Lead</strong> roles.
+                            Equipped with <strong>11 Claude agent skills</strong>, the <strong>Humanizer (5-check detector panel)</strong>,
+                            <strong>Google X-Ray Boolean hunters</strong>, and <strong>foreign B2B contract rate calculators</strong>.
+                        </p>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <button onclick="triggerAutopilotNow()" class="apply-btn" style="background:#10b981;font-size:12px;padding:8px 16px;">
+                            🚀 Run Daily Autopilot (Scout + Cold Email + Outlook)
+                        </button>
+                        <button onclick="triggerNetworkerNow()" class="apply-btn" style="background:#8b5cf6;font-size:12px;padding:8px 16px;">
+                            🤝 Run Decision-Maker Networker
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Grid Sections -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));gap:20px;margin-bottom:24px;">
+                
+                <!-- Card 1: Live Boolean & Google X-Ray Radar -->
+                <div class="portal-info" style="margin-bottom:0;">
+                    <h3 style="color:var(--accent-cyan);display:flex;align-items:center;gap:8px;font-size:16px;">
+                        📡 1. Live Job & Recruiter Radar (USD/EUR)
+                    </h3>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">
+                        Click to launch live unindexed queries that bypass LinkedIn's geographic restrictions:
+                    </p>
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                        <a href="https://www.google.com/search?q=site%3Alinkedin.com/jobs%20%22remote%22%20%28%22worldwide%22%20OR%20%22anywhere%22%20OR%20%22global%22%29%20%28%22USD%22%20OR%20%22%24100k%22%20OR%20%22%24120k%22%20OR%20%22%24150k%22%29%20%28%22Data%20Engineer%22%20OR%20%22Databricks%22%20OR%20%22dbt%22%29" target="_blank" class="apply-btn" style="background:#0284c7;text-align:center;">
+                            🚀 USD Remote Data Roles (00k-80k)
+                        </a>
+                        <a href="https://www.linkedin.com/search/results/content/?keywords=%28%22Deel%22%20OR%20%22Remote.com%22%20OR%20%22Oyster%22%20OR%20%22B2B%20contractor%22%29%20%28%22Data%20Engineer%22%20OR%20%22BI%20Architect%22%20OR%20%22Databricks%22%29%20%22remote%22" target="_blank" class="apply-btn" style="background:#0d9488;text-align:center;">
+                            💼 Startups Hiring via Deel / Remote.com
+                        </a>
+                        <a href="https://www.google.com/search?q=site%3Alinkedin.com/jobs%20%22remote%22%20%28%22Europe%22%20OR%20%22UK%22%20OR%20%22CET%22%20OR%20%22GMT%22%29%20%28%22EUR%22%20OR%20%22GBP%22%20OR%20%22competitive%22%29%20%28%22Data%20Engineer%22%20OR%20%22Qlik%22%20OR%20%22dbt%22%29" target="_blank" class="apply-btn" style="background:#4f46e5;text-align:center;">
+                            🇪🇺 UK & Europe Remote (EUR €70k-€140k)
+                        </a>
+                        <a href="https://www.google.com/search?q=site%3Alinkedin.com/in%20%28%22Technical%20Recruiter%22%20OR%20%22Head%20of%20Talent%22%20OR%20%22Talent%20Partner%22%29%20%28%22remote%22%20OR%20%22global%20hiring%22%29%20%28%22Data%22%20OR%20%22Engineering%22%29%20%28%22US%22%20OR%20%22UK%22%20OR%20%22Europe%22%29" target="_blank" class="apply-btn" style="background:#9333ea;text-align:center;">
+                            🎯 Global Tech Recruiters (US/UK/EU)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: B2B Foreign Currency Rate & Tax Calculator -->
+                <div class="portal-info" style="margin-bottom:0;">
+                    <h3 style="color:var(--accent-green);display:flex;align-items:center;gap:8px;font-size:16px;">
+                        💰 2. USD/EUR Rate & Tax Benchmark
+                    </h3>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px;">
+                        Calculate annual earnings, Indian export incentives & net in-hand:
+                    </p>
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                        <label style="font-size:13px;font-weight:600;color:var(--text-primary);">Hourly Rate (USD):</label>
+                        <input id="calc-usd-input" type="number" value="75" min="40" max="150" step="5" oninput="recalcRate(this.value)" style="width:90px;padding:6px 10px;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-secondary);color:var(--text-primary);font-weight:bold;font-size:14px;">
+                    </div>
+                    <div id="rate-metrics-box" style="background:rgba(0,0,0,0.3);padding:12px;border-radius:8px;font-size:12.5px;line-height:1.7;color:var(--text-secondary);border:1px solid var(--border-color);">
+                        • Annual USD: <strong id="m-usd" style="color:#38bdf8;">50,000 / yr</strong><br>
+                        • Gross INR: <strong id="m-inr" style="color:#34d399;">₹130.50 Lakhs / yr</strong> (₹10.88L/mo)<br>
+                        • GST Rate: <strong style="color:#a7f3d0;">0% (Export of Services with LUT)</strong><br>
+                        • Sec 44ADA Taxable: <strong id="m-taxable" style="color:#fcd34d;">₹65.25 Lakhs (50% Tax Relief)</strong><br>
+                        • Approx Net In-Hand: <strong id="m-net" style="color:#4ade80;">₹113.8 Lakhs / yr</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Interactive Cold Outreach Generator -->
+            <div class="portal-info" style="margin-bottom:24px;">
+                <h3 style="color:var(--accent-blue);display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:14px;">
+                    🎯 3. High-Converting Recruiter Cold Pitch Generator
+                </h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;margin-bottom:14px;">
+                    <div>
+                        <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Target Company</label>
+                        <input id="pitch-company" type="text" value="Fintech Corp" class="search-input" style="width:100%;box-sizing:border-box;">
+                    </div>
+                    <div>
+                        <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Role Title</label>
+                        <input id="pitch-role" type="text" value="Senior Data Engineer" class="search-input" style="width:100%;box-sizing:border-box;">
+                    </div>
+                    <div>
+                        <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Recruiter / Lead Name</label>
+                        <input id="pitch-name" type="text" value="Alex" class="search-input" style="width:100%;box-sizing:border-box;">
+                    </div>
+                    <div>
+                        <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Core Tech Focus</label>
+                        <input id="pitch-tech" type="text" value="Databricks & dbt" class="search-input" style="width:100%;box-sizing:border-box;">
+                    </div>
+                </div>
+                <button onclick="generatePitchUI()" class="apply-btn" style="padding:10px 20px;font-size:13px;margin-bottom:16px;">
+                    ⚡ Generate 200-Char Note & Value DMs
+                </button>
+
+                <div id="pitch-results-box" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:16px;">
+                    <!-- Note box -->
+                    <div style="background:rgba(0,0,0,0.3);padding:14px;border-radius:10px;border:1px solid var(--border-color);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">📌 200-Char Invite Note</span>
+                            <span id="pitch-char-badge" style="font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(52,211,153,0.2);color:#34d399;">172/200</span>
+                        </div>
+                        <p id="pitch-note-text" style="font-size:12px;color:var(--text-primary);line-height:1.5;background:var(--bg-secondary);padding:10px;border-radius:6px;">
+                            Saw your search for a Senior Data Engineer at Fintech Corp. Cut query latency by 30% migrating Qlik to Databricks & dbt for a UK bank. Would love to connect and follow along.
+                        </p>
+                        <button onclick="copyContent('pitch-note-text')" class="apply-btn" style="padding:4px 10px;font-size:11px;margin-top:8px;background:var(--border-color);">
+                            📋 Copy Note
+                        </button>
+                    </div>
+
+                    <!-- DM box -->
+                    <div style="background:rgba(0,0,0,0.3);padding:14px;border-radius:10px;border:1px solid var(--border-color);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <span style="font-size:12px;font-weight:700;color:var(--accent-green);">💬 First Value-First DM (Post-Accept)</span>
+                        </div>
+                        <div id="pitch-dm-text" style="font-size:11.5px;color:var(--text-primary);line-height:1.5;background:var(--bg-secondary);padding:10px;border-radius:6px;max-height:130px;overflow-y:auto;white-space:pre-wrap;">Hi Alex,
+
+Thanks for connecting! Noticed Fintech Corp is scaling its Databricks & dbt & data platform stack.
+
+When teams scale modern data pipelines, legacy SQL conversion and data validation usually burn 25-30% of engineering bandwidth. On my recent engagement for a Tier-1 UK banking client, we migrated 100+ legacy models to Databricks & dbt and dbt Core, cutting query latency by 30% and using automated AI reconciliation agents to prevent schema drift.
+
+I partner with global teams via direct B2B contracting (USD/EUR, seamless via Wise or Deel with zero tax/visa friction on your side) and maintain 4-5 hours daily overlap with US Eastern (or full UK/CET).
+
+If you are looking for senior hands to accelerate your data pipeline deliverables, happy to send over our migration architecture breakdown. Worth a quick look?
+
+Best,
+Pradeep Thallapelly</div>
+                        <button onclick="copyContent('pitch-dm-text')" class="apply-btn" style="padding:4px 10px;font-size:11px;margin-top:8px;background:var(--border-color);">
+                            📋 Copy First DM
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Installed Agent Skills Cheatsheet -->
+            <div class="portal-info">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <h3 style="color:var(--accent-purple);font-size:16px;">
+                        🤖 4. Installed Claude & Antigravity Agent Skills (14 Modular Tools)
+                    </h3>
+                    <a href="/api/linkedin/download-carousel" class="apply-btn" style="background:#10b981;font-size:11.5px;padding:6px 12px;">
+                        📥 Download Qlik-to-Databricks PDF Carousel
+                    </a>
+                </div>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">
+                    Run these commands anytime in <strong>Claude Code CLI</strong> or in this IDE chat:
+                </p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px;font-size:12px;">
+                    <div style="background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;border:1px solid var(--border-color);">
+                        <strong style="color:#38bdf8;">/li-post [idea]</strong><br>
+                        <span style="color:var(--text-secondary);">Writes posts using 21 proven hook formulas + humanizes before showing.</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;border:1px solid var(--border-color);">
+                        <strong style="color:#34d399;">/li-remote-hunt</strong><br>
+                        <span style="color:var(--text-secondary);">Generates Google X-Ray & Boolean queries for USD/EUR remote contracts.</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;border:1px solid var(--border-color);">
+                        <strong style="color:#f472b6;">/li-recruiter-pitch</strong><br>
+                        <span style="color:var(--text-secondary);">Generates 200-char notes, first value DMs, and 2-step follow-ups.</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;border:1px solid var(--border-color);">
+                        <strong style="color:#fbbf24;">/li-human</strong><br>
+                        <span style="color:var(--text-secondary);">5-check detection panel (Burstiness, Specificity, Slop Density, Fingerprint, Voice).</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;border:1px solid var(--border-color);">
+                        <strong style="color:#a78bfa;">/li-carousel-builder</strong><br>
+                        <span style="color:var(--text-secondary);">Generates 1080x1080 dark-mode PDF document slides for high LinkedIn dwell time.</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;border:1px solid var(--border-color);">
+                        <strong style="color:#38bdf8;">/li-rate-negotiator</strong><br>
+                        <span style="color:var(--text-secondary);">Converts hourly USD/EUR to INR, applies Section 44ADA, and handles recruiter lowballs.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
-        function showTab(name) {{
+        function recalcRate(usd) {{
+            usd = parseFloat(usd) || 75;
+            const annual_usd = usd * 2000;
+            const annual_inr_lakhs = (annual_usd * 87.0) / 100000;
+            const monthly_inr_lakhs = annual_inr_lakhs / 12;
+            const taxable_lakhs = annual_inr_lakhs * 0.5;
+            const approx_tax_lakhs = (taxable_lakhs - 15) * 0.3 + 1.5;
+            const net_in_hand = annual_inr_lakhs - (approx_tax_lakhs > 0 ? approx_tax_lakhs : 0);
+
+            document.getElementById('m-usd').innerText = '$' + annual_usd.toLocaleString() + ' / yr';
+            document.getElementById('m-inr').innerText = '₹' + annual_inr_lakhs.toFixed(2) + ' Lakhs / yr (₹' + monthly_inr_lakhs.toFixed(2) + 'L/mo)';
+            document.getElementById('m-taxable').innerText = '₹' + taxable_lakhs.toFixed(2) + ' Lakhs (50% Tax Relief)';
+            document.getElementById('m-net').innerText = '₹' + net_in_hand.toFixed(2) + ' Lakhs / yr';
+        }}
+
+        function generatePitchUI() {{
+            const company = document.getElementById('pitch-company').value || 'Target Company';
+            const role = document.getElementById('pitch-role').value || 'Senior Data Engineer';
+            const name = document.getElementById('pitch-name').value || 'Hiring Manager';
+            const tech = document.getElementById('pitch-tech').value || 'Databricks & dbt';
+
+            const note = 'Saw your search for a ' + role + ' at ' + company + '. Cut query latency by 30% migrating Qlik to ' + tech + ' for a UK bank. Would love to connect and follow along.';
+            document.getElementById('pitch-note-text').innerText = note;
+            document.getElementById('pitch-char-badge').innerText = note.length + '/200';
+
+            const dmLines = [
+                'Hi ' + name + ',',
+                '',
+                'Thanks for connecting! Noticed ' + company + ' is scaling its ' + tech + ' & data platform stack.',
+                '',
+                'When teams scale modern data pipelines, legacy SQL conversion and data validation usually burn 25-30% of engineering bandwidth. On my recent engagement for a Tier-1 UK banking client, we migrated 100+ legacy models to ' + tech + ' and dbt Core, cutting query latency by 30% and using automated AI reconciliation agents to prevent schema drift.',
+                '',
+                'I partner with global teams via direct B2B contracting (USD/EUR, seamless via Wise or Deel with zero tax/visa friction on your side) and maintain 4-5 hours daily overlap with US Eastern (or full UK/CET).',
+                '',
+                'If you are looking for senior hands to accelerate your data pipeline deliverables, happy to send over our migration architecture breakdown. Worth a quick look?',
+                '',
+                'Best,',
+                'Pradeep Thallapelly'
+            ];
+            document.getElementById('pitch-dm-text').innerText = dmLines.join(String.fromCharCode(10));
+            showToast('⚡ Note and DM generated successfully!');
+        }}
+
+        function copyContent(elemId) {{
+            const el = document.getElementById(elemId);
+            if (!el) return;
+            const text = el.innerText || el.value || '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {{
+                navigator.clipboard.writeText(text).then(() => {{
+                    showToast('📋 Copied to clipboard!');
+                }}).catch(() => {{
+                    fallbackCopy(text);
+                }});
+            }} else {{
+                fallbackCopy(text);
+            }}
+        }}
+
+        function fallbackCopy(text) {{
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('📋 Copied to clipboard!');
+        }}
+
+        function showToast(msg, isError = false) {{
+            let toast = document.getElementById('app-toast');
+            if (!toast) {{
+                toast = document.createElement('div');
+                toast.id = 'app-toast';
+                toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#1e293b;color:#f8fafc;padding:12px 20px;border-radius:10px;border:1px solid #38bdf8;box-shadow:0 8px 30px rgba(0,0,0,0.5);font-size:13px;font-weight:600;z-index:99999;transition:all 0.3s ease;display:flex;align-items:center;gap:10px;';
+                document.body.appendChild(toast);
+            }}
+            toast.style.borderColor = isError ? '#ef4444' : '#38bdf8';
+            toast.innerText = msg;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+            setTimeout(() => {{
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+            }}, 3500);
+        }}
+
+        async function triggerAutopilotNow() {{
+            showToast('🚀 Launching Daily Autopilot in background...');
+            try {{
+                const res = await fetch('/api/trigger-autopilot');
+                const data = await res.json();
+                showToast('🚀 ' + data.status + ': ' + data.message);
+            }} catch(e) {{
+                showToast('❌ Autopilot trigger failed: ' + e, true);
+            }}
+        }}
+
+        async function triggerNetworkerNow() {{
+            showToast('🤝 Launching LinkedIn Networker in background...');
+            try {{
+                const res = await fetch('/api/trigger-networker');
+                const data = await res.json();
+                showToast('🤝 ' + data.status + ': ' + data.message);
+            }} catch(e) {{
+                showToast('❌ Networker trigger failed: ' + e, true);
+            }}
+        }}
+
+        function showTab(name, btn) {{
             document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.getElementById('tab-' + name).classList.add('active');
-            event.target.classList.add('active');
+            const target = document.getElementById('tab-' + name);
+            if (target) target.classList.add('active');
+            if (btn) {{
+                btn.classList.add('active');
+            }} else if (window.event && window.event.target) {{
+                const el = window.event.target.closest('.tab') || window.event.target;
+                el.classList.add('active');
+            }}
         }}
+
+        let scanPollTimer = null;
 
         async function triggerScan() {{
             const btn = document.getElementById('scan-btn');
-            btn.innerText = '⏳ Scanning...';
+            btn.innerText = '⏳ Initializing...';
             btn.style.opacity = '0.7';
             btn.disabled = true;
+
+            const banner = document.getElementById('scan-banner');
+            const bannerText = document.getElementById('scan-banner-text');
+            banner.style.display = 'flex';
+            banner.style.background = 'rgba(56, 189, 248, 0.12)';
+            banner.style.borderColor = 'rgba(56, 189, 248, 0.4)';
+            bannerText.innerText = '🚀 Global scan starting across 149 portals...';
+
             try {{
                 const res = await fetch('/api/trigger-scan');
                 const data = await res.json();
-                alert("Scan triggered in background! 149 portals are being evaluated. New matches will be emailed to pradeep.thallapelly369@outlook.com.");
+                if (data.status === 'already_running') {{
+                    showToast('⚠️ ' + data.message);
+                }} else {{
+                    showToast('🔍 Scan active! Evaluating portals & matching remote roles...');
+                }}
+                startScanPolling();
             }} catch(e) {{
-                alert("Error triggering scan: " + e);
-            }} finally {{
+                showToast('❌ Error starting scan: ' + e, true);
+                resetScanButton();
+            }}
+        }}
+
+        function startScanPolling() {{
+            if (scanPollTimer) clearInterval(scanPollTimer);
+            scanPollTimer = setInterval(async () => {{
+                try {{
+                    const res = await fetch('/api/scan-status');
+                    const state = await res.json();
+                    const banner = document.getElementById('scan-banner');
+                    const bannerText = document.getElementById('scan-banner-text');
+                    const btn = document.getElementById('scan-btn');
+
+                    if (state.is_running) {{
+                        banner.style.display = 'flex';
+                        bannerText.innerText = '🔄 ' + state.phase + (state.started_at ? ' (Started ' + state.started_at + ')' : '');
+                        btn.innerText = '⏳ Scanning...';
+                        btn.disabled = true;
+                    }} else if (state.status === 'completed') {{
+                        clearInterval(scanPollTimer);
+                        banner.style.background = 'rgba(52, 211, 153, 0.15)';
+                        banner.style.borderColor = 'rgba(52, 211, 153, 0.4)';
+                        bannerText.innerText = '✅ Scan Complete at ' + (state.completed_at || '') + '! Scanned: ' + state.scanned + ' | Matched: ' + state.matched + '. Refreshing jobs...';
+                        resetScanButton();
+                        showToast('🎉 Scan complete! Reloading new jobs...');
+                        setTimeout(() => {{
+                            window.location.reload();
+                        }}, 2000);
+                    }} else if (state.status === 'error') {{
+                        clearInterval(scanPollTimer);
+                        banner.style.background = 'rgba(239, 68, 68, 0.15)';
+                        banner.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                        bannerText.innerText = '❌ Scan error: ' + state.error;
+                        resetScanButton();
+                        showToast('❌ Scan failed: ' + state.error, true);
+                    }} else {{
+                        clearInterval(scanPollTimer);
+                        resetScanButton();
+                    }}
+                }} catch(err) {{
+                    console.error('Scan poll error', err);
+                }}
+            }}, 2000);
+        }}
+
+        function resetScanButton() {{
+            const btn = document.getElementById('scan-btn');
+            if (btn) {{
                 btn.innerText = '🔍 Run Scan Now';
                 btn.style.opacity = '1';
                 btn.disabled = false;
@@ -663,8 +1048,7 @@ async def dashboard():
 
                 row.style.display = show ? '' : 'none';
             }});
-        }}
-    </script>
+        }}    </script>
 </body>
 </html>"""
     return html
@@ -691,18 +1075,92 @@ async def api_update_status(job_id: str, request: Request):
     update_status(job_id, data.get("status", "Applied"), data.get("notes", ""))
     return {"ok": True}
 
-@app.get("/api/trigger-scan")
-async def api_trigger_scan():
-    """Trigger a manual scan (runs in background)."""
+@app.get("/api/trigger-autopilot")
+async def api_trigger_autopilot():
+    """Triggers the full daily autopilot (scout, apply >=65%, cold email HRs, send Outlook digest)."""
     import threading
-    def _scan():
+    def _run():
         import sys
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-        from main import run_scan
-        run_scan()
+        from engine.daily_autopilot import run_daily_autopilot
+        run_daily_autopilot(easy_apply_limit=5, dry_run=False)
+    t = threading.Thread(target=_run, daemon=True)
+    t.start()
+    return {"status": "Autopilot Started", "message": "Scouting >=65% match roles, auto-applying, emailing HRs, and sending digest to Outlook!"}
+
+@app.get("/api/trigger-networker")
+async def api_trigger_networker():
+    """Triggers the LinkedIn Decision-Maker Networker agent."""
+    import threading
+    def _run():
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+        from engine.linkedin_networker import run_networker
+        run_networker(daily_limit=10, headless=True, dry_run=False)
+    t = threading.Thread(target=_run, daemon=True)
+    t.start()
+    return {"status": "Networker Started", "message": "Sourcing and connecting to Decision-Makers on LinkedIn (safe limit: 10)."}
+
+@app.get("/api/linkedin/download-carousel")
+async def download_carousel():
+    from fastapi.responses import FileResponse
+    pdf_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "qlik_to_databricks_carousel.pdf")
+    if os.path.exists(pdf_path):
+        return FileResponse(pdf_path, media_type="application/pdf", filename="Qlik_to_Databricks_Migration_Carousel.pdf")
+    return {"error": "Carousel PDF not found."}
+
+@app.get("/api/scan-status")
+async def api_scan_status():
+    global SCAN_STATE
+    return SCAN_STATE
+
+@app.get("/api/trigger-scan")
+async def api_trigger_scan():
+    """Trigger a manual scan with real-time state tracking."""
+    global SCAN_STATE
+    if SCAN_STATE["is_running"]:
+        return {
+            "status": "already_running",
+            "message": "Scan already in progress! Please wait for completion.",
+            "phase": SCAN_STATE["phase"]
+        }
+
+    SCAN_STATE["is_running"] = True
+    SCAN_STATE["status"] = "running"
+    SCAN_STATE["phase"] = "Initializing global portal scan..."
+    SCAN_STATE["scanned"] = 0
+    SCAN_STATE["matched"] = 0
+    SCAN_STATE["saved"] = 0
+    SCAN_STATE["error"] = None
+    SCAN_STATE["started_at"] = datetime.now().strftime("%H:%M:%S")
+
+    import threading
+    def _scan():
+        global SCAN_STATE
+        try:
+            import sys
+            sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+            SCAN_STATE["phase"] = "Scraping 149 portals in parallel..."
+            from main import run_scan
+            res = run_scan()
+            SCAN_STATE["status"] = "completed"
+            SCAN_STATE["phase"] = "Scan Complete"
+            SCAN_STATE["completed_at"] = datetime.now().strftime("%H:%M:%S")
+            if isinstance(res, dict):
+                SCAN_STATE["matched"] = res.get("matched", 0)
+                SCAN_STATE["scanned"] = res.get("total_scanned", 0)
+                SCAN_STATE["saved"] = res.get("saved", 0)
+        except Exception as e:
+            logger.error(f"Scan failed: {e}", exc_info=True)
+            SCAN_STATE["status"] = "error"
+            SCAN_STATE["phase"] = f"Error: {e}"
+            SCAN_STATE["error"] = str(e)
+        finally:
+            SCAN_STATE["is_running"] = False
+
     thread = threading.Thread(target=_scan, daemon=True)
     thread.start()
-    return {"status": "Scan triggered", "message": "Check email for results in ~5 minutes"}
+    return {"status": "started", "message": "Global scan started across 149 portals."}
 
 @app.get("/api/tailored/{job_id}", response_class=HTMLResponse)
 async def view_tailored_job(job_id: str):

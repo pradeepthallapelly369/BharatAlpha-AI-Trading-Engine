@@ -14,7 +14,7 @@ def run_auto_apply_pipeline(max_jobs: int = 50, target_country: str = "GLOBAL_RE
     Scouts live global jobs across web APIs, filters high matches (>=85%), generates tailored ATS resumes & pitch emails,
     and logs them in the applications database.
     """
-    print(f"🚀 [Auto-Applier] Starting autonomous scouting & tailoring pipeline (Target: {target_country}, Threshold: >=85%)...")
+    print(f"🚀 [Auto-Applier] Starting autonomous scouting & tailoring pipeline (Target: {target_country}, Threshold: >=65%)...")
     scouted_jobs = scout_all_global_jobs()
     
     processed_count = 0
@@ -25,7 +25,7 @@ def run_auto_apply_pipeline(max_jobs: int = 50, target_country: str = "GLOBAL_RE
             break
 
         match_score = job.get("match_score", 75)
-        if match_score < 85:
+        if match_score < 65:
             continue
 
         title = job.get("title", "Senior Data Engineer")

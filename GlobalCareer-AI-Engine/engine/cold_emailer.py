@@ -1,150 +1,214 @@
+#!/usr/bin/env python3
 """
-Cold Email Engine — Auto-generate and send personalized recruiter outreach emails.
+Autonomous Cold Email Engine
+Auto-generates and sends personalized recruiter outreach emails to HRs & Talent Leads.
+Features:
+- Extracts HR/recruiter emails from job descriptions and company domains.
+- Professional candidate identity with Reply-To set directly to Outlook (pradeep.thallapelly369@outlook.com).
+- Sends via SMTP with HTML/plain alternative.
+- Auto-logs all cold outreach in SQLite (applications.db).
 """
 
 import os
+import sys
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(CURRENT_DIR)
+sys.path.insert(0, PROJECT_ROOT)
+import re
 import smtplib
 import logging
-import json
+import sqlite3
 import requests
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from datetime import datetime
+from typing import List, Dict, Any, Optional
 
-from config.settings import SMTP_EMAIL, SMTP_APP_PASSWORD, TARGET_EMAIL, CANDIDATE
+from config.settings import SMTP_EMAIL, SMTP_APP_PASSWORD, TARGET_EMAIL, CANDIDATE, DB_PATH
 
 logger = logging.getLogger("GlobalCareer")
 
-def _generate_cold_email_llm(job):
-    """Generate a personalized cold email using LLM."""
-    api_key = os.environ.get("OPENROUTER_API_KEY")
-    if not api_key:
-        return _generate_cold_email_template(job)
+def extract_recruiter_email_from_text(text: str) -> Optional[str]:
+    """Scans job description or text for recruiter contact emails."""
+    if not text:
+        return None
+    # Filter out common file extensions or schema noise
+    pattern = r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+'
+    matches = re.findall(pattern, text)
+    ignored = {"example.com", "domain.com", "schema.org", "sentry.io", "github.com", "w3.org"}
+    for m in matches:
+        domain = m.split("@")[-1].lower()
+        if not any(ig in domain for ig in ignored) and not m.endswith((".png", ".jpg", ".webp")):
+            return m
+    return None
 
-    title = job.get("title", "Data Engineer")
+def infer_company_talent_email(company_name: str, job_url: str = "") -> Optional[str]:
+    """Generates likely careers/talent email from company name or URL."""
+    clean_name = re.sub(r'[^a-zA-Z0-9]', '', company_name.lower())
+    if clean_name and len(clean_name) >= 3:
+        return f"careers@{clean_name}.com"
+    return None
+
+def generate_cold_email_content(job: Dict[str, Any]) -> Dict[str, str]:
+    """Generates personalized 3-paragraph cold pitch for HR/Hiring Manager."""
+    title = job.get("title", "Senior Data Engineer")
     company = job.get("company", "your company")
+    location = job.get("location", "Remote")
     
-    prompt = f"""Write a concise, professional cold email to a recruiter for this job:
+    # Check if HR email exists
+    jd_desc = job.get("description", "") or job.get("notes", "") or ""
+    recruiter_email = job.get("recruiter_email") or extract_recruiter_email_from_text(jd_desc) or infer_company_talent_email(company)
 
-Job: {title} at {company}
-Location: {job.get('location', 'Remote')}
+    subject = f"Application: {title} — {CANDIDATE['name']} (Senior BI Developer & Data Engineer, 6+ YoE)"
 
-Candidate: {CANDIDATE['name']}
-- 6+ years Senior BI Developer & Data Engineer
-- Expertise: Qlik Sense, Databricks, dbt, SQL, Python, AI Agents
-- Currently Technical Lead at IFINGlobal (Qlik-to-Databricks migration)
-- 100+ production dashboards, 30% performance improvement
-- Certified Qlik Data Architect & Databricks practitioner
-- Based in Hyderabad, India — open to remote with US/EU overlap
+    body = f"""Hi {company} Hiring Team,
 
-Write exactly 3 paragraphs:
-1. Hook (mention the specific role and why you're excited)
-2. Value proposition (top 3 quantified achievements)
-3. Call to action (suggest a 10-min call)
+I came across the {title} opening ({location}) and was immediately excited — my background in modern data architectures and enterprise analytics aligns directly with what you are scaling.
 
-Keep it under 200 words. Professional but warm. No fluff.
-Return ONLY the email body text, no subject line."""
+Quick highlights:
+• 6+ years as Senior Data Engineer & BI Technical Lead delivering 100+ production models across banking and enterprise clients.
+• Currently Technical Lead migrating legacy Qlik models to Databricks SQL & dbt Core, cutting query latency by 30% and using AI-agent validation to prevent schema drift.
+• Certified Qlik Sense Data Architect & Databricks practitioner, with full UK/EU and 4-5 hours US Eastern overlap.
+• Available for international remote B2B contracts (USD / EUR) or remote roles.
 
-    try:
-        headers = {
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/pradeepthallapelly369/GlobalCareer-AI-Engine",
-        }
-        models = ["google/gemma-3-27b-it:free", "meta-llama/llama-3.3-70b-instruct:free"]
-        for model in models:
-            resp = requests.post("https://openrouter.ai/api/v1/chat/completions",
-                headers=headers, json={
-                    "model": model,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.4,
-                }, timeout=20)
-            if resp.status_code == 200:
-                data = resp.json()
-                choices = data.get("choices", [])
-                if choices:
-                    return choices[0].get("message", {}).get("content", "").strip()
-    except Exception as e:
-        logger.debug(f"LLM cold email failed: {e}")
-    
-    return _generate_cold_email_template(job)
-
-def _generate_cold_email_template(job):
-    """Fallback template-based cold email."""
-    title = job.get("title", "Data Engineer")
-    company = job.get("company", "your company")
-    
-    return f"""Hi,
-
-I came across the {title} opening at {company} and was immediately excited — my background in enterprise BI and data engineering aligns perfectly with what you're building.
-
-Quick highlights: I'm a Senior BI Developer & Data Engineer with 6+ years of experience. Currently, I lead the end-to-end Qlik-to-Databricks migration at IFINGlobal, using dbt SQL models and AI-agent-assisted data reconciliation. I've delivered 100+ production Qlik Sense dashboards for UK banking clients, driving a 30% performance improvement and 20% data redundancy reduction. I hold Qlik Sense Data Architect and Databricks certifications.
-
-I'd love a brief 10-minute call to discuss how my experience could contribute to {company}'s data initiatives. My resume and portfolio are at {CANDIDATE['portfolio']}.
+I would love to connect for a brief 10-minute chat to discuss how I can accelerate {company}'s data deliverables. My portfolio and verified credentials are at {CANDIDATE['portfolio']}.
 
 Best regards,
 {CANDIDATE['name']}
-{CANDIDATE['phone']} | {CANDIDATE['email']}
-{CANDIDATE['linkedin']}"""
+📱 {CANDIDATE['phone']} | 📧 {CANDIDATE['email']}
+🔗 LinkedIn: {CANDIDATE['linkedin']}
+🐙 GitHub: {CANDIDATE['github']}"""
 
-def generate_cold_email(job):
-    """Generate a cold email for a job posting."""
-    body = _generate_cold_email_llm(job)
-    title = job.get("title", "Data Engineer")
-    company = job.get("company", "Company")
-    
-    subject = f"Application: {title} — {CANDIDATE['name']} (Senior BI Developer & Data Engineer, 6+ YoE)"
-    
     return {
         "subject": subject,
         "body": body,
-        "to": job.get("recruiter_email", ""),
-        "job_title": title,
+        "to": recruiter_email or "",
         "company": company,
-        "generated_at": datetime.now().isoformat(),
+        "job_title": title,
+        "job_id": job.get("id", f"job_{hash(title+company)}")
     }
 
-def send_cold_email(email_data, to_address=None):
-    """Send a cold email via Gmail SMTP."""
+def send_cold_email(email_data: Dict[str, str], to_address: Optional[str] = None) -> bool:
+    """Dispatches cold outreach email with candidate's Outlook reply-to."""
     if not SMTP_EMAIL or not SMTP_APP_PASSWORD:
-        logger.warning("SMTP not configured — skipping cold email send")
+        logger.warning("SMTP credentials not configured — skipping cold email send.")
         return False
 
-    to = to_address or email_data.get("to", "")
-    if not to:
-        logger.debug(f"No recruiter email for {email_data.get('company', 'unknown')}")
+    recipient = to_address or email_data.get("to")
+    if not recipient:
+        logger.debug(f"No recipient email found for {email_data.get('company')}.")
         return False
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = email_data["subject"]
-    msg["From"] = SMTP_EMAIL
-    msg["To"] = to
+    # Sender displays Pradeep Thallapelly, replies route directly to his Outlook mail
+    msg["From"] = f"Pradeep Thallapelly <{SMTP_EMAIL}>"
+    msg["Reply-To"] = CANDIDATE["email"] # pradeep.thallapelly369@outlook.com
+    msg["To"] = recipient
 
     # Plain text
     msg.attach(MIMEText(email_data["body"], "plain"))
 
     # HTML version
     html_body = email_data["body"].replace("\n", "<br>")
-    html = f"""<div style="font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:#1e293b;line-height:1.6;">
-{html_body}
-</div>"""
-    msg.attach(MIMEText(html, "html"))
+    html_content = f"""
+    <div style="font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;color:#0f172a;line-height:1.6;max-width:650px;">
+        {html_body}
+    </div>
+    """
+    msg.attach(MIMEText(html_content, "html"))
 
     try:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
             smtp.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
             smtp.send_message(msg)
-        logger.info(f"📧 Cold email sent to {to} for {email_data.get('company', '')}")
+        
+        logger.info(f"📧 Cold email dispatched to HR ({recipient}) for {email_data.get('company')}!")
+        
+        # Record in SQLite
+        record_cold_email_in_db(email_data.get("job_id", ""), recipient, email_data["subject"], email_data["body"])
         return True
     except Exception as e:
-        logger.error(f"Cold email send failed: {e}")
+        logger.error(f"❌ Failed to dispatch cold email to {recipient}: {e}")
         return False
 
-def batch_generate_cold_emails(matched_jobs, max_emails=20):
-    """Generate cold emails for top matched jobs."""
+def record_cold_email_in_db(job_id: str, to_email: str, subject: str, body: str):
+    """Logs sent cold email in applications.db."""
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        c = conn.cursor()
+        c.execute("""
+            INSERT INTO cold_emails (job_id, to_email, subject, body, sent_at, status)
+            VALUES (?, ?, ?, ?, ?, 'sent')
+        """, (job_id, to_email, subject, body, datetime.now().isoformat()))
+        c.execute("UPDATE applications SET cold_email_sent = 1, recruiter_contact = ? WHERE id = ?", (to_email, job_id))
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        logger.debug(f"DB log error: {e}")
+
+def auto_send_cold_emails_for_matched_jobs(matched_jobs: List[Dict[str, Any]], max_emails: int = 10, dry_run: bool = False):
+    """Automatically dispatches cold emails to HRs for top-matched remote roles."""
+    sent_count = 0
+    results = []
+
+    for job in matched_jobs:
+        if sent_count >= max_emails:
+            break
+
+        email_data = generate_cold_email_content(job)
+        to_email = email_data.get("to")
+        
+        if not to_email:
+            continue
+
+        company = email_data.get("company", "Company")
+        title = email_data.get("job_title", "Role")
+
+        if dry_run:
+            logger.info(f"🛡️ [DRY RUN] Would send cold email to {to_email} for {title} @ {company}")
+            sent_count += 1
+            results.append(email_data)
+        else:
+            success = send_cold_email(email_data, to_address=to_email)
+            if success:
+                sent_count += 1
+                results.append(email_data)
+
+    logger.info(f"🎉 Auto-Cold Emailer finished: Dispatched {sent_count} emails to HRs.")
+    return results
+
+def generate_cold_email(job: Dict[str, Any]) -> Dict[str, str]:
+    """Alias for generate_cold_email_content for backwards compatibility."""
+    return generate_cold_email_content(job)
+
+def batch_generate_cold_emails(matched_jobs: List[Dict[str, Any]], max_emails: int = 10) -> List[Dict[str, str]]:
+    """Generates cold email drafts for a list of matched jobs."""
     emails = []
     for job in matched_jobs[:max_emails]:
-        email_data = generate_cold_email(job)
-        emails.append(email_data)
+        emails.append(generate_cold_email_content(job))
     logger.info(f"📧 Generated {len(emails)} cold email drafts")
     return emails
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Auto Cold Emailer to HRs")
+    parser.add_argument("--test", action="store_true", help="Send a test cold email to candidate's own Outlook")
+    parser.add_argument("--dry-run", action="store_true", help="Preview cold emails without sending")
+    args = parser.parse_args()
+
+    if args.test:
+        test_job = {
+            "title": "Senior Data Engineer (Remote)",
+            "company": "Enterprise Global Cloud",
+            "location": "Worldwide Remote (USD/EUR)",
+            "id": "test_job_001"
+        }
+        data = generate_cold_email_content(test_job)
+        print("\n" + "="*70)
+        print(f"📧 SENDING TEST COLD EMAIL TO: {TARGET_EMAIL}")
+        print("="*70)
+        send_cold_email(data, to_address=TARGET_EMAIL)
+        print("✅ Check your Outlook inbox (pradeep.thallapelly369@outlook.com)!\n")
+    else:
+        print("Run with --test to verify, or let the Daily Autopilot trigger it automatically.")

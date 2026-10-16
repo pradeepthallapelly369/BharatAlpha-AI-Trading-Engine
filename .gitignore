@@ -13,6 +13,8 @@ push_all_repos.py
 run_git.sh
 qlik_job_hunter/
 .claude/worktrees/
+ai_shorts_factory/data/*secrets*.json
+ai_shorts_factory/data/*token*.json
 
 # Python
 __pycache__/
@@ -82,3 +84,4 @@ unified-agent/
 unified-career-engine/
 venvs/
 world-clocks/
+local_telegram_agent/

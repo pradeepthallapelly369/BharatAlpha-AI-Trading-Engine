@@ -90,7 +90,7 @@ def _get_free_models():
     return []
 
 # ── LLM Evaluation ──────────────────────────────────────────────────────────
-_use_heuristic_only = False
+_use_heuristic_only = os.environ.get("USE_LLM_EVAL", "false").lower() != "true"
 
 def _evaluate_via_llm(prompt):
     api_key = os.environ.get("OPENROUTER_API_KEY")

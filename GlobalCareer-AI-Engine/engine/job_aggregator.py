@@ -3,6 +3,9 @@ Job Aggregator — Scrapes ALL portals, deduplicates, and returns unified job li
 Handles API portals, RSS feeds, and JobSpy (LinkedIn/Indeed/Glassdoor).
 """
 
+import os
+import socket
+socket.setdefaulttimeout(15.0)
 import requests
 import feedparser
 import hashlib
@@ -283,7 +286,13 @@ def scrape_rss_portal(portal, query=""):
         elif "{query}" in url:
             url = url.replace("{query}", quote("data engineer"))
 
-        feed = feedparser.parse(url)
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=8)
+            if resp.status_code != 200:
+                return jobs
+            feed = feedparser.parse(resp.content)
+        except Exception:
+            return jobs
         for entry in feed.entries[:30]:
             title = getattr(entry, "title", "")
             desc = getattr(entry, "summary", getattr(entry, "description", ""))
@@ -457,9 +466,11 @@ def aggregate_all_jobs(max_workers=10):
         "South Africa", "Israel", "New Zealand"
     ]]
     logger.info(f"  🔍 Scraping {len(priority_jobspy)} priority JobSpy portals...")
-    for portal in priority_jobspy[:35]:  # Limit to top 35 to cover all target countries
+    jobspy_max = int(os.environ.get("JOBSPY_MAX_PORTALS", "5"))
+    queries_count = int(os.environ.get("JOBSPY_QUERIES_COUNT", "1"))
+    for portal in priority_jobspy[:jobspy_max]:
         try:
-            jobs = scrape_jobspy_portal(portal, COMPACT_QUERIES[:3])
+            jobs = scrape_jobspy_portal(portal, COMPACT_QUERIES[:queries_count])
             count = 0
             for job in jobs:
                 h = _job_hash(job.get("title", ""), job.get("company", ""), job.get("url", ""))
