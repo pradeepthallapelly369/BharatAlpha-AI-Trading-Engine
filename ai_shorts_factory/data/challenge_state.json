@@ -1,0 +1,16 @@
+{
+  "challenge_name": "60-Day 100 Videos/Day AI Faceless Empire",
+  "start_date": "2026-10-17",
+  "target_days": 60,
+  "target_videos_total": 6000,
+  "current_day": 1,
+  "accounts_active": 5,
+  "metrics": {
+    "total_videos_created": 0,
+    "total_videos_posted": 0,
+    "total_views": 0,
+    "total_subscribers": 0,
+    "estimated_income_usd": 0.0
+  },
+  "history": []
+}
