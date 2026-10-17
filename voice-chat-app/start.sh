@@ -11,9 +11,26 @@ if curl -s --max-time 1 "$URL/api/config" >/dev/null 2>&1; then
     exit 0
 fi
 
-echo "Starting AuraVoice server on $URL..."
+# Load NVM environment if available
+if [ -s "$HOME/.nvm/nvm.sh" ]; then
+    export NVM_DIR="$HOME/.nvm"
+    # shellcheck disable=SC1091
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+fi
+
+# Locate the appropriate Node.js binary (prefer active node to match compiled native modules)
+NODE_BIN=""
+if command -v node >/dev/null 2>&1; then
+    NODE_BIN="$(command -v node)"
+elif [ -x "$HOME/.nvm/versions/node/v24.14.1/bin/node" ]; then
+    NODE_BIN="$HOME/.nvm/versions/node/v24.14.1/bin/node"
+else
+    NODE_BIN="$(which node 2>/dev/null || echo "/usr/bin/node")"
+fi
+
+echo "Starting AuraVoice server on $URL using $NODE_BIN..."
 mkdir -p "$DIR/logs"
-setsid nohup /usr/bin/node "$DIR/server.js" >> "$DIR/logs/server.log" 2>&1 < /dev/null &
+setsid nohup "$NODE_BIN" "$DIR/server.js" >> "$DIR/logs/server.log" 2>&1 < /dev/null &
 PID=$!
 
 for i in {1..20}; do

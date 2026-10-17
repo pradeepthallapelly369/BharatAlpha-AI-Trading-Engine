@@ -5,6 +5,7 @@ const { execSync } = require('child_process');
 require('dotenv').config();
 
 const UsageDB = require('./usage.db');
+const AntigravityTracker = require('./antigravity.tracker');
 
 const app = express();
 const PORT = process.env.PORT || 3030;
@@ -488,6 +489,87 @@ app.get('/api/usage/history', (req, res) => {
     res.status(500).json({ error: 'Failed to fetch usage history' });
   }
 });
+
+app.get('/api/antigravity/usage', (req, res) => {
+  try {
+    const stats = AntigravityTracker.getStats();
+    res.json({ success: true, data: stats });
+  } catch (err) {
+    console.error('Error fetching Antigravity usage stats:', err);
+    res.status(500).json({ error: 'Failed to fetch Antigravity stats' });
+  }
+});
+
+app.get('/api/usage/stats', (req, res) => {
+  try {
+    const auraVoiceStats = UsageDB.stats();
+    const antigravityStats = AntigravityTracker.getStats();
+
+    const avTokens = auraVoiceStats.totals.totalTokens || 0;
+    const agTokens = antigravityStats.available ? (antigravityStats.totalTokens || 0) : 0;
+    const totalMachineTokens = avTokens + agTokens;
+
+    res.json({
+      success: true,
+      data: {
+        auraVoice: auraVoiceStats,
+        antigravity: antigravityStats,
+        machineTotals: {
+          totalTokens: totalMachineTokens,
+          auraVoiceTokens: avTokens,
+          antigravityTokens: agTokens,
+          auraVoicePercent: totalMachineTokens > 0 ? ((avTokens / totalMachineTokens) * 100).toFixed(2) : 0,
+          antigravityPercent: totalMachineTokens > 0 ? ((agTokens / totalMachineTokens) * 100).toFixed(2) : 0
+        },
+        // Legacy backward compatibility for older frontends:
+        totals: auraVoiceStats.totals,
+        byProvider: auraVoiceStats.byProvider,
+        bySource: auraVoiceStats.bySource
+      }
+    });
+  } catch (err) {
+    console.error('Error fetching usage stats:', err);
+    res.status(500).json({ error: 'Failed to fetch usage stats' });
+  }
+});
+
+app.get('/api/gateways/status', async (req, res) => {
+  const checkService = async (url) => {
+    try {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), 1500);
+      const resp = await fetch(url, { signal: controller.signal });
+      clearTimeout(id);
+      return { online: true, status: resp.status };
+    } catch (e) {
+      return { online: false, error: e.name === 'AbortError' ? 'timeout' : 'unreachable' };
+    }
+  };
+
+  try {
+    const [ollama, cloudGateway, omniroute] = await Promise.all([
+      checkService(`${OLLAMA_HOST}/api/tags`),
+      checkService(CLOUD_GATEWAY_URL),
+      checkService('http://127.0.0.1:20128/api/usage/history')
+    ]);
+
+    res.json({
+      success: true,
+      gateways: {
+        ollama: { url: OLLAMA_HOST, ...ollama },
+        cloudGateway: { url: CLOUD_GATEWAY_URL, ...cloudGateway },
+        omniroute: { url: 'http://127.0.0.1:20128', ...omniroute }
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to check gateway status' });
+  }
+});
+
+// Clean friendly aliases for HTML dashboard pages
+app.get('/machine-usage', (req, res) => res.sendFile(path.join(__dirname, 'public', 'machine-usage.html')));
+app.get('/usage-dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'usage-dashboard.html')));
+app.get('/real-tokens', (req, res) => res.sendFile(path.join(__dirname, 'public', 'real-tokens.html')));
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🎙️ AuraVoice Live Voice Assistant is running on http://localhost:${PORT}`);

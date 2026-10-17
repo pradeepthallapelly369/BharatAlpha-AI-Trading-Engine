@@ -113,11 +113,57 @@ class UsageDB {
   }
 
   /**
-   * Get usage statistics for dashboard (aggregated by day, month, etc.)
-   * We'll implement specific aggregation methods as needed.
+   * Get aggregated usage statistics.
    */
-  // For simplicity, we'll return raw data and let the frontend aggregate.
-  // Alternatively, we can add aggregation methods here.
+  stats() {
+    const totals = this.db.prepare(`
+      SELECT 
+        COUNT(*) as totalRequests,
+        COALESCE(SUM(prompt_tokens), 0) as totalPromptTokens,
+        COALESCE(SUM(completion_tokens), 0) as totalCompletionTokens,
+        COALESCE(SUM(total_tokens), 0) as totalTokens,
+        SUM(CASE WHEN reported = 1 THEN 1 ELSE 0 END) as reportedRequests,
+        SUM(CASE WHEN reported = 0 THEN 1 ELSE 0 END) as unreportedRequests
+      FROM usage
+    `).get();
+
+    const byProvider = this.db.prepare(`
+      SELECT 
+        provider,
+        COUNT(*) as requestCount,
+        COALESCE(SUM(prompt_tokens), 0) as promptTokens,
+        COALESCE(SUM(completion_tokens), 0) as completionTokens,
+        COALESCE(SUM(total_tokens), 0) as totalTokens,
+        SUM(CASE WHEN reported = 1 THEN 1 ELSE 0 END) as reportedCount
+      FROM usage
+      GROUP BY provider
+      ORDER BY requestCount DESC
+    `).all();
+
+    const bySource = this.db.prepare(`
+      SELECT 
+        source,
+        COUNT(*) as requestCount,
+        COALESCE(SUM(total_tokens), 0) as totalTokens
+      FROM usage
+      GROUP BY source
+      ORDER BY requestCount DESC
+    `).all();
+
+    return {
+      totals: {
+        totalRequests: totals.totalRequests || 0,
+        totalPromptTokens: totals.totalPromptTokens || 0,
+        totalCompletionTokens: totals.totalCompletionTokens || 0,
+        totalTokens: totals.totalTokens || 0,
+        reportedRequests: totals.reportedRequests || 0,
+        unreportedRequests: totals.unreportedRequests || 0
+      },
+      byProvider,
+      bySource
+    };
+  }
+
   close() {
     this.db.close();
   }
