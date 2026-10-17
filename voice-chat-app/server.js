@@ -1,3 +1,7 @@
+// Error guardrails
+process.on("uncaughtException", (err) => console.error("Uncaught Exception:", err));
+process.on("unhandledRejection", (reason, p) => console.error("Unhandled Rejection:", reason));
+
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -492,7 +496,8 @@ app.get('/api/usage/history', (req, res) => {
 
 app.get('/api/antigravity/usage', (req, res) => {
   try {
-    const stats = AntigravityTracker.getStats();
+    const force = req.query.refresh === 'true';
+    const stats = AntigravityTracker.getStats(force);
     res.json({ success: true, data: stats });
   } catch (err) {
     console.error('Error fetching Antigravity usage stats:', err);
@@ -502,8 +507,9 @@ app.get('/api/antigravity/usage', (req, res) => {
 
 app.get('/api/usage/stats', (req, res) => {
   try {
+    const force = req.query.refresh === 'true';
     const auraVoiceStats = UsageDB.stats();
-    const antigravityStats = AntigravityTracker.getStats();
+    const antigravityStats = AntigravityTracker.getStats(force);
 
     const avTokens = auraVoiceStats.totals.totalTokens || 0;
     const agTokens = antigravityStats.available ? (antigravityStats.totalTokens || 0) : 0;

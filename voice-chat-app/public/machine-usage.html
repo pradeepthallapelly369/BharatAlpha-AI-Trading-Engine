@@ -3,79 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Machine Token Usage — Full Scope</title>
+  <title>Machine Token Usage & Telemetry — Antigravity + AuraVoice</title>
+  <link rel="icon" type="image/png" href="icon.png">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; padding: 2rem 1.5rem; max-width: 1280px; margin: 0 auto; line-height: 1.6; }
-    
-    /* Top Header & Navigation */
-    .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #334155; padding-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
-    .brand-area { display: flex; align-items: center; gap: 0.75rem; }
-    .nav-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .nav-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; background: #1e293b; color: #94a3b8; text-decoration: none; border-radius: 6px; border: 1px solid #334155; font-size: 0.85rem; font-weight: 500; transition: all 0.2s ease; }
-    .nav-btn:hover { background: #334155; color: #f8fafc; }
-    .nav-btn.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
-    .refresh-btn { cursor: pointer; background: #0ea5e9; color: white; border: none; }
-    .refresh-btn:hover { background: #0284c7; }
+    :root {
+      --bg: #0b132b;
+      --card-bg: #1c2541;
+      --surface: #101c38;
+      --border: #2e3d66;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-purple: #c084fc;
+      --accent-yellow: #fbbf24;
+      --accent-cyan: #22d3ee;
+    }
 
-    h1 { font-size: 2.25rem; margin-bottom: 0.25rem; color: #f8fafc; }
-    .subtitle { color: #94a3b8; font-size: 1.05rem; margin-bottom: 1.5rem; }
-    
-    .section { background: #1e293b; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; border: 1px solid #334155; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); }
-    .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem; }
-    .section h2 { margin: 0; font-size: 1.25rem; color: #f8fafc; display: flex; align-items: center; gap: 0.5rem; }
-    
-    /* Machine Total Hero Box */
-    .machine-hero { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #3b82f6; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      padding: 2rem 1.5rem;
+      max-width: 1380px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand-area { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-area .logo-badge {
+      font-size: 2rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 0.35rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title { color: #f8fafc; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-desc { color: var(--text-muted); font-size: 0.85rem; }
+
+    .nav-links { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      background: var(--card-bg);
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { background: #273559; color: #ffffff; border-color: #475569; }
+    .nav-btn.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; font-weight: 600; }
+    .refresh-btn {
+      cursor: pointer;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+      border: 1px solid #38bdf8;
+      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.3);
+    }
+    .refresh-btn:hover { background: linear-gradient(135deg, #0369a1 0%, #075985 100%); }
+    .refresh-btn:active { transform: scale(0.97); }
+
+    h1 { font-size: 2.25rem; margin: 0 0 0.35rem 0; color: #f8fafc; letter-spacing: -0.02em; }
+    .subtitle { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.75rem; }
+
+    /* Sections */
+    .section {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin: 1.75rem 0;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.35);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.35rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .section h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Machine Hero Box */
+    .machine-hero {
+      background: linear-gradient(135deg, #132247 0%, #0b1429 100%);
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(14, 165, 233, 0.15);
+    }
     .hero-flex { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
-    .hero-number { font-size: 2.75rem; font-weight: 800; color: #38bdf8; line-height: 1; margin: 0.35rem 0; }
-    .hero-sub { color: #94a3b8; font-size: 0.95rem; }
-    
+    .hero-label { text-transform: uppercase; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; }
+    .hero-number { font-size: 3rem; font-weight: 800; color: #38bdf8; line-height: 1.1; margin: 0.35rem 0; letter-spacing: -0.02em; }
+    .hero-sub { color: #cbd5e1; font-size: 1rem; }
+
     /* Progress bar */
-    .progress-bar-container { background: #334155; border-radius: 9999px; height: 12px; overflow: hidden; margin-top: 1rem; display: flex; }
-    .bar-ag { background: #38bdf8; height: 100%; transition: width 0.5s ease; }
-    .bar-av { background: #10b981; height: 100%; transition: width 0.5s ease; }
-    .progress-legend { display: flex; gap: 1.5rem; margin-top: 0.5rem; font-size: 0.85rem; color: #94a3b8; }
-    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
-    .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .progress-bar-container { background: #1e293b; border-radius: 9999px; height: 14px; overflow: hidden; margin-top: 1.25rem; display: flex; border: 1px solid var(--border); }
+    .bar-ag { background: linear-gradient(90deg, #38bdf8, #0ea5e9); height: 100%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    .bar-av { background: linear-gradient(90deg, #10b981, #059669); height: 100%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    .progress-legend { display: flex; gap: 2rem; margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
-    .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .status-card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1.25rem; position: relative; }
-    .status-card.highlight { border-color: #38bdf8; background: #0b192c; }
-    .status-card .label { font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
-    .status-card .value { font-size: 1.6rem; font-weight: bold; margin: 0.35rem 0; color: #f8fafc; }
-    .status-card .sub-value { font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; }
-    .status-card .source { font-size: 0.85rem; color: #64748b; }
-    
-    .badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
-    .badge-green { background: #166534; color: #86efac; }
-    .badge-red { background: #7f1d1d; color: #fca5a5; }
-    .badge-yellow { background: #854d0e; color: #fde047; }
-    .badge-blue { background: #1e3a8a; color: #93c5fd; }
-    .badge-cyan { background: #164e63; color: #67e8f9; }
-    .badge-purple { background: #581c87; color: #d8b4fe; }
-    
+    /* Status Grid */
+    .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .status-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .status-card:hover { transform: translateY(-2px); border-color: #475569; }
+    .status-card.highlight { border-color: #38bdf8; background: linear-gradient(145deg, #102347 0%, #0d1a38 100%); }
+    .status-card .label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .status-card .value { font-size: 1.75rem; font-weight: 800; margin: 0.4rem 0; color: #f8fafc; }
+    .status-card .sub-value { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 0.5rem; }
+    .status-card .source { font-size: 0.8rem; color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #86efac; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-red { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-yellow { background: rgba(245, 158, 11, 0.15); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .badge-cyan { background: rgba(6, 182, 212, 0.15); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .badge-purple { background: rgba(168, 85, 247, 0.15); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.3); }
+
     /* Metrics Pills */
-    .pills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
-    .metric-pill { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem 1rem; }
-    .metric-pill .pill-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
-    .metric-pill .pill-value { font-size: 1.2rem; font-weight: 700; color: #f8fafc; margin-top: 0.2rem; }
-    .metric-pill .pill-note { font-size: 0.75rem; color: #64748b; margin-top: 0.15rem; }
+    .pills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .metric-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem; }
+    .metric-pill .pill-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .metric-pill .pill-value { font-size: 1.5rem; font-weight: 800; color: #f8fafc; margin-top: 0.3rem; }
+    .metric-pill .pill-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
 
-    .table-wrapper { overflow-x: auto; margin-top: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th { text-align: left; padding: 0.75rem 1rem; background: #334155; color: #f8fafc; font-weight: 600; }
-    td { padding: 0.75rem 1rem; border-top: 1px solid #334155; }
-    tr:hover { background: #1e293b; }
-    
-    .filter-bar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
-    .filter-select { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; }
-    .action-btn { background: #3b82f6; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
-    .action-btn:hover { background: #2563eb; }
-    
-    .callout { background: #0b192c; color: #93c5fd; border: 1px solid #1e3a8a; padding: 1rem; border-radius: 8px; font-size: 0.9rem; margin: 1.5rem 0; line-height: 1.5; }
-    .note { color: #94a3b8; font-size: 0.85rem; }
-    code { background: #0f172a; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: monospace; font-size: 0.85rem; color: #f472b6; border: 1px solid #334155; }
-    .text-muted { color: #64748b; font-size: 0.85rem; }
+    /* Tables */
+    .table-wrapper { overflow-x: auto; margin-top: 0.75rem; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { text-align: left; padding: 0.85rem 1rem; background: #131f3f; color: #e2e8f0; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; border-bottom: 2px solid var(--border); }
+    td { padding: 0.85rem 1rem; border-top: 1px solid rgba(46, 61, 102, 0.5); vertical-align: middle; }
+    tr:hover { background: rgba(39, 53, 89, 0.4); }
+
+    /* Filter Toolbar */
+    .toolbar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      min-width: 260px;
+      flex-grow: 1;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: #38bdf8; }
+    .filter-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .filter-select:focus { border-color: #38bdf8; }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .action-btn:hover { background: #1d4ed8; }
+    .action-btn.secondary { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
+    .action-btn.secondary:hover { background: #273559; }
+
+    /* Callout */
+    .callout {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(30, 58, 138, 0.15) 100%);
+      color: #93c5fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 1.25rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin: 1.75rem 0;
+      line-height: 1.6;
+    }
+    code {
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.2rem 0.45rem;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #f472b6;
+      border: 1px solid rgba(46, 61, 102, 0.7);
+    }
+    .text-muted { color: var(--text-muted); }
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin-left: 0.3rem;
+    }
+    .copy-btn:hover { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
   </style>
 </head>
 <body>
@@ -83,10 +275,10 @@
   <!-- Navigation Bar -->
   <div class="top-nav">
     <div class="brand-area">
-      <span style="font-size: 1.75rem;">🤖</span>
+      <div class="logo-badge">🤖</div>
       <div>
-        <strong style="color: #f8fafc; font-size: 1.15rem;">Machine Token Utilization & Telemetry</strong>
-        <div class="text-muted">Antigravity + AuraVoice + Local Gateway Real-Time Token Monitor</div>
+        <div class="brand-title">Machine Token Utilization & Telemetry</div>
+        <div class="brand-desc">Live Hardware-Wide AI Token Monitor • Antigravity + AuraVoice + Gateways</div>
       </div>
     </div>
     <div class="nav-links">
@@ -94,7 +286,9 @@
       <a href="/machine-usage.html" class="nav-btn active">📊 Machine Usage</a>
       <a href="/usage-dashboard.html" class="nav-btn">📈 AuraVoice Dashboard</a>
       <a href="/real-tokens.html" class="nav-btn">🔍 Raw DB Inspector</a>
-      <button class="nav-btn refresh-btn" onclick="refreshAll()" title="Refresh telemetry">🔄 Refresh</button>
+      <button class="nav-btn refresh-btn" onclick="triggerManualRefresh()" id="refresh-button" title="Force Refresh Telemetry">
+        <span id="refresh-icon">🔄</span> Refresh
+      </button>
     </div>
   </div>
 
@@ -105,12 +299,14 @@
   <div class="machine-hero">
     <div class="hero-flex">
       <div>
-        <div class="label" style="text-transform: uppercase; color: #94a3b8; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;">Total Machine Token Consumption</div>
+        <div class="hero-label">Total Machine Token Consumption</div>
         <div class="hero-number" id="machine-grand-total">Calculating...</div>
         <div class="hero-sub" id="machine-hero-sub">Aggregating Antigravity and AuraVoice runtimes...</div>
       </div>
       <div style="text-align: right;">
-        <span class="badge badge-green" style="font-size: 0.85rem; padding: 0.35rem 0.75rem;">● All Systems Online</span>
+        <span class="badge badge-green" style="font-size: 0.85rem; padding: 0.4rem 0.85rem;">
+          <span class="pulse-dot"></span> Real-Time Grounded Telemetry
+        </span>
       </div>
     </div>
     
@@ -120,8 +316,19 @@
       <div class="bar-av" id="bar-auravoice" style="width: 0%;" title="AuraVoice Share"></div>
     </div>
     <div class="progress-legend">
-      <div class="legend-item"><span class="legend-dot" style="background: #38bdf8;"></span> <strong style="color: #f8fafc;">Antigravity:</strong> <span id="legend-ag">100%</span></div>
-      <div class="legend-item"><span class="legend-dot" style="background: #10b981;"></span> <strong style="color: #f8fafc;">AuraVoice:</strong> <span id="legend-av">0%</span></div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #38bdf8;"></span>
+        <strong style="color: #f8fafc;">Antigravity:</strong>
+        <span id="legend-ag">100%</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #10b981;"></span>
+        <strong style="color: #f8fafc;">AuraVoice:</strong>
+        <span id="legend-av">0%</span>
+      </div>
+      <div class="legend-item" style="margin-left: auto;">
+        <span class="text-muted" id="last-updated-time">Last updated: Just now</span>
+      </div>
     </div>
   </div>
 
@@ -132,8 +339,10 @@
       <div class="label" style="color: #38bdf8;">Antigravity AI Platform</div>
       <div class="value" id="ag-total-tokens" style="color: #38bdf8;">Loading...</div>
       <div class="sub-value" id="ag-sub-summary">Reading conversations...</div>
-      <div class="source">~/.gemini/antigravity/conversations/</div>
-      <div style="margin-top: 0.5rem;"><span class="badge badge-cyan" id="ag-badge">100% Tracked (Live)</span></div>
+      <div class="source" id="ag-card-source">~/.gemini/antigravity-ide/conversations/</div>
+      <div style="margin-top: 0.65rem;">
+        <span class="badge badge-cyan" id="ag-badge">● Active Telemetry</span>
+      </div>
     </div>
 
     <!-- AuraVoice DB Card -->
@@ -142,7 +351,9 @@
       <div class="value" id="db-count">Loading...</div>
       <div class="sub-value" id="db-tokens">—</div>
       <div class="source">usage.sqlite (port 3030)</div>
-      <div style="margin-top: 0.5rem;"><span class="badge badge-green" id="db-badge">Active</span></div>
+      <div style="margin-top: 0.65rem;">
+        <span class="badge badge-green" id="db-badge">● Port 3030 Live</span>
+      </div>
     </div>
 
     <!-- OmniRoute Card -->
@@ -151,7 +362,9 @@
       <div class="value" id="omniroute-status">Checking...</div>
       <div class="sub-value">Port 20128 / Separate DB</div>
       <div class="source">src/lib/db/ / API Auth</div>
-      <div style="margin-top: 0.5rem;"><span class="badge badge-yellow" id="omniroute-badge">Detecting</span></div>
+      <div style="margin-top: 0.65rem;">
+        <span class="badge badge-yellow" id="omniroute-badge">Detecting</span>
+      </div>
     </div>
 
     <!-- Local Ollama Card -->
@@ -160,7 +373,9 @@
       <div class="value" id="ollama-card-status">Checking...</div>
       <div class="sub-value">Port 11434 / Local Models</div>
       <div class="source">/api/tags & /api/chat</div>
-      <div style="margin-top: 0.5rem;"><span class="badge badge-blue" id="ollama-card-badge">Detecting</span></div>
+      <div style="margin-top: 0.65rem;">
+        <span class="badge badge-blue" id="ollama-card-badge">Detecting</span>
+      </div>
     </div>
   </div>
 
@@ -168,14 +383,17 @@
   <div class="section" style="border-color: #0284c7;">
     <div class="section-header">
       <h2>🚀 Antigravity AI Platform — Token Utilisation & Sessions</h2>
-      <span class="badge badge-cyan">Sourced from Local SQLite Telemetry</span>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <span class="badge badge-cyan" id="ag-session-count-badge">Loading...</span>
+        <button class="action-btn" onclick="exportAntigravityCSV()">📥 Export Sessions CSV</button>
+      </div>
     </div>
     
     <div class="pills-grid">
       <div class="metric-pill">
         <div class="pill-label">Total Tokens</div>
         <div class="pill-value" id="ag-pill-total" style="color: #38bdf8;">—</div>
-        <div class="pill-note">Exact upstream total</div>
+        <div class="pill-note">Exact upstream SQLite total</div>
       </div>
       <div class="metric-pill">
         <div class="pill-label">Total Prompt Tokens</div>
@@ -195,27 +413,48 @@
       <div class="metric-pill">
         <div class="pill-label">Total Generation Steps</div>
         <div class="pill-value" id="ag-pill-steps">—</div>
-        <div class="pill-note">Across active sessions</div>
+        <div class="pill-note">Across all tracked sessions</div>
       </div>
+    </div>
+
+    <!-- Filter & Search Toolbar for Antigravity -->
+    <div class="toolbar">
+      <input type="text" id="ag-search-input" class="search-input" placeholder="🔍 Search sessions by title, prompt, or session ID..." oninput="renderAgSessions()">
+      <select id="ag-model-select" class="filter-select" onchange="renderAgSessions()">
+        <option value="">All Models</option>
+      </select>
+      <select id="ag-sort-select" class="filter-select" onchange="renderAgSessions()">
+        <option value="recent">Sort: Most Recent Active</option>
+        <option value="tokens">Sort: Highest Total Tokens</option>
+        <option value="steps">Sort: Most Steps</option>
+        <option value="cached">Sort: Most Cached Tokens</option>
+        <option value="output">Sort: Most Output Tokens</option>
+      </select>
+      <select id="ag-limit-select" class="filter-select" onchange="renderAgSessions()">
+        <option value="15">Show 15</option>
+        <option value="30" selected>Show 30</option>
+        <option value="50">Show 50</option>
+        <option value="all">Show All</option>
+      </select>
     </div>
 
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
-            <th>Session Name / Title</th>
+            <th style="min-width: 320px;">Session Name & Prompt</th>
             <th>Model</th>
             <th>Steps</th>
             <th>Uncached Prompt</th>
             <th>Cached Prompt</th>
-            <th>Thinking Tokens</th>
-            <th>Output Tokens</th>
+            <th>Thinking</th>
+            <th>Output</th>
             <th>Total Tokens</th>
-            <th>Last Active</th>
+            <th style="min-width: 150px;">Last Active</th>
           </tr>
         </thead>
         <tbody id="ag-sessions-body">
-          <tr><td colspan="9" class="text-muted" style="text-align: center;">Loading Antigravity sessions...</td></tr>
+          <tr><td colspan="9" class="text-muted" style="text-align: center; padding: 2rem;">Loading Antigravity sessions from SQLite...</td></tr>
         </tbody>
       </table>
     </div>
@@ -236,8 +475,8 @@
         </thead>
         <tbody id="services-table">
           <tr>
-            <td><strong>Antigravity Engine & Brain</strong></td>
-            <td><code>~/.gemini/antigravity/</code></td>
+            <td><strong>Antigravity Engine & IDE</strong></td>
+            <td><code>~/.gemini/antigravity-ide/</code> + <code>~/.gemini/antigravity/</code></td>
             <td><span class="badge badge-green">Active (Live)</span></td>
             <td>Direct SQLite telemetry + protobuf metadata</td>
           </tr>
@@ -286,7 +525,7 @@
           </tr>
         </thead>
         <tbody id="provider-table-body">
-          <tr><td colspan="6" class="text-muted" style="text-align: center;">Loading provider breakdown...</td></tr>
+          <tr><td colspan="6" class="text-muted" style="text-align: center; padding: 1.5rem;">Loading provider breakdown...</td></tr>
         </tbody>
       </table>
     </div>
@@ -296,11 +535,11 @@
   <div class="section">
     <div class="section-header">
       <h2>📜 Recent Logged AuraVoice Usage Events</h2>
-      <div class="filter-bar" style="margin-bottom: 0;">
+      <div class="toolbar" style="margin-bottom: 0;">
         <select id="provider-filter" class="filter-select" onchange="renderRecentTable()">
           <option value="">All Providers</option>
         </select>
-        <button class="action-btn" onclick="exportCSV()">Export CSV</button>
+        <button class="action-btn secondary" onclick="exportAuraVoiceCSV()">📥 Export AuraVoice CSV</button>
       </div>
     </div>
     
@@ -319,7 +558,7 @@
           </tr>
         </thead>
         <tbody id="recent-table-body">
-          <tr><td colspan="8" class="text-muted" style="text-align: center;">Loading recent events...</td></tr>
+          <tr><td colspan="8" class="text-muted" style="text-align: center; padding: 1.5rem;">Loading recent events...</td></tr>
         </tbody>
       </table>
     </div>
@@ -340,33 +579,33 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Antigravity AI Platform</strong></td>
-            <td><span class="badge badge-green">Yes (100%)</span></td>
-            <td>Direct ingestion from <code>~/.gemini/antigravity/conversations/*.db</code> (wire-type protobuf in <code>gen_metadata</code>)</td>
-            <td><strong style="color: #86efac;">100% Exact Upstream Counts</strong> (Prompt, Cached, Output, Thinking)</td>
+            <td><strong>Antigravity AI IDE & CLI</strong></td>
+            <td><span class="badge badge-green">Yes (Complete)</span></td>
+            <td>Direct ingestion from <code>~/.gemini/antigravity-ide/conversations/*.db</code> & <code>~/.gemini/antigravity/conversations/*.db</code></td>
+            <td>Exact protobuf token usage (Uncached + Cached + Thinking + Output)</td>
           </tr>
           <tr>
-            <td><strong>AuraVoice</strong> (port 3030)</td>
-            <td><span class="badge badge-green">Yes</span></td>
-            <td>Reads <code>usage</code> from upstream responses; logs to <code>usage.sqlite</code></td>
-            <td>Exact when provided, <code>reported: false</code> if omitted</td>
+            <td><strong>AuraVoice (Voice Chat App)</strong></td>
+            <td><span class="badge badge-green">Yes (Real-time)</span></td>
+            <td>SQLite DB: <code>/home/upc/pradeep-workspace/voice-chat-app/usage.sqlite</code></td>
+            <td>Exact upstream response counts (unreported = null)</td>
           </tr>
           <tr>
-            <td><strong>Ollama</strong> (local)</td>
-            <td><span class="badge badge-green">Yes</span></td>
-            <td><code>prompt_eval_count</code>, <code>eval_count</code> from <code>/api/chat</code> response</td>
-            <td>Recorded with <code>reported: true</code> when provided</td>
+            <td><strong>Local Ollama Service</strong></td>
+            <td><span class="badge badge-green">Yes (via AuraVoice)</span></td>
+            <td>Extracted directly from Ollama response JSON</td>
+            <td>Exact <code>prompt_eval_count</code> and <code>eval_count</code></td>
           </tr>
           <tr>
-            <td><strong>Cloud Gateway</strong> (port 8008)</td>
-            <td><span class="badge badge-green">Yes</span></td>
-            <td>Reads <code>usage.prompt_tokens</code>, <code>completion_tokens</code> from response</td>
-            <td>Recorded with <code>reported: false</code> if missing</td>
+            <td><strong>Cloud Gateway (Port 8008)</strong></td>
+            <td><span class="badge badge-green">Yes (via AuraVoice)</span></td>
+            <td>Standard OpenAI usage block</td>
+            <td>Exact when gateway returns usage object</td>
           </tr>
           <tr>
-            <td><strong>OmniRoute</strong> (port 20128)</td>
-            <td><span class="badge badge-blue">Yes (separate DB)</span></td>
-            <td>Own <code>usage.db</code> and <code>/api/usage/history</code> endpoint</td>
+            <td><strong>OmniRoute Gateway (Port 20128)</strong></td>
+            <td><span class="badge badge-yellow">Separate DB</span></td>
+            <td>Has internal SQLite DB at <code>src/lib/db/</code></td>
             <td>Aggregatable; isolated by auth</td>
           </tr>
           <tr>
@@ -381,12 +620,13 @@
   </div>
 
   <div class="callout">
-    <strong>✨ 100% Grounded Telemetry Rule:</strong> All token numbers displayed on this page come directly from local SQLite databases on this machine. Antigravity tokens are extracted directly from the official conversation databases in <code>~/.gemini/antigravity/conversations/</code>, capturing exact uncached prompt tokens, cached prompt tokens, output tokens, and reasoning/thinking tokens without guessing.
+    <strong>✨ 100% Grounded Telemetry Rule:</strong> All token numbers displayed on this page come directly from local SQLite databases on this machine. Antigravity tokens are extracted directly from the official conversation databases in <code>~/.gemini/antigravity-ide/conversations/</code> and <code>~/.gemini/antigravity/conversations/</code>, capturing exact uncached prompt tokens, cached prompt tokens, output tokens, and reasoning/thinking tokens without guessing.
   </div>
 
   <div class="section">
     <h2>🔗 Quick Navigation & DB Details</h2>
-    <p>Antigravity DB Directory: <code>/home/upc/.gemini/antigravity/conversations/</code></p>
+    <p>Antigravity IDE Directory: <code>/home/upc/.gemini/antigravity-ide/conversations/</code></p>
+    <p>Antigravity CLI Directory: <code>/home/upc/.gemini/antigravity/conversations/</code></p>
     <p>AuraVoice SQLite file: <code>/home/upc/pradeep-workspace/voice-chat-app/usage.sqlite</code></p>
     <p>AuraVoice Detailed Dashboard: <a href="usage-dashboard.html" style="color: #60a5fa;">usage-dashboard.html</a></p>
     <p>AuraVoice Raw DB Inspector: <a href="real-tokens.html" style="color: #60a5fa;">real-tokens.html</a></p>
@@ -404,58 +644,74 @@
 
     function formatCompact(num) {
       if (!num) return '0';
+      if (num >= 1000000000) return (num / 1000000000).toFixed(2) + 'B';
       if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
       if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
       return num.toString();
     }
 
-    async function loadAntigravityStats() {
+    function copyToClipboard(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied';
+        btn.style.color = '#86efac';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.color = '';
+        }, 1500);
+      });
+    }
+
+    function timeAgo(dateString) {
+      if (!dateString) return '—';
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffSec = Math.floor((now - date) / 1000);
+      if (diffSec < 60) return 'Just now';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHours = Math.floor(diffMin / 60);
+      if (diffHours < 24) return `${diffHours}h ago`;
+      const diffDays = Math.floor(diffHours / 24);
+      if (diffDays < 7) return `${diffDays}d ago`;
+      return date.toLocaleDateString();
+    }
+
+    async function loadAntigravityStats(force = false) {
       try {
-        const res = await fetch('/api/antigravity/usage');
+        const url = force ? '/api/antigravity/usage?refresh=true' : '/api/antigravity/usage';
+        const res = await fetch(url);
         const json = await res.json();
         if (json.success && json.data && json.data.available) {
           cachedAntigravity = json.data;
           const d = json.data;
 
           document.getElementById('ag-total-tokens').textContent = `${formatCompact(d.totalTokens)} Tokens`;
-          document.getElementById('ag-sub-summary').textContent = `${d.totalSteps} steps across ${d.conversations.length} sessions`;
+          document.getElementById('ag-sub-summary').textContent = `${formatNumber(d.totalSteps)} steps across ${d.conversations.length} sessions`;
           
           document.getElementById('ag-pill-total').textContent = formatCompact(d.totalTokens);
           document.getElementById('ag-pill-prompt').textContent = formatCompact(d.totalPromptTokens);
           
-          const cacheRate = d.totalPromptTokens > 0 ? ((d.totalCachedTokens / d.totalPromptTokens) * 100).toFixed(1) : 0;
+          const cacheRate = d.cacheHitRate !== undefined 
+            ? d.cacheHitRate 
+            : (d.totalPromptTokens > 0 ? ((d.totalCachedTokens / d.totalPromptTokens) * 100).toFixed(1) : 0);
           document.getElementById('ag-pill-cache-rate').textContent = `${cacheRate}%`;
           document.getElementById('ag-pill-cached-tokens').textContent = `${formatCompact(d.totalCachedTokens)} cached tokens`;
           
           document.getElementById('ag-pill-output').textContent = formatCompact(d.totalOutputTokens);
           document.getElementById('ag-pill-thinking').textContent = `${formatCompact(d.totalThinkingTokens)} thinking`;
-          document.getElementById('ag-pill-steps').textContent = d.totalSteps;
+          document.getElementById('ag-pill-steps').textContent = formatNumber(d.totalSteps);
 
-          // Render Sessions Table
-          const tbody = document.getElementById('ag-sessions-body');
-          if (d.conversations && d.conversations.length > 0) {
-            tbody.innerHTML = d.conversations.map(c => {
-              const timeStr = c.lastModified ? new Date(c.lastModified).toLocaleString() : '—';
-              return `
-                <tr>
-                  <td>
-                    <strong>${escapeHtml(c.title)}</strong>
-                    <div class="text-muted" style="font-size: 0.75rem; font-family: monospace;">${escapeHtml(c.conversationId)}</div>
-                  </td>
-                  <td><code>${escapeHtml(c.model)}</code></td>
-                  <td><strong>${c.steps}</strong></td>
-                  <td>${formatNumber(c.uncachedTokens)}</td>
-                  <td style="color: #86efac;">${formatNumber(c.cachedTokens)}</td>
-                  <td style="color: #d8b4fe;">${formatNumber(c.thinkingTokens)}</td>
-                  <td>${formatNumber(c.outputTokens)}</td>
-                  <td><strong style="color: #38bdf8;">${formatNumber(c.totalTokens)}</strong></td>
-                  <td class="text-muted" style="font-size: 0.8rem;">${timeStr}</td>
-                </tr>
-              `;
-            }).join('');
-          } else {
-            tbody.innerHTML = '<tr><td colspan="9" class="text-muted" style="text-align: center;">No Antigravity sessions found.</td></tr>';
-          }
+          document.getElementById('ag-session-count-badge').textContent = `${d.conversations.length} Tracked Sessions`;
+
+          // Populate model selector options if not already populated
+          const modelSelect = document.getElementById('ag-model-select');
+          const currentModel = modelSelect.value;
+          const models = [...new Set(d.conversations.map(c => c.model).filter(Boolean))];
+          modelSelect.innerHTML = '<option value="">All Models (' + models.length + ')</option>' + 
+            models.map(m => `<option value="${escapeHtml(m)}" ${m === currentModel ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('');
+
+          renderAgSessions();
         }
       } catch (e) {
         console.error('Failed to load Antigravity stats:', e);
@@ -463,9 +719,89 @@
       }
     }
 
-    async function loadStats() {
+    function renderAgSessions() {
+      if (!cachedAntigravity || !cachedAntigravity.conversations) return;
+
+      const tbody = document.getElementById('ag-sessions-body');
+      const search = (document.getElementById('ag-search-input').value || '').trim().toLowerCase();
+      const model = document.getElementById('ag-model-select').value;
+      const sortBy = document.getElementById('ag-sort-select').value;
+      const limitVal = document.getElementById('ag-limit-select').value;
+
+      let list = [...cachedAntigravity.conversations];
+
+      // Filter by search
+      if (search) {
+        list = list.filter(c => 
+          (c.title && c.title.toLowerCase().includes(search)) ||
+          (c.conversationId && c.conversationId.toLowerCase().includes(search)) ||
+          (c.model && c.model.toLowerCase().includes(search))
+        );
+      }
+
+      // Filter by model
+      if (model) {
+        list = list.filter(c => c.model === model);
+      }
+
+      // Sort
+      if (sortBy === 'tokens') {
+        list.sort((a, b) => (b.totalTokens || 0) - (a.totalTokens || 0));
+      } else if (sortBy === 'steps') {
+        list.sort((a, b) => (b.steps || 0) - (a.steps || 0));
+      } else if (sortBy === 'cached') {
+        list.sort((a, b) => (b.cachedTokens || 0) - (a.cachedTokens || 0));
+      } else if (sortBy === 'output') {
+        list.sort((a, b) => (b.outputTokens || 0) - (a.outputTokens || 0));
+      } else {
+        // default: recent
+        list.sort((a, b) => new Date(b.lastModified) - new Date(a.lastModified));
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-muted" style="text-align: center; padding: 2rem;">No Antigravity sessions match your filter criteria.</td></tr>';
+        return;
+      }
+
+      const displayList = limitVal === 'all' ? list : list.slice(0, parseInt(limitVal, 10));
+
+      tbody.innerHTML = displayList.map((c, idx) => {
+        const timeAgoStr = timeAgo(c.lastModified);
+        const fullDateStr = c.lastModified ? new Date(c.lastModified).toLocaleString() : '—';
+        const isRecent = idx === 0 && !search && !model && sortBy === 'recent';
+        
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <strong>${escapeHtml(c.title)}</strong>
+                ${isRecent ? '<span class="badge badge-green" style="font-size: 0.65rem; padding: 0.15rem 0.4rem;">Latest Active</span>' : ''}
+              </div>
+              <div class="text-muted" style="font-size: 0.75rem; font-family: ui-monospace, monospace; margin-top: 0.2rem;">
+                <span>${escapeHtml(c.conversationId)}</span>
+                <button class="copy-btn" onclick="copyToClipboard('${escapeHtml(c.conversationId)}', this)" title="Copy Session ID">📋 Copy</button>
+              </div>
+            </td>
+            <td><span class="badge badge-purple">${escapeHtml(c.model)}</span></td>
+            <td><strong>${formatNumber(c.steps)}</strong></td>
+            <td>${formatNumber(c.uncachedTokens)}</td>
+            <td style="color: #86efac; font-weight: 500;">${formatNumber(c.cachedTokens)}</td>
+            <td style="color: #d8b4fe;">${formatNumber(c.thinkingTokens)}</td>
+            <td>${formatNumber(c.outputTokens)}</td>
+            <td><strong style="color: #38bdf8; font-size: 0.95rem;">${formatNumber(c.totalTokens)}</strong></td>
+            <td class="text-muted" title="${fullDateStr}" style="white-space: nowrap;">
+              <div>${timeAgoStr}</div>
+              <div style="font-size: 0.75rem; color: #64748b;">${fullDateStr.split(',')[1] || ''}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function loadStats(force = false) {
       try {
-        const res = await fetch('/api/usage/stats');
+        const url = force ? '/api/usage/stats?refresh=true' : '/api/usage/stats';
+        const res = await fetch(url);
         const json = await res.json();
         if (json.success && json.data) {
           cachedStats = json.data;
@@ -477,7 +813,7 @@
           document.getElementById('db-tokens').textContent = `${formatNumber(avTotals.totalTokens || 0)} Tokens`;
 
           // Machine Hero Total
-          const totalMachineTokens = machineTotals.totalTokens || (cachedAntigravity ? cachedAntigravity.totalTokens : 0) + (avTotals.totalTokens || 0);
+          const totalMachineTokens = machineTotals.totalTokens || ((cachedAntigravity ? cachedAntigravity.totalTokens : 0) + (avTotals.totalTokens || 0));
           document.getElementById('machine-grand-total').textContent = `${formatNumber(totalMachineTokens)} Tokens`;
           
           const agTokens = machineTotals.antigravityTokens || (cachedAntigravity ? cachedAntigravity.totalTokens : 0);
@@ -495,6 +831,7 @@
           document.getElementById('legend-ag').textContent = `${formatNumber(agTokens)} tokens (${agPct}%)`;
           document.getElementById('legend-av').textContent = `${formatNumber(avTokens)} tokens (${avPct}%)`;
           document.getElementById('machine-hero-sub').textContent = `Antigravity (${formatCompact(agTokens)}) • AuraVoice (${formatCompact(avTokens)})`;
+          document.getElementById('last-updated-time').textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
 
           // Render AuraVoice Provider Breakdown table
           const byProvider = (json.data.auraVoice && json.data.auraVoice.byProvider) || json.data.byProvider || [];
@@ -515,7 +852,7 @@
               </tr>
             `).join('');
           } else {
-            pTable.innerHTML = '<tr><td colspan="6" class="text-muted" style="text-align: center;">No recorded AuraVoice usage yet.</td></tr>';
+            pTable.innerHTML = '<tr><td colspan="6" class="text-muted" style="text-align: center; padding: 1.5rem;">No recorded AuraVoice usage yet.</td></tr>';
           }
         }
       } catch (e) {
@@ -537,7 +874,7 @@
           if (g.ollama.online) {
             oEl.innerHTML = '<span class="badge badge-green">Online</span>';
             oCardStatus.textContent = 'Online';
-            oCardBadge.textContent = 'Port 11434 Up';
+            oCardBadge.textContent = '● Port 11434 Live';
             oCardBadge.className = 'badge badge-green';
           } else {
             oEl.innerHTML = '<span class="badge badge-red">Offline</span>';
@@ -561,7 +898,7 @@
           if (g.omniroute.online) {
             omEl.innerHTML = '<span class="badge badge-green">Online (Port 20128)</span>';
             omCardStatus.textContent = 'Online';
-            omCardBadge.textContent = 'Port 20128 Up';
+            omCardBadge.textContent = '● Port 20128 Live';
             omCardBadge.className = 'badge badge-green';
           } else {
             omEl.innerHTML = '<span class="badge badge-yellow">Offline / Standby</span>';
@@ -582,7 +919,6 @@
         if (json.success && Array.isArray(json.data)) {
           cachedHistory = json.data;
           
-          // Populate provider filter options
           const filter = document.getElementById('provider-filter');
           const currentVal = filter.value;
           const providers = [...new Set(cachedHistory.map(h => h.provider).filter(Boolean))];
@@ -603,7 +939,7 @@
       const filtered = selectedProvider ? cachedHistory.filter(h => h.provider === selectedProvider) : cachedHistory;
 
       if (!filtered || filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-muted" style="text-align: center;">No events recorded matching criteria.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="text-muted" style="text-align: center; padding: 1.5rem;">No AuraVoice events recorded matching criteria.</td></tr>';
         return;
       }
 
@@ -631,9 +967,9 @@
       }).join('');
     }
 
-    function exportCSV() {
+    function exportAuraVoiceCSV() {
       if (!cachedHistory || cachedHistory.length === 0) {
-        alert('No usage data available to export.');
+        alert('No AuraVoice usage data available to export.');
         return;
       }
 
@@ -648,11 +984,35 @@
         csvRows.push(values.join(','));
       }
 
-      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv' });
+      downloadCSV(csvRows.join('\n'), `auravoice-token-usage-${new Date().toISOString().slice(0,10)}.csv`);
+    }
+
+    function exportAntigravityCSV() {
+      if (!cachedAntigravity || !cachedAntigravity.conversations || cachedAntigravity.conversations.length === 0) {
+        alert('No Antigravity usage data available to export.');
+        return;
+      }
+
+      const headers = ['conversationId', 'title', 'model', 'steps', 'uncachedTokens', 'cachedTokens', 'thinkingTokens', 'outputTokens', 'totalTokens', 'lastModified', 'sourceDir'];
+      const csvRows = [headers.join(',')];
+
+      for (const row of cachedAntigravity.conversations) {
+        const values = headers.map(h => {
+          const val = row[h];
+          return `"${val !== null && val !== undefined ? String(val).replace(/"/g, '""') : ''}"`;
+        });
+        csvRows.push(values.join(','));
+      }
+
+      downloadCSV(csvRows.join('\n'), `antigravity-token-usage-${new Date().toISOString().slice(0,10)}.csv`);
+    }
+
+    function downloadCSV(csvContent, filename) {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `machine-token-usage-${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -667,16 +1027,32 @@
         .replace(/"/g, '&quot;');
     }
 
-    async function refreshAll() {
-      await loadAntigravityStats();
-      await loadStats();
+    async function triggerManualRefresh() {
+      const btn = document.getElementById('refresh-button');
+      const icon = document.getElementById('refresh-icon');
+      icon.style.display = 'inline-block';
+      icon.style.transform = 'rotate(360deg)';
+      icon.style.transition = 'transform 0.5s ease';
+
+      await refreshAll(true);
+
+      setTimeout(() => {
+        icon.style.transform = 'none';
+        icon.style.transition = 'none';
+      }, 500);
+    }
+
+    async function refreshAll(force = false) {
+      await loadAntigravityStats(force);
+      await loadStats(force);
       await checkGateways();
       await loadRecentHistory();
     }
 
-    // Initial load and periodic refresh every 8 seconds
+    // Initial load
     refreshAll();
-    setInterval(refreshAll, 8000);
+    // Auto refresh every 7 seconds
+    setInterval(() => refreshAll(false), 7000);
   </script>
 </body>
 </html>
