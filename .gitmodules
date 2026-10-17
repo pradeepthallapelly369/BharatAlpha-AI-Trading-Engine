@@ -65,3 +65,6 @@
 [submodule "pradeepthallapelly369_profile"]
 	path = pradeepthallapelly369_profile
 	url = https://github.com/pradeepthallapelly369/pradeepthallapelly369.git
+[submodule "anthropic-claude-skills"]
+	path = anthropic-claude-skills
+	url = https://github.com/anthropics/skills.git
