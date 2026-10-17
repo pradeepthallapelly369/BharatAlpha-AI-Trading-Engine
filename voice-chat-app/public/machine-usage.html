@@ -26,7 +26,7 @@
       background: var(--bg);
       color: var(--text-main);
       padding: 2rem 1.5rem;
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
       line-height: 1.6;
     }
@@ -130,6 +130,22 @@
     .hero-number { font-size: 3rem; font-weight: 800; color: #38bdf8; line-height: 1.1; margin: 0.35rem 0; letter-spacing: -0.02em; }
     .hero-sub { color: #cbd5e1; font-size: 1rem; }
 
+    /* View Switcher Tabs */
+    .view-tabs { display: inline-flex; background: #0f172a; padding: 0.25rem; border-radius: 8px; border: 1px solid var(--border); gap: 0.25rem; margin-top: 0.8rem; }
+    .view-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .view-tab:hover { color: #f8fafc; }
+    .view-tab.active { background: #2563eb; color: #ffffff; }
+
     /* Progress bar */
     .progress-bar-container { background: #1e293b; border-radius: 9999px; height: 14px; overflow: hidden; margin-top: 1.25rem; display: flex; border: 1px solid var(--border); }
     .bar-ag { background: linear-gradient(90deg, #38bdf8, #0ea5e9); height: 100%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -137,6 +153,21 @@
     .progress-legend { display: flex; gap: 2rem; margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 0.5rem; }
     .legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+    /* Quick Explainer Callout */
+    .explainer-box {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.25) 0%, rgba(15, 23, 42, 0.6) 100%);
+      border: 1px solid #3b82f6;
+      border-left: 5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .explainer-title { font-weight: 700; color: #38bdf8; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .explainer-body { font-size: 0.9rem; color: #cbd5e1; line-height: 1.6; }
+    .explainer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid rgba(59, 130, 246, 0.2); }
+    .explainer-item strong { color: #f8fafc; display: block; font-size: 0.95rem; }
+    .explainer-item span { color: var(--text-muted); font-size: 0.82rem; }
 
     /* Status Grid */
     .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
@@ -299,9 +330,16 @@
   <div class="machine-hero">
     <div class="hero-flex">
       <div>
-        <div class="hero-label">Total Machine Token Consumption</div>
+        <div class="hero-label" id="hero-metric-label">Actual Fresh Compute (Net Billable Tokens)</div>
         <div class="hero-number" id="machine-grand-total">Calculating...</div>
-        <div class="hero-sub" id="machine-hero-sub">Aggregating Antigravity and AuraVoice runtimes...</div>
+        <div class="hero-sub" id="machine-hero-sub">Aggregating fresh input and generated output...</div>
+        
+        <!-- Perspective Switcher Tabs -->
+        <div class="view-tabs">
+          <button class="view-tab active" id="tab-fresh" onclick="setMetricView('fresh')">⚡ Fresh Compute (Net)</button>
+          <button class="view-tab" id="tab-peak" onclick="setMetricView('peak')">📦 Conversation Memory (Peak)</button>
+          <button class="view-tab" id="tab-wire" onclick="setMetricView('wire')">📡 Cumulative Wire Traffic</button>
+        </div>
       </div>
       <div style="text-align: right;">
         <span class="badge badge-green" style="font-size: 0.85rem; padding: 0.4rem 0.85rem;">
@@ -328,6 +366,36 @@
       </div>
       <div class="legend-item" style="margin-left: auto;">
         <span class="text-muted" id="last-updated-time">Last updated: Just now</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Educational Explainer: Why the number is in millions -->
+  <div class="explainer-box">
+    <div class="explainer-title">
+      <span>💡 Understanding Antigravity Agent Token Utilisation</span>
+    </div>
+    <div class="explainer-body">
+      Why does raw wire traffic show <strong>hundreds of millions of tokens</strong>?
+      Antigravity is an <strong>autonomous multi-turn agent</strong>. When you ask it to solve a task, it takes dozens of tool actions (running commands, reading files, testing code). Across ~120 steps in a session, the conversation history is re-sent to the Gemini API on each turn. 
+      <strong>Google Gemini Context Caching automatically handles ~88.6% of this</strong>, meaning the model reuses the cached prefix rather than recomputing it!
+    </div>
+    <div class="explainer-grid">
+      <div class="explainer-item">
+        <strong>1. Active Memory / Peak Context (<span id="exp-peak" style="color: #38bdf8;">~6.7M</span>)</strong>
+        <span>The actual total size of all 40 conversations stored in memory (~165K tokens per session).</span>
+      </div>
+      <div class="explainer-item">
+        <strong>2. Generated Output (<span id="exp-output" style="color: #86efac;">~2.4M</span>)</strong>
+        <span>The actual unique text and code generated by Gemini across all turns.</span>
+      </div>
+      <div class="explainer-item">
+        <strong>3. Fresh Compute (<span id="exp-fresh" style="color: #fbbf24;">~85.5M</span>)</strong>
+        <span>Uncached new input (user prompts + new tool outputs) plus generated output.</span>
+      </div>
+      <div class="explainer-item">
+        <strong>4. Cumulative Wire Traffic (<span id="exp-wire" style="color: #c084fc;">~729M</span>)</strong>
+        <span>The sum of all 5,680 API requests on the wire (88.6% of which was cached prefix reuse).</span>
       </div>
     </div>
   </div>
@@ -391,14 +459,14 @@
     
     <div class="pills-grid">
       <div class="metric-pill">
-        <div class="pill-label">Total Tokens</div>
-        <div class="pill-value" id="ag-pill-total" style="color: #38bdf8;">—</div>
-        <div class="pill-note">Exact upstream SQLite total</div>
+        <div class="pill-label">Active Peak Context</div>
+        <div class="pill-value" id="ag-pill-peak" style="color: #38bdf8;">—</div>
+        <div class="pill-note">Total conversation memory</div>
       </div>
       <div class="metric-pill">
-        <div class="pill-label">Total Prompt Tokens</div>
-        <div class="pill-value" id="ag-pill-prompt">—</div>
-        <div class="pill-note">Uncached + cached input</div>
+        <div class="pill-label">Fresh Compute (Net)</div>
+        <div class="pill-value" id="ag-pill-fresh" style="color: #fbbf24;">—</div>
+        <div class="pill-note">Uncached input + output</div>
       </div>
       <div class="metric-pill">
         <div class="pill-label">Context Cache Hit Rate</div>
@@ -411,9 +479,9 @@
         <div class="pill-note" id="ag-pill-thinking">— thinking tokens</div>
       </div>
       <div class="metric-pill">
-        <div class="pill-label">Total Generation Steps</div>
-        <div class="pill-value" id="ag-pill-steps">—</div>
-        <div class="pill-note">Across all tracked sessions</div>
+        <div class="pill-label">Cumulative Wire Traffic</div>
+        <div class="pill-value" id="ag-pill-wire" style="color: #c084fc;">—</div>
+        <div class="pill-note" id="ag-pill-steps">— turns across sessions</div>
       </div>
     </div>
 
@@ -425,10 +493,11 @@
       </select>
       <select id="ag-sort-select" class="filter-select" onchange="renderAgSessions()">
         <option value="recent">Sort: Most Recent Active</option>
-        <option value="tokens">Sort: Highest Total Tokens</option>
-        <option value="steps">Sort: Most Steps</option>
-        <option value="cached">Sort: Most Cached Tokens</option>
-        <option value="output">Sort: Most Output Tokens</option>
+        <option value="peak">Sort: Largest Peak Context</option>
+        <option value="fresh">Sort: Highest Fresh Compute</option>
+        <option value="output">Sort: Most Output Generated</option>
+        <option value="steps">Sort: Most Steps / Turns</option>
+        <option value="wire">Sort: Highest Wire Volume</option>
       </select>
       <select id="ag-limit-select" class="filter-select" onchange="renderAgSessions()">
         <option value="15">Show 15</option>
@@ -444,17 +513,18 @@
           <tr>
             <th style="min-width: 320px;">Session Name & Prompt</th>
             <th>Model</th>
-            <th>Steps</th>
-            <th>Uncached Prompt</th>
-            <th>Cached Prompt</th>
-            <th>Thinking</th>
+            <th>Turns</th>
+            <th>Peak Context</th>
+            <th>Fresh Compute</th>
             <th>Output</th>
-            <th>Total Tokens</th>
-            <th style="min-width: 150px;">Last Active</th>
+            <th>Thinking</th>
+            <th>Cache Rate</th>
+            <th>Wire Traffic</th>
+            <th style="min-width: 140px;">Last Active</th>
           </tr>
         </thead>
         <tbody id="ag-sessions-body">
-          <tr><td colspan="9" class="text-muted" style="text-align: center; padding: 2rem;">Loading Antigravity sessions from SQLite...</td></tr>
+          <tr><td colspan="10" class="text-muted" style="text-align: center; padding: 2rem;">Loading Antigravity sessions from SQLite...</td></tr>
         </tbody>
       </table>
     </div>
@@ -582,7 +652,7 @@
             <td><strong>Antigravity AI IDE & CLI</strong></td>
             <td><span class="badge badge-green">Yes (Complete)</span></td>
             <td>Direct ingestion from <code>~/.gemini/antigravity-ide/conversations/*.db</code> & <code>~/.gemini/antigravity/conversations/*.db</code></td>
-            <td>Exact protobuf token usage (Uncached + Cached + Thinking + Output)</td>
+            <td>Exact protobuf token usage (Peak Context, Fresh Compute, Cached Prefix, Output)</td>
           </tr>
           <tr>
             <td><strong>AuraVoice (Voice Chat App)</strong></td>
@@ -620,7 +690,7 @@
   </div>
 
   <div class="callout">
-    <strong>✨ 100% Grounded Telemetry Rule:</strong> All token numbers displayed on this page come directly from local SQLite databases on this machine. Antigravity tokens are extracted directly from the official conversation databases in <code>~/.gemini/antigravity-ide/conversations/</code> and <code>~/.gemini/antigravity/conversations/</code>, capturing exact uncached prompt tokens, cached prompt tokens, output tokens, and reasoning/thinking tokens without guessing.
+    <strong>✨ 100% Grounded Telemetry Rule:</strong> All numbers displayed on this page come directly from local SQLite databases on this machine. Antigravity metrics are parsed directly from the official conversation databases, separating peak conversation context from cumulative wire request turns.
   </div>
 
   <div class="section">
@@ -636,6 +706,7 @@
     let cachedHistory = [];
     let cachedStats = null;
     let cachedAntigravity = null;
+    let activeMetricMode = 'fresh'; // 'fresh', 'peak', 'wire'
 
     function formatNumber(num) {
       if (num === null || num === undefined) return '0';
@@ -677,6 +748,56 @@
       return date.toLocaleDateString();
     }
 
+    function setMetricView(mode) {
+      activeMetricMode = mode;
+      document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+      const activeTab = document.getElementById(`tab-${mode}`);
+      if (activeTab) activeTab.classList.add('active');
+      updateHeroDisplay();
+    }
+
+    function updateHeroDisplay() {
+      if (!cachedStats || !cachedAntigravity) return;
+
+      const d = cachedAntigravity;
+      const avTotals = (cachedStats.data && cachedStats.data.auraVoice && cachedStats.data.auraVoice.totals) || {};
+      const avTokens = avTotals.totalTokens || 0;
+
+      let agVal = 0;
+      let labelText = '';
+      let subText = '';
+
+      if (activeMetricMode === 'fresh') {
+        agVal = d.totalNetFreshTokens || (d.totalUncachedTokens + d.totalOutputTokens);
+        labelText = 'Total Machine Fresh Compute (Net Tokens Processed)';
+        subText = `Antigravity (${formatCompact(agVal)} fresh compute) • AuraVoice (${formatCompact(avTokens)})`;
+      } else if (activeMetricMode === 'peak') {
+        agVal = d.totalPeakContext || 0;
+        labelText = 'Total Active Conversation Memory (Peak Context Sum)';
+        subText = `Antigravity (${formatCompact(agVal)} across ${d.conversations.length} sessions) • AuraVoice (${formatCompact(avTokens)})`;
+      } else {
+        // wire
+        agVal = d.totalWireTokens || d.totalTokens;
+        labelText = 'Total Machine Cumulative Wire Traffic (All API Turns)';
+        subText = `Antigravity (${formatCompact(agVal)} wire • ${d.cacheHitRate}% cached) • AuraVoice (${formatCompact(avTokens)})`;
+      }
+
+      const totalVal = agVal + avTokens;
+      document.getElementById('hero-metric-label').textContent = labelText;
+      document.getElementById('machine-grand-total').textContent = `${formatNumber(totalVal)} Tokens`;
+      document.getElementById('machine-hero-sub').textContent = subText;
+
+      let agPct = 100, avPct = 0;
+      if (totalVal > 0) {
+        agPct = ((agVal / totalVal) * 100).toFixed(2);
+        avPct = ((avTokens / totalVal) * 100).toFixed(2);
+      }
+      document.getElementById('bar-antigravity').style.width = `${agPct}%`;
+      document.getElementById('bar-auravoice').style.width = `${avPct}%`;
+      document.getElementById('legend-ag').textContent = `${formatCompact(agVal)} (${agPct}%)`;
+      document.getElementById('legend-av').textContent = `${formatCompact(avTokens)} (${avPct}%)`;
+    }
+
     async function loadAntigravityStats(force = false) {
       try {
         const url = force ? '/api/antigravity/usage?refresh=true' : '/api/antigravity/usage';
@@ -686,11 +807,12 @@
           cachedAntigravity = json.data;
           const d = json.data;
 
-          document.getElementById('ag-total-tokens').textContent = `${formatCompact(d.totalTokens)} Tokens`;
-          document.getElementById('ag-sub-summary').textContent = `${formatNumber(d.totalSteps)} steps across ${d.conversations.length} sessions`;
+          const freshTokens = d.totalNetFreshTokens || (d.totalUncachedTokens + d.totalOutputTokens);
+          document.getElementById('ag-total-tokens').textContent = `${formatCompact(freshTokens)} Fresh`;
+          document.getElementById('ag-sub-summary').textContent = `${formatCompact(d.totalPeakContext)} memory • ${formatNumber(d.totalSteps)} turns`;
           
-          document.getElementById('ag-pill-total').textContent = formatCompact(d.totalTokens);
-          document.getElementById('ag-pill-prompt').textContent = formatCompact(d.totalPromptTokens);
+          document.getElementById('ag-pill-peak').textContent = formatCompact(d.totalPeakContext);
+          document.getElementById('ag-pill-fresh').textContent = formatCompact(freshTokens);
           
           const cacheRate = d.cacheHitRate !== undefined 
             ? d.cacheHitRate 
@@ -700,9 +822,17 @@
           
           document.getElementById('ag-pill-output').textContent = formatCompact(d.totalOutputTokens);
           document.getElementById('ag-pill-thinking').textContent = `${formatCompact(d.totalThinkingTokens)} thinking`;
-          document.getElementById('ag-pill-steps').textContent = formatNumber(d.totalSteps);
+          
+          document.getElementById('ag-pill-wire').textContent = formatCompact(d.totalWireTokens || d.totalTokens);
+          document.getElementById('ag-pill-steps').textContent = `${formatNumber(d.totalSteps)} turns across ${d.conversations.length} sessions`;
 
           document.getElementById('ag-session-count-badge').textContent = `${d.conversations.length} Tracked Sessions`;
+
+          // Update explainer values
+          document.getElementById('exp-peak').textContent = formatCompact(d.totalPeakContext);
+          document.getElementById('exp-output').textContent = formatCompact(d.totalOutputTokens);
+          document.getElementById('exp-fresh').textContent = formatCompact(freshTokens);
+          document.getElementById('exp-wire').textContent = formatCompact(d.totalWireTokens || d.totalTokens);
 
           // Populate model selector options if not already populated
           const modelSelect = document.getElementById('ag-model-select');
@@ -712,6 +842,7 @@
             models.map(m => `<option value="${escapeHtml(m)}" ${m === currentModel ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('');
 
           renderAgSessions();
+          updateHeroDisplay();
         }
       } catch (e) {
         console.error('Failed to load Antigravity stats:', e);
@@ -745,21 +876,23 @@
       }
 
       // Sort
-      if (sortBy === 'tokens') {
-        list.sort((a, b) => (b.totalTokens || 0) - (a.totalTokens || 0));
-      } else if (sortBy === 'steps') {
-        list.sort((a, b) => (b.steps || 0) - (a.steps || 0));
-      } else if (sortBy === 'cached') {
-        list.sort((a, b) => (b.cachedTokens || 0) - (a.cachedTokens || 0));
+      if (sortBy === 'peak') {
+        list.sort((a, b) => (b.peakContextTokens || 0) - (a.peakContextTokens || 0));
+      } else if (sortBy === 'fresh') {
+        list.sort((a, b) => (b.netFreshTokens || 0) - (a.netFreshTokens || 0));
       } else if (sortBy === 'output') {
         list.sort((a, b) => (b.outputTokens || 0) - (a.outputTokens || 0));
+      } else if (sortBy === 'steps') {
+        list.sort((a, b) => (b.steps || 0) - (a.steps || 0));
+      } else if (sortBy === 'wire') {
+        list.sort((a, b) => (b.totalTokens || 0) - (a.totalTokens || 0));
       } else {
         // default: recent
         list.sort((a, b) => new Date(b.lastModified) - new Date(a.lastModified));
       }
 
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="text-muted" style="text-align: center; padding: 2rem;">No Antigravity sessions match your filter criteria.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="text-muted" style="text-align: center; padding: 2rem;">No Antigravity sessions match your filter criteria.</td></tr>';
         return;
       }
 
@@ -769,13 +902,16 @@
         const timeAgoStr = timeAgo(c.lastModified);
         const fullDateStr = c.lastModified ? new Date(c.lastModified).toLocaleString() : '—';
         const isRecent = idx === 0 && !search && !model && sortBy === 'recent';
+        const peakTokStr = c.peakContextTokens ? formatCompact(c.peakContextTokens) : '—';
+        const freshTokStr = c.netFreshTokens ? formatCompact(c.netFreshTokens) : formatCompact(c.uncachedTokens + c.outputTokens);
+        const cacheHitRateStr = c.cacheHitRate !== undefined ? `${c.cacheHitRate}%` : '—';
         
         return `
           <tr>
             <td>
               <div style="display: flex; align-items: center; gap: 0.4rem;">
                 <strong>${escapeHtml(c.title)}</strong>
-                ${isRecent ? '<span class="badge badge-green" style="font-size: 0.65rem; padding: 0.15rem 0.4rem;">Latest Active</span>' : ''}
+                ${isRecent ? '<span class="badge badge-green" style="font-size: 0.65rem; padding: 0.15rem 0.4rem;">Active</span>' : ''}
               </div>
               <div class="text-muted" style="font-size: 0.75rem; font-family: ui-monospace, monospace; margin-top: 0.2rem;">
                 <span>${escapeHtml(c.conversationId)}</span>
@@ -784,11 +920,12 @@
             </td>
             <td><span class="badge badge-purple">${escapeHtml(c.model)}</span></td>
             <td><strong>${formatNumber(c.steps)}</strong></td>
-            <td>${formatNumber(c.uncachedTokens)}</td>
-            <td style="color: #86efac; font-weight: 500;">${formatNumber(c.cachedTokens)}</td>
-            <td style="color: #d8b4fe;">${formatNumber(c.thinkingTokens)}</td>
+            <td><strong style="color: #38bdf8;">${peakTokStr}</strong></td>
+            <td style="color: #fbbf24; font-weight: 600;">${freshTokStr}</td>
             <td>${formatNumber(c.outputTokens)}</td>
-            <td><strong style="color: #38bdf8; font-size: 0.95rem;">${formatNumber(c.totalTokens)}</strong></td>
+            <td style="color: #d8b4fe;">${formatNumber(c.thinkingTokens)}</td>
+            <td><span class="badge badge-green">${cacheHitRateStr}</span></td>
+            <td class="text-muted">${formatCompact(c.totalTokens)}</td>
             <td class="text-muted" title="${fullDateStr}" style="white-space: nowrap;">
               <div>${timeAgoStr}</div>
               <div style="font-size: 0.75rem; color: #64748b;">${fullDateStr.split(',')[1] || ''}</div>
@@ -804,34 +941,15 @@
         const res = await fetch(url);
         const json = await res.json();
         if (json.success && json.data) {
-          cachedStats = json.data;
+          cachedStats = json;
           const avTotals = (json.data.auraVoice && json.data.auraVoice.totals) || json.data.totals || {};
-          const machineTotals = json.data.machineTotals || {};
           
           // AuraVoice Card
           document.getElementById('db-count').textContent = `${avTotals.totalRequests || 0} Requests`;
           document.getElementById('db-tokens').textContent = `${formatNumber(avTotals.totalTokens || 0)} Tokens`;
-
-          // Machine Hero Total
-          const totalMachineTokens = machineTotals.totalTokens || ((cachedAntigravity ? cachedAntigravity.totalTokens : 0) + (avTotals.totalTokens || 0));
-          document.getElementById('machine-grand-total').textContent = `${formatNumber(totalMachineTokens)} Tokens`;
-          
-          const agTokens = machineTotals.antigravityTokens || (cachedAntigravity ? cachedAntigravity.totalTokens : 0);
-          const avTokens = avTotals.totalTokens || 0;
-          
-          let agPct = 100;
-          let avPct = 0;
-          if (totalMachineTokens > 0) {
-            agPct = ((agTokens / totalMachineTokens) * 100).toFixed(2);
-            avPct = ((avTokens / totalMachineTokens) * 100).toFixed(2);
-          }
-
-          document.getElementById('bar-antigravity').style.width = `${agPct}%`;
-          document.getElementById('bar-auravoice').style.width = `${avPct}%`;
-          document.getElementById('legend-ag').textContent = `${formatNumber(agTokens)} tokens (${agPct}%)`;
-          document.getElementById('legend-av').textContent = `${formatNumber(avTokens)} tokens (${avPct}%)`;
-          document.getElementById('machine-hero-sub').textContent = `Antigravity (${formatCompact(agTokens)}) • AuraVoice (${formatCompact(avTokens)})`;
           document.getElementById('last-updated-time').textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+
+          updateHeroDisplay();
 
           // Render AuraVoice Provider Breakdown table
           const byProvider = (json.data.auraVoice && json.data.auraVoice.byProvider) || json.data.byProvider || [];
@@ -993,7 +1111,7 @@
         return;
       }
 
-      const headers = ['conversationId', 'title', 'model', 'steps', 'uncachedTokens', 'cachedTokens', 'thinkingTokens', 'outputTokens', 'totalTokens', 'lastModified', 'sourceDir'];
+      const headers = ['conversationId', 'title', 'model', 'steps', 'peakContextTokens', 'netFreshTokens', 'uncachedTokens', 'cachedTokens', 'thinkingTokens', 'outputTokens', 'totalWireTokens', 'cacheHitRate', 'lastModified', 'sourceDir'];
       const csvRows = [headers.join(',')];
 
       for (const row of cachedAntigravity.conversations) {

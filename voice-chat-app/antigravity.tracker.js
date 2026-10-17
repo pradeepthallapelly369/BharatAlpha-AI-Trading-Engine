@@ -168,6 +168,7 @@ class AntigravityTracker {
           let cCached = 0;
           let cOutput = 0;
           let cThinking = 0;
+          let maxStepContext = 0;
           let model = 'gemini-3.8-flash';
 
           for (const row of rows) {
@@ -185,10 +186,18 @@ class AntigravityTracker {
                     for (const item of s4) {
                       if (item.wireType === 'varint') tags[item.fieldNum] = item.val;
                     }
-                    cPrompt += tags[2] || 0;
-                    cCached += tags[5] || 0;
-                    cOutput += tags[3] || 0;
-                    cThinking += tags[9] || 0;
+                    const uncached = tags[2] || 0;
+                    const cached = tags[5] || 0;
+                    const output = tags[3] || 0;
+                    const thinking = tags[9] || 0;
+
+                    const stepContext = uncached + cached;
+                    if (stepContext > maxStepContext) maxStepContext = stepContext;
+
+                    cPrompt += uncached;
+                    cCached += cached;
+                    cOutput += output;
+                    cThinking += thinking;
                   }
                 }
               }
@@ -229,6 +238,8 @@ class AntigravityTracker {
 
           const cTotalPrompt = cPrompt + cCached;
           const cTotalTokens = cTotalPrompt + cOutput;
+          const netFreshTokens = cPrompt + cOutput;
+          const sessionCacheHitRate = cTotalPrompt > 0 ? Number(((cCached / cTotalPrompt) * 100).toFixed(2)) : 0;
 
           convMap.set(cid, {
             conversationId: cid,
@@ -237,12 +248,15 @@ class AntigravityTracker {
             lastModified,
             steps: rows.length,
             model: model.replace('-control', ''),
+            peakContextTokens: maxStepContext,
+            netFreshTokens,
             promptTokens: cTotalPrompt,
             cachedTokens: cCached,
             uncachedTokens: cPrompt,
             outputTokens: cOutput,
             thinkingTokens: cThinking,
             totalTokens: cTotalTokens,
+            cacheHitRate: sessionCacheHitRate,
             sourceDir: baseDir
           });
         } catch (err) {
@@ -264,6 +278,7 @@ class AntigravityTracker {
     let totalOutput = 0;
     let totalThinking = 0;
     let totalSteps = 0;
+    let totalPeakContext = 0;
 
     for (const c of conversations) {
       totalPrompt += c.promptTokens;
@@ -271,9 +286,12 @@ class AntigravityTracker {
       totalOutput += c.outputTokens;
       totalThinking += c.thinkingTokens;
       totalSteps += c.steps;
+      totalPeakContext += c.peakContextTokens;
     }
 
-    const totalTokens = totalPrompt + totalOutput;
+    const totalWireTokens = totalPrompt + totalOutput;
+    const totalUncached = totalPrompt - totalCached;
+    const totalNetFreshTokens = totalUncached + totalOutput;
     const cacheHitRate = totalPrompt > 0 ? Number(((totalCached / totalPrompt) * 100).toFixed(2)) : 0;
 
     this.cache = {
@@ -282,10 +300,15 @@ class AntigravityTracker {
       activeSources,
       totalSessions: conversations.length,
       totalSteps,
-      totalTokens,
+      // Cumulative Wire traffic across all multi-turn API calls:
+      totalTokens: totalWireTokens,
+      totalWireTokens,
+      // Net Fresh Tokens actually processed and generated:
+      totalNetFreshTokens,
+      totalPeakContext,
       totalPromptTokens: totalPrompt,
       totalCachedTokens: totalCached,
-      totalUncachedTokens: totalPrompt - totalCached,
+      totalUncachedTokens: totalUncached,
       totalOutputTokens: totalOutput,
       totalThinkingTokens: totalThinking,
       cacheHitRate,

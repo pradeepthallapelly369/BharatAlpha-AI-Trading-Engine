@@ -522,6 +522,12 @@ app.get('/api/usage/stats', (req, res) => {
         antigravity: antigravityStats,
         machineTotals: {
           totalTokens: totalMachineTokens,
+          totalWireTokens: (antigravityStats.totalWireTokens || 0) + avTokens,
+          totalNetFreshTokens: (antigravityStats.totalNetFreshTokens || 0) + avTokens,
+          totalPeakContext: (antigravityStats.totalPeakContext || 0),
+          totalOutputTokens: (antigravityStats.totalOutputTokens || 0) + (auraVoiceStats.totals.totalCompletionTokens || 0),
+          totalCachedTokens: antigravityStats.totalCachedTokens || 0,
+          cacheHitRate: antigravityStats.cacheHitRate || 0,
           auraVoiceTokens: avTokens,
           antigravityTokens: agTokens,
           auraVoicePercent: totalMachineTokens > 0 ? ((avTokens / totalMachineTokens) * 100).toFixed(2) : 0,
