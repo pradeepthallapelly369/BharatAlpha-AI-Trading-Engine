@@ -69,6 +69,7 @@ job-autopilot/
 agent_archives/
 clock-app/
 fabric-powerbi-pipeline/
+fabric_pipeline_dev
 git-source/
 git_datacamp/
 job-agent/
