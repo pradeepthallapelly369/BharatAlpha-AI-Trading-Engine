@@ -1,75 +1,74 @@
-# Environment & Credentials Secrets (CRITICAL)
+# ─── Secrets & Credentials (CRITICAL) ───────────────────────────────────────
 .env
 .env.local
 .env.*
 !.env.example
-.fyers_token
 *.key
 *.pem
 *.cert
 *.token
-push_all_repos.sh
-push_all_repos.py
-run_git.sh
-qlik_job_hunter/
-.claude/worktrees/
+.fyers_token
+cookies.txt
 ai_shorts_factory/data/*secrets*.json
 ai_shorts_factory/data/*token*.json
 
-# Python
+# ─── Python ────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+.venv/
 venv/
 venv_bt/
-.venv/
+venvs/
 ENV/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Node / JS
+# ─── Node / JavaScript ─────────────────────────────────────────────────────
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 dist/
+build/
 .vite/
+.next/
+.build/
+.turbo/
 
-# Logs & Operating System
+# ─── Logs & Runtime Data ───────────────────────────────────────────────────
 logs/
 *.log
-.DS_Store
-Thumbs.db
-linkedin_outreach_bot/chrome_data/
-chrome_data/
-
-# Local databases & standalone nested projects
 *.sqlite
 *.sqlite3
 *.db
-cookies.txt
-colibri/
-job-autopilot/
+data.json
+
+# ─── OS / Editor ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+chrome_data/
+
+# ─── Local Dev Automation (archived, not tracked) ──────────────────────────
+.claude/worktrees/
+archive/old_dirs/
+archive/dev_envs/
+archive/build_artifacts/
+archive/logs/
+archive/dev_temp/
 agent_archives/
 clock-app/
 fabric-powerbi-pipeline/
-fabric_pipeline_dev
 git-source/
 git_datacamp/
 job-agent/
@@ -83,6 +82,4 @@ qlik-job-alert/
 scripts/
 unified-agent/
 unified-career-engine/
-venvs/
 world-clocks/
-local_telegram_agent/

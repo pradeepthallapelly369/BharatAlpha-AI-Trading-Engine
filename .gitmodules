@@ -1,70 +1,54 @@
-[submodule "AirLLM"]
-	path = AirLLM
+[submodule "src/apps/AirLLM"]
+	path = src/apps/AirLLM
 	url = https://github.com/pradeepthallapelly369/AetherMind-70B-Agent.git
-
-[submodule "BharatAlpha-AI-Trading-Engine"]
-	path = BharatAlpha-AI-Trading-Engine
+[submodule "src/apps/BharatAlpha-AI-Trading-Engine"]
+	path = src/apps/BharatAlpha-AI-Trading-Engine
 	url = https://github.com/pradeepthallapelly369/BharatAlpha-AI-Trading-Engine.git
-
-[submodule "MiroFish"]
-	path = MiroFish
+[submodule "src/apps/MiroFish"]
+	path = src/apps/MiroFish
 	url = https://github.com/pradeepthallapelly369/MiroFish.git
-
-[submodule "NemoClaw"]
-	path = NemoClaw
+[submodule "src/apps/NemoClaw"]
+	path = src/apps/NemoClaw
 	url = https://github.com/pradeepthallapelly369/NemoClaw.git
-
-[submodule "OmniRoute"]
-	path = OmniRoute
+[submodule "src/apps/OmniRoute"]
+	path = src/apps/OmniRoute
 	url = https://github.com/pradeepthallapelly369/OmniRoute.git
-
-[submodule "QlikHunter"]
-	path = QlikHunter
+[submodule "src/apps/QlikHunter"]
+	path = src/apps/QlikHunter
 	url = https://github.com/pradeepthallapelly369/QlikHunter-Automation-Engine.git
-
-[submodule "TradingAgents"]
-	path = TradingAgents
+[submodule "src/apps/TradingAgents"]
+	path = src/apps/TradingAgents
 	url = https://github.com/pradeepthallapelly369/TradingAgents.git
-
-[submodule "ai-job-search"]
-	path = ai-job-search
+[submodule "src/apps/ai-job-search"]
+	path = src/apps/ai-job-search
 	url = https://github.com/MadsLorentzen/ai-job-search.git
-
-[submodule "career-ops"]
-	path = career-ops
+[submodule "src/apps/career-ops"]
+	path = src/apps/career-ops
 	url = https://github.com/pradeepthallapelly369/dbt-databricks-lakehouse-pipeline.git
-
-[submodule "everything-claude-code"]
-	path = everything-claude-code
+[submodule "src/apps/everything-claude-code"]
+	path = src/apps/everything-claude-code
 	url = https://github.com/pradeepthallapelly369/everything-claude-code.git
-
-[submodule "indian-stock-market-lakehouse-pipeline"]
-	path = indian-stock-market-lakehouse-pipeline
+[submodule "src/apps/indian-stock-market-lakehouse-pipeline"]
+	path = src/apps/indian-stock-market-lakehouse-pipeline
 	url = https://github.com/pradeepthallapelly369/indian-stock-market-lakehouse-pipeline.git
-
-[submodule "local_telegram_agent"]
-	path = local_telegram_agent
+[submodule "src/apps/local_telegram_agent"]
+	path = src/apps/local_telegram_agent
 	url = https://github.com/pradeepthallapelly369/local_telegram_agent.git
-
-[submodule "openclaw"]
-	path = openclaw
+[submodule "src/apps/openclaw"]
+	path = src/apps/openclaw
 	url = https://github.com/pradeepthallapelly369/openclaw.git
-
-[submodule "pradeepthallapelly369.github.io"]
-	path = pradeepthallapelly369.github.io
+[submodule "src/apps/pradeepthallapelly369.github.io"]
+	path = src/apps/pradeepthallapelly369.github.io
 	url = https://github.com/pradeepthallapelly369/pradeepthallapelly369.github.io.git
-
-[submodule "public-apis"]
-	path = public-apis
+[submodule "src/apps/public-apis"]
+	path = src/apps/public-apis
 	url = https://github.com/public-apis/public-apis.git
-
-[submodule "colibri-studio/engine/colibri"]
-	path = colibri-studio/engine/colibri
+[submodule "src/apps/colibri-studio/engine/colibri"]
+	path = src/apps/colibri-studio/engine/colibri
 	url = https://github.com/NajimKh/colibri.git
-
-[submodule "pradeepthallapelly369_profile"]
-	path = pradeepthallapelly369_profile
+[submodule "src/apps/pradeepthallapelly369_profile"]
+	path = src/apps/pradeepthallapelly369_profile
 	url = https://github.com/pradeepthallapelly369/pradeepthallapelly369.git
-[submodule "anthropic-claude-skills"]
-	path = anthropic-claude-skills
+[submodule "src/apps/anthropic-claude-skills"]
+	path = src/apps/anthropic-claude-skills
 	url = https://github.com/anthropics/skills.git
