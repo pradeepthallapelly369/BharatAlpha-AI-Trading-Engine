@@ -7,13 +7,27 @@
 
 set -e
 
-PROJECT_DIR="/home/upc/every_thing_claude/bharat_alpha"
-VENV_PYTHON="/home/upc/every_thing_claude/venv_bt/bin/python3"
-VENV_UVICORN="/home/upc/every_thing_claude/venv_bt/bin/uvicorn"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$SCRIPT_DIR"
 FRONTEND_DIR="${PROJECT_DIR}/frontend"
 LOG_DIR="${PROJECT_DIR}/logs"
 
 mkdir -p "$LOG_DIR"
+
+# Locate python & uvicorn dynamically
+if [ -x "/home/upc/every_thing_claude/archive/dev_envs/venv_bt/bin/python3" ]; then
+    VENV_PYTHON="/home/upc/every_thing_claude/archive/dev_envs/venv_bt/bin/python3"
+    VENV_UVICORN="/home/upc/every_thing_claude/archive/dev_envs/venv_bt/bin/uvicorn"
+elif [ -x "/home/upc/every_thing_claude/venv_bt/bin/python3" ]; then
+    VENV_PYTHON="/home/upc/every_thing_claude/venv_bt/bin/python3"
+    VENV_UVICORN="/home/upc/every_thing_claude/venv_bt/bin/uvicorn"
+elif command -v uvicorn >/dev/null 2>&1; then
+    VENV_PYTHON="$(which python3)"
+    VENV_UVICORN="uvicorn"
+else
+    VENV_PYTHON="$(which python3)"
+    VENV_UVICORN="python3 -m uvicorn"
+fi
 
 echo "╔══════════════════════════════════════════════════════════╗"
 echo "║   BharatAlpha AI — 50-Year Veteran Market Intelligence  ║"
@@ -38,7 +52,7 @@ echo "   Backend PID: $BACKEND_PID"
 # ── 2. Start Vite Frontend (port 5173) ────────────────────────
 echo "🎨 Starting Vite frontend dashboard on http://localhost:5173 ..."
 cd "$FRONTEND_DIR"
-npm run dev > "$LOG_DIR/frontend.log" 2>&1 &
+npm run dev -- --host 0.0.0.0 --port 5173 > "$LOG_DIR/frontend.log" 2>&1 &
 FRONTEND_PID=$!
 echo "   Frontend PID: $FRONTEND_PID"
 

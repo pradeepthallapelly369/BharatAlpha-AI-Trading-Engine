@@ -1,0 +1,65 @@
+{
+  "run": "2026-10-20_0412",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 4,
+  "linkedin": {
+    "ran": false,
+    "error": "No module named 'playwright'"
+  },
+  "roles": [
+    {
+      "title": "SAP Data Migration Consultant",
+      "company": "BV Teck",
+      "url": "https://www.indeed.com/viewjob?jk=a37cc1a70f2f6952",
+      "match_score": 93,
+      "location": "Remote, US",
+      "region": "Global",
+      "salary": "USD 100000.0 - 175000.0",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_0412/BV_Teck_SAP_Data_Migration_Consultant_29b944"
+    },
+    {
+      "title": "Data Migration Engineer (Qlik to Databricks & dbt)",
+      "company": "Apex Data Consult",
+      "url": "https://www.arbeitnow.com/jobs/data-migration-engineer",
+      "match_score": 100,
+      "location": "Worldwide Remote / Relocation Available",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_0412/Apex_Data_Consult_Data_Migration_Engineer_Qlik_to_Databricks__dbt_data_m"
+    },
+    {
+      "title": "QlikView to Power BI Conversion Specialist",
+      "company": "Enterprise BI Modernization",
+      "url": "https://www.arbeitnow.com/jobs/qlikview-powerbi-conversion",
+      "match_score": 93,
+      "location": "Worldwide Remote / Visa Sponsorship",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_0412/Enterprise_BI_Modernization_QlikView_to_Power_BI_Conversion_Specialist_qlik_p"
+    },
+    {
+      "title": "Principal Data Engineer",
+      "company": "Vomela",
+      "url": "https://remoteOK.com/remote-jobs/remote-principal-data-engineer-vomela-1136860",
+      "match_score": 95,
+      "location": "",
+      "region": "Global",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_0412/Vomela_Principal_Data_Engineer_f32c82"
+    }
+  ]
+}

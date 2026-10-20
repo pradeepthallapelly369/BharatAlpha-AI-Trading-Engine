@@ -1,0 +1,142 @@
+{
+  "run": "2026-10-20_1531",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 10,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "SAP Data Migration Consultant",
+      "company": "BV Teck",
+      "url": "https://www.indeed.com/viewjob?jk=a37cc1a70f2f6952",
+      "match_score": 93,
+      "location": "Remote, US",
+      "region": "Global",
+      "salary": "USD 100000.0 - 175000.0",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/BV_Teck_SAP_Data_Migration_Consultant_29b944"
+    },
+    {
+      "title": "Data Migration Engineer (Qlik to Databricks & dbt)",
+      "company": "Apex Data Consult",
+      "url": "https://www.arbeitnow.com/jobs/data-migration-engineer",
+      "match_score": 100,
+      "location": "Worldwide Remote / Relocation Available",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/Apex_Data_Consult_Data_Migration_Engineer_Qlik_to_Databricks__dbt_data_m"
+    },
+    {
+      "title": "QlikView to Power BI Conversion Specialist",
+      "company": "Enterprise BI Modernization",
+      "url": "https://www.arbeitnow.com/jobs/qlikview-powerbi-conversion",
+      "match_score": 93,
+      "location": "Worldwide Remote / Visa Sponsorship",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/Enterprise_BI_Modernization_QlikView_to_Power_BI_Conversion_Specialist_qlik_p"
+    },
+    {
+      "title": "Senior Data Engineer",
+      "company": "Lemon.io",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-lemon-io-1136594",
+      "match_score": 92,
+      "location": "",
+      "region": "Global",
+      "salary": "$40000 - $180000",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/Lemonio_Senior_Data_Engineer_64bb7e"
+    },
+    {
+      "title": "Senior Analytics Engineer \u2013 Data Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4472188239",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/VentraGate_Senior_Analytics_Engineer__Data_Platform__AWS__Snowflake__db_li_-36"
+    },
+    {
+      "title": "Software Engineer II, Data",
+      "company": "Credit Acceptance",
+      "url": "https://www.indeed.com/viewjob?jk=39dcfd9f2966d672",
+      "match_score": 84,
+      "location": "Remote, US",
+      "region": "Global",
+      "salary": "USD 105603.0 - 152884.0",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/Credit_Acceptance_Software_Engineer_II_Data_90ee01"
+    },
+    {
+      "title": "Senior BI Migration Architect (Qlik \u2192 Power BI)",
+      "company": "Microsoft Partner Analytics",
+      "url": "https://remotive.com/remote-jobs/data/bi-migration-architect-qlik-powerbi",
+      "match_score": 80,
+      "location": "Remote (UK/EU/US Hours)",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/Microsoft_Partner_Analytics_Senior_BI_Migration_Architect_Qlik__Power_BI_qlik_p"
+    },
+    {
+      "title": "Senior Qlik Sense & Qlik Cloud Developer",
+      "company": "Enterprise Analytics Global",
+      "url": "https://remotive.com/remote-jobs/data/senior-qlik-sense-developer",
+      "match_score": 80,
+      "location": "Worldwide Remote (US/EU Hours Overlap)",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/Enterprise_Analytics_Global_Senior_Qlik_Sense__Qlik_Cloud_Developer_qlik_g"
+    },
+    {
+      "title": "Analytics Engineer",
+      "company": "ClearScore",
+      "url": "https://www.linkedin.com/jobs/view/4447539866",
+      "match_score": 78,
+      "location": "London, England, UK",
+      "region": "France",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/ClearScore_Analytics_Engineer_d17320"
+    },
+    {
+      "title": "BI Platform Migration Engineer (Qlik \u2192 Fabric/Power BI)",
+      "company": "Azure Analytics Partners",
+      "url": "https://remoteok.com/remote-jobs/bi-platform-migration-fabric",
+      "match_score": 78,
+      "location": "Remote (Global) / Relocation to EU/UK/US",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-20_1531/Azure_Analytics_Partners_BI_Platform_Migration_Engineer_Qlik__FabricPower_BI_qlik_p"
+    }
+  ]
+}

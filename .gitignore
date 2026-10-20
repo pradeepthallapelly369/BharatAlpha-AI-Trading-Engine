@@ -83,3 +83,16 @@ scripts/
 unified-agent/
 unified-career-engine/
 world-clocks/
+
+# ─── Backward-compatibility root symlinks ─────────────────────────────────
+/bharat_alpha
+/bharat_alpha_trade
+/voice-chat-app
+/colibri-studio
+/investment_engine
+/QlikHunter
+/AirLLM
+/OmniRoute
+/local_telegram_agent
+/venv_bt
+/venvs
