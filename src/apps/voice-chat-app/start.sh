@@ -11,14 +11,22 @@ if curl -s --max-time 1 "$URL/api/config" >/dev/null 2>&1; then
     exit 0
 fi
 
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user start auravoice-telemetry.service 2>/dev/null || true
+    sleep 1
+    if curl -s --max-time 1 "$URL/api/config" >/dev/null 2>&1; then
+        echo "AuraVoice started successfully via systemd on $URL."
+        exit 0
+    fi
+fi
+
 # Load NVM environment if available
 if [ -s "$HOME/.nvm/nvm.sh" ]; then
     export NVM_DIR="$HOME/.nvm"
-    # shellcheck disable=SC1091
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 fi
 
-# Locate the appropriate Node.js binary (prefer active node to match compiled native modules)
+# Locate the appropriate Node.js binary
 NODE_BIN=""
 if command -v node >/dev/null 2>&1; then
     NODE_BIN="$(command -v node)"

@@ -472,11 +472,11 @@
         </div>
         <!-- Wire Tokens -->
         <div class="card">
-          <h3>Antigravity Wire Tokens</h3>
-          <div class="val" id="kpi-tokens">749.8 M</div>
-          <div class="sub" id="kpi-tokens-sub">88.7% Cache Hit • 86.8M Fresh Compute</div>
-          <div class="bar-track"><div class="bar-fill" style="width:88.7%;background:linear-gradient(90deg,#00e5ff,#a855f7);"></div></div>
-          <div class="tag tag-purple">45 Sessions</div>
+          <h3 id="kpi-tokens-title">Antigravity Tokens (Today 24h)</h3>
+          <div class="val" id="kpi-tokens">2.1 M Fresh</div>
+          <div class="sub" id="kpi-tokens-sub">Today: 95.8% Cache Hit • Lifetime: 942M across 58 Sessions</div>
+          <div class="bar-track"><div class="bar-fill" style="width:95.8%;background:linear-gradient(90deg,#00e5ff,#a855f7);"></div></div>
+          <div class="tag tag-green" id="kpi-tokens-tag">0 tok/s Idle</div>
         </div>
         <!-- Gateways Status -->
         <div class="card">
@@ -575,27 +575,27 @@
   <!-- ==================== TAB: TOKENS ==================== -->
   <div id="tab-tokens" class="tab-content">
     <div class="section">
-      <div class="section-title">Antigravity IDE &amp; Workspace Token Intelligence</div>
+      <div class="section-title">Antigravity IDE &amp; Workspace Token Intelligence (Past 24h &amp; Lifetime)</div>
       <div class="kpi-grid" style="margin-bottom:20px;">
         <div class="card">
-          <h3>Total Wire Tokens</h3>
-          <div class="val" id="tok-wire" style="color:var(--accent);">749.8 M</div>
-          <div class="sub">Total prompt + completion + cached token traffic</div>
+          <h3>Today's Wire Traffic (24h)</h3>
+          <div class="val" id="tok-wire" style="color:var(--accent);">-- M</div>
+          <div class="sub" id="tok-wire-sub">Prompt + cached context re-transmissions</div>
         </div>
         <div class="card">
-          <h3>Cached Prompt Tokens</h3>
-          <div class="val" id="tok-cached" style="color:var(--good);">663.0 M</div>
-          <div class="sub">88.7% cache hit rate — zero duplicate billing</div>
+          <h3>Today's Cached Tokens</h3>
+          <div class="val" id="tok-cached" style="color:var(--good);">-- M</div>
+          <div class="sub" id="tok-cached-sub">95.8% cache hit rate — zero duplicate billing</div>
         </div>
         <div class="card">
-          <h3>Net Fresh Compute</h3>
-          <div class="val" id="tok-fresh" style="color:var(--warn);">86.8 M</div>
-          <div class="sub">Fresh un-cached prompt tokens processed by models</div>
+          <h3>Today's Fresh Compute</h3>
+          <div class="val" id="tok-fresh" style="color:var(--warn);">-- M</div>
+          <div class="sub" id="tok-fresh-sub">Net un-cached prompt &amp; completion tokens</div>
         </div>
         <div class="card">
-          <h3>Peak Context Window</h3>
-          <div class="val" id="tok-peak" style="color:var(--purple);">7.2 M</div>
-          <div class="sub">Peak tokens loaded simultaneously in memory</div>
+          <h3>Today's Peak Context</h3>
+          <div class="val" id="tok-peak" style="color:var(--purple);">-- K</div>
+          <div class="sub">Peak single-turn context size today</div>
         </div>
       </div>
 
@@ -742,6 +742,7 @@
 
 </div>
 
+<script src="data.js"></script>
 <script>
 // State management
 let liveData = null;
@@ -790,7 +791,7 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-// Fetch metrics from API or fallback to data.json
+// Fetch metrics from API or fallback to data.json / data.js
 async function fetchMetrics() {
   try {
     let res = await fetch('http://localhost:5173/api/metrics', { cache: 'no-store' }).catch(() => null);
@@ -806,6 +807,12 @@ async function fetchMetrics() {
     }
   } catch (e) {
     console.error('Fetch error:', e);
+  }
+  if (window.DEFAULT_METRICS) {
+    liveData = window.DEFAULT_METRICS;
+    renderMetrics(window.DEFAULT_METRICS);
+    updateStatusBadge('offline', '● LOCAL SNAPSHOT (Port 5173 offline)');
+    return true;
   }
   updateStatusBadge('offline', '● STANDBY (Server offline)');
   return false;
@@ -884,20 +891,41 @@ function renderMetrics(d) {
 
   // KPI: Tokens
   if (d.tokens) {
+    const today = d.tokens.today;
     const tokVal = document.getElementById('kpi-tokens');
-    if (tokVal) tokVal.textContent = (d.tokens.totalWireTokens / 1000000).toFixed(1) + ' M';
+    if (tokVal) {
+      if (today && today.totalNetFreshTokens !== undefined) {
+        const freshM = today.totalNetFreshTokens / 1000000;
+        tokVal.textContent = (freshM < 1 ? (today.totalNetFreshTokens / 1000).toFixed(0) + ' K' : freshM.toFixed(1) + ' M') + ' Fresh';
+      } else {
+        tokVal.textContent = (d.tokens.totalWireTokens / 1000000).toFixed(1) + ' M';
+      }
+    }
     const tokSub = document.getElementById('kpi-tokens-sub');
-    if (tokSub) tokSub.textContent = `${d.tokens.cacheHitRate}% Cache Hit • ${(d.tokens.totalNetFreshTokens / 1000000).toFixed(1)}M Fresh`;
+    if (tokSub) {
+      if (today) {
+        tokSub.textContent = `Today: ${(today.totalWireTokens / 1000000).toFixed(1)}M Wire • ${today.cacheHitRate}% Cache Hit • Lifetime: ${(d.tokens.totalWireTokens / 1000000).toFixed(0)}M across 58 Sessions`;
+      } else {
+        tokSub.textContent = `${d.tokens.cacheHitRate}% Cache Hit • ${(d.tokens.totalNetFreshTokens / 1000000).toFixed(1)}M Fresh`;
+      }
+    }
     
-    // Tokens tab elements
+    // Tokens tab elements (Past 24h by default, with lifetime note)
     const tokWire = document.getElementById('tok-wire');
-    if (tokWire) tokWire.textContent = (d.tokens.totalWireTokens / 1000000).toFixed(1) + ' M';
+    if (tokWire) tokWire.textContent = (today ? (today.totalWireTokens / 1000000).toFixed(1) : (d.tokens.totalWireTokens / 1000000).toFixed(1)) + ' M';
+    const tokWireSub = document.getElementById('tok-wire-sub');
+    if (tokWireSub) tokWireSub.textContent = `Today (24h) • Lifetime wire is ${(d.tokens.totalWireTokens / 1000000).toFixed(0)}M across 58 sessions`;
+
     const tokCached = document.getElementById('tok-cached');
-    if (tokCached) tokCached.textContent = (d.tokens.totalCachedTokens / 1000000).toFixed(1) + ' M';
+    if (tokCached) tokCached.textContent = (today ? (today.totalCachedTokens / 1000000).toFixed(1) : (d.tokens.totalCachedTokens / 1000000).toFixed(1)) + ' M';
+    const tokCachedSub = document.getElementById('tok-cached-sub');
+    if (tokCachedSub) tokCachedSub.textContent = `${today ? today.cacheHitRate : d.tokens.cacheHitRate}% cache hit rate — zero duplicate billing`;
+
     const tokFresh = document.getElementById('tok-fresh');
-    if (tokFresh) tokFresh.textContent = (d.tokens.totalNetFreshTokens / 1000000).toFixed(1) + ' M';
+    if (tokFresh) tokFresh.textContent = (today ? (today.totalNetFreshTokens / 1000000).toFixed(1) : (d.tokens.totalNetFreshTokens / 1000000).toFixed(1)) + ' M';
+
     const tokPeak = document.getElementById('tok-peak');
-    if (tokPeak) tokPeak.textContent = (d.tokens.totalPeakContext / 1000000).toFixed(1) + ' M';
+    if (tokPeak) tokPeak.textContent = (today ? (today.totalPeakContext / 1000).toFixed(0) + ' K' : (d.tokens.totalPeakContext / 1000000).toFixed(1) + ' M');
   }
 
   // Top Processes

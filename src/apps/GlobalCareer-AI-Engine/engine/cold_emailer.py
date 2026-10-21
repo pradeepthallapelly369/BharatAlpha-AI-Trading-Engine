@@ -16,6 +16,7 @@ PROJECT_ROOT = os.path.dirname(CURRENT_DIR)
 sys.path.insert(0, PROJECT_ROOT)
 import re
 import smtplib
+import ssl
 import logging
 import sqlite3
 import requests
@@ -25,6 +26,13 @@ from datetime import datetime
 from typing import List, Dict, Any, Optional
 
 from config.settings import SMTP_EMAIL, SMTP_APP_PASSWORD, TARGET_EMAIL, CANDIDATE, DB_PATH
+
+# Sending account is Gmail (Outlook SMTP auth is unavailable). The candidate's
+# Outlook address stays on Reply-To and on every CC so replies and copies of
+# recruiter conversations land in his inbox.
+GMAIL_SMTP_USER = os.environ.get("GMAIL_SMTP_USER", "depradeep64@gmail.com")
+GMAIL_SMTP_HOST = os.environ.get("GMAIL_SMTP_HOST", "smtp.gmail.com")
+GMAIL_SMTP_PASSWORD = os.environ.get("GMAIL_SMTP_PASSWORD", SMTP_APP_PASSWORD).replace(" ", "")
 
 logger = logging.getLogger("GlobalCareer")
 
@@ -88,8 +96,13 @@ Best regards,
         "job_id": job.get("id", f"job_{hash(title+company)}")
     }
 
-def send_cold_email(email_data: Dict[str, str], to_address: Optional[str] = None) -> bool:
-    """Dispatches cold outreach email with candidate's Outlook reply-to."""
+def send_cold_email(email_data: Dict[str, str], to_address: Optional[str] = None,
+                    cc: Optional[List[str]] = None) -> bool:
+    """Dispatches cold outreach email with candidate's Outlook reply-to.
+
+    cc: extra addresses copied on every mail (the candidate's own Outlook, so a
+    copy of every recruiter conversation lands in his inbox).
+    """
     if not SMTP_EMAIL or not SMTP_APP_PASSWORD:
         logger.warning("SMTP credentials not configured — skipping cold email send.")
         return False
@@ -105,6 +118,9 @@ def send_cold_email(email_data: Dict[str, str], to_address: Optional[str] = None
     msg["From"] = f"Pradeep Thallapelly <{SMTP_EMAIL}>"
     msg["Reply-To"] = CANDIDATE["email"] # pradeep.thallapelly369@outlook.com
     msg["To"] = recipient
+    cc_list = [a for a in (cc or []) if a and a.lower() != recipient.lower()]
+    if cc_list:
+        msg["Cc"] = ", ".join(cc_list)
 
     # Plain text
     msg.attach(MIMEText(email_data["body"], "plain"))
@@ -118,9 +134,12 @@ def send_cold_email(email_data: Dict[str, str], to_address: Optional[str] = None
     """
     msg.attach(MIMEText(html_content, "html"))
 
+    # HR / recruiter cold email: Gmail SMTP (Outlook sending auth is unavailable —
+    # Outlook stays as Reply-To and CC so every reply and copy lands in the inbox)
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
-            smtp.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
+        with smtplib.SMTP(GMAIL_SMTP_HOST, 587, timeout=30) as smtp:
+            smtp.starttls(context=ssl.create_default_context())
+            smtp.login(GMAIL_SMTP_USER, SMTP_APP_PASSWORD)
             smtp.send_message(msg)
         
         logger.info(f"📧 Cold email dispatched to HR ({recipient}) for {email_data.get('company')}!")

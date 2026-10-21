@@ -125,7 +125,7 @@ def resolve_recipient(job: dict):
 def main():
     parser = argparse.ArgumentParser(description="1CR+ daily hunt pipeline")
     parser.add_argument("--limit", type=int, default=8, help="Max roles to process per run")
-    parser.add_argument("--min-match", type=int, default=80, help="Minimum match score")
+    parser.add_argument("--min-match", type=int, default=40, help="Minimum match score")
     parser.add_argument("--send", action="store_true", help="Actually send cold emails (SMTP)")
     parser.add_argument("--linkedin-dry-run", action="store_true", help="Run LinkedIn Easy Apply in dry-run mode")
     parser.add_argument("--include-sent", action="store_true", help="Include roles already emailed")

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
 #  BharatAlpha AI — One-Click Launcher
-#  Starts FastAPI backend (port 8000) + Vite frontend (port 5173)
+#  Starts FastAPI backend (port 8000) + Vite frontend (port 5175)
 #  then opens the dashboard in the default browser.
 # ============================================================
 
@@ -37,7 +37,7 @@ echo ""
 
 # ── Kill any stale processes on our ports ──────────────────────
 fuser -k 8000/tcp 2>/dev/null || true
-fuser -k 5173/tcp 2>/dev/null || true
+fuser -k 5175/tcp 2>/dev/null || true
 sleep 1
 
 # ── 1. Start FastAPI Backend (port 8000) ──────────────────────
@@ -49,10 +49,10 @@ PYTHONPATH="$PROJECT_DIR" "$VENV_UVICORN" backend.main:app \
 BACKEND_PID=$!
 echo "   Backend PID: $BACKEND_PID"
 
-# ── 2. Start Vite Frontend (port 5173) ────────────────────────
-echo "🎨 Starting Vite frontend dashboard on http://localhost:5173 ..."
+# ── 2. Start Vite Frontend (port 5175) ────────────────────────
+echo "🎨 Starting Vite frontend dashboard on http://localhost:5175 ..."
 cd "$FRONTEND_DIR"
-npm run dev -- --host 0.0.0.0 --port 5173 > "$LOG_DIR/frontend.log" 2>&1 &
+npm run dev -- --host 0.0.0.0 --port 5175 > "$LOG_DIR/frontend.log" 2>&1 &
 FRONTEND_PID=$!
 echo "   Frontend PID: $FRONTEND_PID"
 
@@ -63,14 +63,14 @@ sleep 4
 
 # ── 4. Open browser ───────────────────────────────────────────
 echo "🌐 Opening BharatAlpha AI Dashboard in browser..."
-xdg-open "http://localhost:5173" 2>/dev/null || \
-  sensible-browser "http://localhost:5173" 2>/dev/null || \
-  echo "   Open http://localhost:5173 in your browser manually."
+xdg-open "http://localhost:5175" 2>/dev/null || \
+  sensible-browser "http://localhost:5175" 2>/dev/null || \
+  echo "   Open http://localhost:5175 in your browser manually."
 
 echo ""
 echo "════════════════════════════════════════════════════════════"
 echo "  ✅ BharatAlpha AI is LIVE!"
-echo "     Dashboard : http://localhost:5173"
+echo "     Dashboard : http://localhost:5175"
 echo "     API Docs  : http://localhost:8000/docs"
 echo ""
 echo "  Press Ctrl+C to shut down both servers."
@@ -83,7 +83,7 @@ cleanup() {
     kill $BACKEND_PID 2>/dev/null || true
     kill $FRONTEND_PID 2>/dev/null || true
     fuser -k 8000/tcp 2>/dev/null || true
-    fuser -k 5173/tcp 2>/dev/null || true
+    fuser -k 5175/tcp 2>/dev/null || true
     echo "   Goodbye! 👋"
     exit 0
 }

@@ -294,6 +294,48 @@ class AntigravityTracker {
     const totalNetFreshTokens = totalUncached + totalOutput;
     const cacheHitRate = totalPrompt > 0 ? Number(((totalCached / totalPrompt) * 100).toFixed(2)) : 0;
 
+    // 24-Hour Scope Calculation
+    const nowUtc = Date.now();
+    const cutoff24h = nowUtc - (24 * 60 * 60 * 1000);
+    const todayConvs = conversations.filter(c => {
+      try {
+        const t = new Date(c.lastModified).getTime();
+        return t >= cutoff24h;
+      } catch (e) {
+        return false;
+      }
+    });
+
+    let todayPrompt = 0, todayCached = 0, todayOutput = 0, todayThinking = 0, todaySteps = 0, todayPeakContext = 0;
+    for (const c of todayConvs) {
+      todayPrompt += c.promptTokens;
+      todayCached += c.cachedTokens;
+      todayOutput += c.outputTokens;
+      todayThinking += c.thinkingTokens;
+      todaySteps += c.steps;
+      todayPeakContext += c.peakContextTokens;
+    }
+    const todayWireTokens = todayPrompt + todayOutput;
+    const todayUncached = todayPrompt - todayCached;
+    const todayNetFreshTokens = todayUncached + todayOutput;
+    const todayCacheHitRate = todayPrompt > 0 ? Number(((todayCached / todayPrompt) * 100).toFixed(2)) : 0;
+
+    const todayStats = {
+      sessions: todayConvs.length,
+      steps: todaySteps,
+      totalTokens: todayWireTokens,
+      totalWireTokens: todayWireTokens,
+      totalNetFreshTokens: todayNetFreshTokens,
+      totalCachedTokens: todayCached,
+      totalUncachedTokens: todayUncached,
+      totalOutputTokens: todayOutput,
+      totalThinkingTokens: todayThinking,
+      totalPeakContext: todayPeakContext,
+      cacheHitRate: todayCacheHitRate
+    };
+
+    const activeSession = conversations.length > 0 ? conversations[0] : null;
+
     this.cache = {
       available: true,
       source: 'Antigravity IDE & CLI SQLite Telemetry',
@@ -312,6 +354,8 @@ class AntigravityTracker {
       totalOutputTokens: totalOutput,
       totalThinkingTokens: totalThinking,
       cacheHitRate,
+      today: todayStats,
+      activeSession,
       conversations
     };
     this.lastCacheTime = now;

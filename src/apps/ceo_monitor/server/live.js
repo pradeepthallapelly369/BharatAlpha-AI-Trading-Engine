@@ -72,7 +72,9 @@ function fetchAntigravityTokens() {
               totalPeakContext: json.data.totalPeakContext || 0,
               cacheHitRate: json.data.cacheHitRate || 0,
               totalSessions: json.data.totalSessions || 0,
-              totalSteps: json.data.totalSteps || 0
+              totalSteps: json.data.totalSteps || 0,
+              today: json.data.today || null,
+              activeSession: json.data.activeSession || null
             });
             return;
           }
@@ -176,12 +178,14 @@ async function collectLiveMetrics() {
   } catch (e) {}
 
   // 7. Gateways check
-  const [omnirouteCheck, fastapiCheck, ollamaCheck, telemetryCheck, dashboardCheck] = await Promise.all([
+  const [omnirouteCheck, fastapiCheck, ollamaCheck, telemetryCheck, dashboardCheck, bharatCheck, openclawCheck] = await Promise.all([
     checkHttpEndpoint(20128),
     checkHttpEndpoint(8008, '/docs'),
     checkHttpEndpoint(11434, '/api/tags'),
     checkHttpEndpoint(3030, '/api/gateways/status'),
-    checkHttpEndpoint(8888)
+    checkHttpEndpoint(8888),
+    checkHttpEndpoint(8000, '/docs'),
+    checkHttpEndpoint(18789)
   ]);
 
   const gateways = [
@@ -219,6 +223,20 @@ async function collectLiveMetrics() {
       url: 'http://localhost:8888',
       online: dashboardCheck.online,
       desc: 'Career operations & outreach analytics'
+    },
+    {
+      name: 'BharatAlpha Trading Engine',
+      port: 8000,
+      url: 'http://localhost:8000',
+      online: bharatCheck.online,
+      desc: 'FastAPI Indian Stock Market & Options backend'
+    },
+    {
+      name: 'OpenClaw Gateway',
+      port: 18789,
+      url: 'http://localhost:18789',
+      online: openclawCheck.online,
+      desc: 'Autonomous AI agent gateway'
     }
   ];
 
@@ -268,10 +286,13 @@ async function collectLiveMetrics() {
   // 11. Workspace Apps list
   let workspaceApps = [];
   try {
-    const entries = fs.readdirSync(WORKSPACE_DIR, { withFileTypes: true });
+    const appsDir = fs.existsSync(path.join(WORKSPACE_DIR, 'src', 'apps'))
+      ? path.join(WORKSPACE_DIR, 'src', 'apps')
+      : WORKSPACE_DIR;
+    const entries = fs.readdirSync(appsDir, { withFileTypes: true });
     for (const ent of entries) {
       if (ent.isDirectory() && !ent.name.startsWith('.') && !['node_modules', '__pycache__', 'venvs', 'venv_bt'].includes(ent.name)) {
-        const full = path.join(WORKSPACE_DIR, ent.name);
+        const full = path.join(appsDir, ent.name);
         const hasGit = fs.existsSync(path.join(full, '.git'));
         let branch = '—';
         let lastMsg = '';
@@ -340,9 +361,9 @@ async function collectLiveMetrics() {
     appCount: workspaceApps.length,
     security: {
       keysDisplayed: false,
-      modelsJsonPresent: fs.existsSync('/home/upc/every_thing_claude/models.json'),
+      modelsJsonPresent: fs.existsSync('/home/upc/every_thing_claude/src/model-catalog/models.json') || fs.existsSync('/home/upc/every_thing_claude/models.json'),
       cookiesPresent: fs.existsSync(path.join(WORKSPACE_DIR, 'cookies.txt')) || fs.existsSync('/home/upc/every_thing_claude/cookies.txt'),
-      fyersAuthFile: fs.existsSync(path.join(WORKSPACE_DIR, 'fyers_auth_callback.py'))
+      fyersAuthFile: fs.existsSync(path.join(WORKSPACE_DIR, 'src/tools/fyers_auth_callback.py')) || fs.existsSync(path.join(WORKSPACE_DIR, 'fyers_auth_callback.py'))
     }
   };
 
@@ -362,6 +383,7 @@ async function collectLiveMetrics() {
   // Write static snapshot to disk
   try {
     fs.writeFileSync(path.join(CEO_MONITOR_DIR, 'data.json'), JSON.stringify(result, null, 2));
+    fs.writeFileSync(path.join(CEO_MONITOR_DIR, 'data.js'), 'window.DEFAULT_METRICS = ' + JSON.stringify(result, null, 2) + ';\n');
   } catch (e) {}
 
   return result;

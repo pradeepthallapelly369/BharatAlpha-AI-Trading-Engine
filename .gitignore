@@ -96,3 +96,8 @@ world-clocks/
 /local_telegram_agent
 /venv_bt
 /venvs
+/models.json
+/ceo_monitor
+
+/antigravity-voice-agent
+.venv

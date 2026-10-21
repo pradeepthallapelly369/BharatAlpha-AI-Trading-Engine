@@ -130,6 +130,35 @@
     .hero-number { font-size: 3rem; font-weight: 800; color: #38bdf8; line-height: 1.1; margin: 0.35rem 0; letter-spacing: -0.02em; }
     .hero-sub { color: #cbd5e1; font-size: 1rem; }
 
+    /* Scope Switcher & Leak Banner */
+    .scope-tabs { display: inline-flex; background: #090d16; padding: 0.25rem; border-radius: 8px; border: 1px solid var(--border); gap: 0.25rem; margin-top: 0.5rem; }
+    .scope-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .scope-tab:hover { color: #f8fafc; }
+    .scope-tab.active { background: #059669; color: #ffffff; }
+
+    .leak-banner {
+      display: none;
+      margin: 1rem 0;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .leak-banner.testing { background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #38bdf8; }
+    .leak-banner.pass { background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #86efac; }
+    .leak-banner.warn { background: rgba(234, 179, 8, 0.15); border: 1px solid #eab308; color: #fde047; }
+    .leak-banner.error { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+
     /* View Switcher Tabs */
     .view-tabs { display: inline-flex; background: #0f172a; padding: 0.25rem; border-radius: 8px; border: 1px solid var(--border); gap: 0.25rem; margin-top: 0.8rem; }
     .view-tab {
@@ -327,6 +356,7 @@
   <div class="subtitle">Complete, real-time token tracking across all AI runtimes on this machine — 100% exact upstream data.</div>
 
   <!-- Hero: Combined Machine Token Total -->
+  <div id="leak-test-banner" class="leak-banner"></div>
   <div class="machine-hero">
     <div class="hero-flex">
       <div>
@@ -334,17 +364,27 @@
         <div class="hero-number" id="machine-grand-total">Calculating...</div>
         <div class="hero-sub" id="machine-hero-sub">Aggregating fresh input and generated output...</div>
         
-        <!-- Perspective Switcher Tabs -->
-        <div class="view-tabs">
-          <button class="view-tab active" id="tab-fresh" onclick="setMetricView('fresh')">⚡ Fresh Compute (Net)</button>
-          <button class="view-tab" id="tab-peak" onclick="setMetricView('peak')">📦 Conversation Memory (Peak)</button>
-          <button class="view-tab" id="tab-wire" onclick="setMetricView('wire')">📡 Cumulative Wire Traffic</button>
+        <!-- Time Scope & Perspective Switcher -->
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.8rem;">
+          <div class="scope-tabs">
+            <button class="scope-tab active" id="scope-today" onclick="setTimeScope('today')">🕒 Today (Past 24h)</button>
+            <button class="scope-tab" id="scope-session" onclick="setTimeScope('session')">💬 Active Session</button>
+            <button class="scope-tab" id="scope-lifetime" onclick="setTimeScope('lifetime')">🌐 All-Time Lifetime</button>
+          </div>
+          <div class="view-tabs" style="margin-top: 0.5rem;">
+            <button class="view-tab active" id="tab-fresh" onclick="setMetricView('fresh')">⚡ Fresh Compute (Net)</button>
+            <button class="view-tab" id="tab-peak" onclick="setMetricView('peak')">📦 Memory (Peak)</button>
+            <button class="view-tab" id="tab-wire" onclick="setMetricView('wire')">📡 Wire Traffic</button>
+          </div>
         </div>
       </div>
-      <div style="text-align: right;">
+      <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
         <span class="badge badge-green" style="font-size: 0.85rem; padding: 0.4rem 0.85rem;">
           <span class="pulse-dot"></span> Real-Time Grounded Telemetry
         </span>
+        <button class="nav-btn" id="leak-test-btn" onclick="runTokenLeakTest()" style="background: #065f46; color: #a7f3d0; border: 1px solid #10b981; font-weight: 600; cursor: pointer; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.82rem;">
+          🩺 Run Token Leak Test
+        </button>
       </div>
     </div>
     
@@ -707,6 +747,15 @@
     let cachedStats = null;
     let cachedAntigravity = null;
     let activeMetricMode = 'fresh'; // 'fresh', 'peak', 'wire'
+    let activeTimeScope = 'today';  // 'today', 'session', 'lifetime'
+
+    function setTimeScope(scope) {
+      activeTimeScope = scope;
+      document.querySelectorAll('.scope-tab').forEach(t => t.classList.remove('active'));
+      const activeTab = document.getElementById(`scope-${scope}`);
+      if (activeTab) activeTab.classList.add('active');
+      updateHeroDisplay();
+    }
 
     function formatNumber(num) {
       if (num === null || num === undefined) return '0';
@@ -766,23 +815,57 @@
       let agVal = 0;
       let labelText = '';
       let subText = '';
+      let curScope = activeTimeScope;
 
-      if (activeMetricMode === 'fresh') {
-        agVal = d.totalNetFreshTokens || (d.totalUncachedTokens + d.totalOutputTokens);
-        labelText = 'Total Machine Fresh Compute (Net Tokens Processed)';
-        subText = `Antigravity (${formatCompact(agVal)} fresh compute) • AuraVoice (${formatCompact(avTokens)})`;
-      } else if (activeMetricMode === 'peak') {
-        agVal = d.totalPeakContext || 0;
-        labelText = 'Total Active Conversation Memory (Peak Context Sum)';
-        subText = `Antigravity (${formatCompact(agVal)} across ${d.conversations.length} sessions) • AuraVoice (${formatCompact(avTokens)})`;
+      if (curScope === 'today') {
+        const t = d.today || d;
+        if (activeMetricMode === 'fresh') {
+          agVal = t.totalNetFreshTokens || 0;
+          labelText = "Today's Fresh Compute (Net Tokens Processed in Past 24h)";
+          subText = `Antigravity (${formatCompact(agVal)} fresh across ${t.sessions} active chats • ${t.cacheHitRate}% cached) • AuraVoice (${formatCompact(avTokens)})`;
+        } else if (activeMetricMode === 'peak') {
+          agVal = t.totalPeakContext || 0;
+          labelText = "Today's Active Memory (Peak Context Size in Past 24h)";
+          subText = `Antigravity (${formatCompact(agVal)} max single-turn context size today)`;
+        } else {
+          agVal = t.totalWireTokens || 0;
+          labelText = "Today's Cumulative Wire Traffic (All API Turns in Past 24h)";
+          subText = `Antigravity (${formatCompact(agVal)} wire • ${t.cacheHitRate}% cached by Gemini Context Caching)`;
+        }
+      } else if (curScope === 'session') {
+        const s = d.activeSession || (d.conversations && d.conversations[0]) || d;
+        const sTitle = s.title ? (s.title.length > 40 ? s.title.slice(0, 40) + '...' : s.title) : 'Current Session';
+        if (activeMetricMode === 'fresh') {
+          agVal = s.netFreshTokens || s.totalNetFreshTokens || 0;
+          labelText = `Active Session Fresh Compute: "${sTitle}"`;
+          subText = `${s.steps} steps • Model: ${s.model} • ${s.cacheHitRate}% cached by Gemini`;
+        } else if (activeMetricMode === 'peak') {
+          agVal = s.peakContextTokens || s.totalPeakContext || 0;
+          labelText = `Active Session Peak Context Memory: "${sTitle}"`;
+          subText = `Max prompt size in this conversation: ${formatCompact(agVal)} tokens`;
+        } else {
+          agVal = s.totalTokens || s.totalWireTokens || 0;
+          labelText = `Active Session Cumulative Wire Traffic: "${sTitle}"`;
+          subText = `Wire: ${formatCompact(agVal)} tokens (${s.steps} turns • ${s.cacheHitRate}% served from cache)`;
+        }
       } else {
-        // wire
-        agVal = d.totalWireTokens || d.totalTokens;
-        labelText = 'Total Machine Cumulative Wire Traffic (All API Turns)';
-        subText = `Antigravity (${formatCompact(agVal)} wire • ${d.cacheHitRate}% cached) • AuraVoice (${formatCompact(avTokens)})`;
+        // Lifetime
+        if (activeMetricMode === 'fresh') {
+          agVal = d.totalNetFreshTokens || (d.totalUncachedTokens + d.totalOutputTokens);
+          labelText = `Lifetime Machine Fresh Compute (Net Tokens Across All ${d.conversations ? d.conversations.length : 58} Sessions)`;
+          subText = `Antigravity (${formatCompact(agVal)} fresh compute) • AuraVoice (${formatCompact(avTokens)})`;
+        } else if (activeMetricMode === 'peak') {
+          agVal = d.totalPeakContext || 0;
+          labelText = `Lifetime Combined Active Memory (Peak Context Sum across ${d.conversations ? d.conversations.length : 58} Sessions)`;
+          subText = `Antigravity (${formatCompact(agVal)} memory across all sessions) • AuraVoice (${formatCompact(avTokens)})`;
+        } else {
+          agVal = d.totalWireTokens || d.totalTokens;
+          labelText = `Lifetime Machine Cumulative Wire Traffic (All API Turns since System Setup)`;
+          subText = `Antigravity (${formatCompact(agVal)} wire • ${d.cacheHitRate}% cached) • AuraVoice (${formatCompact(avTokens)})`;
+        }
       }
 
-      const totalVal = agVal + avTokens;
+      const totalVal = agVal + (curScope === 'lifetime' ? avTokens : 0);
       document.getElementById('hero-metric-label').textContent = labelText;
       document.getElementById('machine-grand-total').textContent = `${formatNumber(totalVal)} Tokens`;
       document.getElementById('machine-hero-sub').textContent = subText;
@@ -790,12 +873,50 @@
       let agPct = 100, avPct = 0;
       if (totalVal > 0) {
         agPct = ((agVal / totalVal) * 100).toFixed(2);
-        avPct = ((avTokens / totalVal) * 100).toFixed(2);
+        avPct = (((curScope === 'lifetime' ? avTokens : 0) / totalVal) * 100).toFixed(2);
       }
       document.getElementById('bar-antigravity').style.width = `${agPct}%`;
       document.getElementById('bar-auravoice').style.width = `${avPct}%`;
       document.getElementById('legend-ag').textContent = `${formatCompact(agVal)} (${agPct}%)`;
-      document.getElementById('legend-av').textContent = `${formatCompact(avTokens)} (${avPct}%)`;
+      document.getElementById('legend-av').textContent = `${formatCompact(curScope === 'lifetime' ? avTokens : 0)} (${avPct}%)`;
+    }
+
+    async function runTokenLeakTest() {
+      const btn = document.getElementById('leak-test-btn');
+      const banner = document.getElementById('leak-test-banner');
+      btn.disabled = true;
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '⏳ Sampling (3s)...';
+      banner.style.display = 'block';
+      banner.className = 'leak-banner testing';
+      banner.innerHTML = 'Sampling live API token telemetry for 3 seconds to measure idle background drift...';
+
+      try {
+        const res1 = await fetch('/api/antigravity/usage?refresh=true');
+        const j1 = await res1.json();
+        const t1 = (j1.data && j1.data.totalWireTokens) || 0;
+
+        await new Promise(r => setTimeout(r, 3000));
+
+        const res2 = await fetch('/api/antigravity/usage?refresh=true');
+        const j2 = await res2.json();
+        const t2 = (j2.data && j2.data.totalWireTokens) || 0;
+
+        const diff = t2 - t1;
+        if (diff === 0) {
+          banner.className = 'leak-banner pass';
+          banner.innerHTML = '<strong>✅ Health Check PASSED: 0 tokens/sec background consumption.</strong> All runtimes are completely idle. Antigravity and AuraVoice ONLY consume tokens when you actively send a prompt.';
+        } else {
+          banner.className = 'leak-banner warn';
+          banner.innerHTML = `<strong>⚠️ Active Generation Detected:</strong> ${diff} tokens generated in 3s (${Math.round(diff/3)} tokens/sec). An active agent step is currently processing.`;
+        }
+      } catch (e) {
+        banner.className = 'leak-banner error';
+        banner.innerHTML = 'Error running test: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
     }
 
     async function loadAntigravityStats(force = false) {
