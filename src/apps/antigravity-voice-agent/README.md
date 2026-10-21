@@ -1,82 +1,65 @@
-# Antigravity Live Voice Agent
+# Antigravity Voice Agent (Universal Edition)
 
-A dedicated, real-time two-way voice coding assistant powered by **Gemini 3.8 Live** (`gemini-3.8-live`).
+A high-agency voice pair-programmer powered by **OpenRouter**, **OmniRoute**, or **local Ollama**.
 
-Talk to Antigravity directly through your microphone and hear responses spoken back through your speakers with **low-latency streaming**, **live transcription**, and **interruption support**.
+Speak directly into your microphone to inspect code, run terminal commands, write files, and navigate your projects with natural neural voice audio spoken back to you.
 
 ---
 
 ## ⚡ Features
 
-* **Full-Duplex Audio**: Direct 16kHz microphone stream input and 24kHz audio speaker output.
-* **Instant Interruption**: If Antigravity is speaking and you start talking, playback stops immediately so you can steer the conversation seamlessly.
+* **Multi-Backend AI Routing**:
+  * **OpenRouter** (Default): Uses your active `OPENROUTER_API_KEY`. Free models like `minimax/minimax-m3.1-flash:free` (1M context), `cohere/north-mini-code:free`, or any flagship model.
+  * **OmniRoute**: Connects to your local OmniRoute instance on port `20128`.
+  * **Local Ollama**: 100% offline, zero API keys, using local models like `llama3.2:latest`, `qwen2.5:latest`, or `gemma4:12b`.
+* **Zero-Cost Speech Recognition**: Uses Google Web Speech recognition without requiring any cloud project or API key.
+* **Natural Human Speech (TTS)**: Microsoft Edge Neural Voices (`en-US-JennyNeural`, `en-US-GuyNeural`, etc.) with crystal-clear pronunciation.
 * **Live Workspace Tools**:
-  * `execute_command(command)`: Runs shell commands, test suites, builds, or scripts.
-  * `read_file(path, start_line, num_lines)`: Reads source code files.
-  * `write_file(path, content)`: Creates or modifies code files directly.
-  * `list_directory(path)`: Explores folders and files.
-  * `search_code(pattern)`: Fast grep search across the project.
+  * `execute_command(command)`: Runs bash commands, tests, builds, and git.
+  * `read_file(path)`: Inspects code files.
+  * `write_file(path, content)`: Creates or updates code.
+  * `list_directory(path)`: Explores folders.
+  * `search_code(pattern)`: Fast grep search across the codebase.
   * `get_workspace_summary()`: Summarizes git status, active branch, and modified files.
-* **Live Transcriptions**: Terminal shows live text of both what you said and Antigravity's spoken response.
-* **Zero C-Compilation Hassles**: Uses standard native Linux ALSA/PulseAudio audio utilities (`arecord` and `aplay`) out-of-the-box.
+  * `set_workspace(target)`: Switch active workspaces by voice (*"Switch to Claude"*, *"Switch to Shorts"*, etc.).
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Launch
-
-In your terminal, run:
+### 1. Run with OpenRouter (Default)
 
 ```bash
-./voice_agent/run_voice.sh
+cd /home/upc/every_thing_claude
+./antigravity-voice-agent/run_voice.sh
 ```
+*(Your `OPENROUTER_API_KEY` is automatically loaded from `~/.omniroute/server.env`).*
 
-Or pass your API key directly:
+### 2. Run with Push-to-Talk (Press Enter to speak)
 
 ```bash
-./voice_agent/run_voice.sh --api-key "AIzaSy..."
+./antigravity-voice-agent/run_voice.sh --ptt
 ```
 
-*(You can get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). If not provided, the script will prompt you once and save it to `.env` for future runs).*
+### 3. Run with Local Ollama (100% Offline & Free)
+
+```bash
+./antigravity-voice-agent/run_voice.sh --backend ollama --model llama3.2:latest
+```
+
+### 4. Run with OmniRoute Gateway
+
+```bash
+./antigravity-voice-agent/run_voice.sh --backend omniroute
+```
 
 ---
 
-## 🎧 Best Practices
+## 🗣️ Voice Commands You Can Say
 
-> [!TIP]
-> **Use Headphones**: To prevent microphone feedback (where the mic picks up the voice from your laptop speakers and triggers self-interruption), wearing headphones or earphones is strongly recommended.
-
----
-
-## 🗣️ Voice Commands to Try
-
-* **Inspect & Explore:**
-  * *"Antigravity, what files are in this directory?"*
-  * *"Give me a summary of our git status and modified files."*
-  * *"Read the top of `calendar.csv` and tell me what's inside."*
-* **Execute & Test:**
-  * *"Run `python3 -m pytest` and tell me if everything passes."*
-  * *"Run `git status`."*
-  * *"Run our daily script in `free_tier_lab`."*
-* **Code & Debug:**
-  * *"Search the codebase for `upload_pending_batches`."*
-  * *"Check `voice_agent/tools.py` and explain what tools we have."*
-  * *"Create a new test file in `tests/test_demo.py` with a simple passing test."*
-
----
-
-## 🎙️ Customizing Voices
-
-Gemini Live offers several prebuilt voice personas:
-- **Aoede** (default, clear and natural)
-- **Puck** (energetic, friendly)
-- **Charon** (deep, authoritative)
-- **Fenrir** (warm, relaxed)
-- **Kore** (calm, precise)
-
-To switch voices:
-
-```bash
-./voice_agent/run_voice.sh --voice Puck
-```
+* *"Antigravity, what files are in this project?"*
+* *"Give me a summary of our git status and modified files."*
+* *"Read `tools.py` and tell me what tools are available."*
+* *"Run `git status` in the terminal."*
+* *"Switch workspace to ai-shorts-automation."*
+* *"Goodbye"* (exits the voice agent session)
