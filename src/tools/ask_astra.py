@@ -12,7 +12,7 @@ import urllib.request
 import urllib.error
 
 OMNIROUTE_URL = "http://127.0.0.1:20128/api/v1/chat/completions"
-OMNIROUTE_API_KEY = "sk-ant-api03-dummy-key-for-local-routing-to-work-properly-with-omniroute-AAAAAAAAAAAAAAAAAAAAAAA"
+OMNIROUTE_API_KEY = "local-omniroute-dummy-key"
 DEFAULT_MODEL = "openrouter/openai/gpt-6-astra"
 
 def query_astra(prompt: str, system_prompt: str = None, max_tokens: int = 1024, stream: bool = True, show_reasoning: bool = False):

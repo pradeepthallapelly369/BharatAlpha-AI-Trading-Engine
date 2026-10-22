@@ -10,7 +10,7 @@ import requests
 import json
 
 OMNIRUTE_URL = "http://127.0.0.1:20128/api/v1/chat/completions"
-OMNIRUTE_API_KEY = "sk-ant-api03-dummy-key-for-local-routing-to-work-properly-with-omniroute-AAAAAAAAAAAAAAAAAAAAAAA"
+OMNIRUTE_API_KEY = "local-omniroute-dummy-key"
 
 MODEL_ALIASES = {
     "astra": "openrouter/openai/gpt-6-astra",
