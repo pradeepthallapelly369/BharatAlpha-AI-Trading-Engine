@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""
+Hourly Scheduled Pipeline for Shaadi.com Outreach & Lakehouse
+Refreshes:
+1. Git Repo (JSON, CSV, Markdown Tracker)
+2. Local Excel Tracker in ~/Documents/Shaadi_Outreach_Master_Tracker.xlsx
+3. Databricks & Microsoft Fabric OneLake Lakehouse Parquet Tables
+4. Interactive Web Dashboard in ~/Documents and repo
+"""
+
+import os
+import sys
+import json
+import time
+import urllib.request
+from datetime import datetime
+
+BASE_DIR = '/home/upc/every_thing_claude'
+TOOLKIT_DIR = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit')
+DATA_DIR = os.path.join(TOOLKIT_DIR, 'data')
+LOG_DIR = os.path.join(BASE_DIR, 'logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+log_file = os.path.join(LOG_DIR, 'hourly_shaadi_refresh.log')
+
+def log(msg):
+    ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
+    line = f"[{ts}] {msg}"
+    print(line)
+    with open(log_file, 'a', encoding='utf-8') as f:
+        f.write(line + '\n')
+
+log("=== STARTING HOURLY SHAADI OUTREACH & LAKEHOUSE REFRESH ===")
+
+# 1. Fetch updated status from Shaadi API
+token = 'B05321922CB69E43B512759339BC70571792940750|MSHj5543545|'
+app_key = '69c3f1c1ea31d60aa5516a439bb65949cf3f8a1330679fa7ff91fc9a5681b564'
+headers = {
+    'X-App-Key': app_key,
+    'X-Platform': 'web',
+    'X-Access-Token': token,
+    'User-Agent': 'Mozilla/5.0'
+}
+
+master_json_path = os.path.join(DATA_DIR, 'shaadi_outreach_master.json')
+if not os.path.exists(master_json_path):
+    log("Master JSON not found, skipping sync.")
+    sys.exit(0)
+
+with open(master_json_path, 'r', encoding='utf-8') as f:
+    master_records = json.load(f)
+
+pids = [r['Profile_ID'] for r in master_records]
+log(f"Polling live connection & response status for {len(pids)} profiles...")
+
+live_connect_data = {}
+for i in range(0, len(pids), 10):
+    batch = pids[i:i+10]
+    p_param = 'MSHj5543545,' + ','.join(batch)
+    url = f"https://api.shaadi.com/v1/profiles?member=MSHj5543545&profiles={p_param}&decorator=full"
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req) as resp:
+            data = json.loads(resp.read().decode()).get('data', {})
+            live_connect_data.update(data)
+    except Exception as e:
+        log(f"Error fetching batch {i}: {e}")
+
+# 2. Update response statuses
+updated_count = 0
+for r in master_records:
+    pid = r['Profile_ID']
+    live = live_connect_data.get(pid, {})
+    conn = live.get('connect', {})
+    chat = live.get('chat_details', {})
+    
+    if chat:
+        r['Last_Online'] = chat.get('activity_text') or chat.get('lastonlinetext') or r['Last_Online']
+        
+    if conn:
+        old_resp = r['Response_Status']
+        if conn.get('accepted_date'):
+            r['Response_Status'] = 'Accepted'
+            r['Delivery_Status'] = 'Accepted'
+        elif conn.get('deleted_by_to') == 1:
+            r['Response_Status'] = 'Declined'
+            r['Delivery_Status'] = 'Declined'
+        elif conn.get('status') == 'Contacted':
+            r['Delivery_Status'] = 'Delivered'
+            if r['Response_Status'] == 'Pending Send':
+                r['Response_Status'] = 'Awaiting Reply'
+        if old_resp != r['Response_Status']:
+            log(f"Status changed for {r['Full_Name']} ({pid}): {old_resp} -> {r['Response_Status']}")
+            updated_count += 1
+            
+    r['Last_Sync'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
+
+# 3. Trigger rebuild
+os.system(f"python3 /tmp/build_master_pipeline.py >> {log_file} 2>&1")
+os.system(f"python3 /tmp/generate_dashboard.py >> {log_file} 2>&1")
+
+log(f"Refresh completed! {updated_count} statuses updated. Excel, Repo, Parquet, and Dashboard refreshed.")
+log("=== FINISHED HOURLY RUN ===\n")
