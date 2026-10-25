@@ -319,22 +319,31 @@ def generate_smart_message(p):
     
     tier_text = 'classified as "Uttama" (the rare top 0.1% compatibility tier with zero doshas)' if score >= 28 else 'an exceptional compatibility tier with zero doshas'
     
-    # 1. Opening Greeting & 3-Second Hook
-    if is_parent:
-        greeting = f"Namaste Uncle & Aunty! I came across {name}’s profile and was very impressed reading about her education in {edu} and career as {occ}."
-    elif is_sibling:
-        greeting = f"Hi! Really appreciate you managing this profile for your sister {name}. Her career as {occ} and grounded outlook immediately stood out."
-    else:
-        greeting = f"Hi {first_name}! Loved reading your bio and career journey as a {occ}. As a 6'0\" Senior Data Engineer based in Hyderabad, your grounded outlook stood out."
+    # Clean up multi-slash occupations (e.g., "Sr. Manager / Manager" -> "Sr. Manager")
+    parts = [part.strip() for part in occ.split('/') if part.strip()] if occ else []
+    clean_occ = parts[0] if parts else (occ.strip() if occ else "")
+    is_working = clean_occ and clean_occ.lower() not in ['not working', 'none', '', 'others', 'n/a', 'student']
+    career_phrase = f"career journey as a {clean_occ}" if is_working else (f"background in {edu}" if edu else "profile and background")
 
-    # 2. Body Paragraph (Tailored by Archetype & Location)
+    # 1. Opening Greeting (HER Focus)
+    if is_parent:
+        greeting = f"Namaste Uncle & Aunty! I came across {name}’s profile and was very impressed reading about her {career_phrase}."
+        intro = "As a 6\x270\" Senior Data Engineer based in Hyderabad, her grounded outlook and family values immediately stood out."
+    elif is_sibling:
+        greeting = f"Hi! Really appreciate you managing this profile for your sister {name}. Her {career_phrase} immediately stood out."
+        intro = "As a 6\x270\" Senior Data Engineer based in Hyderabad, her grounded outlook and mutual values caught my attention."
+    else:
+        greeting = f"Hi {first_name}! Loved reading your bio and {career_phrase}."
+        intro = "As a 6\x270\" Senior Data Engineer based in Hyderabad, your grounded outlook stood out."
+
+    # 2. Body Paragraph (Tailored by Archetype & Location - NO repetitive "Senior Data Engineer")
     body_lines = []
     
     if archetype in ['SAME_CASTE', 'CASTE_NO_BAR']:
         if is_parent:
             body_lines.append("Coming from a cultured Telugu family with Warangal roots, we hold deep respect for family values, mutual encouragement, and shared growth.")
         else:
-            body_lines.append("I work remotely as a Senior Data Engineer, valuing an active, easygoing lifestyle where two independent professionals cheer each other on.")
+            body_lines.append("I value an active, easygoing lifestyle where two independent professionals cheer each other on.")
             
     elif archetype == 'TRADITIONAL_TELUGU':
         if is_parent:
@@ -343,13 +352,13 @@ def generate_smart_message(p):
             body_lines.append("Coming from a warm Telugu background, I believe mutual wavelength, intellectual connection, and emotional maturity matter far more than rigid traditional boundaries.")
             
     elif loc_tag == 'METRO':
-        body_lines.append(f"Because I work as a Senior Data Engineer with 100% remote flexibility, geographic mobility is completely seamless—whether living in {city} or staying connected to Hyderabad.")
+        body_lines.append(f"With 100% remote flexibility, geographic mobility is completely seamless—whether living in {city} or staying connected to Hyderabad.")
         
     elif loc_tag == 'ABROAD':
-        body_lines.append(f"Working with global cloud systems as a Senior Data Engineer provides strong international mobility and remote flexibility. More than geography, finding someone with shared cultural roots and a great wavelength is what truly matters.")
+        body_lines.append(f"Working with global cloud systems provides strong international mobility and remote flexibility. More than geography, finding someone with shared cultural roots and a great wavelength is what truly matters.")
         
     else:
-        body_lines.append("I work as a Senior Data Engineer (remote), leading a healthy, active lifestyle and valuing open communication and strong family bonds.")
+        body_lines.append("I lead a healthy, active lifestyle, valuing open communication, mutual respect, and strong family bonds.")
 
     # 3. High Earner / Age Nuances
     if is_high_income:
@@ -399,7 +408,7 @@ def generate_smart_message(p):
     else:
         closing = "Would love to connect and see if our goals align. Wishing you a wonderful week ahead!"
         
-    full_message = f"{greeting}\n\n" + "\n\n".join(body_lines) + f"\n\n{astro_line}\n\n{closing}"
+    full_message = f"{greeting}\n\n{intro}\n\n" + "\n\n".join(body_lines) + f"\n\n{astro_line}\n\n{closing}"
     return full_message
 
 def dispatch_batch(candidates, batch_limit=30):
