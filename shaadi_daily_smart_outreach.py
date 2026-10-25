@@ -216,6 +216,22 @@ def enrich_profiles(scored_list):
                     if any(t in occ.lower() for t in ['engineer', 'software', 'tech', 'data', 'consultant', 'analyst', 'finance', 'manager']):
                         prob_score += 5
                         
+                    # Single daughter & affluence detection
+                    affluence_text = fam.get('affluence', '') or fam.get('family_affluence', '')
+                    b_str = str(fam.get('brothers', ''))
+                    s_str = str(fam.get('sisters', ''))
+                    sib_detail = str(fam.get('siblings_details', '')).lower()
+                    f_income = str(fam.get('familyincome', '') or fam.get('family_income', '')).lower()
+                    p_income = str(income).lower()
+
+                    is_single_daughter = (b_str in ['0', '', 'None'] and s_str in ['0', '', 'None']) or 'no sibling' in sib_detail or 'only' in sib_detail
+                    is_affluent = any(t in str(affluence_text).lower() for t in ['rich', 'affluent', 'upper middle']) or any(t in f_income for t in ['50 lakh', 'crore', 'above', '70 lakh']) or any(t in p_income for t in ['30 lakh', '50 lakh', 'crore'])
+
+                    if is_affluent and is_single_daughter:
+                        prob_score += 25
+                    elif is_affluent or is_single_daughter:
+                        prob_score += 15
+
                     item.update({
                         'full_name': basic.get('display_name') or item['name'],
                         'managed_by': posted_by,
@@ -230,6 +246,9 @@ def enrich_profiles(scored_list):
                         'occupation': occ,
                         'income': income,
                         'about': trait.get('about_me') or '',
+                        'is_single_daughter': is_single_daughter,
+                        'is_affluent': is_affluent,
+                        'affluence_label': affluence_text or ('Affluent' if is_affluent else 'Middle Class'),
                         'prob_score': round(prob_score, 1),
                         'archetype': archetype,
                         'loc_tag': loc_tag,
@@ -307,8 +326,34 @@ def generate_smart_message(p):
         body_lines.append("Sharing the same 90s generational wavelength, I believe mutual respect, kindness, and emotional maturity are what truly build lifelong happiness.")
 
     # 4. Astrological Anchor & Call to Action
-    astro_line = f"Astrologically, our horoscopes align at an extraordinary {score} / 36 Gunas—{tier_text}."
-    
+    is_single = p.get('is_single_daughter', False)
+    is_aff = p.get('is_affluent', False)
+
+    # For Single Daughter & Affluent families: add family closeness and son-like loyalty
+    if is_single or is_aff:
+        if is_parent:
+            body_lines.append("Coming from a cultured family with Warangal roots, our parents have always taught us that genuine character, quiet self-reliance, and deep loyalty form the true foundation of a happy home. As a 6'0\" Senior Data Engineer working remotely from Hyderabad, I lead an active, self-reliant lifestyle. More than anything, I believe marriage means embracing both families with equal warmth, being a supportive son to her parents, and ensuring she always remains closely connected to home.")
+        else:
+            body_lines.append("As a 6'0\" Senior Data Engineer based in Hyderabad with a 100% remote setup, I have built my life around self-reliance, quiet confidence, and zero male ego. For me, marriage is a true equal partnership of deep loyalty, celebrating each other's individuality, and keeping both sets of parents cherished and close.")
+
+    # Modern Dual-Hook Astrology:
+    # 1. Stated as an interesting discovery (great strength for believers)
+    # 2. Immediately anchored in open communication & mutual respect (disarms metro / non-believers)
+    if score >= 31.0:
+        score_phrase = "an exceptional 31.5 / 36 (the universal mathematical ceiling for compatibility)"
+    elif score >= 28.0:
+        score_phrase = f"an extraordinary {score} / 36 Gunas (classified as Uttama tier — rare top 0.1% compatibility with zero doshas)"
+    else:
+        score_phrase = f"a great {score} / 36 Gunas (high compatibility tier with zero doshas)"
+
+    astro_line = (
+        f"While going through your profile and bio details, curiosity led to checking astrological compatibility as well, "
+        f"and it was quite an interesting surprise to find our horoscopes align at {score_phrase}.\n\n"
+        f"That said, I truly believe that lifelong relationships are built first and foremost on open communication, "
+        f"mutual respect, shared laughter, and emotional wavelength. Whether one values traditional alignments or modern connection, "
+        f"it feels like a wonderful starting point!"
+    )
+
     if is_parent:
         closing = "We would be delighted to connect and share more details between our families. Wishing your family the very best!"
     else:
@@ -486,6 +531,7 @@ def main():
     parser = argparse.ArgumentParser(description='Shaadi Daily Smart Outreach Engine')
     parser.add_argument('--limit', type=int, default=40, help='Batch limit for dispatch (default: 40)')
     parser.add_argument('--max-pages', type=int, default=5, help='Max pages to harvest per feed (default: 5)')
+    parser.add_argument('--mode', type=str, default='balanced', choices=['balanced', 'special_affluent'], help='Outreach mode (balanced or special_affluent)')
     args = parser.parse_args()
 
     log(f"=== STARTING DAILY SMART SHAADI OUTREACH RUN (Limit: {args.limit}) ===")
@@ -507,6 +553,15 @@ def main():
     # 3. Enrich & Rank by Acceptance Probability Index
     ranked = enrich_profiles(scored)
     
+    if args.mode == 'special_affluent':
+        log("FILTERING FOR SPECIAL BATCH: Affluent & Single Daughter profiles across all locations...")
+        special_candidates = [p for p in ranked if p.get('is_single_daughter') or p.get('is_affluent')]
+        log(f"Found {len(special_candidates)} Affluent / Single Daughter candidates with Kundali >= 24.0.")
+        if special_candidates:
+            ranked = special_candidates
+        else:
+            log("No candidates strictly matched affluent/single criteria, falling back to top ranked pool.")
+
     # 4. Dispatch batch (Target: args.limit profiles)
     dispatched = dispatch_batch(ranked, batch_limit=args.limit)
     

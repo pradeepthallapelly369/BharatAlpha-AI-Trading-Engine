@@ -53,7 +53,11 @@ jobs:
         run: |
           LIMIT="${{ github.event.inputs.batch_limit || '40' }}"
           echo "Running autonomous scouting and outreach for limit: $LIMIT..."
-          python shaadi_daily_smart_outreach.py --limit "$LIMIT"
+          CURRENT_HOUR=$(date -u +%H)
+          MODE="balanced"
+          if [ "$CURRENT_HOUR" = "10" ]; then MODE="special_affluent"; fi
+          echo "Executing mode: $MODE (Limit: $LIMIT)..."
+          python shaadi_daily_smart_outreach.py --limit "$LIMIT" --mode "$MODE"
 
       - name: Commit and Push Updated Records
         run: |
