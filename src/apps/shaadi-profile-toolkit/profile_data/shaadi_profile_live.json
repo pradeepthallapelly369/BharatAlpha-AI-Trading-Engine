@@ -1,0 +1,173 @@
+{
+  "data": [
+    {
+      "both_party_pay": "Y",
+      "basic": {
+        "username": "SHj5543545",
+        "display_name": "Pradeep T",
+        "first_name": "Pradeep",
+        "last_name": "Thallapelly",
+        "gender": "Male",
+        "age": "30",
+        "marital_status": "Never Married",
+        "date_of_birth": 19960513
+      },
+      "trait": {
+        "personal_values": "",
+        "about_me": "Hello! Thank you for visiting my profile.\n\nI am a 6'0\" tech professional currently working as a Senior Data Engineer for an enterprise technology firm, based out of Hyderabad (working remotely). Academically, I hold a Bachelor's in Economics from Kakatiya University. I am passionate about technology, continuous learning, and building innovative solutions, while enjoying the flexibility that remote work offers for personal health and family time.\n\nBy nature, I am calm, practical, grounded, and open-minded. I lead an active, healthy lifestyle\u2014I am a vegetarian, non-smoker, and non-drinker. Outside work, I enjoy staying updated on investments, spending time outdoors, gardening, exploring good vegetarian food spots, and winding down with music or light travel.\n\nI come from a close-knit, cultured Telugu family that values mutual respect, honesty, and positive encouragement. For me, marriage is an equal, lifelong partnership built on genuine friendship, open communication, shared laughter, and supporting each other\u2019s aspirations while building a warm and peaceful home together.",
+        "personality": [
+          "null"
+        ]
+      },
+      "appearance": {
+        "complexion": "",
+        "built": "",
+        "height": 72,
+        "weight": ""
+      },
+      "doctrine": {
+        "religion": "Hindu",
+        "caste": "Goud",
+        "sub_caste": "-",
+        "mother_tongue": "Telugu",
+        "gotra": "",
+        "amritdhari": "",
+        "dastar": "",
+        "fasting": "",
+        "keshdhari": "",
+        "muslim_from_birth": "",
+        "namaaz": "",
+        "religious_values": "",
+        "zakaat": "",
+        "caste_no_bar": "Yes"
+      },
+      "location": {
+        "country": "India",
+        "state": "Telangana",
+        "district": "Hyderabad",
+        "residency_status": "Citizen",
+        "zip_code": "",
+        "country_code": "",
+        "city_google": "",
+        "living_since": "",
+        "city": "Hyderabad",
+        "locality": "",
+        "lat": "",
+        "long": "",
+        "place_id": ""
+      },
+      "education": {
+        "education": "B.A",
+        "education_stream": "Arts / Design",
+        "college_university": "",
+        "college_1": "Kakatiya University",
+        "valid_college_1": "Yes",
+        "college_2": "",
+        "valid_college_2": "",
+        "education_alias": "",
+        "education_field": ""
+      },
+      "profession": {
+        "occupation": "Software Developer / Programmer",
+        "industry": "IT & Software Engineering",
+        "working_with": "Private Company",
+        "income_old": "Rs 20 lakhs to 30 lakhs",
+        "income": "INR 20 Lakh to 30 Lakh",
+        "income_currency": "INR",
+        "linkedin_employerid": null,
+        "employer": "",
+        "valid_employer": "",
+        "income_hidden": "",
+        "income_new": "INR 20 Lakh to 30 Lakh",
+        "custom_occupation": ""
+      },
+      "family": {
+        "children": "No",
+        "cultural_values": "",
+        "about": "We are a close-knit, well-settled Hindu Telugu family originating from Warangal, with strong family values and modern outlook. My father is an established businessman, and my mother is a dedicated homemaker who keeps our family anchored. I have one brother and two sisters. We believe in mutual respect, simplicity, and creating a supportive environment where everyone is encouraged to thrive.",
+        "father_profession": "Businessman",
+        "mother_profession": "Homemaker",
+        "brothers": "1",
+        "brothers_married": "",
+        "sisters": "2",
+        "sisters_married": "",
+        "affluence": 0,
+        "no_of_kids": "0",
+        "living_with": "",
+        "type": "Nuclear",
+        "located": "",
+        "father_employer": "",
+        "father_designation": "",
+        "about_father": null,
+        "mother_employer": "",
+        "mother_designation": "",
+        "about_mother": null,
+        "family_income": "",
+        "family_country": "",
+        "family_state": "",
+        "family_city": "",
+        "family_district": "",
+        "family_locality": "",
+        "family_lat": "",
+        "family_long": "",
+        "family_place_id": "",
+        "native_country": "",
+        "native_state": "",
+        "native_city": "",
+        "native_district": "",
+        "native_locality": "",
+        "native_lat": "",
+        "native_long": "",
+        "native_place_id": ""
+      },
+      "origin": {
+        "grewup_in": [
+          "India"
+        ],
+        "native_place": "Warangal, Telangana",
+        "ethnicity": "India"
+      },
+      "interests_and_more": {
+        "hobbies": [
+          "Technology",
+          "Gardening"
+        ],
+        "interests": [
+          "Investments",
+          "Photography",
+          "Travel / Sightseeing"
+        ],
+        "cuisine": [
+          "South Indian",
+          "North Indian",
+          "Continental"
+        ],
+        "music": [
+          "Latest film songs",
+          "Old film songs",
+          "Instrumental - Indian"
+        ],
+        "movies": [
+          ""
+        ],
+        "reads": [
+          ""
+        ],
+        "sports": [
+          "Badminton",
+          "Cricket",
+          "Jogging / Walking / Running"
+        ],
+        "dress_style": [
+          "Business casual - semi-formal office wear",
+          "Casual - usually in jeans and T-shirts"
+        ],
+        "can_speak": [
+          "Telugu",
+          "English",
+          "Hindi"
+        ]
+      }
+    }
+  ]
+}

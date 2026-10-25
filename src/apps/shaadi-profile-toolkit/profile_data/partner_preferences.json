@@ -1,0 +1,141 @@
+{
+  "data": {
+    "MSHj5543545": {
+      "partner": {
+        "memberlogin": "MSHj5543545",
+        "photograph": "null",
+        "relationship": "null",
+        "gender": "Female",
+        "age_from": 23,
+        "age_to": 30,
+        "marital_status": [
+          "Never Married"
+        ],
+        "children": "null",
+        "height_from": 63,
+        "height_to": 72,
+        "body_type": "null",
+        "complexion": "null",
+        "country": "null",
+        "state": "null",
+        "district": "null",
+        "residency_status": "null",
+        "community": [
+          "Hindu"
+        ],
+        "caste": [
+          {
+            "caste": "null",
+            "religion": "null"
+          }
+        ],
+        "caste_no_bar": "null",
+        "sub_caste": "null",
+        "education": "null",
+        "working_with": "null",
+        "industry": "null",
+        "occupation": "null",
+        "family_values": "null",
+        "personal_values": "null",
+        "smoke": "null",
+        "drink": "null",
+        "diet": "null",
+        "manglik": "null",
+        "income": [
+          "INR 4 Lakh to 7 Lakh",
+          "INR 7 Lakh to 10 Lakh",
+          "INR 10 Lakh to 15 Lakh",
+          "INR 15 Lakh to 20 Lakh",
+          "INR 20 Lakh to 30 Lakh",
+          "INR 30 Lakh to 50 Lakh",
+          "Upto USD 40K",
+          "USD 40K to 60K",
+          "USD 60K to 80K",
+          "USD 80K to 100K",
+          "USD 100K to 125K",
+          "USD 125K to 150K",
+          "USD 150K to 200K",
+          "USD 200K to 250K",
+          "GBP 20K to 30K",
+          "GBP 30K to 40K",
+          "GBP 40K to 50K",
+          "GBP 50K to 75K",
+          "GBP 75K to 100K",
+          "GBP 100K to 125K",
+          "GBP 125K to 150K",
+          "AUD 40K to 60K",
+          "AUD 60K to 80K",
+          "AUD 80K to 100K",
+          "AUD 100K to 125K",
+          "AUD 125K to 150K",
+          "AUD 150K to 200K",
+          "AUD 200K to 250K",
+          "AED 60K to 90K",
+          "AED 90K to 120K",
+          "AED 120K to 150K",
+          "AED 150K to 180K",
+          "AED 180K to 240K",
+          "AED 240K to 300K",
+          "AED 300K to 360K",
+          "AED 360K to 500K",
+          "AED 500K to 750K",
+          "PKR 10 Lakh to 20 Lakh",
+          "PKR 20 Lakh to 30 Lakh",
+          "PKR 30 Lakh to 50 Lakh",
+          "PKR 50 Lakh to 75 Lakh",
+          "PKR 75 Lakh to 1 Crore",
+          "PKR 1 Crore & above",
+          "Not Applicable"
+        ],
+        "mother_tongue": "null",
+        "disability": "No",
+        "hiv": "No",
+        "special_cases": "No",
+        "astro_profile": "null",
+        "more_partner_profile": "Y",
+        "grewup_in": "null",
+        "country_of_birth": "null",
+        "record_date": 20260929002012,
+        "ethnicity": "null",
+        "gotra": "null",
+        "updated_date": 20261025210843,
+        "basecurrency": "INR",
+        "income_range": [
+          {
+            "currency": "INR",
+            "from": "4 lakhs",
+            "to": "50 lakhs"
+          },
+          {
+            "currency": "USD",
+            "from": "less than 40,000",
+            "to": "250,000"
+          },
+          {
+            "currency": "GBP",
+            "from": "20,000",
+            "to": "150,000"
+          },
+          {
+            "currency": "AUD",
+            "from": "40,000",
+            "to": "250,000"
+          },
+          {
+            "currency": "AED",
+            "from": "60,000",
+            "to": "750,000"
+          },
+          {
+            "currency": "PKR",
+            "from": "10 lakhs",
+            "to": "greater than 1 crore"
+          }
+        ],
+        "include_notspecified_income": "Y",
+        "smart_income_search": "Y",
+        "willing_to_relocate": "null"
+      }
+    }
+  }
+}
