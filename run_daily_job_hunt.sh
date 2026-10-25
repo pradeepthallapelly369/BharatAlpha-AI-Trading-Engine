@@ -33,3 +33,7 @@ fi
 PYTHONUNBUFFERED=1 "$PYTHON_BIN" job_hunter.py $LIVE_FLAG --limit 10 --min-match 40 2>&1 | tee -a "$LOG_FILE"
 
 echo "✅ [$(date '+%Y-%m-%d %H:%M:%S')] Job hunt cycle completed. Log saved to: $LOG_FILE"
+
+# Export latest dataset for Power BI
+echo "📊 [$(date '+%Y-%m-%d %H:%M:%S')] Exporting latest dataset for Power BI..." | tee -a "$LOG_FILE"
+PYTHONUNBUFFERED=1 "$PYTHON_BIN" export_to_powerbi.py 2>&1 | tee -a "$LOG_FILE"

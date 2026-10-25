@@ -1232,6 +1232,422 @@ async def view_tailored_job(job_id: str):
     </html>"""
     return html
 
+
+@app.get("/bi", response_class=HTMLResponse)
+async def powerbi_dashboard():
+    """Interactive Executive Power BI Replica Dashboard (100% Free, Local, No Fabric Account Required)."""
+    import pandas as pd
+    import json
+    
+    candidates = [
+        '/home/upc/every_thing_claude/powerbi_data',
+        '/home/upc/pradeep-workspace/powerbi_data',
+        os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'powerbi_data')
+    ]
+    pbi_dir = next((c for c in candidates if os.path.isdir(c)), candidates[0])
+    
+    # Load data
+    apps_csv = os.path.join(pbi_dir, "Fact_Applications.csv")
+    emails_csv = os.path.join(pbi_dir, "Fact_ColdEmails.csv")
+    contacts_csv = os.path.join(pbi_dir, "Dim_Contacts.csv")
+    
+    df_apps = pd.read_csv(apps_csv) if os.path.exists(apps_csv) else pd.DataFrame()
+    df_emails = pd.read_csv(emails_csv) if os.path.exists(emails_csv) else pd.DataFrame()
+    df_contacts = pd.read_csv(contacts_csv) if os.path.exists(contacts_csv) else pd.DataFrame()
+    
+    # Metrics
+    total_jobs = len(df_apps)
+    applied_count = len(df_apps[df_apps.get("Application_Status", "") == "Applied"]) if not df_apps.empty else 0
+    queued_count = len(df_apps[df_apps.get("Application_Status", "") == "Queued_Manual"]) if not df_apps.empty else 0
+    cold_emails_sent = len(df_emails)
+    verified_contacts = len(df_contacts)
+    avg_score = round(df_apps["Match_Score"].mean(), 1) if not df_apps.empty and "Match_Score" in df_apps.columns else 0
+    
+    # Platform counts
+    platform_counts = df_apps["Platform"].value_counts().to_dict() if not df_apps.empty and "Platform" in df_apps.columns else {}
+    
+    # Score bands
+    score_bands = df_apps["Match_Score_Band"].value_counts().to_dict() if not df_apps.empty and "Match_Score_Band" in df_apps.columns else {}
+    
+    # Daily email trends
+    email_trends = df_emails["Sent_Date"].value_counts().sort_index().to_dict() if not df_emails.empty and "Sent_Date" in df_emails.columns else {}
+    
+    # Contacts table rows
+    contact_rows = ""
+    if not df_contacts.empty:
+        for idx, row in df_contacts.head(30).iterrows():
+            comp = row.get("Company_Name", "N/A")
+            email = row.get("Contact_Email", "N/A")
+            title = row.get("Contact_Title", "Recruiter / Hiring Team")
+            domain = row.get("Domain", "")
+            contact_rows += f"""
+            <tr>
+                <td style="font-weight:600;color:#f8fafc;">{comp}</td>
+                <td><span style="background:rgba(56,189,248,0.15);color:#38bdf8;padding:3px 8px;border-radius:4px;font-size:12px;">{title}</span></td>
+                <td><a href="mailto:{email}" style="color:#a78bfa;text-decoration:none;font-weight:500;">{email}</a></td>
+                <td style="color:#94a3b8;font-size:13px;">{domain}</td>
+            </tr>
+            """
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI Executive Dashboard — Global Career AI Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {{
+            --bg-base: #090d16;
+            --bg-card: rgba(17, 24, 39, 0.75);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-green: #34d399;
+            --accent-amber: #fbbf24;
+        }}
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{
+            background: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }}
+        .header {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }}
+        .header-title h1 {{
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }}
+        .header-title p {{
+            color: var(--text-sub);
+            font-size: 14px;
+            margin-top: 4px;
+        }}
+        .badge-live {{
+            background: rgba(52, 211, 153, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #34d399;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }}
+        .badge-live::before {{
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #34d399;
+        }}
+        .kpi-grid {{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }}
+        .kpi-card {{
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }}
+        .kpi-card:hover {{
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }}
+        .kpi-label {{
+            font-size: 13px;
+            color: var(--text-sub);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }}
+        .kpi-val {{
+            font-size: 32px;
+            font-weight: 800;
+            margin-top: 8px;
+            color: var(--text-main);
+        }}
+        .charts-grid {{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }}
+        .chart-card {{
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }}
+        .chart-header {{
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+        }}
+        .data-table-card {{
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+        }}
+        table {{
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 14px;
+        }}
+        th {{
+            text-align: left;
+            padding: 12px 14px;
+            color: var(--text-sub);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }}
+        td {{
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }}
+        tr:hover td {{
+            background: rgba(255, 255, 255, 0.02);
+        }}
+        .btn {{
+            background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-title">
+            <h1>Career Intelligence & Executive BI Dashboard</h1>
+            <p>Candidate: <b>Pradeep Thallapelly</b> | Senior BI Developer & Data Engineer (6.4+ YoE)</p>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+            <div class="badge-live">Live Analytics</div>
+            <a href="/" class="btn" style="background:#1e293b;border:1px solid rgba(255,255,255,0.1);">Back to Job Feed 📋</a>
+            <a href="/api/trigger-scan" class="btn">Trigger Scan 🚀</a>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Total Jobs Evaluated</div>
+            <div class="kpi-val" style="color:#38bdf8;">{total_jobs}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Direct Applications Submitted</div>
+            <div class="kpi-val" style="color:#34d399;">{applied_count}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Web Portals Queued</div>
+            <div class="kpi-val" style="color:#fbbf24;">{queued_count}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Cold Emails Dispatched</div>
+            <div class="kpi-val" style="color:#a855f7;">{cold_emails_sent}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Verified HR Leads</div>
+            <div class="kpi-val" style="color:#f43f5e;">{verified_contacts}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Average Match Score</div>
+            <div class="kpi-val">{avg_score}%</div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <span>Outreach & Email Timeline</span>
+                <span style="font-size:12px;color:var(--text-sub);">Dispatched Volume</span>
+            </div>
+            <canvas id="emailTrendChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header">
+                <span>Match Score Distribution</span>
+                <span style="font-size:12px;color:var(--text-sub);">Candidate Alignment</span>
+            </div>
+            <canvas id="scoreDistChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header">
+                <span>Application Sourcing Funnel</span>
+                <span style="font-size:12px;color:var(--text-sub);">Stages</span>
+            </div>
+            <canvas id="funnelChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header">
+                <span>Platform Distribution</span>
+                <span style="font-size:12px;color:var(--text-sub);">Channel Share</span>
+            </div>
+            <canvas id="platformChart" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Recruiter Directory Table -->
+    <div class="data-table-card">
+        <div class="chart-header">
+            <span>Verified Recruiter & Talent Acquisition Directory</span>
+            <span style="font-size:13px;color:var(--text-sub);">{verified_contacts} Verified Contacts</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Role / Contact Title</th>
+                    <th>Verified Direct Email</th>
+                    <th>Domain</th>
+                </tr>
+            </thead>
+            <tbody>
+                {contact_rows}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const chartColors = {{
+            cyan: '#38bdf8',
+            purple: '#a855f7',
+            green: '#34d399',
+            amber: '#fbbf24',
+            pink: '#f43f5e',
+            grid: 'rgba(255, 255, 255, 0.05)'
+        }};
+
+        // 1. Email Trend
+        new Chart(document.getElementById('emailTrendChart'), {{
+            type: 'line',
+            data: {{
+                labels: {json.dumps(list(email_trends.keys()))},
+                datasets: [{{
+                    label: 'Cold Emails Sent',
+                    data: {json.dumps(list(email_trends.values()))},
+                    borderColor: chartColors.purple,
+                    backgroundColor: 'rgba(168, 85, 247, 0.15)',
+                    fill: true,
+                    tension: 0.35,
+                    borderWidth: 3,
+                    pointBackgroundColor: chartColors.purple
+                }}]
+            }},
+            options: {{
+                responsive: true,
+                plugins: {{ legend: {{ display: false }} }},
+                scales: {{
+                    x: {{ grid: {{ color: chartColors.grid }}, ticks: {{ color: '#94a3b8' }} }},
+                    y: {{ grid: {{ color: chartColors.grid }}, ticks: {{ color: '#94a3b8', stepSize: 5 }} }}
+                }}
+            }}
+        }});
+
+        // 2. Score Distribution
+        new Chart(document.getElementById('scoreDistChart'), {{
+            type: 'bar',
+            data: {{
+                labels: {json.dumps(list(score_bands.keys()))},
+                datasets: [{{
+                    data: {json.dumps(list(score_bands.values()))},
+                    backgroundColor: [chartColors.green, chartColors.cyan, chartColors.amber, '#64748b'],
+                    borderRadius: 6
+                }}]
+            }},
+            options: {{
+                responsive: true,
+                plugins: {{ legend: {{ display: false }} }},
+                scales: {{
+                    x: {{ grid: {{ display: false }}, ticks: {{ color: '#94a3b8' }} }},
+                    y: {{ grid: {{ color: chartColors.grid }}, ticks: {{ color: '#94a3b8' }} }}
+                }}
+            }}
+        }});
+
+        // 3. Funnel
+        new Chart(document.getElementById('funnelChart'), {{
+            type: 'bar',
+            data: {{
+                labels: ['Sourced', 'Shortlisted', 'Web Queued', 'Cold Dispatched', 'Applied'],
+                datasets: [{{
+                    data: [{total_jobs}, {len(df_apps[df_apps.get("Match_Score", 0) >= 40]) if not df_apps.empty else 0}, {queued_count}, {cold_emails_sent}, {applied_count}],
+                    backgroundColor: [chartColors.cyan, chartColors.purple, chartColors.amber, chartColors.pink, chartColors.green],
+                    borderRadius: 6
+                }}]
+            }},
+            options: {{
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {{ legend: {{ display: false }} }},
+                scales: {{
+                    x: {{ grid: {{ color: chartColors.grid }}, ticks: {{ color: '#94a3b8' }} }},
+                    y: {{ grid: {{ display: false }}, ticks: {{ color: '#94a3b8' }} }}
+                }}
+            }}
+        }});
+
+        // 4. Platform Donut
+        new Chart(document.getElementById('platformChart'), {{
+            type: 'doughnut',
+            data: {{
+                labels: {json.dumps(list(platform_counts.keys()))},
+                datasets: [{{
+                    data: {json.dumps(list(platform_counts.values()))},
+                    backgroundColor: ['#0284c7', '#0d9488', '#6366f1'],
+                    borderColor: '#090d16',
+                    borderWidth: 2
+                }}]
+            }},
+            options: {{
+                responsive: true,
+                plugins: {{
+                    legend: {{ position: 'bottom', labels: {{ color: '#94a3b8', font: {{ family: 'Plus Jakarta Sans' }} }} }}
+                }}
+            }}
+        }});
+    </script>
+</body>
+</html>"""
+    return html
+
 def start_dashboard(host="0.0.0.0", port=None):
     """Start the dashboard server."""
     if port is None:

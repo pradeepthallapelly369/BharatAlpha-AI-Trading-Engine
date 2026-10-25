@@ -97,3 +97,5 @@ venvs/
 world-clocks/
 yarn-debug.log*
 yarn-error.log*
+src/apps/shaadi-profile-toolkit/
+scripts/
