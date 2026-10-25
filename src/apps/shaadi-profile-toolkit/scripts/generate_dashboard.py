@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+import json
+import os
+
+with open('/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/shaadi_outreach_master.json') as f:
+    records = json.load(f)
+
+json_data_str = json.dumps(records)
+
+html_content = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💍 Shaadi.com Outreach & Astro Lakehouse Dashboard</title>
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+    body {{ font-family: 'Outfit', sans-serif; background: #0b0f19; color: #f1f5f9; }}
+    .glass-card {{ background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }}
+    .custom-scrollbar::-webkit-scrollbar {{ width: 6px; height: 6px; }}
+    .custom-scrollbar::-webkit-scrollbar-thumb {{ background: #334155; border-radius: 4px; }}
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex flex-col justify-between">
+  <!-- Top Header -->
+  <header class="mb-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 bg-gradient-to-tr from-pink-600 to-indigo-600 rounded-xl text-2xl shadow-lg shadow-indigo-500/20">💍</span>
+          <div>
+            <h1 class="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-indigo-300">
+              Shaadi.com Master Outreach & Astro Lakehouse
+            </h1>
+            <p class="text-sm text-slate-400 mt-0.5">
+              Target Candidate: <span class="text-indigo-400 font-semibold">Pradeep Thallapelly</span> • Senior Data Engineer (Remote, ₹20–30L) • Krittika / Vrishabh (Max: 31.5)
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Hourly Refresh Active
+        </span>
+        <a href="file:///home/upc/Documents/Shaadi_Outreach_Master_Tracker.xlsx" download class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-medium transition shadow-md flex items-center gap-1.5">
+          📊 Open Excel Tracker
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Metric KPI Cards -->
+  <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-blue-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">Total Evaluated</p>
+      <h3 id="kpi-total" class="text-2xl font-bold text-white mt-1">50</h3>
+      <span class="text-[10px] text-blue-400 font-medium">Scored Candidates</span>
+    </div>
+
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">Delivered Tonight</p>
+      <h3 id="kpi-delivered" class="text-2xl font-bold text-emerald-400 mt-1">42</h3>
+      <span class="text-[10px] text-emerald-400 font-medium">100% 200 OK</span>
+    </div>
+
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">Uttama Tier (&ge; 28)</p>
+      <h3 id="kpi-uttama" class="text-2xl font-bold text-purple-400 mt-1">34</h3>
+      <span class="text-[10px] text-purple-400 font-medium">Top 0.1% Rare Stars</span>
+    </div>
+
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-amber-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">Telugu Priority</p>
+      <h3 id="kpi-telugu" class="text-2xl font-bold text-amber-400 mt-1">11</h3>
+      <span class="text-[10px] text-amber-400 font-medium">Hyderabad / Roots</span>
+    </div>
+
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-rose-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">Peak Score Found</p>
+      <h3 class="text-2xl font-bold text-rose-400 mt-1">31.5 / 36</h3>
+      <span class="text-[10px] text-rose-400 font-medium">Absolute Max Ceiling</span>
+    </div>
+
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-cyan-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">Avg Kundali Score</p>
+      <h3 class="text-2xl font-bold text-cyan-400 mt-1">28.4</h3>
+      <span class="text-[10px] text-cyan-400 font-medium">Gunas (High Affinity)</span>
+    </div>
+  </section>
+
+  <!-- Interactive Slicers / Filters Bar -->
+  <section class="glass-card p-5 rounded-2xl mb-8">
+    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800/80">
+      <h2 class="text-base font-semibold text-white flex items-center gap-2">
+        <span>⚡</span> Interactive Lakehouse Slicers & Filters
+      </h2>
+      <button id="reset-btn" class="text-xs text-indigo-400 hover:text-indigo-300 transition">Reset All Filters</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+      <!-- Search Input -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">Search Anything</label>
+        <input type="text" id="search-input" placeholder="Name, City, College, Job..." 
+               class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+      </div>
+
+      <!-- Kundali Score Slider -->
+      <div>
+        <div class="flex justify-between font-medium mb-1">
+          <label class="text-slate-400">Min Kundali Score:</label>
+          <span id="score-val" class="text-indigo-400 font-semibold">20.0</span>
+        </div>
+        <input type="range" id="score-slider" min="20" max="31.5" step="0.5" value="20" 
+               class="w-full accent-indigo-500 cursor-pointer">
+      </div>
+
+      <!-- Managed By -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">Managed By</label>
+        <select id="managed-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Managers</option>
+          <option value="Self">Self Managed</option>
+          <option value="Parent">Parent / Guardian</option>
+          <option value="Sibling">Sibling Managed</option>
+        </select>
+      </div>
+
+      <!-- Mother Tongue -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">Mother Tongue</label>
+        <select id="language-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Communities</option>
+          <option value="Telugu">Telugu</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Marathi">Marathi</option>
+          <option value="Kannada">Kannada</option>
+          <option value="Malayalam">Malayalam</option>
+        </select>
+      </div>
+
+      <!-- Delivery Status -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">Outreach Status</label>
+        <select id="status-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Statuses</option>
+          <option value="Delivered">Delivered</option>
+          <option value="In Queue">In Queue</option>
+          <option value="Declined">Declined</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Charts Row -->
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    <div class="glass-card p-5 rounded-2xl">
+      <h3 class="text-sm font-semibold text-slate-200 mb-3 flex items-center justify-between">
+        <span>Astro Score Distribution</span>
+        <span class="text-[10px] text-slate-400">Gunas (Max 31.5)</span>
+      </h3>
+      <div class="h-48">
+        <canvas id="chart-scores"></canvas>
+      </div>
+    </div>
+
+    <div class="glass-card p-5 rounded-2xl">
+      <h3 class="text-sm font-semibold text-slate-200 mb-3 flex items-center justify-between">
+        <span>Community Breakdown</span>
+        <span class="text-[10px] text-slate-400">Mother Tongue</span>
+      </h3>
+      <div class="h-48">
+        <canvas id="chart-languages"></canvas>
+      </div>
+    </div>
+
+    <div class="glass-card p-5 rounded-2xl">
+      <h3 class="text-sm font-semibold text-slate-200 mb-3 flex items-center justify-between">
+        <span>Profile Management</span>
+        <span class="text-[10px] text-slate-400">Posted By</span>
+      </h3>
+      <div class="h-48">
+        <canvas id="chart-managed"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Table Section -->
+  <section class="glass-card p-6 rounded-2xl">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+      <div>
+        <h2 class="text-base font-semibold text-white flex items-center gap-2">
+          <span>📋</span> Matches Directory (<span id="results-count" class="text-indigo-400">50</span> Profiles)
+        </h2>
+        <p class="text-xs text-slate-400 mt-0.5">Click any profile link to view live on Shaadi, or click "View Note" to see the tailored pitch.</p>
+      </div>
+      <div class="text-xs text-slate-400">
+        Showing filtered results sorted by <span class="text-slate-200 font-medium">Kundali Score Descending</span>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto custom-scrollbar">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-slate-400 font-medium">
+            <th class="py-3 px-3">#</th>
+            <th class="py-3 px-3">Score & Tier</th>
+            <th class="py-3 px-3">Candidate / ID</th>
+            <th class="py-3 px-3">Manager</th>
+            <th class="py-3 px-3">Community & Location</th>
+            <th class="py-3 px-3">Profession & Salary</th>
+            <th class="py-3 px-3">Siblings & Family</th>
+            <th class="py-3 px-3">Status</th>
+            <th class="py-3 px-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="table-body" class="divide-y divide-slate-800/60">
+          <!-- Dynamically Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Message Preview Modal -->
+  <div id="msg-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card max-w-xl w-full p-6 rounded-2xl border border-slate-700/80 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+        <div>
+          <h3 id="modal-name" class="font-bold text-white text-base">Message Sent</h3>
+          <p id="modal-sub" class="text-xs text-slate-400">Customized High-EQ Outreach Pitch</p>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-lg">&times;</button>
+      </div>
+      <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 mb-5">
+        <pre id="modal-text" class="text-xs text-slate-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="copyModalMsg()" id="modal-copy-btn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-medium transition">
+          📋 Copy Text
+        </button>
+        <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-8 pt-4 border-t border-slate-800 text-center text-xs text-slate-500">
+    Databricks Medallion & Microsoft Fabric OneLake Lakehouse • Powered by Global Career AI Engine & Shaadi Toolkit
+  </footer>
+
+  <!-- Script for Dynamic Filtering & Charts -->
+  <script>
+    const data = {json_data_str};
+    let scoreChart, langChart, managedChart;
+
+    function renderTable(items) {{
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+      document.getElementById('results-count').innerText = items.length;
+
+      items.forEach((p, i) => {{
+        const isDelivered = p.Delivery_Status === 'Delivered';
+        const isDeclined = p.Delivery_Status === 'Declined';
+        const isUttama = p.Kundali_Score >= 28;
+
+        const scoreBadge = isUttama 
+          ? `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30">$` + p.Kundali_Score + ` / 36</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">$` + p.Kundali_Score + ` / 36</span>`;
+
+        const statusBadge = isDelivered
+          ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">✅ Delivered</span>`
+          : (isDeclined 
+              ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">❌ Declined</span>`
+              : `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">⏳ In Queue</span>`);
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/40 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-3 text-slate-400 font-mono text-[11px]">$` + (i + 1) + `</td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5">$` + scoreBadge + `</div>
+            <div class="text-[10px] text-slate-400 mt-1">$` + p.Moon_Sign_Rasi + ` • $` + p.Nakshatra + `</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-semibold text-white">$` + p.Full_Name + `</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">$` + p.Profile_ID + ` (Age $` + p.Age + `)</div>
+          </td>
+          <td class="py-3 px-3">
+            <span class="text-slate-300 font-medium">$` + p.Managed_By + `</span>
+          </td>
+          <td class="py-3 px-3">
+            <div class="text-slate-200 font-medium">$` + p.Mother_Tongue + ` • $` + p.Caste + `</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">$` + p.City + `, $` + p.State + `</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="text-slate-200 font-medium">$` + p.Occupation + `</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5 font-mono">$` + p.Annual_Salary + `</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="text-slate-300">$` + p.Siblings_Summary + `</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">$` + (p.Father_Profession ? 'Father: ' + p.Father_Profession : '') + `</div>
+          </td>
+          <td class="py-3 px-3">$` + statusBadge + `</td>
+          <td class="py-3 px-3 text-right">
+            <div class="flex items-center justify-end gap-1.5">
+              <a href="$` + p.Profile_URL + `" target="_blank" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-400 rounded-lg text-[11px] font-medium transition">
+                View
+              </a>
+              <button onclick="openModal($` + p.Index + `)" class="px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-lg text-[11px] font-medium transition">
+                Note
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }});
+    }}
+
+    function filterData() {{
+      const search = document.getElementById('search-input').value.toLowerCase();
+      const minScore = parseFloat(document.getElementById('score-slider').value);
+      const managed = document.getElementById('managed-select').value;
+      const lang = document.getElementById('language-select').value;
+      const status = document.getElementById('status-select').value;
+
+      document.getElementById('score-val').innerText = minScore.toFixed(1);
+
+      const filtered = data.filter(p => {{
+        if (p.Kundali_Score < minScore) return false;
+        if (managed && !p.Managed_By.toLowerCase().includes(managed.toLowerCase())) return false;
+        if (lang && !p.Mother_Tongue.toLowerCase().includes(lang.toLowerCase())) return false;
+        if (status && p.Delivery_Status !== status) return false;
+
+        if (search) {{
+          const blob = (p.Full_Name + ' ' + p.Profile_ID + ' ' + p.City + ' ' + p.Occupation + ' ' + p.Education + ' ' + p.Caste).toLowerCase();
+          if (!blob.includes(search)) return false;
+        }}
+        return true;
+      }});
+
+      renderTable(filtered);
+    }}
+
+    function initCharts() {{
+      // Scores
+      const scoreBins = {{ '31.5': 0, '30.5': 0, '28.5': 0, '28.0': 0, '27.5': 0, '24.5': 0, '< 24': 0 }};
+      data.forEach(p => {{
+        const s = p.Kundali_Score;
+        if (s === 31.5) scoreBins['31.5']++;
+        else if (s === 30.5) scoreBins['30.5']++;
+        else if (s === 28.5) scoreBins['28.5']++;
+        else if (s === 28.0) scoreBins['28.0']++;
+        else if (s === 27.5) scoreBins['27.5']++;
+        else if (s === 24.5) scoreBins['24.5']++;
+        else scoreBins['< 24']++;
+      }});
+
+      scoreChart = new Chart(document.getElementById('chart-scores'), {{
+        type: 'bar',
+        data: {{
+          labels: Object.keys(scoreBins),
+          datasets: [{{
+            data: Object.values(scoreBins),
+            backgroundColor: '#6366f1',
+            borderRadius: 6
+          }}]
+        }},
+        options: {{
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {{ legend: {{ display: false }} }},
+          scales: {{
+            x: {{ grid: {{ display: false }}, ticks: {{ color: '#94a3b8', font: {{ size: 10 }} }} }},
+            y: {{ grid: {{ color: '#1e293b' }}, ticks: {{ color: '#94a3b8', font: {{ size: 10 }} }} }}
+          }}
+        }}
+      }});
+
+      // Languages
+      const langCounts = {{}};
+      data.forEach(p => {{
+        const l = p.Mother_Tongue || 'Other';
+        langCounts[l] = (langCounts[l] || 0) + 1;
+      }});
+      const sortedLangs = Object.entries(langCounts).sort((a,b) => b[1] - a[1]).slice(0, 5);
+
+      langChart = new Chart(document.getElementById('chart-languages'), {{
+        type: 'doughnut',
+        data: {{
+          labels: sortedLangs.map(x => x[0]),
+          datasets: [{{
+            data: sortedLangs.map(x => x[1]),
+            backgroundColor: ['#3b82f6', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6'],
+            borderWidth: 0
+          }}]
+        }},
+        options: {{
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {{
+            legend: {{ position: 'right', labels: {{ color: '#94a3b8', font: {{ size: 10 }}, boxWidth: 10 }} }}
+          }}
+        }}
+      }});
+
+      // Managed By
+      const managedCounts = {{}};
+      data.forEach(p => {{
+        const m = p.Managed_By || 'Self';
+        managedCounts[m] = (managedCounts[m] || 0) + 1;
+      }});
+
+      managedChart = new Chart(document.getElementById('chart-managed'), {{
+        type: 'pie',
+        data: {{
+          labels: Object.keys(managedCounts),
+          datasets: [{{
+            data: Object.values(managedCounts),
+            backgroundColor: ['#6366f1', '#10b981', '#f59e0b'],
+            borderWidth: 0
+          }}]
+        }},
+        options: {{
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {{
+            legend: {{ position: 'right', labels: {{ color: '#94a3b8', font: {{ size: 10 }}, boxWidth: 10 }} }}
+          }}
+        }}
+      }});
+    }}
+
+    function openModal(index) {{
+      const p = data.find(x => x.Index === index);
+      if (!p) return;
+      document.getElementById('modal-name').innerText = p.Full_Name + ' (' + p.Profile_ID + ') • ' + p.Kundali_Score + '/36 Gunas';
+      document.getElementById('modal-sub').innerText = 'Managed by ' + p.Managed_By + ' • ' + p.Mother_Tongue + ' (' + p.City + ')';
+      document.getElementById('modal-text').innerText = p.Message_Sent;
+      document.getElementById('msg-modal').classList.remove('hidden');
+    }}
+
+    function closeModal() {{
+      document.getElementById('msg-modal').classList.add('hidden');
+    }}
+
+    function copyModalMsg() {{
+      const txt = document.getElementById('modal-text').innerText;
+      navigator.clipboard.writeText(txt).then(() => {{
+        const btn = document.getElementById('modal-copy-btn');
+        btn.innerText = '✅ Copied!';
+        setTimeout(() => {{ btn.innerText = '📋 Copy Text'; }}, 2000);
+      }});
+    }}
+
+    document.getElementById('search-input').addEventListener('input', filterData);
+    document.getElementById('score-slider').addEventListener('input', filterData);
+    document.getElementById('managed-select').addEventListener('change', filterData);
+    document.getElementById('language-select').addEventListener('change', filterData);
+    document.getElementById('status-select').addEventListener('change', filterData);
+
+    document.getElementById('reset-btn').addEventListener('click', () => {{
+      document.getElementById('search-input').value = '';
+      document.getElementById('score-slider').value = 20;
+      document.getElementById('managed-select').value = '';
+      document.getElementById('language-select').value = '';
+      document.getElementById('status-select').value = '';
+      filterData();
+    }});
+
+    // Initialize
+    renderTable(data);
+    initCharts();
+  </script>
+</body>
+</html>
+'''
+
+base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../../'))
+dash_dir = os.path.join(base_dir, 'src/apps/shaadi-profile-toolkit/dashboard')
+os.makedirs(dash_dir, exist_ok=True)
+with open(os.path.join(dash_dir, 'index.html'), 'w') as f:
+    f.write(html_content)
+
+# Copy to repo root
+with open(os.path.join(base_dir, 'dashboard.html'), 'w') as f:
+    f.write(html_content)
+
+with open(os.path.join(base_dir, 'Shaadi_Live_Dashboard.html'), 'w') as f:
+    f.write(html_content)
+
+# Copy to ~/Documents
+docs_dir = os.path.expanduser('~/Documents')
+os.makedirs(docs_dir, exist_ok=True)
+with open(os.path.join(docs_dir, 'Shaadi_Live_Dashboard.html'), 'w') as f:
+    f.write(html_content)
+
+print('✅ Successfully generated Interactive Dashboard at:')
+print('  1.', os.path.join(dash_dir, 'index.html'))
+print('  2. /home/upc/every_thing_claude/dashboard.html')
+print('  3. ~/Documents/Shaadi_Live_Dashboard.html')

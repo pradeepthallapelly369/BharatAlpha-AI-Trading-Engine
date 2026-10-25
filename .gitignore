@@ -73,7 +73,7 @@ __pycache__/
 /QlikHunter
 qlik-job-alert/
 .ruff_cache/
-scripts/
+/scripts/
 # ─── Secrets & Credentials (CRITICAL) ───────────────────────────────────────
 *.so
 *.sqlite
@@ -97,4 +97,4 @@ venvs/
 world-clocks/
 yarn-debug.log*
 yarn-error.log*
-scripts/
+/scripts/
