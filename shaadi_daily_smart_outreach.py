@@ -55,9 +55,28 @@ def load_contacted_pids():
         log(f"Error loading master JSON: {e}")
         return set()
 
-def harvest_candidate_pids(max_pages=3):
-    log("Harvesting candidate profiles across search feeds...")
+def harvest_candidate_pids(max_pages=3, mode='balanced'):
+    log(f"Harvesting candidate profiles (Mode: {mode})...")
     contacted = load_contacted_pids()
+    
+    if mode == 'recent_visitors':
+        log("Scouting RECENT PROFILE VISITORS from discovery feed...")
+        harvested_list = []
+        for page in range(1, max_pages + 1):
+            url = f"https://ww4.shaadi.com/api/searches/MSHj5543545?type=discovery_recent_visitors&page={page}&limit_per_page=40&result_options=%7B%22fieldset%22:[%22profileids%22]%7D"
+            try:
+                req = urllib.request.Request(url, headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    pids = json.loads(resp.read().decode()).get('data', [])
+                    for pid in pids:
+                        if pid and pid != 'MSHj5543545' and pid not in contacted and pid not in harvested_list:
+                            harvested_list.append(pid)
+            except Exception as e:
+                log(f"Error fetching recent visitors page {page}: {e}")
+            time.sleep(0.5)
+        log(f"Total fresh, uncontacted recent visitors scouted: {len(harvested_list)}")
+        return harvested_list
+
     feeds = ['preferred', 'near_me', 'broader', 'discovery_premium', 'most_preferred', 'recently_viewed']
     harvested = set()
     
@@ -78,8 +97,8 @@ def harvest_candidate_pids(max_pages=3):
     log(f"Total fresh, uncontacted candidates scouted: {len(harvested)}")
     return list(harvested)
 
-def batch_evaluate_astro(pids):
-    log(f"Evaluating 36-Guna Kundali score cards for {len(pids)} candidates...")
+def batch_evaluate_astro(pids, allow_unfilled=False):
+    log(f"Evaluating 36-Guna Kundali score cards for {len(pids)} candidates (Allow Unfilled Astro: {allow_unfilled})...")
     scored = []
     
     for i in range(0, len(pids), 10):
@@ -104,10 +123,11 @@ def batch_evaluate_astro(pids):
                             except:
                                 score_val = 0.0
                                 
-                            if score_val >= 24.0:
+                            if score_val >= 24.0 or allow_unfilled:
                                 scored.append({
                                     'pid': pid,
                                     'score': score_val,
+                                    'has_astro': True if score_val >= 24.0 else False,
                                     'name': pinfo.get('name') or pinfo.get('display_name') or pid,
                                     'age': pinfo.get('age'),
                                     'city': pinfo.get('location_city'),
@@ -118,6 +138,21 @@ def batch_evaluate_astro(pids):
                                     'nadi_score': ashtakoot.get('nadi', {}).get('received', 8),
                                     'bhakoot_score': ashtakoot.get('bhakoot', {}).get('received', 7)
                                 })
+                        elif allow_unfilled:
+                            scored.append({
+                                'pid': pid,
+                                'score': 24.0,
+                                'has_astro': False,
+                                'name': pinfo.get('name') or pinfo.get('display_name') or pid,
+                                'age': pinfo.get('age'),
+                                'city': pinfo.get('location_city'),
+                                'state': pinfo.get('location_state'),
+                                'country': pinfo.get('location_country'),
+                                'community': pinfo.get('community'),
+                                'occupation': pinfo.get('occupation'),
+                                'nadi_score': 8,
+                                'bhakoot_score': 7
+                            })
         except Exception as e:
             log(f"Error evaluating batch {i}: {e}")
         time.sleep(0.6)
@@ -336,23 +371,28 @@ def generate_smart_message(p):
         else:
             body_lines.append("As a 6'0\" Senior Data Engineer based in Hyderabad with a 100% remote setup, I have built my life around self-reliance, quiet confidence, and zero male ego. For me, marriage is a true equal partnership of deep loyalty, celebrating each other's individuality, and keeping both sets of parents cherished and close.")
 
-    # Modern Dual-Hook Astrology:
-    # 1. Stated as an interesting discovery (great strength for believers)
-    # 2. Immediately anchored in open communication & mutual respect (disarms metro / non-believers)
-    if score >= 31.0:
-        score_phrase = "an exceptional 31.5 / 36 (the universal mathematical ceiling for compatibility)"
-    elif score >= 28.0:
-        score_phrase = f"an extraordinary {score} / 36 Gunas (classified as Uttama tier — rare top 0.1% compatibility with zero doshas)"
-    else:
-        score_phrase = f"a great {score} / 36 Gunas (high compatibility tier with zero doshas)"
+    has_real_astro = p.get('has_astro', True) and score >= 24.0
+    if has_real_astro:
+        if score >= 31.0:
+            score_phrase = "an exceptional 31.5 / 36 (the universal mathematical ceiling for compatibility)"
+        elif score >= 28.0:
+            score_phrase = f"an extraordinary {score} / 36 Gunas (classified as Uttama tier — rare top 0.1% compatibility with zero doshas)"
+        else:
+            score_phrase = f"a great {score} / 36 Gunas (high compatibility tier with zero doshas)"
 
-    astro_line = (
-        f"While going through your profile and bio details, curiosity led to checking astrological compatibility as well, "
-        f"and it was quite an interesting surprise to find our horoscopes align at {score_phrase}.\n\n"
-        f"That said, I truly believe that lifelong relationships are built first and foremost on open communication, "
-        f"mutual respect, shared laughter, and emotional wavelength. Whether one values traditional alignments or modern connection, "
-        f"it feels like a wonderful starting point!"
-    )
+        astro_line = (
+            f"While going through your profile and bio details, curiosity led to checking astrological compatibility as well, "
+            f"and it was quite an interesting surprise to find our horoscopes align at {score_phrase}.\n\n"
+            f"That said, I truly believe that lifelong relationships are built first and foremost on open communication, "
+            f"mutual respect, shared laughter, and emotional wavelength. Whether one values traditional alignments or modern connection, "
+            f"it feels like a wonderful starting point!"
+        )
+    else:
+        astro_line = (
+            f"I truly believe that lifelong relationships are built first and foremost on open communication, "
+            f"mutual respect, shared laughter, and genuine emotional wavelength. "
+            f"Finding someone with shared life goals and mutual values is what truly creates a happy home."
+        )
 
     if is_parent:
         closing = "We would be delighted to connect and share more details between our families. Wishing your family the very best!"
@@ -531,20 +571,21 @@ def main():
     parser = argparse.ArgumentParser(description='Shaadi Daily Smart Outreach Engine')
     parser.add_argument('--limit', type=int, default=40, help='Batch limit for dispatch (default: 40)')
     parser.add_argument('--max-pages', type=int, default=5, help='Max pages to harvest per feed (default: 5)')
-    parser.add_argument('--mode', type=str, default='balanced', choices=['balanced', 'special_affluent'], help='Outreach mode (balanced or special_affluent)')
+    parser.add_argument('--mode', type=str, default='balanced', choices=['balanced', 'special_affluent', 'recent_visitors'], help='Outreach mode (balanced or special_affluent)')
     args = parser.parse_args()
 
     log(f"=== STARTING DAILY SMART SHAADI OUTREACH RUN (Limit: {args.limit}) ===")
     
     # 1. Harvest candidates
-    candidate_pids = harvest_candidate_pids(max_pages=args.max_pages)
+    candidate_pids = harvest_candidate_pids(max_pages=args.max_pages, mode=args.mode)
     if not candidate_pids:
         log("No fresh candidate profiles found in search feeds. Running status refresh.")
         sync_all_destinations([])
         return
         
     # 2. Score for Kundali compatibility (Score >= 24)
-    scored = batch_evaluate_astro(candidate_pids)
+    allow_unfilled = (args.mode == 'recent_visitors')
+    scored = batch_evaluate_astro(candidate_pids, allow_unfilled=allow_unfilled)
     if not scored:
         log("No candidates met the Kundali >= 24.0 threshold. Running status refresh.")
         sync_all_destinations([])
