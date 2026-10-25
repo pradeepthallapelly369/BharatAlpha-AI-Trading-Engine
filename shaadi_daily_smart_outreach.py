@@ -481,10 +481,16 @@ def sync_all_destinations(newly_dispatched):
     log("All destinations synchronized successfully!")
 
 def main():
-    log("=== STARTING DAILY SMART SHAADI OUTREACH RUN ===")
+    import argparse
+    parser = argparse.ArgumentParser(description='Shaadi Daily Smart Outreach Engine')
+    parser.add_argument('--limit', type=int, default=40, help='Batch limit for dispatch (default: 40)')
+    parser.add_argument('--max-pages', type=int, default=5, help='Max pages to harvest per feed (default: 5)')
+    args = parser.parse_args()
+
+    log(f"=== STARTING DAILY SMART SHAADI OUTREACH RUN (Limit: {args.limit}) ===")
     
     # 1. Harvest candidates
-    candidate_pids = harvest_candidate_pids(max_pages=3)
+    candidate_pids = harvest_candidate_pids(max_pages=args.max_pages)
     if not candidate_pids:
         log("No fresh candidate profiles found in search feeds. Running status refresh.")
         sync_all_destinations([])
@@ -500,8 +506,8 @@ def main():
     # 3. Enrich & Rank by Acceptance Probability Index
     ranked = enrich_profiles(scored)
     
-    # 4. Dispatch batch (Target: 30-35 profiles per batch)
-    dispatched = dispatch_batch(ranked, batch_limit=30)
+    # 4. Dispatch batch (Target: args.limit profiles)
+    dispatched = dispatch_batch(ranked, batch_limit=args.limit)
     
     # 5. Sync Excel, Repo, Lakehouse, and Dashboard
     sync_all_destinations(dispatched)
