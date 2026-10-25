@@ -15,7 +15,8 @@ import time
 import urllib.request
 from datetime import datetime
 
-BASE_DIR = '/home/upc/every_thing_claude'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.expanduser('~/Documents'), exist_ok=True)
 TOOLKIT_DIR = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit')
 DATA_DIR = os.path.join(TOOLKIT_DIR, 'data')
 LOG_DIR = os.path.join(BASE_DIR, 'logs')
