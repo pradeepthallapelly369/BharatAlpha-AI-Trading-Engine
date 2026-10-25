@@ -81,7 +81,7 @@ for r in master_records:
         if conn.get('accepted_date'):
             r['Response_Status'] = 'Accepted'
             r['Delivery_Status'] = 'Accepted'
-        elif conn.get('deleted_by_to') == 1:
+        elif conn.get('status') == 'Declined' or conn.get('connect_status') == 'profile_declined' or conn.get('deleted_by_to') == 1:
             r['Response_Status'] = 'Declined'
             r['Delivery_Status'] = 'Declined'
         elif conn.get('status') == 'Contacted':
