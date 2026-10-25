@@ -96,8 +96,10 @@ for r in master_records:
     r['Last_Sync'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
 
 # 3. Trigger rebuild
-os.system(f"python3 /tmp/build_master_pipeline.py >> {log_file} 2>&1")
-os.system(f"python3 /tmp/generate_dashboard.py >> {log_file} 2>&1")
+script_build = os.path.join(TOOLKIT_DIR, 'scripts/build_master_pipeline.py')
+script_dash = os.path.join(TOOLKIT_DIR, 'scripts/generate_dashboard.py')
+os.system(f"python3 {script_build} >> {log_file} 2>&1")
+os.system(f"python3 {script_dash} >> {log_file} 2>&1")
 
 log(f"Refresh completed! {updated_count} statuses updated. Excel, Repo, Parquet, and Dashboard refreshed.")
 log("=== FINISHED HOURLY RUN ===\n")
