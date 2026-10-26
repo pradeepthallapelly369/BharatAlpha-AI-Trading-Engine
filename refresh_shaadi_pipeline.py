@@ -95,6 +95,11 @@ for r in master_records:
             
     r['Last_Sync'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
 
+# 2.5 Save updated statuses back to master JSON
+with open(master_json_path, 'w', encoding='utf-8') as f:
+    json.dump(master_records, f, indent=2)
+log(f"Persisted {len(master_records)} profiles to {master_json_path}")
+
 # 3. Trigger rebuild
 script_build = os.path.join(TOOLKIT_DIR, 'scripts/build_master_pipeline.py')
 script_dash = os.path.join(TOOLKIT_DIR, 'scripts/generate_dashboard.py')
