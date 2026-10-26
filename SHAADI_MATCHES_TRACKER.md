@@ -2,7 +2,7 @@
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-10-26 16:57:43 IST
+**Last Refresh:** 2026-10-26 12:38:08 IST
 
 ---
 
@@ -11,7 +11,7 @@
 | Metric | Value | Category |
 | :--- | :---: | :--- |
 | **Total Profiles In Pool** | **208** | Sourcing |
-| **Total Invitations Delivered** | **153** | Delivery (100% 200 OK) |
+| **Total Invitations Delivered** | **149** | Delivery (100% 200 OK) |
 | **Telugu / Hyderabad Priority Matches** | **71** | Community Focus |
 | **"Uttama" (Top 0.1% Compatibility) Profiles** | **99** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
@@ -33,7 +33,7 @@
 | 7 | **[Prathiksha Rs](https://my.shaadi.com/profile?profileid=hSHr9118869)** | **Parent / Guardian** | Telugu • Other | Marketing Professional (Dont want to specify) | None / Not specified | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=hSHr9118869) |
 | 8 | **[Lakshmi Mahender](https://my.shaadi.com/profile?profileid=aSH85270115)** | **Parent / Guardian** | Telugu • Hyderabad | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | 1 Sister | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=aSH85270115) |
 | 9 | **[Sumithra Panduga](https://my.shaadi.com/profile?profileid=7SH76398971)** | **Sibling** | Telugu • Hyderabad | Teacher (INR 4 Lakh to 7 Lakh) | 1 Brother, 2 Sisters (2 Married) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=7SH76398971) |
-| 10 | **[Jyothi Swaroopa U](https://my.shaadi.com/profile?profileid=NSH21665749)** | **Parent / Guardian** | Telugu • Hyderabad | Consultant / Supervisor / Team Leads (INR 15 Lakh to 20 Lakh) | 1 Brother | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=NSH21665749) |
+| 10 | **[Jyothi Swaroopa U](https://my.shaadi.com/profile?profileid=NSH21665749)** | **Parent / Guardian** | Telugu • Hyderabad | Consultant / Supervisor / Team Leads (INR 15 Lakh to 20 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=NSH21665749) |
 | 11 | **[SHt1330648](https://my.shaadi.com/profile?profileid=1SHt1330648)** | **Self** | Kannada • Anekal | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | None / Not specified | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SHt1330648) |
 | 12 | **[Gayathri Purushothaman](https://my.shaadi.com/profile?profileid=YSHp5218600)** | **Self** | Tamil • Chennai | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=YSHp5218600) |
 | 13 | **[Jyotirmoyee Panda](https://my.shaadi.com/profile?profileid=SSH26781297)** | **Parent / Guardian** | Odia • Los Angeles | Software Professional (Others) (Dont want to specify) | 1 Sister | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=SSH26781297) |
@@ -76,7 +76,7 @@
 | 50 | **[SHg7470976](https://my.shaadi.com/profile?profileid=8SHg7470976)** | **Self** | Hindi • Other | Marketing Professional (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=8SHg7470976) |
 | 51 | **[Akhila Dulam](https://my.shaadi.com/profile?profileid=3SHi5781550)** | **Self** | Telugu • Siddipet | Software Developer / Programmer () | - | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SHi5781550) |
 | 52 | **[Ramya Thallapalli](https://my.shaadi.com/profile?profileid=pSHb2365743)** | **Self** | Telugu • Suryapet | Professional () | - | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=pSHb2365743) |
-| 53 | **[Anoushka Motapothula](https://my.shaadi.com/profile?profileid=wSH53710256)** | **Self** | Telugu • Bengaluru | Consultant / Supervisor / Team Leads () | - | **22.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=wSH53710256) |
+| 53 | **[Anoushka Motapothula](https://my.shaadi.com/profile?profileid=wSH53710256)** | **Self** | Telugu • Bengaluru | Consultant / Supervisor / Team Leads () | - | **22.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=wSH53710256) |
 | 54 | **[Sanjana Boddapati](https://my.shaadi.com/profile?profileid=1SH26784601)** | **Self** | Telugu • Hyderabad | Software Professional (Others) () | - | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH26784601) |
 | 55 | **[Chandana Gummadi](https://my.shaadi.com/profile?profileid=3SHd2237177)** | **Self** | Telugu • Visakhapatnam | Software Professional (Others) () | - | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=3SHd2237177) |
 | 56 | **[Sowjanya Ambati](https://my.shaadi.com/profile?profileid=qSH90061322)** | **Self** | Telugu • Vijayawada | Software Developer / Programmer () | - | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=qSH90061322) |
@@ -199,7 +199,7 @@
 | 173 | **[Neelam Alekya](https://my.shaadi.com/profile?profileid=6SH82081570)** | **Self** | Telugu • Hyderabad | Marketing Professional () | - | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH82081570) |
 | 174 | **[Reddy Sravani](https://my.shaadi.com/profile?profileid=SSH57413923)** | **Self** | Telugu • Hyderabad | Admin Professional () | - | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=SSH57413923) |
 | 175 | **[Aayushi Patil](https://my.shaadi.com/profile?profileid=USHe7664823)** | **Self** | Marathi • Other | Entertainment Professional () | - | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=USHe7664823) |
-| 176 | **[Harshitha Kataram](https://my.shaadi.com/profile?profileid=kSH17815737)** | **Self** | Telugu • Hyderabad | Jewellery Designer () | - | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=kSH17815737) |
+| 176 | **[Harshitha Kataram](https://my.shaadi.com/profile?profileid=kSH17815737)** | **Self** | Telugu • Hyderabad | Jewellery Designer () | - | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=kSH17815737) |
 | 177 | **[Arya Shandilya](https://my.shaadi.com/profile?profileid=GSHb7817237)** | **Self** | Hindi • Gurugram | Sr. Manager / Manager () | - | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=GSHb7817237) |
 | 178 | **[Shivani M](https://my.shaadi.com/profile?profileid=8SH95792860)** | **Self** | Telugu • Hyderabad | Not working () | - | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=8SH95792860) |
 | 179 | **[Ankitha Ka](https://my.shaadi.com/profile?profileid=HSHv0771820)** | **Self** | Kannada • Bengaluru | Accounting Professional (Others) () | - | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=HSHv0771820) |
@@ -225,7 +225,7 @@
 | 199 | **[Cirikonda Shruthi](https://my.shaadi.com/profile?profileid=fSH46506496)** | **Self** | Telugu • Hyderabad | Not working () | - | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=fSH46506496) |
 | 200 | **[Vineesha Kunisetti](https://my.shaadi.com/profile?profileid=USH93358610)** | **Self** | Telugu • Hyderabad | Professional () | - | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=USH93358610) |
 | 201 | **[Rajashree Tripathy](https://my.shaadi.com/profile?profileid=KSH12665878)** | **Self** | Odia • Hyderabad | Software Professional (Others) () | - | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=KSH12665878) |
-| 202 | **[Diksha Singh](https://my.shaadi.com/profile?profileid=BSHe6350219)** | **Self** | Hindi • Delhi | Not working () | - | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=BSHe6350219) |
+| 202 | **[Diksha Singh](https://my.shaadi.com/profile?profileid=BSHe6350219)** | **Self** | Hindi • Delhi | Not working () | - | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSHe6350219) |
 | 203 | **[Sanjita Sahoo](https://my.shaadi.com/profile?profileid=ASH58316584)** | **Self** | Odia • Hyderabad | Team Member () | - | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ASH58316584) |
 | 204 | **[Bhawna Rajora](https://my.shaadi.com/profile?profileid=3SH56260512)** | **Self** | Hindi • Delhi | Consultant / Supervisor / Team Leads () | - | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SH56260512) |
 | 205 | **[Rituparna Dani](https://my.shaadi.com/profile?profileid=mSH18792863)** | **Self** | Odia • Hyderabad | Consultant / Supervisor / Team Leads () | - | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=mSH18792863) |
