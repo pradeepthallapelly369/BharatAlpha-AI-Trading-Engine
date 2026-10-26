@@ -376,9 +376,9 @@ def generate_smart_message(p):
     # For Single Daughter & Affluent families: add family closeness and son-like loyalty
     if is_single or is_aff:
         if is_parent:
-            body_lines.append("Coming from a cultured family with Warangal roots, our parents have always taught us that genuine character, quiet self-reliance, and deep loyalty form the true foundation of a happy home. As a 6'0\" Senior Data Engineer working remotely from Hyderabad, I lead an active, self-reliant lifestyle. More than anything, I believe marriage means embracing both families with equal warmth, being a supportive son to her parents, and ensuring she always remains closely connected to home.")
+            body_lines.append("Coming from a cultured family with Warangal roots, our parents have always taught us that genuine character, quiet self-reliance, and deep loyalty form the true foundation of a happy home. Leading an active, self-reliant lifestyle with full remote flexibility, I believe marriage means embracing both families with equal warmth, being a supportive son to her parents, and ensuring she always remains closely connected to home.")
         else:
-            body_lines.append("As a 6'0\" Senior Data Engineer based in Hyderabad with a 100% remote setup, I have built my life around self-reliance, quiet confidence, and zero male ego. For me, marriage is a true equal partnership of deep loyalty, celebrating each other's individuality, and keeping both sets of parents cherished and close.")
+            body_lines.append("With full remote flexibility and an active lifestyle, I have built my life around self-reliance, quiet confidence, and zero male ego. For me, marriage is a true equal partnership of deep loyalty, celebrating each other's individuality, and keeping both sets of parents cherished and close.")
 
     has_real_astro = p.get('has_astro', True) and score >= 24.0
     if has_real_astro:
