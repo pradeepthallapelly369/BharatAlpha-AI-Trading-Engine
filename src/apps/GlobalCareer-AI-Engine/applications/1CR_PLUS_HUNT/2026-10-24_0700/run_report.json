@@ -1,0 +1,116 @@
+{
+  "run": "2026-10-24_0700",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 8,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "Data Migration Engineer (Qlik to Databricks & dbt)",
+      "company": "Apex Data Consult",
+      "url": "https://www.arbeitnow.com/jobs/data-migration-engineer",
+      "match_score": 100,
+      "location": "Worldwide Remote / Relocation Available",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/Apex_Data_Consult_Data_Migration_Engineer_Qlik_to_Databricks__dbt_data_m"
+    },
+    {
+      "title": "QlikView to Power BI Conversion Specialist",
+      "company": "Enterprise BI Modernization",
+      "url": "https://www.arbeitnow.com/jobs/qlikview-powerbi-conversion",
+      "match_score": 93,
+      "location": "Worldwide Remote / Visa Sponsorship",
+      "region": "",
+      "salary": "",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/Enterprise_BI_Modernization_QlikView_to_Power_BI_Conversion_Specialist_qlik_p"
+    },
+    {
+      "title": "Senior Data Engineer",
+      "company": "Lemon.io",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-lemon-io-1136594",
+      "match_score": 92,
+      "location": "",
+      "region": "Global",
+      "salary": "$40000 - $180000",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/Lemonio_Senior_Data_Engineer_64bb7e"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4481113775",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_242"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4481113775",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_184"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4481113775",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_310"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4481113775",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_266"
+    },
+    {
+      "title": "Senior Analytics Engineer \u2013 Data Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4472188239",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-10-24_0700/VentraGate_Senior_Analytics_Engineer__Data_Platform__AWS__Snowflake__db_li_-36"
+    }
+  ]
+}
