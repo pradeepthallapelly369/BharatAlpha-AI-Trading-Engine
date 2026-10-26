@@ -7,6 +7,14 @@ with open('/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/sha
 
 json_data_str = json.dumps(records)
 
+total_eval = len(records)
+delivered_count = len([r for r in records if r.get('Delivery_Status') in ['Delivered', 'Declined', 'Accepted']])
+viewed_count = len([r for r in records if r.get('Viewed_Status') == 'Viewed' and r.get('Delivery_Status') != 'Declined'])
+unopened_count = len([r for r in records if r.get('Delivery_Status') == 'Delivered' and r.get('Viewed_Status') != 'Viewed'])
+declined_count = len([r for r in records if r.get('Delivery_Status') == 'Declined'])
+accepted_count = len([r for r in records if r.get('Delivery_Status') == 'Accepted'])
+
+
 html_content = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,44 +64,44 @@ html_content = f'''<!DOCTYPE html>
   <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
     <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
       <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-blue-500/10 rounded-full blur-xl"></div>
-      <p class="text-xs text-slate-400 font-medium">Total Evaluated</p>
-      <h3 id="kpi-total" class="text-2xl font-bold text-white mt-1">50</h3>
-      <span class="text-[10px] text-blue-400 font-medium">Scored Candidates</span>
+      <p class="text-xs text-slate-400 font-medium">Delivered Invites</p>
+      <h3 id="kpi-delivered" class="text-2xl font-bold text-blue-400 mt-1">{delivered_count}</h3>
+      <span class="text-[10px] text-blue-400 font-medium">100% 200 OK Paced</span>
     </div>
 
-    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
-      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl"></div>
-      <p class="text-xs text-slate-400 font-medium">Delivered Tonight</p>
-      <h3 id="kpi-delivered" class="text-2xl font-bold text-emerald-400 mt-1">42</h3>
-      <span class="text-[10px] text-emerald-400 font-medium">100% 200 OK</span>
-    </div>
-
-    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
-      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl"></div>
-      <p class="text-xs text-slate-400 font-medium">Uttama Tier (&ge; 28)</p>
-      <h3 id="kpi-uttama" class="text-2xl font-bold text-purple-400 mt-1">34</h3>
-      <span class="text-[10px] text-purple-400 font-medium">Top 0.1% Rare Stars</span>
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden border border-cyan-500/30">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-cyan-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-cyan-300 font-medium">👁️ Viewed</p>
+      <h3 id="kpi-viewed" class="text-2xl font-bold text-cyan-400 mt-1">{viewed_count}</h3>
+      <span class="text-[10px] text-cyan-400 font-medium">Active Consideration</span>
     </div>
 
     <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
       <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-amber-500/10 rounded-full blur-xl"></div>
-      <p class="text-xs text-slate-400 font-medium">Telugu Priority</p>
-      <h3 id="kpi-telugu" class="text-2xl font-bold text-amber-400 mt-1">11</h3>
-      <span class="text-[10px] text-amber-400 font-medium">Hyderabad / Roots</span>
+      <p class="text-xs text-slate-400 font-medium">⏳ Not Yet Viewed</p>
+      <h3 id="kpi-unopened" class="text-2xl font-bold text-amber-400 mt-1">{unopened_count}</h3>
+      <span class="text-[10px] text-amber-400 font-medium">Unopened / In Transit</span>
     </div>
 
     <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
       <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-rose-500/10 rounded-full blur-xl"></div>
-      <p class="text-xs text-slate-400 font-medium">Peak Score Found</p>
-      <h3 class="text-2xl font-bold text-rose-400 mt-1">31.5 / 36</h3>
-      <span class="text-[10px] text-rose-400 font-medium">Absolute Max Ceiling</span>
+      <p class="text-xs text-slate-400 font-medium">❌ Declined</p>
+      <h3 id="kpi-declined" class="text-2xl font-bold text-rose-400 mt-1">{declined_count}</h3>
+      <span class="text-[10px] text-rose-400 font-medium">Explicit Pass</span>
     </div>
 
     <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
-      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-cyan-500/10 rounded-full blur-xl"></div>
-      <p class="text-xs text-slate-400 font-medium">Avg Kundali Score</p>
-      <h3 class="text-2xl font-bold text-cyan-400 mt-1">28.4</h3>
-      <span class="text-[10px] text-cyan-400 font-medium">Gunas (High Affinity)</span>
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">🎉 Accepted</p>
+      <h3 id="kpi-accepted" class="text-2xl font-bold text-emerald-400 mt-1">{accepted_count}</h3>
+      <span class="text-[10px] text-emerald-400 font-medium">Ready for Chat</span>
+    </div>
+
+    <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
+      <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl"></div>
+      <p class="text-xs text-slate-400 font-medium">Total Pool</p>
+      <h3 id="kpi-total" class="text-2xl font-bold text-purple-400 mt-1">{total_eval}</h3>
+      <span class="text-[10px] text-purple-400 font-medium">10 In Queue Today</span>
     </div>
   </section>
 
@@ -153,10 +161,12 @@ html_content = f'''<!DOCTYPE html>
       <div>
         <label class="block text-slate-400 font-medium mb-1">Outreach Status</label>
         <select id="status-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
-          <option value="">All Statuses</option>
-          <option value="Delivered">Delivered</option>
-          <option value="In Queue">In Queue</option>
-          <option value="Declined">Declined</option>
+          <option value="">All Statuses ({total_eval})</option>
+          <option value="Viewed">👁️ Viewed by Candidate ({viewed_count})</option>
+          <option value="Unopened">⏳ Not Yet Viewed ({unopened_count})</option>
+          <option value="Declined">❌ Declined ({declined_count})</option>
+          <option value="Accepted">🎉 Accepted ({accepted_count})</option>
+          <option value="In Queue">⏳ In Queue ({total_eval - delivered_count})</option>
         </select>
       </div>
     </div>
@@ -278,11 +288,21 @@ html_content = f'''<!DOCTYPE html>
           ? `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30">$` + p.Kundali_Score + ` / 36</span>`
           : `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">$` + p.Kundali_Score + ` / 36</span>`;
 
-        const statusBadge = isDelivered
-          ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">✅ Delivered</span>`
-          : (isDeclined 
-              ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">❌ Declined</span>`
-              : `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">⏳ In Queue</span>`);
+        const isAccepted = p.Delivery_Status === 'Accepted';
+        const isViewed = p.Viewed_Status === 'Viewed';
+        
+        let statusBadge;
+        if (isAccepted) {{
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🎉 Accepted</span>`;
+        }} else if (isDeclined) {{
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">❌ Declined</span>`;
+        }} else if (isDelivered && isViewed) {{
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">👁️ Viewed</span>`;
+        }} else if (isDelivered) {{
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">⏳ Not Yet Viewed</span>`;
+        }} else {{
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">⏳ In Queue</span>`;
+        }}
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/40 transition';
@@ -340,7 +360,13 @@ html_content = f'''<!DOCTYPE html>
         if (p.Kundali_Score < minScore) return false;
         if (managed && !p.Managed_By.toLowerCase().includes(managed.toLowerCase())) return false;
         if (lang && !p.Mother_Tongue.toLowerCase().includes(lang.toLowerCase())) return false;
-        if (status && p.Delivery_Status !== status) return false;
+        if (status) {{
+          if (status === 'Viewed' && (p.Viewed_Status !== 'Viewed' || p.Delivery_Status === 'Declined')) return false;
+          if (status === 'Unopened' && (p.Delivery_Status !== 'Delivered' || p.Viewed_Status === 'Viewed')) return false;
+          if (status === 'Declined' && p.Delivery_Status !== 'Declined') return false;
+          if (status === 'Accepted' && p.Delivery_Status !== 'Accepted') return false;
+          if (status === 'In Queue' && p.Delivery_Status !== 'In Queue') return false;
+        }}
 
         if (search) {{
           const blob = (p.Full_Name + ' ' + p.Profile_ID + ' ' + p.City + ' ' + p.Occupation + ' ' + p.Education + ' ' + p.Caste).toLowerCase();

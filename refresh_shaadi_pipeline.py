@@ -89,6 +89,11 @@ for r in master_records:
             r['Delivery_Status'] = 'Delivered'
             if r['Response_Status'] == 'Pending Send':
                 r['Response_Status'] = 'Awaiting Reply'
+        is_viewed = conn.get('viewed') == 'Y' or bool(conn.get('viewed_date'))
+        r['Viewed_Status'] = 'Viewed' if is_viewed else 'Unopened'
+        if conn.get('viewed_date'):
+            r['Viewed_Date'] = str(conn.get('viewed_date'))
+            
         if old_resp != r['Response_Status']:
             log(f"Status changed for {r['Full_Name']} ({pid}): {old_resp} -> {r['Response_Status']}")
             updated_count += 1
