@@ -110,6 +110,9 @@ script_build = os.path.join(TOOLKIT_DIR, 'scripts/build_master_pipeline.py')
 script_dash = os.path.join(TOOLKIT_DIR, 'scripts/generate_dashboard.py')
 os.system(f"python3 {script_build} >> {log_file} 2>&1")
 os.system(f"python3 {script_dash} >> {log_file} 2>&1")
+script_before = os.path.join(BASE_DIR, 'build_before_batch_pipeline.py')
+if os.path.exists(script_before):
+    os.system(f"python3 {script_before} >> {log_file} 2>&1")
 
 log(f"Refresh completed! {updated_count} statuses updated. Excel, Repo, Parquet, and Dashboard refreshed.")
 log("=== FINISHED HOURLY RUN ===\n")
