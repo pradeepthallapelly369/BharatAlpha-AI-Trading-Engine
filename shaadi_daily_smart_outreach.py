@@ -512,6 +512,10 @@ def sync_all_destinations(newly_dispatched):
             
     existing_pids = set(r['Profile_ID'] for r in records)
     curr_idx = len(records) + 1
+    existing_batches = set(r.get('Batch', '') for r in records if r.get('Batch'))
+    b_nums = [int(m.group()) for b in existing_batches for m in [re.search(r'\d+', b)] if m]
+    current_batch_label = f'Batch {max(b_nums) + 1}' if b_nums else 'Batch 8'
+    now_dt = datetime.now()
     
     for item in newly_dispatched:
         c = item['candidate']
@@ -557,7 +561,11 @@ def sync_all_destinations(newly_dispatched):
             "Last_Online": "Active today",
             "Message_Sent": item['message'],
             "Profile_URL": f"https://my.shaadi.com/profile?profileid={pid}",
-            "Last_Sync": datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
+            "Batch": current_batch_label,
+            "Sent_Date": now_dt.strftime('%Y-%m-%d'),
+            "Sent_Time": now_dt.strftime('%H:%M IST'),
+            "Sent_Timestamp": now_dt.strftime('%Y-%m-%d %H:%M:%S IST'),
+            "Last_Sync": now_dt.strftime('%Y-%m-%d %H:%M:%S IST')
         }
         records.append(rec)
         existing_pids.add(pid)

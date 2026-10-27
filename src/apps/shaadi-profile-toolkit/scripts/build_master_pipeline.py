@@ -261,7 +261,7 @@ df_kpi = pd.DataFrame(kpis)
 with pd.ExcelWriter(excel_path, engine='openpyxl') as writer:
     df_kpi.to_excel(writer, sheet_name='Executive_KPIs', index=False)
     df.to_excel(writer, sheet_name='Master_Tracker', index=False)
-    df[['Index', 'Profile_ID', 'Full_Name', 'Managed_By', 'Kundali_Score', 'Delivery_Status', 'Response_Status', 'Message_Sent', 'Profile_URL']].to_excel(writer, sheet_name='Messages_Log', index=False)
+    df[['Index', 'Profile_ID', 'Full_Name', 'Batch', 'Sent_Date', 'Sent_Time', 'Managed_By', 'Kundali_Score', 'Delivery_Status', 'Response_Status', 'Message_Sent', 'Profile_URL']].to_excel(writer, sheet_name='Messages_Log', index=False)
     df[df['Mother_Tongue'].str.lower() == 'telugu'].to_excel(writer, sheet_name='Telugu_Priority', index=False)
 
 wb = openpyxl.load_workbook(excel_path)
@@ -311,7 +311,7 @@ dim_family.to_parquet(os.path.join(LAKEHOUSE_DIR, 'gold', 'dim_family.parquet'),
 dim_astro = df[['Profile_ID', 'Kundali_Score', 'Max_Score', 'Score_Percentage', 'Astro_Tier', 'Moon_Sign_Rasi', 'Nakshatra', 'Manglik']].drop_duplicates()
 dim_astro.to_parquet(os.path.join(LAKEHOUSE_DIR, 'gold', 'dim_astrology.parquet'), index=False)
 
-fact_outreach = df[['Index', 'Profile_ID', 'Kundali_Score', 'Delivery_Status', 'Response_Status', 'Last_Online', 'Message_Sent', 'Last_Sync']]
+fact_outreach = df[['Index', 'Profile_ID', 'Batch', 'Sent_Date', 'Sent_Time', 'Kundali_Score', 'Delivery_Status', 'Response_Status', 'Last_Online', 'Message_Sent', 'Last_Sync']]
 fact_outreach.to_parquet(os.path.join(LAKEHOUSE_DIR, 'gold', 'fact_outreach.parquet'), index=False)
 
 docs_lakehouse = os.path.join(DOCS_DIR, 'Shaadi_Lakehouse_Parquet')
@@ -351,11 +351,13 @@ with open(md_path, 'w', encoding='utf-8') as f:
 
 ## 📋 Comprehensive Outreach & Profile Directory
 
-| # | Profile ID & Name | Managed By | Language & Location | Career & Salary | Siblings & Family | Kundali Score | Status | Link |
-| :-: | :--- | :---: | :--- | :--- | :--- | :-: | :-: | :-: |
+| # | Batch & Sent | Profile ID & Name | Managed By | Language & Location | Career & Salary | Siblings & Family | Kundali Score | Status | Link |
+| :-: | :---: | :--- | :---: | :--- | :--- | :--- | :-: | :-: | :-: |
 """)
     for r in master_records:
         status_badge = '✅ **Delivered**' if r['Delivery_Status'] == 'Delivered' else ('❌ **Declined**' if r['Delivery_Status'] == 'Declined' else '⏳ In Queue')
-        f.write(f"| {r['Index']} | **[{r['Full_Name']}](https://my.shaadi.com/profile?profileid={r['Profile_ID']})** | **{r['Managed_By']}** | {r['Mother_Tongue']} • {r['City']} | {r['Occupation']} ({r['Annual_Salary']}) | {r['Siblings_Summary']} | **{r['Kundali_Score']}/36** | {status_badge} | [View Profile](https://my.shaadi.com/profile?profileid={r['Profile_ID']}) |\n")
+        batch_str = r.get('Batch', 'Batch 1')
+        sent_str = f"{r.get('Sent_Date', '')} {r.get('Sent_Time', '')}".strip()
+        f.write(f"| {r['Index']} | **{batch_str}**<br><small>{sent_str}</small> | **[{r['Full_Name']}](https://my.shaadi.com/profile?profileid={r['Profile_ID']})** | **{r['Managed_By']}** | {r['Mother_Tongue']} • {r['City']} | {r['Occupation']} ({r['Annual_Salary']}) | {r['Siblings_Summary']} | **{r['Kundali_Score']}/36** | {status_badge} | [View Profile](https://my.shaadi.com/profile?profileid={r['Profile_ID']}) |\n")
 
 print('Generated SHAADI_MATCHES_TRACKER.md:', md_path)

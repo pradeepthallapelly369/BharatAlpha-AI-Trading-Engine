@@ -34,6 +34,16 @@ html_content = f'''<!DOCTYPE html>
 </head>
 <body class="min-h-screen p-4 md:p-8 flex flex-col justify-between">
   <!-- Top Header -->
+    <!-- Dual Engine Dashboard Navigation -->
+  <div class="flex items-center gap-3 mb-6 bg-slate-900/60 p-2 rounded-xl border border-slate-800 w-fit">
+    <a href="Shaadi_Live_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition">
+      ⚡ Batch 1-5 Automated Outreach (208 Profiles)
+    </a>
+    <a href="Shaadi_Before_Batch_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/80 transition flex items-center gap-1.5">
+      📜 Before-Batch Manual Outreach (388 Profiles) <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">22 Accepted</span>
+    </a>
+  </div>
+
   <header class="mb-8">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
       <div>
@@ -114,7 +124,7 @@ html_content = f'''<!DOCTYPE html>
       <button id="reset-btn" class="text-xs text-indigo-400 hover:text-indigo-300 transition">Reset All Filters</button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 text-xs">
       <!-- Search Input -->
       <div>
         <label class="block text-slate-400 font-medium mb-1">Search Anything</label>
@@ -130,6 +140,21 @@ html_content = f'''<!DOCTYPE html>
         </div>
         <input type="range" id="score-slider" min="20" max="31.5" step="0.5" value="20" 
                class="w-full accent-indigo-500 cursor-pointer">
+      </div>
+
+      <!-- Batch Sent -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">Batch Sent</label>
+        <select id="batch-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Batches (1-7)</option>
+          <option value="Batch 1">Batch 1 (50 Profiles • Oct 26 02:08 AM)</option>
+          <option value="Batch 2">Batch 2 (40 Profiles • Oct 26 03:46 AM)</option>
+          <option value="Batch 3">Batch 3 (40 Profiles • Oct 26 07:41 AM)</option>
+          <option value="Batch 4">Batch 4 (40 Profiles • Oct 26 11:42 AM)</option>
+          <option value="Batch 5">Batch 5 (38 Profiles • Oct 26 04:59 PM)</option>
+          <option value="Batch 6">Batch 6 (40 Profiles • Oct 27 07:42 AM)</option>
+          <option value="Batch 7">Batch 7 (40 Profiles • Oct 27 11:42 AM)</option>
+        </select>
       </div>
 
       <!-- Managed By -->
@@ -224,6 +249,7 @@ html_content = f'''<!DOCTYPE html>
         <thead>
           <tr class="border-b border-slate-800 text-slate-400 font-medium">
             <th class="py-3 px-3">#</th>
+            <th class="py-3 px-3">Batch & Sent</th>
             <th class="py-3 px-3">Score & Tier</th>
             <th class="py-3 px-3">Candidate / ID</th>
             <th class="py-3 px-3">Manager</th>
@@ -285,8 +311,8 @@ html_content = f'''<!DOCTYPE html>
         const isUttama = p.Kundali_Score >= 28;
 
         const scoreBadge = isUttama 
-          ? `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30">$` + p.Kundali_Score + ` / 36</span>`
-          : `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">$` + p.Kundali_Score + ` / 36</span>`;
+          ? `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30">` + p.Kundali_Score + ` / 36</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">` + p.Kundali_Score + ` / 36</span>`;
 
         const isAccepted = p.Delivery_Status === 'Accepted';
         const isViewed = p.Viewed_Status === 'Viewed';
@@ -307,37 +333,53 @@ html_content = f'''<!DOCTYPE html>
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/40 transition';
         tr.innerHTML = `
-          <td class="py-3 px-3 text-slate-400 font-mono text-[11px]">$` + (i + 1) + `</td>
+          <td class="py-3 px-3 text-slate-400 font-mono text-[11px]">` + (i + 1) + `</td>
           <td class="py-3 px-3">
-            <div class="flex items-center gap-1.5">$` + scoreBadge + `</div>
-            <div class="text-[10px] text-slate-400 mt-1">$` + p.Moon_Sign_Rasi + ` • $` + p.Nakshatra + `</div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">` + (p.Batch || 'Batch 1') + `</span>
+            <div class="text-[10px] text-slate-400 mt-1 whitespace-nowrap flex items-center gap-1">
+              <svg class="w-3 h-3 text-slate-500 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              ` + (p.Sent_Date || '') + ` <span class="text-slate-500">` + (p.Sent_Time || '') + `</span>
+            </div>
           </td>
           <td class="py-3 px-3">
-            <div class="font-semibold text-white">$` + p.Full_Name + `</div>
-            <div class="text-[10px] text-slate-400 font-mono mt-0.5">$` + p.Profile_ID + ` (Age $` + p.Age + `)</div>
+            <div class="flex items-center gap-1.5">` + scoreBadge + `</div>
+            <div class="text-[10px] text-slate-400 mt-1">` + (p.Moon_Sign_Rasi || '') + ` • ` + (p.Nakshatra || '') + `</div>
           </td>
           <td class="py-3 px-3">
-            <span class="text-slate-300 font-medium">$` + p.Managed_By + `</span>
+            <a href="` + p.Profile_URL + `" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-indigo-400 transition flex items-center gap-1 group">
+              <span>` + p.Full_Name + `</span>
+              <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5 flex items-center gap-2">
+              <a href="` + p.Profile_URL + `" target="_blank" rel="noopener noreferrer" class="text-indigo-400/90 hover:text-indigo-300 underline font-mono">
+                ` + p.Profile_ID + `
+              </a>
+              <span>(Age ` + p.Age + `)</span>
+            </div>
           </td>
           <td class="py-3 px-3">
-            <div class="text-slate-200 font-medium">$` + p.Mother_Tongue + ` • $` + p.Caste + `</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">$` + p.City + `, $` + p.State + `</div>
+            <span class="text-slate-300 font-medium">` + p.Managed_By + `</span>
           </td>
           <td class="py-3 px-3">
-            <div class="text-slate-200 font-medium">$` + p.Occupation + `</div>
-            <div class="text-[10px] text-emerald-400 mt-0.5 font-mono">$` + p.Annual_Salary + `</div>
+            <div class="text-slate-200 font-medium">` + p.Mother_Tongue + ` • ` + p.Caste + `</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">` + p.City + `, ` + p.State + `</div>
           </td>
           <td class="py-3 px-3">
-            <div class="text-slate-300">$` + p.Siblings_Summary + `</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">$` + (p.Father_Profession ? 'Father: ' + p.Father_Profession : '') + `</div>
+            <div class="text-slate-200 font-medium">` + p.Occupation + `</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5 font-mono">` + p.Annual_Salary + `</div>
           </td>
-          <td class="py-3 px-3">$` + statusBadge + `</td>
+          <td class="py-3 px-3">
+            <div class="text-slate-300">` + p.Siblings_Summary + `</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">` + (p.Father_Profession ? 'Father: ' + p.Father_Profession : '') + `</div>
+          </td>
+          <td class="py-3 px-3">` + statusBadge + `</td>
           <td class="py-3 px-3 text-right">
             <div class="flex items-center justify-end gap-1.5">
-              <a href="$` + p.Profile_URL + `" target="_blank" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-400 rounded-lg text-[11px] font-medium transition">
-                View
+              <a href="` + p.Profile_URL + `" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[11px] font-medium transition shadow-sm flex items-center gap-1 whitespace-nowrap">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Open Profile
               </a>
-              <button onclick="openModal($` + p.Index + `)" class="px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-lg text-[11px] font-medium transition">
+              <button onclick="openModal(` + p.Index + `)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-lg text-[11px] font-medium transition">
                 Note
               </button>
             </div>
@@ -350,6 +392,7 @@ html_content = f'''<!DOCTYPE html>
     function filterData() {{
       const search = document.getElementById('search-input').value.toLowerCase();
       const minScore = parseFloat(document.getElementById('score-slider').value);
+      const batch = document.getElementById('batch-select').value;
       const managed = document.getElementById('managed-select').value;
       const lang = document.getElementById('language-select').value;
       const status = document.getElementById('status-select').value;
@@ -358,6 +401,7 @@ html_content = f'''<!DOCTYPE html>
 
       const filtered = data.filter(p => {{
         if (p.Kundali_Score < minScore) return false;
+        if (batch && p.Batch !== batch) return false;
         if (managed && !p.Managed_By.toLowerCase().includes(managed.toLowerCase())) return false;
         if (lang && !p.Mother_Tongue.toLowerCase().includes(lang.toLowerCase())) return false;
         if (status) {{
@@ -369,7 +413,7 @@ html_content = f'''<!DOCTYPE html>
         }}
 
         if (search) {{
-          const blob = (p.Full_Name + ' ' + p.Profile_ID + ' ' + p.City + ' ' + p.Occupation + ' ' + p.Education + ' ' + p.Caste).toLowerCase();
+          const blob = (p.Full_Name + ' ' + p.Profile_ID + ' ' + p.City + ' ' + p.Occupation + ' ' + p.Education + ' ' + p.Caste + ' ' + (p.Batch || '') + ' ' + (p.Sent_Date || '')).toLowerCase();
           if (!blob.includes(search)) return false;
         }}
         return true;
@@ -491,6 +535,7 @@ html_content = f'''<!DOCTYPE html>
 
     document.getElementById('search-input').addEventListener('input', filterData);
     document.getElementById('score-slider').addEventListener('input', filterData);
+    document.getElementById('batch-select').addEventListener('change', filterData);
     document.getElementById('managed-select').addEventListener('change', filterData);
     document.getElementById('language-select').addEventListener('change', filterData);
     document.getElementById('status-select').addEventListener('change', filterData);
@@ -498,6 +543,7 @@ html_content = f'''<!DOCTYPE html>
     document.getElementById('reset-btn').addEventListener('click', () => {{
       document.getElementById('search-input').value = '';
       document.getElementById('score-slider').value = 20;
+      document.getElementById('batch-select').value = '';
       document.getElementById('managed-select').value = '';
       document.getElementById('language-select').value = '';
       document.getElementById('status-select').value = '';
