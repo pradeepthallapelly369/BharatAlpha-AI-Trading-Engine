@@ -85,3 +85,11 @@ node scripts/verify_profile.js
 python3 scripts/shaadi_client.py audit
 python3 scripts/shaadi_client.py fetch
 ```
+
+
+---
+
+## Autonomous Operations & Automation Playbook
+
+For complete system architecture, daily production commands, the 5-dashboard suite, and the Visitor Beacon Inbound Funnel, see:
+* **[SHAADI_AUTOMATION_PLAYBOOK.md](../../../SHAADI_AUTOMATION_PLAYBOOK.md)**
