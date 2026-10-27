@@ -23,6 +23,38 @@ LOG_DIR = os.path.join(BASE_DIR, 'logs')
 os.makedirs(LOG_DIR, exist_ok=True)
 log_file = os.path.join(LOG_DIR, 'hourly_shaadi_refresh.log')
 
+def extract_photos(photo_details):
+    status = photo_details.get('status', 'no_photo')
+    raw_photos = photo_details.get('photos', [])
+    real_photos = []
+    thumbnails = []
+    for item in raw_photos:
+        domain = item.get('domain_name') or 'https://img3.shaadi.com'
+        large_path = ''
+        for key in ['750X1333', '750X1004', '720X1006', '450X600', 'large', 'semilarge', 'medium']:
+            val = item.get(key)
+            if val and not val.endswith('.gif') and 'photo-request' not in val:
+                large_path = val
+                break
+        thumb_path = ''
+        for key in ['250X310', '150X200', '120X120', 'medium', 'semilarge', 'large']:
+            val = item.get(key)
+            if val and not val.endswith('.gif') and 'photo-request' not in val:
+                thumb_path = val
+                break
+        if large_path:
+            full_large = large_path if large_path.startswith('http') else f"{domain.rstrip('/')}/{large_path.lstrip('/')}"
+            full_thumb = thumb_path if thumb_path.startswith('http') else f"{domain.rstrip('/')}/{thumb_path.lstrip('/')}"
+            real_photos.append(full_large)
+            thumbnails.append(full_thumb)
+    is_blurred = status == 'only_when_i_contact' or (real_photos and '_blur' in real_photos[0])
+    return {
+        'Photo_Thumbnail': thumbnails[0] if thumbnails else '',
+        'Photo_List': real_photos,
+        'Photo_Count': len(real_photos),
+        'Photo_Status': 'blurred' if is_blurred else ('show_photo' if real_photos else ('photo_request' if status == 'photo_request' else 'no_photo'))
+    }
+
 def log(msg):
     ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
     line = f"[{ts}] {msg}"
@@ -76,6 +108,14 @@ for r in master_records:
     
     if chat:
         r['Last_Online'] = chat.get('activity_text') or chat.get('lastonlinetext') or r['Last_Online']
+
+    ph = live.get('photo_details')
+    if ph:
+        ph_info = extract_photos(ph)
+        r['Photo_Thumbnail'] = ph_info['Photo_Thumbnail']
+        r['Photo_List'] = ph_info['Photo_List']
+        r['Photo_Count'] = ph_info['Photo_Count']
+        r['Photo_Status'] = ph_info['Photo_Status']
         
     if conn:
         old_resp = r['Response_Status']

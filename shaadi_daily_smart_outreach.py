@@ -570,7 +570,11 @@ def sync_all_destinations(newly_dispatched, mode="balanced"):
             "Sent_Date": now_dt.strftime('%Y-%m-%d'),
             "Sent_Time": now_dt.strftime('%H:%M IST'),
             "Sent_Timestamp": now_dt.strftime('%Y-%m-%d %H:%M:%S IST'),
-            "Last_Sync": now_dt.strftime('%Y-%m-%d %H:%M:%S IST')
+            "Last_Sync": now_dt.strftime('%Y-%m-%d %H:%M:%S IST'),
+            "Photo_Thumbnail": "",
+            "Photo_List": [],
+            "Photo_Count": 0,
+            "Photo_Status": "no_photo"
         }
         records.append(rec)
         existing_pids.add(pid)

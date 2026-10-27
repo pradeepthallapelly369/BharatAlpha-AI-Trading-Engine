@@ -380,7 +380,7 @@ html_content = f"""<!DOCTYPE html>
             <th class="py-3 px-3">#</th>
             <th class="py-3 px-3">Batch & Date</th>
             <th class="py-3 px-3">Score & Tier</th>
-            <th class="py-3 px-3">Candidate / ID</th>
+            <th class="py-3 px-3">Photo & Candidate</th>
             <th class="py-3 px-3">Manager</th>
             <th class="py-3 px-3">Community & Location</th>
             <th class="py-3 px-3">Profession & Salary</th>
@@ -416,6 +416,74 @@ html_content = f"""<!DOCTYPE html>
         <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium transition">
           Close
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal (Option A: High-Res Multi-Photo Gallery) -->
+  <div id="photo-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6" onclick="if(event.target === this) closePhotoModal()">
+    <div class="glass-card max-w-3xl w-full p-4 sm:p-6 rounded-2xl border border-slate-700/80 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800 flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <div id="photo-modal-avatar-preview" class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-white text-xs border border-slate-700 overflow-hidden flex-shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="photo-modal-name" class="font-bold text-white text-base">Candidate Name</h3>
+              <span id="photo-modal-kundali" class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30">31.5 / 36</span>
+            </div>
+            <div class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+              <span id="photo-modal-id" class="font-mono text-indigo-400">Profile ID</span>
+              <span>•</span>
+              <span id="photo-modal-sub">Age • Profession • City</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="photo-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-medium transition flex items-center gap-1 shadow-sm">
+            <span>Open Profile</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <button onclick="closePhotoModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition flex items-center justify-center text-xl font-bold cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <!-- Main Photo Display Area -->
+      <div class="relative flex-1 min-h-[350px] max-h-[64vh] bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden p-2">
+        <!-- Main Image -->
+        <img id="photo-modal-img" src="" alt="Candidate Photo" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition duration-200" />
+        
+        <!-- Empty / No Photo Fallback State -->
+        <div id="photo-modal-empty" class="hidden flex-col items-center justify-center p-8 text-center">
+          <div class="w-16 h-16 rounded-full bg-slate-800/80 border border-slate-700 flex items-center justify-center text-3xl mb-3">
+            📷
+          </div>
+          <h4 id="photo-empty-title" class="text-white font-semibold text-sm mb-1">No Public Photo Available</h4>
+          <p id="photo-empty-desc" class="text-xs text-slate-400 max-w-sm mb-4">Candidate has photo privacy set to 'Photo Request' or only visible upon express connection.</p>
+          <a id="photo-empty-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-medium transition flex items-center gap-1.5 shadow-sm">
+            Request / View on Shaadi.com ↗
+          </a>
+        </div>
+
+        <!-- Prev Navigation Button -->
+        <button id="photo-prev-btn" onclick="prevPhoto()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 backdrop-blur-md flex items-center justify-center text-lg transition shadow-lg opacity-80 hover:opacity-100 cursor-pointer">
+          &#10094;
+        </button>
+
+        <!-- Next Navigation Button -->
+        <button id="photo-next-btn" onclick="nextPhoto()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 backdrop-blur-md flex items-center justify-center text-lg transition shadow-lg opacity-80 hover:opacity-100 cursor-pointer">
+          &#10095;
+        </button>
+
+        <!-- Counter Pill -->
+        <div id="photo-modal-counter" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-black/70 backdrop-blur-md text-white text-xs font-mono font-medium rounded-full border border-white/10 shadow-lg">
+          1 / 3
+        </div>
+      </div>
+
+      <!-- Thumbnail Strip (for multiple photos) -->
+      <div id="photo-modal-strip" class="flex items-center gap-2 mt-3 overflow-x-auto py-1 px-1 flex-shrink-0 custom-scrollbar">
+        <!-- Rendered dynamically -->
       </div>
     </div>
   </div>
@@ -464,6 +532,32 @@ html_content = f"""<!DOCTYPE html>
           ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40 font-semibold' 
           : 'bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-semibold';
 
+        // Avatar & Photo Preview Logic
+        const initials = (p.Full_Name || 'P').split(' ').map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'P';
+        const hasPhoto = p.Photo_Thumbnail && p.Photo_Status !== 'photo_request' && !p.Photo_Thumbnail.includes('photo-request');
+        const photoCount = (p.Photo_List && p.Photo_List.length) ? p.Photo_List.length : (hasPhoto ? 1 : 0);
+        const isBlur = p.Photo_Status === 'blurred' || (p.Photo_Thumbnail && p.Photo_Thumbnail.includes('_blur'));
+        
+        let avatarEl;
+        if (hasPhoto) {{
+          avatarEl = `
+            <div class="relative w-11 h-11 rounded-xl overflow-hidden ring-1 ring-slate-700/80 group-hover/avatar:ring-2 group-hover/avatar:ring-indigo-400 group-hover/avatar:shadow-indigo-500/30 group-hover/avatar:scale-105 transition duration-200 shadow-md bg-slate-900 flex-shrink-0 cursor-pointer" onclick="openPhotoModal(` + p.Index + `)" title="Click to view full photos">
+              <img src="` + p.Photo_Thumbnail + `" alt="` + (p.Full_Name || '') + `" class="w-full h-full object-cover ` + (isBlur ? 'filter blur-[1.5px]' : '') + `" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-full h-full bg-gradient-to-tr from-indigo-600 to-purple-600 items-center justify-center font-bold text-white text-xs">` + initials + `</div>
+              ` + (photoCount > 1 ? `<span class="absolute bottom-0 right-0 px-1 py-0.2 bg-slate-950/90 text-slate-200 border-t border-l border-slate-700/80 rounded-tl-md text-[9px] font-mono font-semibold flex items-center gap-0.5 shadow">📷 ` + photoCount + `</span>` : '') + `
+              ` + (isBlur ? `<span class="absolute top-0 right-0 px-1 bg-amber-500/90 text-slate-950 rounded-bl-md text-[8px] font-bold">🔒</span>` : '') + `
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover/avatar:opacity-100 flex items-center justify-center transition">
+                <svg class="w-4 h-4 text-white drop-shadow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              </div>
+            </div>`;
+        }} else {{
+          avatarEl = `
+            <div class="relative w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-bold text-white text-xs shadow-md ring-1 ring-white/10 group-hover/avatar:ring-2 group-hover/avatar:ring-indigo-400 group-hover/avatar:scale-105 transition duration-200 flex-shrink-0 cursor-pointer" onclick="openPhotoModal(` + p.Index + `)" title="No photo uploaded - click to view details">
+              ` + initials + `
+              <span class="absolute bottom-0 right-0 px-1 bg-slate-900/90 text-slate-400 border-t border-l border-slate-700/80 rounded-tl-md text-[8px] font-mono font-bold">REQ</span>
+            </div>`;
+        }}
+
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/40 transition';
         tr.innerHTML = `
@@ -480,15 +574,22 @@ html_content = f"""<!DOCTYPE html>
             <div class="text-[10px] text-slate-400 mt-1">` + (p.Moon_Sign_Rasi || '') + ` • ` + (p.Nakshatra || '') + `</div>
           </td>
           <td class="py-3 px-3">
-            <a href="` + p.Profile_URL + `" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-indigo-400 transition flex items-center gap-1 group">
-              <span>` + p.Full_Name + `</span>
-              <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-            <div class="text-[10px] text-slate-400 font-mono mt-0.5 flex items-center gap-2">
-              <a href="` + p.Profile_URL + `" target="_blank" rel="noopener noreferrer" class="text-indigo-400/90 hover:text-indigo-300 underline font-mono">
-                ` + p.Profile_ID + `
-              </a>
-              <span>(Age ` + p.Age + `)</span>
+            <div class="flex items-center gap-3">
+              <div class="group/avatar flex-shrink-0">
+                ` + avatarEl + `
+              </div>
+              <div class="min-w-0">
+                <a href="` + p.Profile_URL + `" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-indigo-400 transition flex items-center gap-1 group">
+                  <span class="truncate">` + p.Full_Name + `</span>
+                  <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+                <div class="text-[10px] text-slate-400 font-mono mt-0.5 flex items-center gap-2">
+                  <a href="` + p.Profile_URL + `" target="_blank" rel="noopener noreferrer" class="text-indigo-400/90 hover:text-indigo-300 underline font-mono">
+                    ` + p.Profile_ID + `
+                  </a>
+                  <span>(Age ` + p.Age + `)</span>
+                </div>
+              </div>
             </div>
           </td>
           <td class="py-3 px-3">
@@ -819,6 +920,146 @@ html_content = f"""<!DOCTYPE html>
         setTimeout(() => {{ btn.innerText = '📋 Copy Text'; }}, 2000);
       }});
     }}
+
+    // High-Res Photo Gallery Modal State & Functions
+    let currentPhotoProfile = null;
+    let currentPhotoIndex = 0;
+
+    function openPhotoModal(index) {{
+      const p = data.find(x => x.Index === index);
+      if (!p) return;
+      currentPhotoProfile = p;
+      currentPhotoIndex = 0;
+
+      // Populate candidate info
+      document.getElementById('photo-modal-name').innerText = p.Full_Name;
+      document.getElementById('photo-modal-id').innerText = p.Profile_ID;
+      document.getElementById('photo-modal-sub').innerText = 'Age ' + p.Age + ' • ' + p.Occupation + ' • ' + p.City;
+      document.getElementById('photo-modal-link').href = p.Profile_URL;
+
+      const isUttama = p.Kundali_Score >= 28;
+      const scoreEl = document.getElementById('photo-modal-kundali');
+      scoreEl.innerText = p.Kundali_Score + ' / 36';
+      scoreEl.className = isUttama 
+        ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30'
+        : 'px-2 py-0.5 rounded text-[11px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30';
+
+      const initials = (p.Full_Name || 'P').split(' ').map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'P';
+      const previewAvatar = document.getElementById('photo-modal-avatar-preview');
+      if (p.Photo_Thumbnail && p.Photo_Status !== 'photo_request' && !p.Photo_Thumbnail.includes('photo-request')) {{
+        previewAvatar.innerHTML = `<img src="` + p.Photo_Thumbnail + `" class="w-full h-full object-cover" />`;
+      }} else {{
+        previewAvatar.innerHTML = `<span class="bg-gradient-to-tr from-indigo-600 to-purple-600 w-full h-full flex items-center justify-center font-bold text-white text-xs">` + initials + `</span>`;
+      }}
+
+      updatePhotoView();
+      document.getElementById('photo-modal').classList.remove('hidden');
+    }}
+
+    function updatePhotoView() {{
+      if (!currentPhotoProfile) return;
+      const p = currentPhotoProfile;
+      const photos = p.Photo_List || [];
+      const imgEl = document.getElementById('photo-modal-img');
+      const emptyEl = document.getElementById('photo-modal-empty');
+      const prevBtn = document.getElementById('photo-prev-btn');
+      const nextBtn = document.getElementById('photo-next-btn');
+      const counterEl = document.getElementById('photo-modal-counter');
+      const stripEl = document.getElementById('photo-modal-strip');
+
+      if (photos.length > 0) {{
+        imgEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        emptyEl.classList.remove('flex');
+        
+        imgEl.src = photos[currentPhotoIndex];
+        
+        if (photos.length > 1) {{
+          prevBtn.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+          counterEl.classList.remove('hidden');
+          counterEl.innerText = 'Photo ' + (currentPhotoIndex + 1) + ' of ' + photos.length;
+          
+          stripEl.classList.remove('hidden');
+          stripEl.innerHTML = '';
+          photos.forEach((photoUrl, idx) => {{
+            const thumb = document.createElement('div');
+            const isActive = idx === currentPhotoIndex;
+            thumb.className = `w-14 h-14 rounded-lg overflow-hidden cursor-pointer border-2 transition duration-150 flex-shrink-0 bg-slate-800 ` + 
+              (isActive ? 'border-indigo-500 ring-2 ring-indigo-500/50 scale-105' : 'border-slate-700 opacity-60 hover:opacity-100');
+            thumb.innerHTML = `<img src="` + photoUrl + `" class="w-full h-full object-cover" />`;
+            thumb.onclick = () => selectPhoto(idx);
+            stripEl.appendChild(thumb);
+          }});
+        }} else {{
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          counterEl.classList.remove('hidden');
+          counterEl.innerText = '1 Photo';
+          stripEl.classList.add('hidden');
+        }}
+      }} else {{
+        imgEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        counterEl.classList.add('hidden');
+        stripEl.classList.add('hidden');
+        
+        const titleEl = document.getElementById('photo-empty-title');
+        const descEl = document.getElementById('photo-empty-desc');
+        const btnEl = document.getElementById('photo-empty-btn');
+        btnEl.href = p.Profile_URL;
+
+        if (p.Photo_Status === 'photo_request') {{
+          titleEl.innerText = 'Photo Request Pending';
+          descEl.innerText = 'Candidate has not made photos publicly available yet. You can request photos directly on Shaadi.com.';
+        }} else if (p.Photo_Status === 'blurred') {{
+          titleEl.innerText = 'Photos Visible On Request';
+          descEl.innerText = 'Candidate has privacy restrictions set to "Visible only to accepted contacts".';
+        }} else {{
+          titleEl.innerText = 'No Public Photos Uploaded';
+          descEl.innerText = 'Candidate has not uploaded a photo to their profile yet.';
+        }}
+      }}
+    }}
+
+    function nextPhoto() {{
+      if (!currentPhotoProfile || !currentPhotoProfile.Photo_List || currentPhotoProfile.Photo_List.length <= 1) return;
+      currentPhotoIndex = (currentPhotoIndex + 1) % currentPhotoProfile.Photo_List.length;
+      updatePhotoView();
+    }}
+
+    function prevPhoto() {{
+      if (!currentPhotoProfile || !currentPhotoProfile.Photo_List || currentPhotoProfile.Photo_List.length <= 1) return;
+      currentPhotoIndex = (currentPhotoIndex - 1 + currentPhotoProfile.Photo_List.length) % currentPhotoProfile.Photo_List.length;
+      updatePhotoView();
+    }}
+
+    function selectPhoto(idx) {{
+      currentPhotoIndex = idx;
+      updatePhotoView();
+    }}
+
+    function closePhotoModal() {{
+      document.getElementById('photo-modal').classList.add('hidden');
+      currentPhotoProfile = null;
+    }}
+
+    // Global keyboard navigation
+    window.addEventListener('keydown', (e) => {{
+      const photoModal = document.getElementById('photo-modal');
+      const msgModal = document.getElementById('msg-modal');
+
+      if (!photoModal.classList.contains('hidden')) {{
+        if (e.key === 'Escape') closePhotoModal();
+        else if (e.key === 'ArrowRight') nextPhoto();
+        else if (e.key === 'ArrowLeft') prevPhoto();
+      }} else if (!msgModal.classList.contains('hidden')) {{
+        if (e.key === 'Escape') closeModal();
+      }}
+    }});
 
     // Attach Event Listeners to all Slicers
     document.getElementById('search-input').addEventListener('input', filterData);
