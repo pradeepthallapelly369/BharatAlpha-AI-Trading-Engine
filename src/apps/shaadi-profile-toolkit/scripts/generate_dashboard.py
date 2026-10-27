@@ -8,6 +8,28 @@ DATA_FILE = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/data/shaadi_
 
 with open(DATA_FILE, 'r', encoding='utf-8') as f:
     records = json.load(f)
+BEACONS_FILE = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/data/shaadi_visited_beacons.json')
+INBOUND_FILE = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/data/shaadi_inbound_warm_leads.json')
+
+beacons_data = {}
+if os.path.exists(BEACONS_FILE):
+    try:
+        with open(BEACONS_FILE, 'r', encoding='utf-8') as f:
+            beacons_data = json.load(f)
+    except:
+        pass
+
+inbound_leads = {}
+if os.path.exists(INBOUND_FILE):
+    try:
+        with open(INBOUND_FILE, 'r', encoding='utf-8') as f:
+            inbound_leads = json.load(f)
+    except:
+        pass
+
+beacons_count = len(beacons_data)
+inbound_count = len(inbound_leads)
+
 
 json_data_str = json.dumps(records)
 
@@ -63,6 +85,12 @@ html_content = f"""<!DOCTYPE html>
   <div class="flex flex-wrap items-center gap-3 mb-6 bg-slate-900/60 p-2 rounded-xl border border-slate-800 w-fit">
     <a href="Shaadi_Live_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition flex items-center gap-2">
       <img src="shaadi_app_icon.png" class="w-4 h-4 rounded-md object-cover inline" /> Automated Batches ({total_eval} Profiles)
+    </a>
+    <a href="Shaadi_Next_200_Queue.html" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/80 transition flex items-center gap-1.5">
+      🚀 Next 200 Queue <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold text-[10px]">Validate & Replace</span>
+    </a>
+    <a href="Shaadi_Visual_Curation_Deck.html" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/80 transition flex items-center gap-1.5">
+      🌟 High-Profile Visual Deck <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold text-[10px]">Tier 1 >15L</span>
     </a>
     <a href="Shaadi_Before_Batch_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/80 transition flex items-center gap-1.5">
       📜 Before-Batch Manual Outreach (426 Profiles) <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">29 Accepted</span>
@@ -620,12 +648,28 @@ html_content = f"""<!DOCTYPE html>
             <div class="text-[10px] text-slate-400 mt-0.5">` + p.City + `, ` + p.State + `</div>
           </td>
           <td class="py-3 px-3">
-            <div class="text-slate-200 font-medium">` + p.Occupation + `</div>
-            <div class="text-[10px] text-emerald-400 mt-0.5 font-mono">` + (p.Annual_Salary || '-') + `</div>
+            <div class="text-slate-200 font-medium">` + p.Occupation + (p.Company ? ` <span class="text-slate-400 text-[11px] font-normal">at ` + p.Company + `</span>` : '') + `</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5 font-mono font-semibold">` + (p.Annual_Salary && p.Annual_Salary !== '-' ? p.Annual_Salary : 'Not Disclosed') + `</div>
           </td>
           <td class="py-3 px-3">
-            <div class="text-slate-300">` + (p.Siblings_Summary || '-') + `</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">` + (p.Father_Profession ? 'Father: ' + p.Father_Profession : '') + `</div>
+            <div class="text-slate-300 font-medium">` + (p.Siblings_Summary && p.Siblings_Summary !== '-' ? p.Siblings_Summary : 'None / Not specified') + `</div>
+            ` + (function() {{
+              let fInfo = [];
+              if (p.Father_Profession && p.Father_Profession !== '-' && p.Father_Profession !== 'Not Specified') {{
+                fInfo.push('Father: ' + p.Father_Profession);
+              }}
+              if (p.Mother_Profession && p.Mother_Profession !== '-' && p.Mother_Profession !== 'Not Specified' && p.Mother_Profession !== 'Homemaker') {{
+                fInfo.push('Mother: ' + p.Mother_Profession);
+              }}
+              if (!fInfo.length) {{
+                if (p.Family_Affluence && p.Family_Affluence !== '-' && p.Family_Affluence !== 'Middle Class') {{
+                  fInfo.push(p.Family_Affluence);
+                }} else if (p.Family_Type && p.Family_Type !== '-') {{
+                  fInfo.push(p.Family_Type + ' Family');
+                }}
+              }}
+              return fInfo.length ? `<div class="text-[10px] text-slate-400 mt-0.5">` + fInfo.join(' • ') + `</div>` : '';
+            }})() + `
           </td>
           <td class="py-3 px-3">` + statusBadge + `</td>
           <td class="py-3 px-3 text-right">
@@ -754,7 +798,7 @@ html_content = f"""<!DOCTYPE html>
         if (family) {{
           const fBlob = ((p.Siblings_Summary || '') + ' ' + (p.Family_Type || '') + ' ' + (p.Family_Affluence || '') + ' ' + (p.Father_Profession || '')).toLowerCase();
           if (family === 'single-child') {{
-            if (!fBlob.includes('none') && p.Siblings_Summary !== 'None / Not specified' && p.Brothers !== '0' && p.Sisters !== '0') return false;
+            if (!fBlob.includes('no siblings') && !fBlob.includes('only') && !fBlob.includes('none') && p.Siblings_Summary !== 'None / Not specified' && p.Brothers !== '0' && p.Sisters !== '0') return false;
           }} else if (family === 'has-sister') {{
             if (!fBlob.includes('sister')) return false;
           }} else if (family === 'has-brother') {{
