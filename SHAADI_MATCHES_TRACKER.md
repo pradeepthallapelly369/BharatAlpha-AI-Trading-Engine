@@ -2,7 +2,7 @@
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-10-27 17:17:19 IST
+**Last Refresh:** 2026-10-27 11:55:05 IST
 
 ---
 
@@ -11,7 +11,7 @@
 | Metric | Value | Category |
 | :--- | :---: | :--- |
 | **Total Profiles In Pool** | **288** | Sourcing |
-| **Total Invitations Delivered** | **180** | Delivery (100% 200 OK) |
+| **Total Invitations Delivered** | **178** | Delivery (100% 200 OK) |
 | **Telugu / Hyderabad Priority Matches** | **84** | Community Focus |
 | **"Uttama" (Top 0.1% Compatibility) Profiles** | **133** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
@@ -43,7 +43,7 @@
 | 17 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Vaishnavi Gatla](https://my.shaadi.com/profile?profileid=9SHa1835204)** | **Self** | Telugu • Hyderabad | Professional (Dont want to specify) | None / Not specified | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=9SHa1835204) |
 | 18 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Vidya Vinod](https://my.shaadi.com/profile?profileid=ySH85697438)** | **Parent / Guardian** | Malayalam • Bengaluru | Chartered Accountant (INR 20 Lakh to 30 Lakh) | None / Not specified | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ySH85697438) |
 | 19 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ansika Prem](https://my.shaadi.com/profile?profileid=YSH14372863)** | **Parent / Guardian** | Malayalam • Other | Dentist (Upto INR 1 Lakh) | None / Not specified | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=YSH14372863) |
-| 20 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ishaa Chaudhari](https://my.shaadi.com/profile?profileid=oSHq6972195)** | **Self** | Marathi • London | Designer (Others) (Dont want to specify) | 1 Brother | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=oSHq6972195) |
+| 20 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ishaa Chaudhari](https://my.shaadi.com/profile?profileid=oSHq6972195)** | **Self** | Marathi • London | Designer (Others) (Dont want to specify) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=oSHq6972195) |
 | 21 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ashi Gupta](https://my.shaadi.com/profile?profileid=BSHk8518490)** | **Parent / Guardian** | Hindi • Delhi | Banking Professional (INR 4 Lakh to 7 Lakh) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSHk8518490) |
 | 22 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Pragati Singh](https://my.shaadi.com/profile?profileid=FSHd2732927)** | **Parent / Guardian** | Hindi • Rae Bareli | Teacher (INR 2 Lakh to 4 Lakh) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=FSHd2732927) |
 | 23 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Nancy Tyagi](https://my.shaadi.com/profile?profileid=4SH68285627)** | **Parent / Guardian** | Hindi • Noida | Doctor (Dont want to specify) | 2 Brothers | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SH68285627) |
@@ -102,7 +102,7 @@
 | 76 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Diksha Mishra](https://my.shaadi.com/profile?profileid=ESH06272979)** | **Self** | Hindi • Raipur | Interior Designer () | - | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ESH06272979) |
 | 77 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Shanthi Rajendran](https://my.shaadi.com/profile?profileid=6SH60273213)** | **Self** | Tamil • Bengaluru | Software Developer / Programmer () | - | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH60273213) |
 | 78 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Swarna Yemparala](https://my.shaadi.com/profile?profileid=jSH77779134)** | **Self** | Tamil • Other | Doctor () | - | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=jSH77779134) |
-| 79 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Harshita Basavaboina](https://my.shaadi.com/profile?profileid=7SH80555819)** | **Self** | Telugu • Other | Science Professional (Others) () | - | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=7SH80555819) |
+| 79 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Harshita Basavaboina](https://my.shaadi.com/profile?profileid=7SH80555819)** | **Self** | Telugu • Other | Science Professional (Others) () | - | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=7SH80555819) |
 | 80 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Nalisrujana Sharon](https://my.shaadi.com/profile?profileid=OSH24435168)** | **Self** | Telugu • Visakhapatnam | Not working () | - | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=OSH24435168) |
 | 81 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Prathyusha Murari](https://my.shaadi.com/profile?profileid=9SHr6702987)** | **Self** | Telugu • Rajahmundry | Teacher () | - | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SHr6702987) |
 | 82 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Likkitha Likki](https://my.shaadi.com/profile?profileid=FSH49872207)** | **Self** | Telugu • Chittoor | Not working () | - | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=FSH49872207) |
