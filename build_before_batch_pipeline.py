@@ -510,7 +510,7 @@ with open(md_file_path, 'w', encoding='utf-8') as f:
     f.write(f"| **📞 Verified Direct Phone Numbers Acquired** | **{sum(1 for r in accepted_records if r['Phone'])}** | Direct calling & WhatsApp available |\n")
     f.write(f"| **💬 Custom Inbound Notes / Replies Received** | **{sum(1 for r in accepted_records if r['Inbound_Message'])}** | Handled with personalized replies |\n")
     f.write(f"| **⏳ Awaiting Retouch Candidates** | **{len(awaiting_records)}** | High-EQ gentle follow-up ready |\n")
-    f.write(f"| **🪐 'Uttama' Top Compatibility ($\ge 28$ Gunas)** | **{sum(1 for r in processed_records if r['Kundali_Score'] >= 28.0)}** | Rare Top 0.1% astrological match |\n\n")
+    f.write(f"| **🪐 'Uttama' Top Compatibility ($\\ge 28$ Gunas)** | **{sum(1 for r in processed_records if r['Kundali_Score'] >= 28.0)}** | Rare Top 0.1% astrological match |\n\n")
     f.write(f"---\n\n")
     f.write(f"## 🌟 Directory of {len(accepted_records)} Accepted Hot Leads\n\n")
     f.write(f"| # | Candidate Name & ID | Age & Loc | Education & Career | Kundali | Direct Phone & Email | Inbound Note Received | Profile Link |\n")
@@ -829,14 +829,17 @@ html_content = f"""<!DOCTYPE html>
 <body>
 
   <div class="nav-tabs">
-    <a href="Shaadi_Live_Dashboard.html" class="nav-tab">⚡ Batch 1-5 Live Dashboard</a>
+    <a href="Shaadi_Live_Dashboard.html" class="nav-tab"><img src="shaadi_app_icon.png" style="width: 16px; height: 16px; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 6px;">⚡ Automated Batches</a>
     <a href="Shaadi_Before_Batch_Dashboard.html" class="nav-tab active">📜 Before-Batch Manual Outreach</a>
   </div>
 
-  <div class="header">
-    <div>
-      <h1>Shaadi.com Before-Batch Outreach & Retouch Tracker</h1>
-      <p>Tracking <strong>{total_manual}</strong> Manual Applications Sent Prior to Automated Batches (Zero Batch Overlap)</p>
+  <div class="header" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <img src="shaadi_app_icon.png" alt="Shaadi Live App Icon" style="width: 54px; height: 54px; border-radius: 16px; object-fit: cover; box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35); border: 1px solid rgba(255, 255, 255, 0.15); flex-shrink: 0;" />
+      <div>
+        <h1>Shaadi.com Before-Batch Outreach & Retouch Tracker</h1>
+        <p>Tracking <strong>{total_manual}</strong> Manual Applications Sent Prior to Automated Batches (Zero Batch Overlap)</p>
+      </div>
     </div>
     <div style="text-align: right; font-size: 13px; color: var(--text-muted);">
       <div>Owner: <strong>Pradeep Thallapelly</strong> (Krittika / Vrishabh)</div>
