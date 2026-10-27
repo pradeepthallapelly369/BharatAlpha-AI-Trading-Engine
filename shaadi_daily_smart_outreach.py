@@ -496,7 +496,7 @@ def dispatch_batch(candidates, batch_limit=30):
     log(f"Batch dispatch finished: {count} invitations successfully sent.")
     return dispatched_entries
 
-def sync_all_destinations(newly_dispatched):
+def sync_all_destinations(newly_dispatched, mode="balanced"):
     if not newly_dispatched:
         log("No new profiles dispatched, running live status refresh only.")
         os.system(f"python3 {BASE_DIR}/refresh_shaadi_pipeline.py >> {LOG_FILE} 2>&1")
@@ -512,10 +512,15 @@ def sync_all_destinations(newly_dispatched):
             
     existing_pids = set(r['Profile_ID'] for r in records)
     curr_idx = len(records) + 1
-    existing_batches = set(r.get('Batch', '') for r in records if r.get('Batch'))
-    b_nums = [int(m.group()) for b in existing_batches for m in [re.search(r'\d+', b)] if m]
-    current_batch_label = f'Batch {max(b_nums) + 1}' if b_nums else 'Batch 8'
     now_dt = datetime.now()
+    today_str = now_dt.strftime('%Y-%m-%d')
+    today_batches = set(r.get('Batch', '') for r in records if r.get('Sent_Date') == today_str)
+    b_nums = [int(m.group()) for b in today_batches for m in [re.search(r'\d+', b)] if m]
+    next_batch_num = max(b_nums) + 1 if b_nums else 1
+    if mode == 'special_affluent':
+        current_batch_label = f"Batch {next_batch_num} (Special Affluent)"
+    else:
+        current_batch_label = f"Batch {next_batch_num}" 
     
     for item in newly_dispatched:
         c = item['candidate']
@@ -624,7 +629,7 @@ def main():
     dispatched = dispatch_batch(ranked, batch_limit=args.limit)
     
     # 5. Sync Excel, Repo, Lakehouse, and Dashboard
-    sync_all_destinations(dispatched)
+    sync_all_destinations(dispatched, mode=args.mode)
     log("=== FINISHED DAILY SMART SHAADI OUTREACH RUN ===")
 
 if __name__ == '__main__':

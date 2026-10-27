@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 import json
 import os
+from datetime import datetime
 
-with open('/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/shaadi_outreach_master.json') as f:
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../../'))
+DATA_FILE = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/data/shaadi_outreach_master.json')
+
+with open(DATA_FILE, 'r', encoding='utf-8') as f:
     records = json.load(f)
 
 json_data_str = json.dumps(records)
@@ -13,14 +17,15 @@ viewed_count = len([r for r in records if r.get('Viewed_Status') == 'Viewed' and
 unopened_count = len([r for r in records if r.get('Delivery_Status') == 'Delivered' and r.get('Viewed_Status') != 'Viewed'])
 declined_count = len([r for r in records if r.get('Delivery_Status') == 'Declined'])
 accepted_count = len([r for r in records if r.get('Delivery_Status') == 'Accepted'])
+today_count = len([r for r in records if r.get('Sent_Date') == '2026-10-27'])
+yesterday_count = len([r for r in records if r.get('Sent_Date') == '2026-10-26'])
 
-
-html_content = f'''<!DOCTYPE html>
+html_content = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>💍 Shaadi.com Outreach & Astro Lakehouse Dashboard</title>
+  <title>💍 Shaadi.com Master Outreach & Astro Lakehouse Dashboard</title>
   <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -30,17 +35,20 @@ html_content = f'''<!DOCTYPE html>
     .glass-card {{ background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }}
     .custom-scrollbar::-webkit-scrollbar {{ width: 6px; height: 6px; }}
     .custom-scrollbar::-webkit-scrollbar-thumb {{ background: #334155; border-radius: 4px; }}
+    .preset-pill {{ transition: all 0.2s ease; cursor: pointer; }}
+    .preset-pill:hover {{ transform: translateY(-1px); }}
+    .preset-pill.active {{ background-color: #4f46e5 !important; color: white !important; border-color: #6366f1 !important; }}
   </style>
 </head>
 <body class="min-h-screen p-4 md:p-8 flex flex-col justify-between">
   <!-- Top Header -->
-    <!-- Dual Engine Dashboard Navigation -->
-  <div class="flex items-center gap-3 mb-6 bg-slate-900/60 p-2 rounded-xl border border-slate-800 w-fit">
-    <a href="Shaadi_Live_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition">
-      ⚡ Batch 1-5 Automated Outreach (208 Profiles)
+  <!-- Dual Engine Dashboard Navigation -->
+  <div class="flex flex-wrap items-center gap-3 mb-6 bg-slate-900/60 p-2 rounded-xl border border-slate-800 w-fit">
+    <a href="Shaadi_Live_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition flex items-center gap-2">
+      ⚡ Automated Batches ({total_eval} Profiles)
     </a>
     <a href="Shaadi_Before_Batch_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/80 transition flex items-center gap-1.5">
-      📜 Before-Batch Manual Outreach (388 Profiles) <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">22 Accepted</span>
+      📜 Before-Batch Manual Outreach (426 Profiles) <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">29 Accepted</span>
     </a>
   </div>
 
@@ -111,55 +119,96 @@ html_content = f'''<!DOCTYPE html>
       <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl"></div>
       <p class="text-xs text-slate-400 font-medium">Total Pool</p>
       <h3 id="kpi-total" class="text-2xl font-bold text-purple-400 mt-1">{total_eval}</h3>
-      <span class="text-[10px] text-purple-400 font-medium">10 In Queue Today</span>
+      <span class="text-[10px] text-purple-400 font-medium">{today_count} Today • {yesterday_count} Yesterday</span>
     </div>
   </section>
 
-  <!-- Interactive Slicers / Filters Bar -->
-  <section class="glass-card p-5 rounded-2xl mb-8">
-    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800/80">
-      <h2 class="text-base font-semibold text-white flex items-center gap-2">
-        <span>⚡</span> Interactive Lakehouse Slicers & Filters
-      </h2>
-      <button id="reset-btn" class="text-xs text-indigo-400 hover:text-indigo-300 transition">Reset All Filters</button>
+  <!-- Interactive Slicers & Comprehensive Filters -->
+  <section class="glass-card p-6 rounded-2xl mb-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800/80">
+      <div>
+        <h2 class="text-base font-semibold text-white flex items-center gap-2">
+          <span>⚡</span> Multi-Dimensional Lakehouse Filters & Slicers
+        </h2>
+        <p class="text-xs text-slate-400 mt-0.5">Filter by date, batch, caste, location, salary, family, and astrology</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="reset-btn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-medium transition border border-slate-700 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Reset All Filters
+        </button>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 text-xs">
-      <!-- Search Input -->
+    <!-- Quick Preset Filter Pills -->
+    <div class="flex flex-wrap items-center gap-2 mb-5 pb-3 border-b border-slate-800/50">
+      <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider mr-1">Quick Views:</span>
+      <button onclick="setPreset('all')" class="preset-pill active px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" data-preset="all">
+        ⚡ All 288 Profiles
+      </button>
+      <button onclick="setPreset('today')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" data-preset="today">
+        🔥 2026-10-27 Today ({today_count})
+      </button>
+      <button onclick="setPreset('batch5')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30" data-preset="batch5">
+        ⭐ Batch 5 (Special Affluent)
+      </button>
+      <button onclick="setPreset('hyderabad')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" data-preset="hyderabad">
+        🏙️ Hyderabad Matches
+      </button>
+      <button onclick="setPreset('software')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" data-preset="software">
+        💻 Software Developers
+      </button>
+      <button onclick="setPreset('high-income')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" data-preset="high-income">
+        💰 High Income (20L - 50L+)
+      </button>
+      <button onclick="setPreset('uttama')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-purple-500/15 text-purple-300 border border-purple-500/30" data-preset="uttama">
+        🪐 Uttama Tier (>= 28 Gunas)
+      </button>
+      <button onclick="setPreset('viewed')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30" data-preset="viewed">
+        👁️ Viewed Profiles ({viewed_count})
+      </button>
+    </div>
+
+    <!-- Filter Grid Row 1: Dispatch, Batch & Timing -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 text-xs mb-3">
+      <!-- Date Sent -->
       <div>
-        <label class="block text-slate-400 font-medium mb-1">Search Anything</label>
-        <input type="text" id="search-input" placeholder="Name, City, College, Job..." 
-               class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+        <label class="block text-slate-400 font-medium mb-1">📅 Sent Date</label>
+        <select id="date-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Dates (2026-10-26 & 27)</option>
+          <option value="2026-10-27">2026-10-27 (Today • {today_count} Profiles)</option>
+          <option value="2026-10-26">2026-10-26 (Yesterday • {yesterday_count} Profiles)</option>
+        </select>
       </div>
 
-      <!-- Kundali Score Slider -->
+      <!-- Batch Filter -->
       <div>
-        <div class="flex justify-between font-medium mb-1">
-          <label class="text-slate-400">Min Kundali Score:</label>
-          <span id="score-val" class="text-indigo-400 font-semibold">20.0</span>
-        </div>
-        <input type="range" id="score-slider" min="20" max="31.5" step="0.5" value="20" 
-               class="w-full accent-indigo-500 cursor-pointer">
-      </div>
-
-      <!-- Batch Sent -->
-      <div>
-        <label class="block text-slate-400 font-medium mb-1">Batch Sent</label>
+        <label class="block text-slate-400 font-medium mb-1">🎯 Batch Sent</label>
         <select id="batch-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
-          <option value="">All Batches (1-7)</option>
-          <option value="Batch 1">Batch 1 (50 Profiles • Oct 26 02:08 AM)</option>
-          <option value="Batch 2">Batch 2 (40 Profiles • Oct 26 03:46 AM)</option>
-          <option value="Batch 3">Batch 3 (40 Profiles • Oct 26 07:41 AM)</option>
-          <option value="Batch 4">Batch 4 (40 Profiles • Oct 26 11:42 AM)</option>
-          <option value="Batch 5">Batch 5 (38 Profiles • Oct 26 04:59 PM)</option>
-          <option value="Batch 6">Batch 6 (40 Profiles • Oct 27 07:42 AM)</option>
-          <option value="Batch 7">Batch 7 (40 Profiles • Oct 27 11:42 AM)</option>
+          <option value="">All Batches</option>
+          <option value="Batch 1">Batch 1</option>
+          <option value="Batch 2">Batch 2</option>
+          <option value="Batch 3">Batch 3</option>
+          <option value="Batch 4">Batch 4</option>
+          <option value="Batch 5 (Special Affluent)">Batch 5 (Special Affluent)</option>
+        </select>
+      </div>
+
+      <!-- Outreach Status -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">📡 Outreach Status</label>
+        <select id="status-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Statuses ({total_eval})</option>
+          <option value="Viewed">👁️ Viewed by Candidate ({viewed_count})</option>
+          <option value="Unopened">⏳ Not Yet Viewed ({unopened_count})</option>
+          <option value="Declined">❌ Declined ({declined_count})</option>
+          <option value="Accepted">🎉 Accepted ({accepted_count})</option>
         </select>
       </div>
 
       <!-- Managed By -->
       <div>
-        <label class="block text-slate-400 font-medium mb-1">Managed By</label>
+        <label class="block text-slate-400 font-medium mb-1">👥 Managed By</label>
         <select id="managed-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
           <option value="">All Managers</option>
           <option value="Self">Self Managed</option>
@@ -168,30 +217,110 @@ html_content = f'''<!DOCTYPE html>
         </select>
       </div>
 
-      <!-- Mother Tongue -->
+      <!-- Min Kundali Score Slider -->
       <div>
-        <label class="block text-slate-400 font-medium mb-1">Mother Tongue</label>
-        <select id="language-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
-          <option value="">All Communities</option>
-          <option value="Telugu">Telugu</option>
-          <option value="Tamil">Tamil</option>
-          <option value="Hindi">Hindi</option>
-          <option value="Marathi">Marathi</option>
-          <option value="Kannada">Kannada</option>
-          <option value="Malayalam">Malayalam</option>
+        <div class="flex justify-between font-medium mb-1">
+          <label class="text-slate-400">🪐 Min Kundali:</label>
+          <span id="score-val" class="text-indigo-400 font-semibold">20.0 / 36</span>
+        </div>
+        <input type="range" id="score-slider" min="20" max="31.5" step="0.5" value="20" 
+               class="w-full accent-indigo-500 cursor-pointer mt-1">
+      </div>
+
+      <!-- Search Input -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">🔍 Search Anything</label>
+        <input type="text" id="search-input" placeholder="Name, ID, City, Job, Caste..." 
+               class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+      </div>
+    </div>
+
+    <!-- Filter Grid Row 2: Demographics, Career & Family -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+      <!-- Community & Caste -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">🏛️ Community & Caste</label>
+        <select id="community-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Communities & Castes</option>
+          <optgroup label="Languages / Regions">
+            <option value="telugu">Telugu</option>
+            <option value="tamil">Tamil</option>
+            <option value="hindi">Hindi</option>
+            <option value="marathi">Marathi</option>
+            <option value="kannada">Kannada</option>
+            <option value="malayalam">Malayalam</option>
+          </optgroup>
+          <optgroup label="Prominent Castes">
+            <option value="kapu">Kapu</option>
+            <option value="reddy">Reddy</option>
+            <option value="goud">Goud</option>
+            <option value="brahmin">Brahmin</option>
+            <option value="kayastha">Kayastha</option>
+            <option value="baniya">Baniya / Agarwal</option>
+            <option value="kshatriya">Kshatriya</option>
+            <option value="96 kuli maratha">96 Kuli Maratha</option>
+            <option value="arya vysya">Arya Vysya</option>
+            <option value="arora">Arora</option>
+          </optgroup>
         </select>
       </div>
 
-      <!-- Delivery Status -->
+      <!-- Location / City -->
       <div>
-        <label class="block text-slate-400 font-medium mb-1">Outreach Status</label>
-        <select id="status-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
-          <option value="">All Statuses ({total_eval})</option>
-          <option value="Viewed">👁️ Viewed by Candidate ({viewed_count})</option>
-          <option value="Unopened">⏳ Not Yet Viewed ({unopened_count})</option>
-          <option value="Declined">❌ Declined ({declined_count})</option>
-          <option value="Accepted">🎉 Accepted ({accepted_count})</option>
-          <option value="In Queue">⏳ In Queue ({total_eval - delivered_count})</option>
+        <label class="block text-slate-400 font-medium mb-1">📍 Location & City</label>
+        <select id="location-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Locations</option>
+          <option value="hyderabad">Hyderabad (67 Profiles)</option>
+          <option value="bengaluru">Bengaluru (27 Profiles)</option>
+          <option value="chennai">Chennai (12 Profiles)</option>
+          <option value="mumbai">Mumbai (13 Profiles)</option>
+          <option value="delhi-ncr">Delhi / NCR / Noida / Gurugram</option>
+          <option value="pune">Pune</option>
+          <option value="abroad">Abroad / Global (USA, UK, Europe, SG)</option>
+          <option value="other">Other Indian Cities</option>
+        </select>
+      </div>
+
+      <!-- Profession -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">💼 Profession</label>
+        <select id="profession-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Professions</option>
+          <option value="software">Software / IT / Developer (76 Profiles)</option>
+          <option value="finance">Finance / CA / Accounting (20 Profiles)</option>
+          <option value="manager">Manager / Lead / Consultant (38 Profiles)</option>
+          <option value="doctor">Doctor / Healthcare / Dentist (12 Profiles)</option>
+          <option value="creative">Designer / Creative / Media</option>
+          <option value="engineer">Engineering (Non-IT)</option>
+          <option value="not working">Not working / Homemaker</option>
+        </select>
+      </div>
+
+      <!-- Salary Bracket -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">💰 Annual Salary</label>
+        <select id="salary-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Salaries</option>
+          <option value="30-50l+">INR 30 Lakh to 50 Lakh+ / USD</option>
+          <option value="20-30l">INR 20 Lakh to 30 Lakh</option>
+          <option value="15-20l">INR 15 Lakh to 20 Lakh</option>
+          <option value="10-15l">INR 10 Lakh to 15 Lakh</option>
+          <option value="under-10l">INR 4 Lakh to 10 Lakh</option>
+          <option value="undisclosed">Undisclosed / Not Specified</option>
+        </select>
+      </div>
+
+      <!-- Siblings & Family -->
+      <div>
+        <label class="block text-slate-400 font-medium mb-1">👨‍👩‍👧 Siblings & Family</label>
+        <select id="family-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
+          <option value="">All Family Structures</option>
+          <option value="single-child">Only Daughter / 0 Siblings</option>
+          <option value="has-sister">Has Sister(s) (1+ Sister)</option>
+          <option value="has-brother">Has Brother(s) (1+ Brother)</option>
+          <option value="affluent">Affluent / Upper Middle Class</option>
+          <option value="nuclear">Nuclear Family</option>
+          <option value="joint">Joint Family</option>
         </select>
       </div>
     </div>
@@ -235,9 +364,9 @@ html_content = f'''<!DOCTYPE html>
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
       <div>
         <h2 class="text-base font-semibold text-white flex items-center gap-2">
-          <span>📋</span> Matches Directory (<span id="results-count" class="text-indigo-400">50</span> Profiles)
+          <span>📋</span> Matches Directory (<span id="results-count" class="text-indigo-400">{total_eval}</span> Profiles Showing)
         </h2>
-        <p class="text-xs text-slate-400 mt-0.5">Click any profile link to view live on Shaadi, or click "View Note" to see the tailored pitch.</p>
+        <p class="text-xs text-slate-400 mt-0.5">Click any candidate name, profile ID, or "Open Profile" button to view live on Shaadi.com.</p>
       </div>
       <div class="text-xs text-slate-400">
         Showing filtered results sorted by <span class="text-slate-200 font-medium">Kundali Score Descending</span>
@@ -249,7 +378,7 @@ html_content = f'''<!DOCTYPE html>
         <thead>
           <tr class="border-b border-slate-800 text-slate-400 font-medium">
             <th class="py-3 px-3">#</th>
-            <th class="py-3 px-3">Batch & Sent</th>
+            <th class="py-3 px-3">Batch & Date</th>
             <th class="py-3 px-3">Score & Tier</th>
             <th class="py-3 px-3">Candidate / ID</th>
             <th class="py-3 px-3">Manager</th>
@@ -275,13 +404,13 @@ html_content = f'''<!DOCTYPE html>
           <h3 id="modal-name" class="font-bold text-white text-base">Message Sent</h3>
           <p id="modal-sub" class="text-xs text-slate-400">Customized High-EQ Outreach Pitch</p>
         </div>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-lg">&times;</button>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white transition text-lg">&times;</button>
       </div>
-      <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 mb-5">
-        <pre id="modal-text" class="text-xs text-slate-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      <div class="bg-slate-900/90 rounded-xl p-4 border border-slate-800 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-80 overflow-y-auto" id="modal-text">
+        <!-- Message Content -->
       </div>
-      <div class="flex items-center justify-end gap-3">
-        <button onclick="copyModalMsg()" id="modal-copy-btn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-medium transition">
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="copyModalMsg()" id="modal-copy-btn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-medium transition flex items-center gap-1.5 shadow-md shadow-indigo-500/20">
           📋 Copy Text
         </button>
         <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium transition">
@@ -330,13 +459,18 @@ html_content = f'''<!DOCTYPE html>
           statusBadge = `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">⏳ In Queue</span>`;
         }}
 
+        const isSpecialBatch = p.Batch && p.Batch.includes('Special');
+        const batchBadgeClass = isSpecialBatch 
+          ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40 font-semibold' 
+          : 'bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-semibold';
+
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/40 transition';
         tr.innerHTML = `
           <td class="py-3 px-3 text-slate-400 font-mono text-[11px]">` + (i + 1) + `</td>
           <td class="py-3 px-3">
-            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">` + (p.Batch || 'Batch 1') + `</span>
-            <div class="text-[10px] text-slate-400 mt-1 whitespace-nowrap flex items-center gap-1">
+            <span class="px-2 py-0.5 rounded text-[11px] ` + batchBadgeClass + ` whitespace-nowrap">` + (p.Batch || 'Batch 1') + `</span>
+            <div class="text-[10px] text-slate-400 mt-1 whitespace-nowrap flex items-center gap-1 font-mono">
               <svg class="w-3 h-3 text-slate-500 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               ` + (p.Sent_Date || '') + ` <span class="text-slate-500">` + (p.Sent_Time || '') + `</span>
             </div>
@@ -366,10 +500,10 @@ html_content = f'''<!DOCTYPE html>
           </td>
           <td class="py-3 px-3">
             <div class="text-slate-200 font-medium">` + p.Occupation + `</div>
-            <div class="text-[10px] text-emerald-400 mt-0.5 font-mono">` + p.Annual_Salary + `</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5 font-mono">` + (p.Annual_Salary || '-') + `</div>
           </td>
           <td class="py-3 px-3">
-            <div class="text-slate-300">` + p.Siblings_Summary + `</div>
+            <div class="text-slate-300">` + (p.Siblings_Summary || '-') + `</div>
             <div class="text-[10px] text-slate-400 mt-0.5">` + (p.Father_Profession ? 'Father: ' + p.Father_Profession : '') + `</div>
           </td>
           <td class="py-3 px-3">` + statusBadge + `</td>
@@ -392,18 +526,35 @@ html_content = f'''<!DOCTYPE html>
     function filterData() {{
       const search = document.getElementById('search-input').value.toLowerCase();
       const minScore = parseFloat(document.getElementById('score-slider').value);
+      const date = document.getElementById('date-select').value;
       const batch = document.getElementById('batch-select').value;
-      const managed = document.getElementById('managed-select').value;
-      const lang = document.getElementById('language-select').value;
       const status = document.getElementById('status-select').value;
+      const managed = document.getElementById('managed-select').value;
+      const community = document.getElementById('community-select').value.toLowerCase();
+      const location = document.getElementById('location-select').value.toLowerCase();
+      const profession = document.getElementById('profession-select').value.toLowerCase();
+      const salary = document.getElementById('salary-select').value.toLowerCase();
+      const family = document.getElementById('family-select').value.toLowerCase();
 
-      document.getElementById('score-val').innerText = minScore.toFixed(1);
+      document.getElementById('score-val').innerText = minScore.toFixed(1) + ' / 36';
 
       const filtered = data.filter(p => {{
+        // Kundali Score
         if (p.Kundali_Score < minScore) return false;
-        if (batch && p.Batch !== batch) return false;
-        if (managed && !p.Managed_By.toLowerCase().includes(managed.toLowerCase())) return false;
-        if (lang && !p.Mother_Tongue.toLowerCase().includes(lang.toLowerCase())) return false;
+
+        // Date Sent
+        if (date && p.Sent_Date !== date) return false;
+
+        // Batch Sent
+        if (batch) {{
+          if (batch === 'Batch 5 (Special Affluent)') {{
+            if (!p.Batch || !p.Batch.includes('Special')) return false;
+          }} else {{
+            if (p.Batch !== batch && !(p.Batch && p.Batch.startsWith(batch + ' '))) return false;
+          }}
+        }}
+
+        // Outreach Status
         if (status) {{
           if (status === 'Viewed' && (p.Viewed_Status !== 'Viewed' || p.Delivery_Status === 'Declined')) return false;
           if (status === 'Unopened' && (p.Delivery_Status !== 'Delivered' || p.Viewed_Status === 'Viewed')) return false;
@@ -412,14 +563,150 @@ html_content = f'''<!DOCTYPE html>
           if (status === 'In Queue' && p.Delivery_Status !== 'In Queue') return false;
         }}
 
+        // Managed By
+        if (managed && !p.Managed_By.toLowerCase().includes(managed.toLowerCase())) return false;
+
+        // Community & Caste
+        if (community) {{
+          const cBlob = ((p.Mother_Tongue || '') + ' ' + (p.Caste || '') + ' ' + (p.Religion || '')).toLowerCase();
+          if (!cBlob.includes(community)) return false;
+        }}
+
+        // Location
+        if (location) {{
+          const lBlob = ((p.City || '') + ' ' + (p.State || '') + ' ' + (p.Country || '')).toLowerCase();
+          if (location === 'abroad') {{
+            const abroadCities = ['london', 'rotterdam', 'paris', 'singapore', 'los angeles', 'toronto', 'san jose', 'matsuyama'];
+            const isOutside = (p.Country && p.Country.toLowerCase() !== 'india' && p.Country !== '-') || abroadCities.some(c => lBlob.includes(c));
+            if (!isOutside) return false;
+          }} else if (location === 'delhi-ncr') {{
+            if (!['delhi', 'noida', 'gurugram', 'gurgaon', 'ghaziabad', 'faridabad'].some(c => lBlob.includes(c))) return false;
+          }} else if (location === 'other') {{
+            const major = ['hyderabad', 'bengaluru', 'chennai', 'mumbai', 'delhi', 'noida', 'gurugram', 'pune'];
+            if (major.some(c => lBlob.includes(c))) return false;
+          }} else {{
+            if (!lBlob.includes(location)) return false;
+          }}
+        }}
+
+        // Profession
+        if (profession) {{
+          const pBlob = (p.Occupation || '').toLowerCase();
+          if (profession === 'software') {{
+            if (!['software', 'developer', 'programmer', 'coder', 'devops'].some(c => pBlob.includes(c)) && !(pBlob.includes('engineer') && !pBlob.includes('mechanical') && !pBlob.includes('non it') && !pBlob.includes('telecom'))) return false;
+          }} else if (profession === 'finance') {{
+            if (!['finance', 'account', 'ca', 'chartered', 'banking', 'audit'].some(c => pBlob.includes(c))) return false;
+          }} else if (profession === 'manager') {{
+            if (!['manager', 'lead', 'supervisor', 'consultant', 'director', 'cxo'].some(c => pBlob.includes(c))) return false;
+          }} else if (profession === 'doctor') {{
+            if (!['doctor', 'dentist', 'physician', 'medical', 'surgeon', 'healthcare', 'nurse'].some(c => pBlob.includes(c))) return false;
+          }} else if (profession === 'creative') {{
+            if (!['designer', 'creative', 'wedding', 'artist', 'fashion', 'journalist'].some(c => pBlob.includes(c))) return false;
+          }} else if (profession === 'engineer') {{
+            if (!['mechanical', 'telecom', 'electronics', 'non it engineer'].some(c => pBlob.includes(c))) return false;
+          }} else if (profession === 'not working') {{
+            if (!pBlob.includes('not working') && !pBlob.includes('homemaker')) return false;
+          }} else {{
+            if (!pBlob.includes(profession)) return false;
+          }}
+        }}
+
+        // Salary Bracket
+        if (salary) {{
+          const sBlob = (p.Annual_Salary || '').toLowerCase();
+          if (salary === '30-50l+') {{
+            if (!sBlob.includes('30') && !sBlob.includes('50') && !sBlob.includes('75') && !sBlob.includes('1 crore') && !sBlob.includes('usd') && !sBlob.includes('eur')) return false;
+          }} else if (salary === '20-30l') {{
+            if (!sBlob.includes('20 lakh to 30')) return false;
+          }} else if (salary === '15-20l') {{
+            if (!sBlob.includes('15 lakh to 20')) return false;
+          }} else if (salary === '10-15l') {{
+            if (!sBlob.includes('10 lakh to 15')) return false;
+          }} else if (salary === 'under-10l') {{
+            if (!sBlob.includes('4 lakh') && !sBlob.includes('7 lakh') && !sBlob.includes('2 lakh') && !sBlob.includes('upto 1')) return false;
+          }} else if (salary === 'undisclosed') {{
+            if (sBlob !== '' && !sBlob.includes('dont want') && !sBlob.includes('not specified') && !sBlob.includes('-')) return false;
+          }}
+        }}
+
+        // Siblings & Family
+        if (family) {{
+          const fBlob = ((p.Siblings_Summary || '') + ' ' + (p.Family_Type || '') + ' ' + (p.Family_Affluence || '') + ' ' + (p.Father_Profession || '')).toLowerCase();
+          if (family === 'single-child') {{
+            if (!fBlob.includes('none') && p.Siblings_Summary !== 'None / Not specified' && p.Brothers !== '0' && p.Sisters !== '0') return false;
+          }} else if (family === 'has-sister') {{
+            if (!fBlob.includes('sister')) return false;
+          }} else if (family === 'has-brother') {{
+            if (!fBlob.includes('brother')) return false;
+          }} else if (family === 'affluent') {{
+            if (!fBlob.includes('affluent') && !fBlob.includes('upper middle')) return false;
+          }} else if (family === 'nuclear') {{
+            if (!fBlob.includes('nuclear')) return false;
+          }} else if (family === 'joint') {{
+            if (!fBlob.includes('joint')) return false;
+          }}
+        }}
+
+        // Free search query
         if (search) {{
-          const blob = (p.Full_Name + ' ' + p.Profile_ID + ' ' + p.City + ' ' + p.Occupation + ' ' + p.Education + ' ' + p.Caste + ' ' + (p.Batch || '') + ' ' + (p.Sent_Date || '')).toLowerCase();
+          const blob = (
+            (p.Full_Name || '') + ' ' + 
+            (p.Profile_ID || '') + ' ' + 
+            (p.City || '') + ' ' + 
+            (p.State || '') + ' ' + 
+            (p.Occupation || '') + ' ' + 
+            (p.Education || '') + ' ' + 
+            (p.Caste || '') + ' ' + 
+            (p.Mother_Tongue || '') + ' ' + 
+            (p.Batch || '') + ' ' + 
+            (p.Sent_Date || '') + ' ' + 
+            (p.Annual_Salary || '') + ' ' + 
+            (p.Siblings_Summary || '')
+          ).toLowerCase();
           if (!blob.includes(search)) return false;
         }}
+
         return true;
       }});
 
       renderTable(filtered);
+    }}
+
+    function setPreset(name) {{
+      document.querySelectorAll('.preset-pill').forEach(el => el.classList.remove('active'));
+      const activeBtn = document.querySelector(`.preset-pill[data-preset="${{name}}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Clear standard controls first
+      document.getElementById('search-input').value = '';
+      document.getElementById('score-slider').value = 20;
+      document.getElementById('date-select').value = '';
+      document.getElementById('batch-select').value = '';
+      document.getElementById('status-select').value = '';
+      document.getElementById('managed-select').value = '';
+      document.getElementById('community-select').value = '';
+      document.getElementById('location-select').value = '';
+      document.getElementById('profession-select').value = '';
+      document.getElementById('salary-select').value = '';
+      document.getElementById('family-select').value = '';
+
+      if (name === 'today') {{
+        document.getElementById('date-select').value = '2026-10-27';
+      }} else if (name === 'batch5') {{
+        document.getElementById('batch-select').value = 'Batch 5 (Special Affluent)';
+      }} else if (name === 'hyderabad') {{
+        document.getElementById('location-select').value = 'hyderabad';
+      }} else if (name === 'software') {{
+        document.getElementById('profession-select').value = 'software';
+      }} else if (name === 'high-income') {{
+        document.getElementById('salary-select').value = '20-30l';
+      }} else if (name === 'uttama') {{
+        document.getElementById('score-slider').value = 28;
+      }} else if (name === 'viewed') {{
+        document.getElementById('status-select').value = 'Viewed';
+      }}
+
+      filterData();
     }}
 
     function initCharts() {{
@@ -515,7 +802,7 @@ html_content = f'''<!DOCTYPE html>
       const p = data.find(x => x.Index === index);
       if (!p) return;
       document.getElementById('modal-name').innerText = p.Full_Name + ' (' + p.Profile_ID + ') • ' + p.Kundali_Score + '/36 Gunas';
-      document.getElementById('modal-sub').innerText = 'Managed by ' + p.Managed_By + ' • ' + p.Mother_Tongue + ' (' + p.City + ')';
+      document.getElementById('modal-sub').innerText = (p.Batch ? p.Batch + ' (' + p.Sent_Date + ') • ' : '') + 'Managed by ' + p.Managed_By + ' • ' + p.Mother_Tongue + ' (' + p.City + ')';
       document.getElementById('modal-text').innerText = p.Message_Sent;
       document.getElementById('msg-modal').classList.remove('hidden');
     }}
@@ -533,51 +820,45 @@ html_content = f'''<!DOCTYPE html>
       }});
     }}
 
+    // Attach Event Listeners to all Slicers
     document.getElementById('search-input').addEventListener('input', filterData);
     document.getElementById('score-slider').addEventListener('input', filterData);
+    document.getElementById('date-select').addEventListener('change', filterData);
     document.getElementById('batch-select').addEventListener('change', filterData);
-    document.getElementById('managed-select').addEventListener('change', filterData);
-    document.getElementById('language-select').addEventListener('change', filterData);
     document.getElementById('status-select').addEventListener('change', filterData);
+    document.getElementById('managed-select').addEventListener('change', filterData);
+    document.getElementById('community-select').addEventListener('change', filterData);
+    document.getElementById('location-select').addEventListener('change', filterData);
+    document.getElementById('profession-select').addEventListener('change', filterData);
+    document.getElementById('salary-select').addEventListener('change', filterData);
+    document.getElementById('family-select').addEventListener('change', filterData);
 
     document.getElementById('reset-btn').addEventListener('click', () => {{
-      document.getElementById('search-input').value = '';
-      document.getElementById('score-slider').value = 20;
-      document.getElementById('batch-select').value = '';
-      document.getElementById('managed-select').value = '';
-      document.getElementById('language-select').value = '';
-      document.getElementById('status-select').value = '';
-      filterData();
+      setPreset('all');
     }});
 
-    // Initialize
+    // Initialize Table & Charts
     renderTable(data);
     initCharts();
   </script>
 </body>
 </html>
-'''
+"""
 
-base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../../'))
-dash_dir = os.path.join(base_dir, 'src/apps/shaadi-profile-toolkit/dashboard')
+dash_dir = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/dashboard')
 os.makedirs(dash_dir, exist_ok=True)
-with open(os.path.join(dash_dir, 'index.html'), 'w') as f:
+with open(os.path.join(dash_dir, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(html_content)
 
-# Copy to repo root
-with open(os.path.join(base_dir, 'dashboard.html'), 'w') as f:
+with open(os.path.join(BASE_DIR, 'dashboard.html'), 'w', encoding='utf-8') as f:
     f.write(html_content)
 
-with open(os.path.join(base_dir, 'Shaadi_Live_Dashboard.html'), 'w') as f:
+with open(os.path.join(BASE_DIR, 'Shaadi_Live_Dashboard.html'), 'w', encoding='utf-8') as f:
     f.write(html_content)
 
-# Copy to ~/Documents
 docs_dir = os.path.expanduser('~/Documents')
 os.makedirs(docs_dir, exist_ok=True)
-with open(os.path.join(docs_dir, 'Shaadi_Live_Dashboard.html'), 'w') as f:
+with open(os.path.join(docs_dir, 'Shaadi_Live_Dashboard.html'), 'w', encoding='utf-8') as f:
     f.write(html_content)
 
-print('✅ Successfully generated Interactive Dashboard at:')
-print('  1.', os.path.join(dash_dir, 'index.html'))
-print('  2. /home/upc/every_thing_claude/dashboard.html')
-print('  3. ~/Documents/Shaadi_Live_Dashboard.html')
+print('Generated all dashboard versions successfully.')
