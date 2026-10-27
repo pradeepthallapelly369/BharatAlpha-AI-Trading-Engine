@@ -1,0 +1,24 @@
+{
+  "name": "Shaadi Live Outreach & Astro Match",
+  "short_name": "Shaadi Live",
+  "description": "High-EQ Astrological Match Engine \u2022 Real-time Outreach & Lakehouse Analytics",
+  "start_url": "Shaadi_Live_Dashboard.html",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "shaadi_app_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "shaadi_app_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

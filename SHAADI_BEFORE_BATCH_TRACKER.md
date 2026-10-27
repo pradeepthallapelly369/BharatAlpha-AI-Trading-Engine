@@ -2,20 +2,20 @@
 
 **Owner:** Pradeep Thallapelly (Senior Data Engineer, Remote, Hyderabad)
 **Astrological Baseline:** Krittika Nakshatra, Vrishabh Rasi (Taurus), Non-Manglik
-**Generated:** 2026-10-27 17:01:45 IST
+**Generated:** 2026-10-27 17:48:21 IST
 
 > [!IMPORTANT]
-> **STRICT ZERO-BATCH OVERLAP GUARANTEE**: This tracker strictly catalogues the **422 Manual Applications** sent prior to the automated batches. All 208 automated batch profiles are **100% excluded** to ensure zero double-messaging or conflict.
+> **STRICT ZERO-BATCH OVERLAP GUARANTEE**: This tracker strictly catalogues the **421 Manual Applications** sent prior to the automated batches. All 208 automated batch profiles are **100% excluded** to ensure zero double-messaging or conflict.
 
 ## 📊 Executive Summary
 
 | Metric | Count | Priority Action Category |
 | :--- | :---: | :--- |
-| **Total Manual Applications (Non-Declined)** | **422** | Comprehensive Pre-Batch Pool |
+| **Total Manual Applications (Non-Declined)** | **421** | Comprehensive Pre-Batch Pool |
 | **🌟 Accepted Connections (Hot Leads)** | **29** | **Immediate WhatsApp / Direct Phone Contact** |
 | **📞 Verified Direct Phone Numbers Acquired** | **28** | Direct calling & WhatsApp available |
 | **💬 Custom Inbound Notes / Replies Received** | **27** | Handled with personalized replies |
-| **⏳ Awaiting Retouch Candidates** | **393** | High-EQ gentle follow-up ready |
+| **⏳ Awaiting Retouch Candidates** | **392** | High-EQ gentle follow-up ready |
 | **🪐 'Uttama' Top Compatibility ($\ge 28$ Gunas)** | **104** | Rare Top 0.1% astrological match |
 
 ---
@@ -56,4 +56,4 @@
 
 ---
 
-*(For complete 366 Awaiting Retouch candidates and full tailored message texts, see [Shaadi_Before_Batch_Manual_Tracker.xlsx](file:///home/upc/every_thing_claude/Shaadi_Before_Batch_Manual_Tracker.xlsx) and the interactive [Shaadi_Before_Batch_Dashboard.html](file:///home/upc/every_thing_claude/Shaadi_Before_Batch_Dashboard.html))*
+*(For complete 366 Awaiting Retouch candidates and full tailored message texts, see [Shaadi_Before_Batch_Manual_Tracker.xlsx](file:///home/upc/pradeep-workspace/Shaadi_Before_Batch_Manual_Tracker.xlsx) and the interactive [Shaadi_Before_Batch_Dashboard.html](file:///home/upc/pradeep-workspace/Shaadi_Before_Batch_Dashboard.html))*

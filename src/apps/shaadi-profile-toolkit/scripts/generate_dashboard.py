@@ -24,8 +24,25 @@ html_content = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>💍 Shaadi.com Master Outreach & Astro Lakehouse Dashboard</title>
+  
+  <!-- Mobile Web App & PWA App Icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shaadi Live">
+  <meta name="application-name" content="Shaadi Live">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="msapplication-TileColor" content="#0b0f19">
+  
+  <!-- Favicons & Touch Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="shaadi_app_icon_192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="shaadi_app_icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="shaadi_app_icon.png">
+  <link rel="manifest" href="manifest.json">
   <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -45,7 +62,7 @@ html_content = f"""<!DOCTYPE html>
   <!-- Dual Engine Dashboard Navigation -->
   <div class="flex flex-wrap items-center gap-3 mb-6 bg-slate-900/60 p-2 rounded-xl border border-slate-800 w-fit">
     <a href="Shaadi_Live_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition flex items-center gap-2">
-      ⚡ Automated Batches ({total_eval} Profiles)
+      <img src="shaadi_app_icon.png" class="w-4 h-4 rounded-md object-cover inline" /> Automated Batches ({total_eval} Profiles)
     </a>
     <a href="Shaadi_Before_Batch_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/80 transition flex items-center gap-1.5">
       📜 Before-Batch Manual Outreach (426 Profiles) <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">29 Accepted</span>
@@ -56,7 +73,10 @@ html_content = f"""<!DOCTYPE html>
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
       <div>
         <div class="flex items-center gap-3">
-          <span class="p-2.5 bg-gradient-to-tr from-pink-600 to-indigo-600 rounded-xl text-2xl shadow-lg shadow-indigo-500/20">💍</span>
+          <div class="relative flex-shrink-0">
+            <img src="shaadi_app_icon.png" alt="Shaadi Live App Icon" class="w-13 h-13 md:w-14 md:h-14 rounded-2xl shadow-xl shadow-indigo-500/30 ring-1 ring-white/20 object-cover" onerror="this.outerHTML='<span class=\'p-2.5 bg-gradient-to-tr from-pink-600 to-indigo-600 rounded-xl text-2xl shadow-lg shadow-indigo-500/20\'>💍</span>'" />
+            <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Real-time Active"></div>
+          </div>
           <div>
             <h1 class="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-indigo-300">
               Shaadi.com Master Outreach & Astro Lakehouse
