@@ -297,7 +297,11 @@ print('Saved Executive Excel:', excel_path)
 with open(os.path.join(LAKEHOUSE_DIR, 'bronze', 'raw_shaadi_profiles.json'), 'w') as f:
     json.dump(master_records, f, indent=2)
 
-df.to_parquet(os.path.join(LAKEHOUSE_DIR, 'silver', 'silver_shaadi_profiles.parquet'), index=False)
+
+    for col in ['Brothers', 'Sisters']:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype('int64')
+    df.to_parquet(os.path.join(LAKEHOUSE_DIR, 'silver', 'silver_shaadi_profiles.parquet'), index=False)
 
 dim_profile = df[['Profile_ID', 'Full_Name', 'Managed_By', 'Age', 'Gender', 'Mother_Tongue', 'Religion', 'Caste', 'Sub_Caste', 'City', 'State', 'Country', 'Profile_URL']].drop_duplicates()
 dim_profile.to_parquet(os.path.join(LAKEHOUSE_DIR, 'gold', 'dim_profile.parquet'), index=False)
