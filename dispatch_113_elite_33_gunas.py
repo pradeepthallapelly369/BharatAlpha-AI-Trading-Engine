@@ -72,53 +72,78 @@ def load_contacted_pids():
             log(f"Error loading master JSON: {e}")
     return pids
 
+def clean_occ(occ):
+    if not occ: return 'professional field'
+    parts = [p.strip() for p in occ.split('/') if p.strip()]
+    if parts:
+        clean = parts[0]
+        clow = clean.lower()
+        if clow == 'software developer': return 'software development'
+        if clow == 'software professional (others)': return 'the software industry'
+        if clow == 'non it engineer (others)': return 'engineering'
+        if clow == 'accounting professional (others)': return 'finance & accounting'
+        return clean
+    return occ
+
 def build_bespoke_message(p):
     raw_name = p.get('name', '').strip()
     name = raw_name if not raw_name.startswith('SH') else ''
     first_name = name.split()[0] if name else 'there'
     managed_by = p.get('managed_by', 'Self').lower()
     score = float(p.get('score', 33.0))
-    ht = p.get('height', "5'4\"")
-    city = p.get('city', 'India')
     occ = p.get('occupation', '')
     edu = p.get('education', '')
     mother_tongue = p.get('mother_tongue', '')
 
     is_parent = 'parent' in managed_by or 'guardian' in managed_by
+    occ_clean = clean_occ(occ)
     occ_lower = occ.lower()
 
-    if any(k in occ_lower for k in ['software', 'engineer', 'developer', 'tech', 'data', 'analyst', 'qa', 'architect']):
-        career_snippet = f"As a Senior Data Engineer working remotely, I truly appreciated reading about her work in {occ or 'technology'}."
-    elif any(k in occ_lower for k in ['bank', 'finance', 'account', 'ca', 'audit', 'tax']):
-        career_snippet = f"Her background in {occ or 'banking and finance'} reflects great discipline and analytical acumen, which I deeply respect."
-    elif any(k in occ_lower for k in ['doctor', 'dentist', 'physician', 'healthcare', 'pharma', 'nurse', 'medical']):
-        career_snippet = f"Her noble dedication to {occ or 'healthcare and medicine'} is truly inspiring and commands high respect."
-    elif any(k in occ_lower for k in ['professor', 'teacher', 'lecturer', 'educator']):
-        career_snippet = f"Her noble calling in {occ or 'education and teaching'} reflects wonderful patience and values."
-    elif any(k in occ_lower for k in ['hr', 'human resources', 'talent', 'recruiter']):
-        career_snippet = f"Her career in {occ or 'people leadership and HR'} requires wonderful emotional intelligence."
-    elif any(k in occ_lower for k in ['homemaker', 'family']):
-        career_snippet = "Her family-oriented values and grounding nature resonate strongly with the kind of warm, harmonious home I value."
-    else:
-        career_snippet = f"Her accomplishments in {occ or 'her professional field'} and education in {edu or 'her domain'} stood out to me."
-
-    lang_part = ""
-    if mother_tongue == 'Telugu':
-        lang_part = " Being Telugu myself, shared cultural roots are a wonderful blessing."
-
     if is_parent:
-        greeting = f"Namaste Uncle/Aunty,"
+        if any(k in occ_lower for k in ['software', 'engineer', 'developer', 'tech', 'data', 'analyst', 'qa', 'architect']):
+            career_snippet = f"As a fellow tech professional working remotely, I truly appreciated reading about her work in {occ_clean}."
+        elif any(k in occ_lower for k in ['bank', 'finance', 'account', 'ca', 'audit', 'tax']):
+            career_snippet = f"Her background in {occ_clean} reflects great discipline and analytical acumen, which I deeply respect."
+        elif any(k in occ_lower for k in ['doctor', 'dentist', 'physician', 'healthcare', 'pharma', 'nurse', 'medical']):
+            career_snippet = f"Her dedication to {occ_clean} is truly inspiring and commands high respect."
+        elif any(k in occ_lower for k in ['professor', 'teacher', 'lecturer', 'educator']):
+            career_snippet = f"Her noble calling in {occ_clean} reflects wonderful patience and values."
+        elif any(k in occ_lower for k in ['hr', 'human resources', 'talent', 'recruiter']):
+            career_snippet = f"Her career in {occ_clean} reflects great emotional intelligence."
+        elif any(k in occ_lower for k in ['homemaker', 'family']):
+            career_snippet = "Her family-oriented values resonate strongly with the kind of warm, harmonious home I value."
+        else:
+            career_snippet = f"Her accomplishments in {occ_clean} and education in {edu or 'her field'} stood out to me."
+
+        lang_part = " Being Telugu myself, shared cultural roots are a wonderful blessing." if mother_tongue == 'Telugu' else ""
+        greeting = "Namaste Uncle/Aunty,"
         body = (
             f"{greeting} I came across {first_name}'s profile and was very impressed by her background. "
-            f"I am Pradeep, a Senior Data Engineer (5'7\") working for a global firm. {career_snippet}{lang_part} "
+            f"I am Pradeep, a Senior Data Engineer (6'0\") working for a global firm. {career_snippet}{lang_part} "
             f"Our horoscopes also reflect an extraordinary celestial alignment ({score:.1f} / 36 Gunas - Param Uttama). "
             f"I would be honored to take this forward with your blessings. Looking forward to connecting."
         )
     else:
+        if any(k in occ_lower for k in ['software', 'engineer', 'developer', 'tech', 'data', 'analyst', 'qa', 'architect']):
+            career_snippet = f"As a fellow tech professional working remotely, I truly appreciated reading about your work in {occ_clean}."
+        elif any(k in occ_lower for k in ['bank', 'finance', 'account', 'ca', 'audit', 'tax']):
+            career_snippet = f"Your background in {occ_clean} reflects great discipline and analytical acumen, which I deeply respect."
+        elif any(k in occ_lower for k in ['doctor', 'dentist', 'physician', 'healthcare', 'pharma', 'nurse', 'medical']):
+            career_snippet = f"Your dedication to {occ_clean} is truly inspiring and commands high respect."
+        elif any(k in occ_lower for k in ['professor', 'teacher', 'lecturer', 'educator']):
+            career_snippet = f"Your noble calling in {occ_clean} reflects wonderful patience and values."
+        elif any(k in occ_lower for k in ['hr', 'human resources', 'talent', 'recruiter']):
+            career_snippet = f"Your career in {occ_clean} reflects great emotional intelligence."
+        elif any(k in occ_lower for k in ['homemaker', 'family']):
+            career_snippet = "Your family-oriented values resonate strongly with the kind of warm, harmonious home I value."
+        else:
+            career_snippet = f"Your accomplishments in {occ_clean} and education in {edu or 'your field'} stood out to me."
+
+        lang_part = " Being Telugu myself, shared cultural roots are a wonderful blessing." if mother_tongue == 'Telugu' else ""
         greeting = f"Hi {first_name},"
         body = (
             f"{greeting} I came across your profile and felt compelled to reach out. "
-            f"I'm Pradeep, a Senior Data Engineer (5'7\") working remotely. {career_snippet}{lang_part} "
+            f"I'm Pradeep, a Senior Data Engineer (6'0\") working remotely. {career_snippet}{lang_part} "
             f"On a serendipitous note, our horoscopes share a rare {score:.1f} / 36 Gunas harmony (Param Uttama tier). "
             f"I'd love to connect and get to know each other if you find alignment as well. Best wishes!"
         )
