@@ -34,6 +34,49 @@ HEADERS = {
     'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
 }
 
+
+def build_siblings_summary(fam):
+    if not fam or not isinstance(fam, dict):
+        return 'None / Not specified'
+    details = (fam.get('siblings_details') or '').strip()
+    if details and details.lower() not in ['-', 'none', 'nil', 'null', '0']:
+        return details
+    def parse_count(val):
+        if val is None:
+            return 0
+        s = str(val).strip().lower()
+        if s in ['', 'none', '0', 'no', 'nil', '-', 'null']:
+            return 0
+        m = re.search(r'\d+', s)
+        return int(m.group(0)) if m else 0
+    bros_count = parse_count(fam.get('brothers'))
+    sis_count = parse_count(fam.get('sisters'))
+    parts = []
+    if bros_count > 0:
+        parts.append(f"{bros_count} Brother" if bros_count == 1 else f"{bros_count} Brothers")
+    if sis_count > 0:
+        parts.append(f"{sis_count} Sister" if sis_count == 1 else f"{sis_count} Sisters")
+    if parts:
+        return ", ".join(parts)
+    raw_b = str(fam.get('brothers', '')).strip().lower()
+    raw_s = str(fam.get('sisters', '')).strip().lower()
+    if raw_b in ['0', 'none', ''] and raw_s in ['0', 'none', '']:
+        return "No siblings (Only child)"
+    return "None / Not specified"
+
+def extract_salary(prof):
+    if not prof or not isinstance(prof, dict):
+        return 'Not Disclosed'
+    inc = prof.get('income') or prof.get('derived_income') or prof.get('income_annual') or prof.get('income_old') or ''
+    inc = str(inc).strip()
+    if not inc or inc.lower() in ['-', 'none', 'null', '']:
+        return 'Not Disclosed'
+    if 'dont want' in inc.lower() or 'wish to specify' in inc.lower():
+        return 'Confidential / Undisclosed'
+    if 'not applicable' in inc.lower():
+        return 'Not Applicable'
+    return inc
+
 def log(msg):
     ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
     line = f"[{ts}] {msg}"
@@ -193,7 +236,15 @@ def enrich_profiles(scored_list):
                     mt = doctrine.get('mother_tongue') or ''
                     posted_by = basic.get('posted_by') or 'Self'
                     age = int(basic.get('age') or item.get('age') or 28)
-                    income = prof.get('income_annual') or ''
+                    income = extract_salary(prof)
+                    company = (prof.get('employer') or prof.get('company') or '').strip()
+                    father_prof = (fam.get('father_profession') or '').strip()
+                    mother_prof = (fam.get('mother_profession') or '').strip()
+                    fam_type = (fam.get('type') or fam.get('family_type') or 'Nuclear').strip()
+                    fam_affluence = (fam.get('affluence') or fam.get('family_affluence') or affluence_text or 'Middle Class').strip()
+                    bros = str(fam.get('brothers') if fam.get('brothers') is not None else '0')
+                    sis = str(fam.get('sisters') if fam.get('sisters') is not None else '0')
+                    sib_summary = build_siblings_summary(fam)
                     occ = prof.get('occupation') or item.get('occupation') or 'Professional'
                     
                     # Acceptance Probability Index (API) calculation:
@@ -279,7 +330,15 @@ def enrich_profiles(scored_list):
                         'country': country,
                         'education': edu.get('education') or 'Graduate',
                         'occupation': occ,
+                        'company': company,
                         'income': income,
+                        'father_profession': father_prof if father_prof and father_prof != '-' else '',
+                        'mother_profession': mother_prof if mother_prof and mother_prof != '-' else '',
+                        'family_type': fam_type if fam_type and fam_type != '-' else 'Nuclear',
+                        'family_affluence': fam_affluence if fam_affluence and fam_affluence != '-' else 'Middle Class',
+                        'brothers': bros,
+                        'sisters': sis,
+                        'siblings_summary': sib_summary,
                         'about': trait.get('about_me') or '',
                         'is_single_daughter': is_single_daughter,
                         'is_affluent': is_affluent,
@@ -545,15 +604,15 @@ def sync_all_destinations(newly_dispatched, mode="balanced"):
             "Education": c['education'],
             "College": "",
             "Occupation": c['occupation'],
-            "Company": "",
-            "Annual_Salary": c['income'],
-            "Siblings_Summary": "-",
-            "Brothers": "0",
-            "Sisters": "0",
-            "Father_Profession": "-",
-            "Mother_Profession": "-",
-            "Family_Type": "Nuclear",
-            "Family_Affluence": "Middle Class",
+            "Company": c.get('company', ''),
+            "Annual_Salary": c.get('income', 'Not Disclosed'),
+            "Siblings_Summary": c.get('siblings_summary', 'None / Not specified'),
+            "Brothers": c.get('brothers', '0'),
+            "Sisters": c.get('sisters', '0'),
+            "Father_Profession": c.get('father_profession', ''),
+            "Mother_Profession": c.get('mother_profession', ''),
+            "Family_Type": c.get('family_type', 'Nuclear'),
+            "Family_Affluence": c.get('family_affluence', 'Middle Class'),
             "Kundali_Score": c['score'],
             "Max_Score": 36,
             "Score_Percentage": round((c['score'] / 36.0) * 100, 1),

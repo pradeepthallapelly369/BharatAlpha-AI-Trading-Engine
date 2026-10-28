@@ -15,7 +15,7 @@
 
 ## Horoscope & Astro Details
 * **Religion:** Hindu
-* **Community / Caste:** Telugu Goud (Caste No Bar)
+* **Community / Caste:** Telugu Goud (Caste No Bar / Open Community)
 * **Birth Place:** Warangal, Telangana, India
 * **Time of Birth:** 18:58 (6:58 PM)
 * **Birth Star (Nakshatra):** Krittika
@@ -25,23 +25,23 @@
 ---
 
 ## Educational Background
-* **Degree:** Bachelor of Arts in Economics (B.A.)
+* **Degree:** Bachelor of Arts in Economics (B.A. Economics)
 * **University:** Kakatiya University, Warangal, Telangana
 * **Professional Certifications:** 
-  * Qlik Sense Data Architect Qualification
-  * Qlik Sense Business Analyst Qualification
+  * Qlik Sense Data & Analytics Qualification
   * Databricks Fundamentals Accreditation
-  * Generative AI & AI Agent Fundamentals
+  * Generative AI & Cloud Data Engineering Fundamentals
 
 ---
 
 ## Career & Professional Profile
-* **Current Designation:** Senior Data Engineer
+* **Current Designation:** Senior Data Engineer / Data Migration Specialist
 * **Industry:** IT & Enterprise Cloud Analytics / Software Engineering
-* **Work Mode:** Remote (Enterprise Technology Firm)
-* **Work Location / Base:** Hyderabad, Telangana
+* **Work Mode:** 100% Remote (Enterprise Technology Firm)
+* **Work Location / Base:** Hyderabad, Telangana (Flexible to relocate or work from hometown)
 * **Annual Income:** ₹20 Lakhs – ₹30 Lakhs per annum
-* **Experience:** 6.4+ Years in Enterprise Data Platforms, Cloud Data Warehousing (BigQuery, Fabric, Databricks), and Analytics Migration.
+* **Experience:** 6.4+ Years in Enterprise Data Platforms, Cloud Data Warehousing (BigQuery, Fabric, Databricks), and End-to-End Data Migration.
+* **Journey:** Self-made professional who built a high-growth career in cloud data engineering through continuous learning and dedication.
 
 ---
 
@@ -59,11 +59,11 @@
 
 ## About Me & Partner Expectations
 * **About Pradeep:**
-  > "I am a calm, practical, and grounded individual who believes in maintaining a healthy balance between career ambitions, personal wellness, and family life. Standing 6'0" tall with clean vegetarian habits, I enjoy outdoor activities, staying updated on investments and technology, gardening, and music.
-  > I come from a supportive, close-knit family and value honesty, mutual respect, open communication, and genuine companionship."
+  > "I am a calm, practical, and grounded individual who believes in maintaining a healthy balance between career ambitions, personal wellness, and family life. Standing 6'0" tall with clean vegetarian habits (non-smoker, non-drinker), I enjoy staying updated on investments, spending time outdoors, gardening, exploring good vegetarian food spots, and winding down with music.
+  > I am a self-made professional who values humility, respect, and emotional warmth above everything else."
 
 * **Partner Expectations:**
-  > "Looking for a well-educated, understanding, and kind-hearted life partner from a respectable family background. Someone who is friendly, values family bonds, and believes in mutual growth and equality in marriage. Open to career-oriented women who wish to pursue their professional goals. Caste is no bar; mutual compatibility and shared values matter most."
+  > "Looking for a well-educated, understanding, and kind-hearted life partner from a respectable family background. Open to career-oriented women from Tech/IT, Banking/Finance, Healthcare, Teaching, or Corporate sectors, as well as family-oriented homemakers who value building a peaceful home. Caste is no bar; mutual respect, genuine friendship, and shared values matter most."
 
 ---
 

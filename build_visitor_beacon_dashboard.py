@@ -44,12 +44,18 @@ for pid, b in beacons_raw.items():
         'income': lead_info.get('income') or 'Not Disclosed',
         'score': score_val,
         'tier': tier,
-        'photo_url': lead_info.get('photo_url') or '',
+        'photo_url': (lead_info.get('photo_url') or b.get('photo_url') or '').strip(),
         'visited_at': b.get('visited_at') or '',
         'viewed_back': is_warm,
         'status_label': '🔥 Viewed You Back' if is_warm else '📡 Beacon Delivered',
         'profile_url': f'https://my.shaadi.com/profile?profileid={pid}'
     })
+
+
+for item in combined_list:
+    p_url = item.get('photo_url') or ''
+    if p_url and not p_url.startswith('http'):
+        item['photo_url'] = f"https://img3.shaadi.com{p_url}" if p_url.startswith('/') else f"https://img3.shaadi.com/{p_url}"
 
 combined_list.sort(key=lambda x: (x['viewed_back'], x['score']), reverse=True)
 
@@ -236,6 +242,11 @@ template = """<!DOCTYPE html>
     const allProfiles = __JSON_PAYLOAD__;
     let currentFilter = 'all';
 
+    function handleImgError(img) {
+      img.onerror = null;
+      img.src = 'shaadi_app_icon_192.png';
+    }
+
     function renderProfiles(list) {
       const grid = document.getElementById('profilesGrid');
       document.getElementById('visibleCount').innerText = list.length;
@@ -261,7 +272,7 @@ template = """<!DOCTYPE html>
         }
 
         const photoImg = p.photo_url 
-          ? '<img src="' + p.photo_url + '" alt="' + p.name + '" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white/10 flex-shrink-0 shadow" onerror="this.onerror=null;this.src='shaadi_app_icon_192.png'">'
+          ? '<img src="' + p.photo_url + '" alt="' + p.name + '" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white/10 flex-shrink-0 shadow" onerror="handleImgError(this)">'
           : '<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-800 to-indigo-900 border border-white/10 flex items-center justify-center text-base font-bold text-indigo-300 flex-shrink-0 shadow">' + p.name.charAt(0) + '</div>';
 
         html += '<div class="glass-card p-4 rounded-2xl border ' + borderClass + ' transition-all duration-200 flex flex-col justify-between hover:-translate-y-1">' +
@@ -274,7 +285,7 @@ template = """<!DOCTYPE html>
                     '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ' + badgeClass + ' flex-shrink-0">' +
                       p.status_label +
                     '</span>' +
-                  </div>' +
+                  '</div>' +
                   '<p class="text-xs text-indigo-300 font-medium truncate mt-0.5">' + p.occupation + '</p>' +
                   '<p class="text-[11px] text-slate-400 truncate">' + (p.age ? p.age + ' yrs • ' : '') + p.city + ' • ' + (p.caste || 'Non-SC') + '</p>' +
                 '</div>' +
@@ -346,4 +357,11 @@ with open(OUT_PATH, 'w', encoding='utf-8') as f:
 with open(DOCS_PATH, 'w', encoding='utf-8') as f:
     f.write(html_content)
 
-print(f'Successfully generated {OUT_PATH} and {DOCS_PATH}!')
+TOOLKIT_HTML = os.path.join(TOOLKIT_DIR, 'dashboard/Shaadi_Visitor_Beacon_Tracker.html')
+TOOLKIT_BEACON = os.path.join(TOOLKIT_DIR, 'dashboard/beacon.html')
+with open(TOOLKIT_HTML, 'w', encoding='utf-8') as f:
+    f.write(html_content)
+with open(TOOLKIT_BEACON, 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print(f'Successfully generated {OUT_PATH}, {DOCS_PATH}, and toolkit dashboard mirrors!')

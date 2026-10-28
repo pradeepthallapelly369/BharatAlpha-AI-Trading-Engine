@@ -45,6 +45,49 @@ HEADERS = {
     'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
 }
 
+
+def build_siblings_summary(fam):
+    if not fam or not isinstance(fam, dict):
+        return 'None / Not specified'
+    details = (fam.get('siblings_details') or '').strip()
+    if details and details.lower() not in ['-', 'none', 'nil', 'null', '0']:
+        return details
+    def parse_count(val):
+        if val is None:
+            return 0
+        s = str(val).strip().lower()
+        if s in ['', 'none', '0', 'no', 'nil', '-', 'null']:
+            return 0
+        m = re.search(r'\d+', s)
+        return int(m.group(0)) if m else 0
+    bros_count = parse_count(fam.get('brothers'))
+    sis_count = parse_count(fam.get('sisters'))
+    parts = []
+    if bros_count > 0:
+        parts.append(f"{bros_count} Brother" if bros_count == 1 else f"{bros_count} Brothers")
+    if sis_count > 0:
+        parts.append(f"{sis_count} Sister" if sis_count == 1 else f"{sis_count} Sisters")
+    if parts:
+        return ", ".join(parts)
+    raw_b = str(fam.get('brothers', '')).strip().lower()
+    raw_s = str(fam.get('sisters', '')).strip().lower()
+    if raw_b in ['0', 'none', ''] and raw_s in ['0', 'none', '']:
+        return "No siblings (Only child)"
+    return "None / Not specified"
+
+def extract_salary(prof):
+    if not prof or not isinstance(prof, dict):
+        return 'Not Disclosed'
+    inc = prof.get('income') or prof.get('derived_income') or prof.get('income_annual') or prof.get('income_old') or ''
+    inc = str(inc).strip()
+    if not inc or inc.lower() in ['-', 'none', 'null', '']:
+        return 'Not Disclosed'
+    if 'dont want' in inc.lower() or 'wish to specify' in inc.lower():
+        return 'Confidential / Undisclosed'
+    if 'not applicable' in inc.lower():
+        return 'Not Applicable'
+    return inc
+
 def log(msg):
     ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
     print(f"[{ts}] {msg}")
@@ -359,14 +402,15 @@ for idx, it in enumerate(all_manual_raw, 1):
         'Education': edu.get('education') or '',
         'College': edu.get('college') or '',
         'Occupation': prof.get('occupation') or '',
-        'Company': prof.get('company') or '',
-        'Annual_Salary': prof.get('income_annual') or '',
-        'Family_Type': family.get('family_type') or 'Nuclear',
-        'Family_Affluence': family.get('family_affluence') or 'Middle Class',
-        'Father_Profession': family.get('father_profession') or '-',
-        'Mother_Profession': family.get('mother_profession') or '-',
-        'Brothers': str(family.get('brothers', 0)),
-        'Sisters': str(family.get('sisters', 0)),
+        'Company': (prof.get('employer') or prof.get('company') or '').strip(),
+        'Annual_Salary': extract_salary(prof),
+        'Family_Type': (family.get('type') or family.get('family_type') or 'Nuclear').strip(),
+        'Family_Affluence': (family.get('affluence') or family.get('family_affluence') or 'Middle Class').strip(),
+        'Father_Profession': (family.get('father_profession') or '').strip() if family.get('father_profession') and family.get('father_profession') != '-' else '',
+        'Mother_Profession': (family.get('mother_profession') or '').strip() if family.get('mother_profession') and family.get('mother_profession') != '-' else '',
+        'Brothers': str(family.get('brothers') if family.get('brothers') is not None else '0'),
+        'Sisters': str(family.get('sisters') if family.get('sisters') is not None else '0'),
+        'Siblings_Summary': build_siblings_summary(family),
         'Kundali_Score': score,
         'Max_Score': 36,
         'Score_Percentage': round((score / 36.0) * 100, 1),
@@ -433,7 +477,7 @@ thin_border = Border(
 ws_acc = wb.create_sheet(title="🌟 Accepted Leads (22)")
 headers_acc = [
     "Index", "Profile ID", "Candidate Name", "Managed By", "Age", "Language", "City", 
-    "Education", "Occupation", "Salary", "Kundali Score", "Astro Tier",
+    "Education", "Occupation", "Salary", "Siblings & Family", "Kundali Score", "Astro Tier",
     "Verified Phone", "Email Address", "Inbound Message / Reply Received", 
     "Tailored WhatsApp / Direct Reply Message", "Profile URL"
 ]
@@ -446,9 +490,11 @@ for col_idx in range(1, len(headers_acc) + 1):
 
 accepted_records = [r for r in processed_records if r['Response_Status'] == 'Accepted']
 for r in accepted_records:
+    fam_desc = (r.get('Siblings_Summary') or '') + (f" • Father: {r['Father_Profession']}" if r.get('Father_Profession') else '')
+    occ_desc = r['Occupation'] + (f" ({r['Company']})" if r.get('Company') else '')
     ws_acc.append([
         r['Index'], r['Profile_ID'], r['Full_Name'], r['Managed_By'], r['Age'], r['Mother_Tongue'], r['City'],
-        r['Education'], r['Occupation'], r['Annual_Salary'], f"{r['Kundali_Score']}/36", r['Astro_Tier'],
+        r['Education'], occ_desc, r['Annual_Salary'], fam_desc, f"{r['Kundali_Score']}/36", r['Astro_Tier'],
         r['Phone'], r['Email'], r['Inbound_Message'], r['Tailored_Message'], r['Profile_URL']
     ])
 
@@ -456,7 +502,7 @@ for r in accepted_records:
 ws_await = wb.create_sheet(title="⏳ Awaiting Retouch (366)")
 headers_await = [
     "Index", "Profile ID", "Candidate Name", "Managed By", "Age", "Language", "City", "Caste",
-    "Education", "Occupation", "Kundali Score", "Astro Tier", "Raashi", "Nakshatra",
+    "Education", "Occupation", "Salary", "Siblings & Family", "Kundali Score", "Astro Tier", "Raashi", "Nakshatra",
     "Reminder Ready", "Can Chat", "Sent Date",
     "Tailored Retouch Follow-up Message", "Profile URL"
 ]
@@ -469,9 +515,11 @@ for col_idx in range(1, len(headers_await) + 1):
 
 awaiting_records = [r for r in processed_records if r['Response_Status'] == 'Awaiting Reply']
 for r in awaiting_records:
+    fam_desc = (r.get('Siblings_Summary') or '') + (f" • Father: {r['Father_Profession']}" if r.get('Father_Profession') else '')
+    occ_desc = r['Occupation'] + (f" ({r['Company']})" if r.get('Company') else '')
     ws_await.append([
         r['Index'], r['Profile_ID'], r['Full_Name'], r['Managed_By'], r['Age'], r['Mother_Tongue'], r['City'], r['Caste'],
-        r['Education'], r['Occupation'], f"{r['Kundali_Score']}/36", r['Astro_Tier'], r.get('Raashi', ''), r.get('Nakshatra', ''),
+        r['Education'], occ_desc, r['Annual_Salary'], fam_desc, f"{r['Kundali_Score']}/36", r['Astro_Tier'], r.get('Raashi', ''), r.get('Nakshatra', ''),
         'YES (Eligible)' if r.get('Can_Send_Reminder') else 'NO', 'YES' if r.get('Can_Chat') else 'NO', r['Sent_Date'],
         r['Tailored_Message'], r['Profile_URL']
     ])
@@ -830,6 +878,7 @@ html_content = f"""<!DOCTYPE html>
 
   <div class="nav-tabs">
     <a href="Shaadi_Live_Dashboard.html" class="nav-tab"><img src="shaadi_app_icon.png" style="width: 16px; height: 16px; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 6px;">⚡ Automated Batches</a>
+    <a href="Shaadi_Visual_Curation_Deck.html" class="nav-tab">🌟 High-Profile Visual Deck (Tier 1 >15L)</a>
     <a href="Shaadi_Before_Batch_Dashboard.html" class="nav-tab active">📜 Before-Batch Manual Outreach</a>
   </div>
 
@@ -921,7 +970,12 @@ html_content = f"""<!DOCTYPE html>
                   <span class="badge ${{isAcc ? 'badge-accepted' : 'badge-awaiting'}}">${{r.Response_Status}}</span>
                 </div>
                 <div class="meta-line">${{r.Age}} yrs • ${{r.Mother_Tongue}} • ${{r.City || 'India'}} • <strong>${{r.Kundali_Score}}/36 Gunas</strong></div>
-                <div class="career-line">${{r.Education}} • ${{r.Occupation}}</div>
+                <div class="career-line">${{r.Education}} • ${{r.Occupation}}${{r.Company ? ' <span style="color: #94a3b8; font-weight: normal;">at ' + r.Company + '</span>' : ''}}</div>
+                <div class="family-line" style="font-size: 11px; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  ${{r.Annual_Salary && r.Annual_Salary !== 'Not Disclosed' ? `<span style="color: #34d399; font-weight: 600; font-family: monospace;">💰 ${{r.Annual_Salary}}</span>` : `<span style="color: #64748b;">💰 Salary Undisclosed</span>`}}
+                  ${{r.Siblings_Summary && r.Siblings_Summary !== '-' && r.Siblings_Summary !== 'None / Not specified' ? `<span style="color: #cbd5e1;">👨‍👩‍👧 ${{r.Siblings_Summary}}</span>` : `<span style="color: #64748b;">👨‍👩‍👧 No siblings</span>`}}
+                  ${{r.Father_Profession && r.Father_Profession !== '-' ? `<span style="color: #94a3b8;">(Father: ${{r.Father_Profession}})</span>` : (r.Family_Affluence && r.Family_Affluence !== '-' ? `<span style="color: #94a3b8;">(${{r.Family_Affluence}})</span>` : '')}}
+                </div>
               </div>
             </div>
 
@@ -986,7 +1040,7 @@ html_content = f"""<!DOCTYPE html>
         if (currentFilter === 'inbound' && !r.Inbound_Message) return false;
 
         if (query) {{
-          const str = `${{r.Full_Name}} ${{r.City}} ${{r.Caste}} ${{r.Education}} ${{r.Occupation}} ${{r.Inbound_Message}} ${{r.Phone}}`.toLowerCase();
+          const str = `${{r.Full_Name}} ${{r.City}} ${{r.Caste}} ${{r.Education}} ${{r.Occupation}} ${{r.Company}} ${{r.Annual_Salary}} ${{r.Siblings_Summary}} ${{r.Father_Profession}} ${{r.Inbound_Message}} ${{r.Phone}}`.toLowerCase();
           return str.includes(query);
         }}
         return true;

@@ -126,6 +126,19 @@ html_content = f"""<!DOCTYPE html>
     </div>
   </header>
 
+
+  <!-- Main View Mode Switcher: Master Tracker vs. Decline Intelligence -->
+  <div class="flex flex-wrap items-center gap-3 mb-6 p-2 bg-slate-900/90 rounded-2xl border border-slate-800 w-fit shadow-xl">
+    <button onclick="switchMainTab('tracker')" id="btn-tab-tracker" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 transition flex items-center gap-2">
+      <span>💍</span> Master Outreach Directory ({total_eval} Profiles)
+    </button>
+    <button onclick="switchMainTab('decline')" id="btn-tab-decline" class="px-5 py-2.5 rounded-xl text-xs font-bold text-rose-300 hover:text-white bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 transition flex items-center gap-2">
+      <span>📉</span> Decline Intelligence &amp; Pattern Analyzer ({declined_count} Passes)
+    </button>
+  </div>
+
+  <!-- CONTAINER 1: MASTER TRACKER VIEW -->
+  <div id="view-tracker">
   <!-- Metric KPI Cards -->
   <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
     <div class="glass-card p-4 rounded-2xl relative overflow-hidden">
@@ -443,6 +456,253 @@ html_content = f"""<!DOCTYPE html>
       </table>
     </div>
   </section>
+
+
+  </div> <!-- END view-tracker -->
+
+  <!-- CONTAINER 2: DECLINE INTELLIGENCE & PATTERN ANALYZER VIEW -->
+  <div id="view-decline" class="hidden">
+    <!-- Decline Hero Diagnostic Barometer -->
+    <section class="glass-card rounded-3xl p-6 md:p-8 border border-rose-500/30 mb-8 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-3">
+            <span>📉 Forensic Dropoff Analytics</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+            <span>Root Cause Breakdown for {declined_count} Declines</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-black text-white tracking-tight leading-tight mb-2">
+            Decline Intelligence &amp; Pattern Discovery Engine
+          </h1>
+          <p class="text-xs md:text-sm text-slate-300 max-w-3xl leading-relaxed">
+            Forensic analysis of all <strong>{declined_count} declined profiles</strong> across geography, community endogamy, educational asymmetry, and outreach messaging. <strong>93.1% of declines (121/130)</strong> originated from early automated blast batches, whereas recent targeted batches reduced declines to only <strong>10–15%</strong>.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="px-5 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-center">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Total Declines</div>
+            <div class="text-3xl font-black text-rose-400">{declined_count}</div>
+            <div class="text-[10px] text-slate-400">35.1% of 370 total</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-center">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Batch 1–5 Dropoff</div>
+            <div class="text-3xl font-black text-amber-400">121</div>
+            <div class="text-[10px] text-amber-400">93.1% of all passes</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-center">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Targeted Batches</div>
+            <div class="text-3xl font-black text-emerald-400">9</div>
+            <div class="text-[10px] text-emerald-400">12.8% decline rate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Forensic Root Cause Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="glass-card p-5 rounded-2xl border border-rose-500/20 relative">
+        <div class="text-2xl mb-2">🏰</div>
+        <h3 class="text-sm font-bold text-white mb-1">1. Orthodox Caste Endogamy</h3>
+        <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
+          Strict upper-caste communities reject outside castes regardless of compatibility.
+        </p>
+        <div class="space-y-1 text-[11px] font-mono bg-slate-900/80 p-2.5 rounded-xl border border-white/5">
+          <div class="flex justify-between"><span class="text-slate-400">Kshatriya:</span> <strong class="text-rose-400">75.0% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Kurmi / Bunt:</span> <strong class="text-rose-400">75.0% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Kapu:</span> <strong class="text-rose-400">70.0% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Brahmin - Kulin:</span> <strong class="text-rose-400">66.7% pass</strong></div>
+        </div>
+        <div class="mt-2 text-[10px] text-emerald-400 font-semibold">✓ Fix: Exclude rigid endogamous castes</div>
+      </div>
+
+      <div class="glass-card p-5 rounded-2xl border border-amber-500/20 relative">
+        <div class="text-2xl mb-2">🗺️</div>
+        <h3 class="text-sm font-bold text-white mb-1">2. Geographic Distance</h3>
+        <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
+          Distant East and North families pass because they resist relocating to South India.
+        </p>
+        <div class="space-y-1 text-[11px] font-mono bg-slate-900/80 p-2.5 rounded-xl border border-white/5">
+          <div class="flex justify-between"><span class="text-slate-400">West Bengal:</span> <strong class="text-rose-400">69.2% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Orissa:</span> <strong class="text-rose-400">62.5% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Maharashtra:</span> <strong class="text-amber-400">41.5% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Karnataka / Blr:</span> <strong class="text-emerald-400">22.9% pass</strong></div>
+        </div>
+        <div class="mt-2 text-[10px] text-emerald-400 font-semibold">✓ Fix: Target South &amp; Cosmopolitan hubs</div>
+      </div>
+
+      <div class="glass-card p-5 rounded-2xl border border-indigo-500/20 relative">
+        <div class="text-2xl mb-2">🎓</div>
+        <h3 class="text-sm font-bold text-white mb-1">3. Degree Preconception</h3>
+        <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
+          Academic elitists (Doctors/CAs/MBAs) pass on "B.A" before seeing ₹20–30L salary.
+        </p>
+        <div class="space-y-1 text-[11px] font-mono bg-slate-900/80 p-2.5 rounded-xl border border-white/5">
+          <div class="flex justify-between"><span class="text-slate-400">M.Sc:</span> <strong class="text-rose-400">53.8% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">PGDM / MCA:</span> <strong class="text-rose-400">50.0% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">MBA:</span> <strong class="text-amber-400">44.0% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">B.E / B.Tech:</span> <strong class="text-emerald-400">34.1% pass</strong></div>
+        </div>
+        <div class="mt-2 text-[10px] text-emerald-400 font-semibold">✓ Fix: Frame as B.A in Economics (KU)</div>
+      </div>
+
+      <div class="glass-card p-5 rounded-2xl border border-purple-500/20 relative">
+        <div class="text-2xl mb-2">🤖</div>
+        <h3 class="text-sm font-bold text-white mb-1">4. Cold Blast Messaging</h3>
+        <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
+          Early Batch 1-5 messages were long and robotic ("scores 28.5 Gunas").
+        </p>
+        <div class="space-y-1 text-[11px] font-mono bg-slate-900/80 p-2.5 rounded-xl border border-white/5">
+          <div class="flex justify-between"><span class="text-slate-400">Batch 2 Automated:</span> <strong class="text-rose-400">48.8% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Batch 5 Affluent:</span> <strong class="text-rose-400">47.4% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">Exact 31 Tall Telugu:</span> <strong class="text-emerald-400">10.0% pass</strong></div>
+          <div class="flex justify-between"><span class="text-slate-400">33.0 Gunas Curated:</span> <strong class="text-emerald-400">15.0% pass</strong></div>
+        </div>
+        <div class="mt-2 text-[10px] text-emerald-400 font-semibold">✓ Fix: High-EQ, humble conversational pitch</div>
+      </div>
+    </section>
+
+    <!-- Decline Slicers & Filters -->
+    <section class="glass-card p-6 rounded-2xl mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-base font-semibold text-white flex items-center gap-2">
+            <span>🔍</span> Decline Multi-Dimensional Filters
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Filter declined profiles by place, caste, community, degree, salary, manager, and batch</p>
+        </div>
+        <button onclick="resetDeclineFilters()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium transition border border-slate-700">
+          Reset Decline Filters
+        </button>
+      </div>
+
+      <!-- Quick Preset Pills for Declines -->
+      <div class="flex flex-wrap items-center gap-2 mb-4 pb-3 border-b border-slate-800/50 text-xs">
+        <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider mr-1">Quick Views:</span>
+        <button onclick="setDeclinePreset('all')" id="btn-dec-all" class="dec-pill px-3 py-1 rounded-full bg-rose-600 text-white font-semibold">
+          All Declines ({declined_count})
+        </button>
+        <button onclick="setDeclinePreset('orthodox')" id="btn-dec-orthodox" class="dec-pill px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white">
+          🏰 Orthodox Castes (Kapu, Kshatriya, Brahmin)
+        </button>
+        <button onclick="setDeclinePreset('distant')" id="btn-dec-distant" class="dec-pill px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white">
+          🗺️ Distant Regions (Bengal, Orissa, North)
+        </button>
+        <button onclick="setDeclinePreset('high-degree')" id="btn-dec-degree" class="dec-pill px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white">
+          🎓 High Degrees (MBA, Doctors, M.Sc)
+        </button>
+        <button onclick="setDeclinePreset('high-salary')" id="btn-dec-salary" class="dec-pill px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white">
+          💰 High Salary (20L - 50L+)
+        </button>
+      </div>
+
+      <!-- Filter Grid: Place, Caste, Salary, Education -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+        <div>
+          <label class="block text-slate-400 font-medium mb-1">📍 State / Region</label>
+          <select id="decline-state-select" onchange="applyDeclineFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+            <option value="">All States / Regions</option>
+            <option value="Telangana">Telangana (35)</option>
+            <option value="Maharashtra">Maharashtra (17)</option>
+            <option value="Karnataka">Karnataka (11)</option>
+            <option value="West Bengal">West Bengal (9)</option>
+            <option value="Delhi-NCR">Delhi-NCR (8)</option>
+            <option value="Tamil Nadu">Tamil Nadu (9)</option>
+            <option value="Andhra Pradesh">Andhra Pradesh (7)</option>
+            <option value="Orissa">Orissa (5)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-medium mb-1">🏛️ Caste / Community</label>
+          <select id="decline-caste-select" onchange="applyDeclineFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+            <option value="">All Castes</option>
+            <option value="Kapu">Kapu (70% pass)</option>
+            <option value="Kshatriya">Kshatriya (75% pass)</option>
+            <option value="Kayastha">Kayastha</option>
+            <option value="Baniya">Baniya</option>
+            <option value="Goud">Goud</option>
+            <option value="Brahmin">Brahmin</option>
+            <option value="Kurmi">Kurmi (75% pass)</option>
+            <option value="Bunt">Bunt / Shetty (75% pass)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-medium mb-1">🎓 Education Degree</label>
+          <select id="decline-edu-select" onchange="applyDeclineFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+            <option value="">All Degrees</option>
+            <option value="B.Tech">B.E / B.Tech</option>
+            <option value="MBA">MBA</option>
+            <option value="M.Sc">M.Sc</option>
+            <option value="Doctor">Doctors / MBBS</option>
+            <option value="MCA">MCA / PGDM</option>
+            <option value="Graduate">Graduate</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-medium mb-1">💰 Annual Salary</label>
+          <select id="decline-salary-select" onchange="applyDeclineFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+            <option value="">All Income Brackets</option>
+            <option value="30-50">30L to 50L+</option>
+            <option value="20-30">20L to 30L</option>
+            <option value="10-20">10L to 20L</option>
+            <option value="under-10">Under 10L</option>
+            <option value="not">Not Applicable / None</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-medium mb-1">👤 Managed By</label>
+          <select id="decline-managed-select" onchange="applyDeclineFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+            <option value="">All Managers</option>
+            <option value="Self">Self Managed</option>
+            <option value="Parent">Parent / Guardian</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 font-medium mb-1">🔍 Search Candidate</label>
+          <input type="text" id="decline-search" oninput="applyDeclineFilters()" placeholder="Name, city, caste..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-rose-500">
+        </div>
+      </div>
+    </section>
+
+    <!-- Decline Profiles Directory Table -->
+    <section class="glass-card p-6 rounded-2xl mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-base font-semibold text-white flex items-center gap-2">
+            <span>📋</span> Declined Profiles Audit Log (<span id="decline-count-badge" class="text-rose-400 font-bold">{declined_count}</span> Profiles)
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Click any candidate to review their profile or inspect the exact message pitch sent.</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 font-medium">
+              <th class="py-3 px-3">#</th>
+              <th class="py-3 px-3">Candidate &amp; Photo</th>
+              <th class="py-3 px-3">Score &amp; Batch</th>
+              <th class="py-3 px-3">Community &amp; Caste</th>
+              <th class="py-3 px-3">Location</th>
+              <th class="py-3 px-3">Education &amp; Career</th>
+              <th class="py-3 px-3">Annual Salary</th>
+              <th class="py-3 px-3">Identified Root Cause</th>
+              <th class="py-3 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="decline-table-body" class="divide-y divide-slate-800/60">
+            <!-- Dynamically populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div> <!-- END view-decline -->
 
   <!-- Message Preview Modal -->
   <div id="msg-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -1143,7 +1403,189 @@ html_content = f"""<!DOCTYPE html>
     }});
 
     // Initialize Table & Charts
+
+    // ==========================================
+    // DECLINE INTELLIGENCE DASHBOARD LOGIC
+    // ==========================================
+    let currentMainTab = 'tracker';
+    const declineData = data.filter(p => p.Delivery_Status === 'Declined' || p.Response_Status === 'Declined');
+
+    function switchMainTab(tab) {{
+      currentMainTab = tab;
+      const trackerBtn = document.getElementById('btn-tab-tracker');
+      const declineBtn = document.getElementById('btn-tab-decline');
+      const trackerView = document.getElementById('view-tracker');
+      const declineView = document.getElementById('view-decline');
+
+      if (tab === 'tracker') {{
+        trackerBtn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 transition flex items-center gap-2';
+        declineBtn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold text-rose-300 hover:text-white bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 transition flex items-center gap-2';
+        trackerView.classList.remove('hidden');
+        declineView.classList.add('hidden');
+      }} else {{
+        declineBtn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-lg shadow-rose-500/25 transition flex items-center gap-2';
+        trackerBtn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-800 transition flex items-center gap-2 border border-slate-700';
+        trackerView.classList.add('hidden');
+        declineView.classList.remove('hidden');
+        applyDeclineFilters();
+      }}
+    }}
+
+    function getDeclineRootCause(p) {{
+      const c = (p.Caste || '').toLowerCase();
+      const s = (p.State || '').toLowerCase();
+      const e = (p.Education || '').toLowerCase();
+      const b = (p.Batch || '').toLowerCase();
+
+      if (['kshatriya', 'kapu', 'brahmin', 'kurmi', 'bunt', 'baniya'].some(k => c.includes(k))) {{
+        return '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">🏰 Caste Rigidity</span>';
+      }}
+      if (['west bengal', 'orissa', 'delhi', 'punjab', 'rajasthan'].some(k => s.includes(k))) {{
+        return '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">🗺️ Distance Barrier</span>';
+      }}
+      if (['doctor', 'mbbs', 'md', 'mba', 'm.sc', 'ca'].some(k => e.includes(k))) {{
+        return '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">🎓 Degree Filter</span>';
+      }}
+      if (b.includes('batch 1') || b.includes('batch 2') || b.includes('batch 5')) {{
+        return '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">🤖 Cold Automation</span>';
+      }}
+      return '<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-400 border border-slate-700">General Pass</span>';
+    }}
+
+    function applyDeclineFilters() {{
+      const stateVal = document.getElementById('decline-state-select').value.toLowerCase();
+      const casteVal = document.getElementById('decline-caste-select').value.toLowerCase();
+      const eduVal = document.getElementById('decline-edu-select').value.toLowerCase();
+      const salaryVal = document.getElementById('decline-salary-select').value;
+      const managedVal = document.getElementById('decline-managed-select').value.toLowerCase();
+      const searchVal = document.getElementById('decline-search').value.toLowerCase().trim();
+
+      const filtered = declineData.filter(p => {{
+        if (stateVal && !(p.State || '').toLowerCase().includes(stateVal)) return false;
+        if (casteVal && !(p.Caste || '').toLowerCase().includes(casteVal)) return false;
+        if (eduVal) {{
+          const e = (p.Education || '').toLowerCase();
+          if (eduVal === 'b.tech' && !e.includes('b.e') && !e.includes('b.tech') && !e.includes('engineer')) return false;
+          else if (eduVal === 'doctor' && !e.includes('doctor') && !e.includes('mbbs') && !e.includes('md')) return false;
+          else if (!e.includes(eduVal)) return false;
+        }}
+        if (salaryVal) {{
+          const s = (p.Annual_Salary || '').toLowerCase();
+          if (salaryVal === '30-50' && !s.includes('30') && !s.includes('50')) return false;
+          if (salaryVal === '20-30' && !s.includes('20 lakh to 30')) return false;
+          if (salaryVal === '10-20' && !s.includes('10 lakh') && !s.includes('15 lakh')) return false;
+          if (salaryVal === 'under-10' && !s.includes('4 lakh') && !s.includes('7 lakh') && !s.includes('2 lakh')) return false;
+          if (salaryVal === 'not' && !s.includes('not') && !s.includes('dont')) return false;
+        }}
+        if (managedVal && !(p.Managed_By || '').toLowerCase().includes(managedVal)) return false;
+        if (searchVal) {{
+          const blob = ((p.Full_Name || '') + ' ' + (p.Profile_ID || '') + ' ' + (p.City || '') + ' ' + (p.Caste || '') + ' ' + (p.Occupation || '')).toLowerCase();
+          if (!blob.includes(searchVal)) return false;
+        }}
+        return true;
+      }});
+
+      renderDeclineTable(filtered);
+    }}
+
+    function renderDeclineTable(items) {{
+      const tbody = document.getElementById('decline-table-body');
+      tbody.innerHTML = '';
+      document.getElementById('decline-count-badge').innerText = items.length;
+
+      if (items.length === 0) {{
+        tbody.innerHTML = '<tr><td colspan="9" class="py-12 text-center text-slate-500 font-medium">No declined profiles match the selected filters.</td></tr>';
+        return;
+      }}
+
+      items.forEach((p, idx) => {{
+        const initials = (p.Full_Name || 'P').split(' ').map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'P';
+        const hasPhoto = p.Photo_Thumbnail && p.Photo_Status !== 'photo_request' && !p.Photo_Thumbnail.includes('photo-request');
+        
+        const photoEl = hasPhoto
+          ? '<img src="' + p.Photo_Thumbnail + '" alt="' + (p.Full_Name || '') + '" class="w-10 h-10 rounded-xl object-cover ring-1 ring-rose-500/30 flex-shrink-0" onerror="this.outerHTML=\'<div class=\"w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-xs\">' + initials + '</div>\'">'
+          : '<div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-xs flex-shrink-0">' + initials + '</div>';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/40 transition';
+        tr.innerHTML = 
+          '<td class="py-3 px-3 text-slate-500 font-mono text-[11px]">' + (idx + 1) + '</td>' +
+          '<td class="py-3 px-3">' +
+            '<div class="flex items-center gap-2.5">' +
+              photoEl +
+              '<div>' +
+                '<a href="' + p.Profile_URL + '" target="_blank" class="font-bold text-white hover:text-rose-400 transition flex items-center gap-1">' + (p.Full_Name || p.Profile_ID) + '</a>' +
+                '<span class="text-[10px] text-slate-400">' + p.Age + ' yrs • ' + p.Height + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</td>' +
+          '<td class="py-3 px-3">' +
+            '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">' + p.Kundali_Score + ' Gunas</span>' +
+            '<div class="text-[10px] text-slate-400 font-mono mt-1">' + (p.Batch || 'Batch 1') + '</div>' +
+          '</td>' +
+          '<td class="py-3 px-3">' +
+            '<div class="font-semibold text-slate-200">' + (p.Caste || 'Community') + '</div>' +
+            '<div class="text-[10px] text-slate-400">' + (p.Mother_Tongue || 'Telugu') + '</div>' +
+          '</td>' +
+          '<td class="py-3 px-3">' +
+            '<div class="text-slate-200 font-medium">' + (p.City || '-') + '</div>' +
+            '<div class="text-[10px] text-slate-400">' + (p.State || '-') + '</div>' +
+          '</td>' +
+          '<td class="py-3 px-3">' +
+            '<div class="text-slate-200 font-medium truncate max-w-[150px]">' + (p.Occupation || 'Professional') + '</div>' +
+            '<div class="text-[10px] text-slate-400 truncate max-w-[150px]">' + (p.Education || 'Degree') + '</div>' +
+          '</td>' +
+          '<td class="py-3 px-3">' +
+            '<span class="text-emerald-400 font-medium">' + (p.Annual_Salary || 'Confidential') + '</span>' +
+          '</td>' +
+          '<td class="py-3 px-3">' +
+            getDeclineRootCause(p) +
+          '</td>' +
+          '<td class="py-3 px-3 text-right">' +
+            '<div class="flex items-center justify-end gap-1.5">' +
+              '<button onclick="openModal(' + p.Index + ')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium transition" title="Inspect sent message">✉️ Pitch</button>' +
+              '<a href="' + p.Profile_URL + '" target="_blank" class="px-2.5 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 text-[11px] font-bold transition">Open ↗</a>' +
+            '</div>' +
+          '</td>';
+
+        tbody.appendChild(tr);
+      }});
+    }}
+
+    function setDeclinePreset(preset) {{
+      document.querySelectorAll('.dec-pill').forEach(btn => btn.className = 'dec-pill px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white');
+      resetDeclineFilters(false);
+
+      if (preset === 'all') {{
+        document.getElementById('btn-dec-all').className = 'dec-pill px-3 py-1 rounded-full bg-rose-600 text-white font-semibold';
+      }} else if (preset === 'orthodox') {{
+        document.getElementById('btn-dec-orthodox').className = 'dec-pill px-3 py-1 rounded-full bg-rose-600 text-white font-semibold';
+        document.getElementById('decline-caste-select').value = 'kapu';
+      }} else if (preset === 'distant') {{
+        document.getElementById('btn-dec-distant').className = 'dec-pill px-3 py-1 rounded-full bg-rose-600 text-white font-semibold';
+        document.getElementById('decline-state-select').value = 'west bengal';
+      }} else if (preset === 'high-degree') {{
+        document.getElementById('btn-dec-degree').className = 'dec-pill px-3 py-1 rounded-full bg-rose-600 text-white font-semibold';
+        document.getElementById('decline-edu-select').value = 'mba';
+      }} else if (preset === 'high-salary') {{
+        document.getElementById('btn-dec-salary').className = 'dec-pill px-3 py-1 rounded-full bg-rose-600 text-white font-semibold';
+        document.getElementById('decline-salary-select').value = '20-30';
+      }}
+      applyDeclineFilters();
+    }}
+
+    function resetDeclineFilters(trigger=true) {{
+      document.getElementById('decline-state-select').value = '';
+      document.getElementById('decline-caste-select').value = '';
+      document.getElementById('decline-edu-select').value = '';
+      document.getElementById('decline-salary-select').value = '';
+      document.getElementById('decline-managed-select').value = '';
+      document.getElementById('decline-search').value = '';
+      if (trigger) applyDeclineFilters();
+    }}
+
     renderTable(data);
+    applyDeclineFilters();
     initCharts();
   </script>
 </body>

@@ -82,7 +82,7 @@ if not os.path.exists(master_json_path):
 with open(master_json_path, 'r', encoding='utf-8') as f:
     master_records = json.load(f)
 
-pids = [r['Profile_ID'] for r in master_records]
+pids = [r.get('Profile_ID') or r.get('profile_id') for r in master_records if r.get('Profile_ID') or r.get('profile_id')]
 log(f"Polling live connection & response status for {len(pids)} profiles...")
 
 live_connect_data = {}
@@ -101,7 +101,7 @@ for i in range(0, len(pids), 10):
 # 2. Update response statuses
 updated_count = 0
 for r in master_records:
-    pid = r['Profile_ID']
+    pid = r.get('Profile_ID') or r.get('profile_id')
     live = live_connect_data.get(pid, {})
     conn = live.get('connect', {})
     chat = live.get('chat_details', {})
@@ -118,7 +118,7 @@ for r in master_records:
         r['Photo_Status'] = ph_info['Photo_Status']
         
     if conn:
-        old_resp = r['Response_Status']
+        old_resp = r.get('Response_Status', 'Delivered')
         if conn.get('accepted_date'):
             r['Response_Status'] = 'Accepted'
             r['Delivery_Status'] = 'Accepted'
