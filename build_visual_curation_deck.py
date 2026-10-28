@@ -557,6 +557,7 @@ html = f"""<!DOCTYPE html>
     <a href="Shaadi_Next_200_Queue.html" class="nav-tab">🚀 Next 200 Queue (Validate & Replace)</a>
     <a href="Shaadi_Visual_Curation_Deck.html" class="nav-tab active">🌟 High-Profile Visual Curation Deck</a>
     <a href="Shaadi_Live_Dashboard.html" class="nav-tab">⚡ Live Outreach Tracker (289 Sent)</a>
+    <a href="Shaadi_180_Elite_33_Gunas_Review.html" class="nav-tab" style="color: #f59e0b; font-weight: bold;">⭐ Elite 180 (33.0 Gunas)</a>
     <a href="Shaadi_Before_Batch_Dashboard.html" class="nav-tab">📋 Manual Before-Batch (421 Candidates)</a>
     <a href="dashboard.html" class="nav-tab">📊 Executive Analytics</a>
   </div>

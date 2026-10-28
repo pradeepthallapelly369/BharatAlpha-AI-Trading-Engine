@@ -1,12 +1,27 @@
+#!/usr/bin/env python3
+"""
+Elite 180 Profiles (33.0 / 36 Gunas) Dashboard & Artifact Generator
+==================================================================
+Generates:
+1. Shaadi_180_Elite_33_Gunas_Review.html (Default view: ALL 180 Profiles displayed)
+2. Shaadi_180_Elite_33_Gunas_Curation.xlsx (Complete 180-row Excel workbook)
+3. Mirrored to legacy 150 files and ~/Documents for complete cross-compatibility.
+"""
+
 import json
 import os
 import shutil
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 
-BASE_DIR = '/home/upc/every_thing_claude'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Check data paths
 DATA_180 = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/data/candidates_180_elite_33_gunas.json')
-DOCS_DIR = '/home/upc/Documents'
+if not os.path.exists(DATA_180):
+    DATA_180 = '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/candidates_180_elite_33_gunas.json'
+
+DOCS_DIR = os.path.expanduser('~/Documents')
+os.makedirs(DOCS_DIR, exist_ok=True)
 
 with open(DATA_180, 'r', encoding='utf-8') as f:
     candidates = json.load(f)
@@ -39,7 +54,7 @@ html = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elite 180 (33.0 / 36 Gunas) • Career &amp; Income Diversification Hub</title>
+  <title>Elite 180 (33.0 / 36 Gunas) • Celestial Ceiling Review Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
@@ -63,22 +78,28 @@ html = f"""<!DOCTYPE html>
         <a href="Shaadi_Live_Dashboard.html" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
           💍 Master Tracker
         </a>
+        <a href="Shaadi_180_Elite_33_Gunas_Review.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/25 transition ring-1 ring-white/20">
+          ⭐ Elite 180 (33.0 / 36 Gunas)
+        </a>
+        <a href="Shaadi_Next_200_Queue.html" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          🚀 Next 200 Queue
+        </a>
         <a href="Shaadi_Visitor_Beacon_Tracker.html" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
           📡 Visitor Beacon Engine
         </a>
         <a href="Shaadi_Above_31_Gunas_Review.html" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
           ⚡ Above 31 Gunas Review
         </a>
-        <a href="Shaadi_180_Elite_33_Gunas_Review.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/25 transition ring-1 ring-white/20">
-          ⭐ Elite 180 (33.0 / 36 Gunas)
-        </a>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-          ✅ {contacted} Contacted
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          🌟 Total Pool: <span id="topTotalCount" class="font-bold">{total}</span>
         </span>
-        <span id="activeQueueBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> <span id="topActiveCount">{uncontacted}</span> Approved in Queue
+        <span id="activeQueueBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="topActiveCount">{uncontacted}</span> Fresh in Queue
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+          ✅ <span id="topContactedCount">{contacted}</span> Contacted
         </span>
         <span id="topExcludedBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
           🗑️ <span id="topExcludedCount">0</span> Excluded
@@ -86,11 +107,11 @@ html = f"""<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Hero Title Banner -->
+    <!-- Hero Title Banner with 4 Key Metrics -->
     <div class="glass-card rounded-3xl p-6 md:p-8 border border-amber-500/30 glow-gold relative overflow-hidden mb-6">
       <div class="absolute -right-16 -top-16 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-        <div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+        <div class="flex-1">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-3">
             <span>✨ Absolute Celestial Ceiling</span>
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
@@ -100,7 +121,7 @@ html = f"""<!DOCTYPE html>
             180 Verified Matches • Career &amp; Wealth Diversification Hub
           </h1>
           <p class="text-sm text-slate-300 max-w-3xl leading-relaxed mb-4">
-            Combining <strong>High-Salary Tech Professionals (up to ₹50 LPA)</strong> for dual-income wealth creation with <strong>Diversified Non-IT Careers</strong> (Banking, Healthcare, Corporate, Education &amp; Homemakers) for complete layoff-proof family security.
+            Curated top-tier universe scoring exactly <strong>33.0 / 36 Gunas</strong>. Balanced with <strong>High-Salary Tech Professionals</strong> (up to ₹50 LPA) and <strong>Recession-Proof Non-IT Careers</strong> (Banking, Healthcare, Corporate, Education &amp; Homemakers).
           </p>
 
           <!-- 4 Strategic Pillars Pill Bar -->
@@ -120,17 +141,43 @@ html = f"""<!DOCTYPE html>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center gap-3">
-          <div class="px-5 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-center sm:text-right">
-            <div class="text-[11px] text-slate-400 uppercase font-semibold">Approved Active Queue</div>
-            <div id="heroActiveCount" class="text-3xl font-black text-amber-400">{uncontacted}</div>
+        <!-- 4 Key Stat Badges & Primary Actions -->
+        <div class="flex flex-col gap-3 min-w-[280px]">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="px-4 py-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-center">
+              <div class="text-[10px] text-amber-300 uppercase font-bold tracking-wider">Total 33/36 Pool</div>
+              <div class="text-3xl font-black text-amber-400">{total}</div>
+              <div class="text-[10px] text-slate-400">All 180 Verified</div>
+            </div>
+            <div class="px-4 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+              <div class="text-[10px] text-emerald-300 uppercase font-bold tracking-wider">Fresh in Queue</div>
+              <div id="heroActiveCount" class="text-3xl font-black text-emerald-400">{uncontacted}</div>
+              <div class="text-[10px] text-slate-400">Ready to Send</div>
+            </div>
+            <div class="px-4 py-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-center">
+              <div class="text-[10px] text-indigo-300 uppercase font-bold tracking-wider">Contacted</div>
+              <div id="heroContactedCount" class="text-3xl font-black text-indigo-400">{contacted}</div>
+              <div class="text-[10px] text-slate-400">Delivered &amp; Tracked</div>
+            </div>
+            <div class="px-4 py-3 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-center">
+              <div class="text-[10px] text-purple-300 uppercase font-bold tracking-wider">Telugu Matches</div>
+              <div class="text-3xl font-black text-purple-400">{telugu}</div>
+              <div class="text-[10px] text-slate-400">High Cultural Fit</div>
+            </div>
           </div>
-          <button onclick="copyApprovedPids()" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl font-bold text-xs bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 hover:brightness-110 transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
-            <span>📋 Copy Approved Active IDs (<span id="copyBtnCount">{uncontacted}</span>)</span>
-          </button>
-          <button onclick="resetExclusions()" title="Restore all excluded profiles" class="px-3.5 py-3.5 rounded-2xl font-semibold text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-white/10 transition">
-            🔄 Reset Exclusions
-          </button>
+
+          <!-- Buttons -->
+          <div class="flex flex-col sm:flex-row items-center gap-2 pt-1">
+            <button onclick="copyApprovedPids()" class="w-full flex-1 px-4 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 hover:brightness-110 transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-1.5">
+              <span>📋 Copy <span id="copyBtnCount">{uncontacted}</span> Fresh IDs</span>
+            </button>
+            <button onclick="copyAll180Pids()" class="w-full sm:w-auto px-4 py-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-white border border-white/10 transition flex items-center justify-center gap-1.5" title="Copy all 180 Profile IDs">
+              <span>📋 Copy All 180</span>
+            </button>
+            <button onclick="resetExclusions()" title="Restore all excluded profiles" class="w-full sm:w-auto px-3 py-3 rounded-xl font-semibold text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white border border-white/10 transition">
+              🔄 Reset
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -141,8 +188,14 @@ html = f"""<!DOCTYPE html>
     <!-- Row 1: Primary Status & Strategic Combinations -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="setFilter('approved')" id="btn-approved" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow">
-          ⭐ Approved Queue (<span id="tabApprovedCount">{uncontacted}</span>)
+        <button onclick="setFilter('all')" id="btn-all" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow">
+          🌟 All 180 Matches ({total})
+        </button>
+        <button onclick="setFilter('approved')" id="btn-approved" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">
+          ⭐ Fresh Queue (<span id="tabApprovedCount">{uncontacted}</span>)
+        </button>
+        <button onclick="setFilter('contacted')" id="btn-contacted" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">
+          ✅ Contacted (<span id="tabContactedCount">{contacted}</span>)
         </button>
         <button onclick="setFilter('high-tech')" id="btn-high-tech" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-950/60 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-900/60 transition">
           💻 High-Salary IT ({tech_high})
@@ -155,12 +208,6 @@ html = f"""<!DOCTYPE html>
         </button>
         <button onclick="setFilter('telugu')" id="btn-telugu" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">
           ✨ Telugu Matches ({telugu})
-        </button>
-        <button onclick="setFilter('all')" id="btn-all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">
-          All 180
-        </button>
-        <button onclick="setFilter('contacted')" id="btn-contacted" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:text-white transition">
-          Contacted ({contacted})
         </button>
         <button onclick="setFilter('excluded')" id="btn-excluded" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-rose-900/30 text-rose-300 border border-rose-500/30 hover:bg-rose-900/50 transition">
           🗑️ Excluded (<span id="tabExcludedCount">0</span>)
@@ -176,7 +223,7 @@ html = f"""<!DOCTYPE html>
     <!-- Row 2: Specific Career Sectors Breakdown -->
     <div class="pt-2.5 border-t border-white/5 flex flex-wrap items-center gap-2 text-xs">
       <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mr-1 flex items-center gap-1">
-        <span>🧭 Individual Sectors:</span>
+        <span>🧭 Specific Sectors:</span>
       </span>
       <button onclick="setFilter('cat-tech')" id="btn-cat-tech" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/80 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-950/50 transition">
         💻 All Tech &amp; Software ({tech_all})
@@ -201,6 +248,18 @@ html = f"""<!DOCTYPE html>
       </button>
     </div>
   </section>
+
+  <!-- Dynamic Results Header Bar -->
+  <div class="flex items-center justify-between mb-4 px-1">
+    <div class="text-xs text-slate-400 flex items-center gap-2">
+      <span>Showing</span>
+      <span id="currentShowingCount" class="px-2.5 py-0.5 rounded-md font-extrabold text-sm bg-amber-500/20 text-amber-300 border border-amber-500/30">{total}</span>
+      <span>of <strong class="text-white font-bold">{total}</strong> Verified Profiles (Celestial Ceiling: 33.0 / 36 Gunas)</span>
+    </div>
+    <div id="filterIndicator" class="text-xs text-slate-400 hidden sm:block">
+      Active View: <span id="activeFilterName" class="font-bold text-amber-400">All 180 Matches</span>
+    </div>
+  </div>
 
   <!-- Profiles Card Grid -->
   <main class="flex-1 mb-8">
@@ -230,7 +289,7 @@ html = f"""<!DOCTYPE html>
 
   <script>
     const candidates = {json_payload};
-    let currentFilter = 'approved';
+    let currentFilter = 'all';
 
     // Load excluded PIDs from localStorage
     const STORAGE_KEY = 'shaadi_180_excluded_pids';
@@ -277,7 +336,7 @@ html = f"""<!DOCTYPE html>
         alert('No candidates are currently excluded.');
         return;
       }}
-      if (confirm('Are you sure you want to restore all ' + excludedPids.size + ' excluded candidates back to the queue?')) {{
+      if (confirm('Are you sure you want to restore all ' + excludedPids.size + ' excluded candidates back to the active queue?')) {{
         excludedPids.clear();
         saveExclusions();
         applyFilters();
@@ -302,21 +361,62 @@ html = f"""<!DOCTYPE html>
     function updateCounters() {{
       const uncontacted = candidates.filter(c => !c.contacted);
       const activeUncontacted = uncontacted.filter(c => !excludedPids.has(c.pid));
+      const contactedCount = candidates.filter(c => c.contacted).length;
       const exclCount = excludedPids.size;
 
-      document.getElementById('topActiveCount').innerText = activeUncontacted.length;
-      document.getElementById('heroActiveCount').innerText = activeUncontacted.length;
-      document.getElementById('copyBtnCount').innerText = activeUncontacted.length;
-      document.getElementById('tabApprovedCount').innerText = activeUncontacted.length;
+      const topTotal = document.getElementById('topTotalCount');
+      if (topTotal) topTotal.innerText = candidates.length;
 
-      document.getElementById('topExcludedCount').innerText = exclCount;
-      document.getElementById('tabExcludedCount').innerText = exclCount;
+      const topAct = document.getElementById('topActiveCount');
+      if (topAct) topAct.innerText = activeUncontacted.length;
+
+      const topCont = document.getElementById('topContactedCount');
+      if (topCont) topCont.innerText = contactedCount;
+
+      const heroAct = document.getElementById('heroActiveCount');
+      if (heroAct) heroAct.innerText = activeUncontacted.length;
+
+      const heroCont = document.getElementById('heroContactedCount');
+      if (heroCont) heroCont.innerText = contactedCount;
+
+      const copyBtn = document.getElementById('copyBtnCount');
+      if (copyBtn) copyBtn.innerText = activeUncontacted.length;
+
+      const tabApp = document.getElementById('tabApprovedCount');
+      if (tabApp) tabApp.innerText = activeUncontacted.length;
+
+      const tabCont = document.getElementById('tabContactedCount');
+      if (tabCont) tabCont.innerText = contactedCount;
+
+      const topExcl = document.getElementById('topExcludedCount');
+      if (topExcl) topExcl.innerText = exclCount;
+
+      const tabExcl = document.getElementById('tabExcludedCount');
+      if (tabExcl) tabExcl.innerText = exclCount;
     }}
 
     function handleImgError(img) {{
       img.onerror = null;
       img.src = 'shaadi_app_icon_192.png';
     }}
+
+    const FILTER_NAMES = {{
+      'all': 'All 180 Matches',
+      'approved': 'Fresh Approved Queue (Unsent)',
+      'contacted': 'Already Contacted & Tracked',
+      'high-tech': 'High-Salary Tech Professionals',
+      'diversified': 'All Diversified Non-IT Careers',
+      'top-earners': 'Top Earners (₹10L+ / Foreign)',
+      'telugu': 'Telugu Matches',
+      'excluded': 'Excluded Profiles',
+      'cat-tech': 'Tech & Software Sector',
+      'cat-bank': 'Banking & Finance Sector',
+      'cat-hr': 'HR & Corporate Sector',
+      'cat-home': 'Homemaker & Family Anchors',
+      'cat-health': 'Healthcare & Science Sector',
+      'cat-edu': 'Education & Teaching Sector',
+      'cat-prof': 'Creative & Other Professionals'
+    }};
 
     function setFilter(filter) {{
       currentFilter = filter;
@@ -343,6 +443,12 @@ html = f"""<!DOCTYPE html>
           activeBtn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow';
         }}
       }}
+
+      const filterNameEl = document.getElementById('activeFilterName');
+      if (filterNameEl) {{
+        filterNameEl.innerText = FILTER_NAMES[filter] || filter;
+      }}
+
       applyFilters();
     }}
 
@@ -361,7 +467,7 @@ html = f"""<!DOCTYPE html>
         case 'Education & Teaching':
           return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">🎓 Education & Teaching</span>';
         default:
-          return '<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-800 text-slate-300 border border-white/5">🎨 Professional</span>';
+          return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-700/60 text-slate-300 border border-slate-600/40">🎨 Professional</span>';
       }}
     }}
 
@@ -383,6 +489,7 @@ html = f"""<!DOCTYPE html>
 
         const isExcluded = excludedPids.has(c.pid);
 
+        if (currentFilter === 'all') return true;
         if (currentFilter === 'approved') return !c.contacted && !isExcluded;
         if (currentFilter === 'excluded') return isExcluded;
         if (currentFilter === 'contacted') return c.contacted;
@@ -410,13 +517,17 @@ html = f"""<!DOCTYPE html>
 
         return true;
       }});
+
+      const showingEl = document.getElementById('currentShowingCount');
+      if (showingEl) showingEl.innerText = filtered.length;
+
       renderGrid(filtered);
     }}
 
     function renderGrid(list) {{
       const grid = document.getElementById('cardsGrid');
       if (list.length === 0) {{
-        grid.innerHTML = '<div class="col-span-full py-16 text-center text-slate-400 glass-card rounded-2xl"><p class="text-3xl mb-2">🔍</p><p class="text-sm font-semibold text-white">No candidates match your current filter.</p></div>';
+        grid.innerHTML = '<div class="col-span-full py-16 text-center text-slate-400 glass-card rounded-2xl"><p class="text-3xl mb-2">🔍</p><p class="text-sm font-semibold text-white">No candidates match your current filter or search criteria.</p><p class="text-xs text-slate-500 mt-1">Try clearing the search query or switching to \"All 180 Matches\".</p></div>';
         return;
       }}
 
@@ -455,7 +566,7 @@ html = f"""<!DOCTYPE html>
         }} else if (isExcluded) {{
           statusBadge = '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">🗑️ Excluded</span>';
         }} else {{
-          statusBadge = '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">⭐ Approved Queue</span>';
+          statusBadge = '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">⭐ Fresh Queue</span>';
         }}
 
         const deleteBtn = isExcluded
@@ -542,53 +653,34 @@ html = f"""<!DOCTYPE html>
         '<div class="flex items-center gap-4 mb-6">' +
           photoHtml +
           '<div>' +
-            '<div class="flex items-center gap-2 mb-1">' +
-              '<h2 class="text-2xl font-black text-white">' + c.name + '</h2>' +
-              getCareerBadge(c.career_category) +
+            '<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-1">' +
+              '⭐ 33.0 / 36 Gunas (Param Uttama)' +
             '</div>' +
-            '<p class="text-sm text-slate-300">' + c.age + ' Years • ' + c.height + ' • ' + c.city + ', ' + c.state + '</p>' +
-            '<p class="text-xs text-amber-400 font-semibold mt-0.5">Shaadi ID: ' + c.pid + '</p>' +
+            '<h2 class="text-xl font-bold text-white">' + c.name + '</h2>' +
+            '<p class="text-xs text-slate-400">ID: ' + c.pid + ' • ' + c.age + ' yrs • ' + c.height + '</p>' +
           '</div>' +
         '</div>' +
-
         '<div class="grid grid-cols-2 gap-3 text-xs mb-6">' +
-          '<div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">' +
-            '<span class="text-slate-400 block mb-1">Career Field</span>' +
-            '<span class="text-white font-bold">' + (c.career_category || 'Professional') + '</span>' +
-          '</div>' +
-          '<div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">' +
-            '<span class="text-slate-400 block mb-1">Occupation & Company</span>' +
-            '<span class="text-white font-bold">' + (c.occupation || 'Professional') + (c.company ? ' at ' + c.company : '') + '</span>' +
-          '</div>' +
-          '<div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">' +
-            '<span class="text-slate-400 block mb-1">Education & College</span>' +
-            '<span class="text-white font-bold">' + (c.education || 'Graduate') + (c.college ? ' (' + c.college + ')' : '') + '</span>' +
-          '</div>' +
-          '<div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">' +
-            '<span class="text-slate-400 block mb-1">Annual Salary</span>' +
-            '<span class="text-emerald-400 font-bold">' + (c.income || 'Confidential') + '</span>' +
-          '</div>' +
-          '<div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">' +
-            '<span class="text-slate-400 block mb-1">Astrological Nakshatra</span>' +
-            '<span class="text-amber-300 font-bold">' + c.nakshatra + ' (Moon: ' + c.moon_sign + ')</span>' +
-          '</div>' +
-          '<div class="p-3 rounded-xl bg-slate-900/80 border border-white/5">' +
-            '<span class="text-slate-400 block mb-1">Community & Caste</span>' +
-            '<span class="text-slate-200 font-bold">' + c.caste + (c.sub_caste && c.sub_caste !== '-' ? ' (' + c.sub_caste + ')' : '') + '</span>' +
-          '</div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Career Sector</span><strong class="text-white">' + c.career_category + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Occupation</span><strong class="text-white">' + (c.occupation || '-') + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Employer / Company</span><strong class="text-white">' + (c.company || 'Not Specified') + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Annual Income</span><strong class="text-emerald-400">' + (c.income || 'Confidential') + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Education</span><strong class="text-white">' + (c.education || '-') + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">College</span><strong class="text-white">' + (c.college || 'Not Specified') + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Mother Tongue</span><strong class="text-amber-300">' + c.mother_tongue + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Caste & Subcaste</span><strong class="text-white">' + c.caste + (c.sub_caste && c.sub_caste !== '-' ? ' (' + c.sub_caste + ')' : '') + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Location</span><strong class="text-white">' + c.city + ', ' + c.state + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Astro Nakshatra</span><strong class="text-indigo-300">' + (c.nakshatra || '-') + ' (' + (c.moon_sign || '-') + ')</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Profile Managed By</span><strong class="text-slate-200">' + c.managed_by + '</strong></div>' +
+          '<div class="p-3 rounded-xl bg-slate-900/60 border border-white/5"><span class="text-slate-400 block text-[10px] uppercase">Outreach Status</span><strong class="' + (c.contacted ? 'text-emerald-400' : 'text-amber-400') + '">' + (c.contacted ? '✅ Contacted' : '⭐ Fresh Queue') + '</strong></div>' +
         '</div>' +
-
-        '<div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-6">' +
-          '<div class="text-xs uppercase tracking-wider font-extrabold text-amber-300 mb-1">Astrological Compatibility</div>' +
-          '<div class="text-lg font-black text-white">' + Number(c.score).toFixed(1) + ' / 36 Gunas • ' + c.tier + '</div>' +
-          '<p class="text-xs text-slate-300 mt-1">Exceptional astrological harmony with zero Nadi or Bhakoot doshas, ensuring marital bliss and long-term peace.</p>' +
-        '</div>' +
-
         '<div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">' +
-          deleteModalBtn +
+          '<a href="' + c.profile_url + '" target="_blank" class="px-5 py-2.5 rounded-xl font-bold text-xs bg-amber-500 text-slate-950 hover:bg-amber-400 transition flex items-center gap-1.5">' +
+            '<span>Open Shaadi Profile</span> ↗' +
+          '</a>' +
           '<div class="flex items-center gap-2">' +
+            deleteModalBtn +
             '<button onclick="closeModal()" class="px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">Close</button>' +
-            '<a href="' + c.profile_url + '" target="_blank" class="px-5 py-2.5 rounded-xl font-bold text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-1 shadow-lg shadow-amber-500/20">Open on Shaadi.com ↗</a>' +
           '</div>' +
         '</div>';
 
@@ -605,21 +697,30 @@ html = f"""<!DOCTYPE html>
       const activeApproved = uncontacted.filter(c => !excludedPids.has(c.pid));
       const pids = activeApproved.map(c => c.pid).join(', ');
       navigator.clipboard.writeText(pids).then(() => {{
-        alert('✅ Copied ' + activeApproved.length + ' approved active profile IDs to clipboard!');
+        alert('✅ Copied ' + activeApproved.length + ' approved fresh profile IDs to clipboard!');
       }}).catch(err => {{
         prompt('Copy approved profile IDs manually:', pids);
       }});
     }}
 
-    // Initial render
+    function copyAll180Pids() {{
+      const pids = candidates.map(c => c.pid).join(', ');
+      navigator.clipboard.writeText(pids).then(() => {{
+        alert('✅ Copied ALL ' + candidates.length + ' profile IDs (33.0 / 36 Gunas) to clipboard!');
+      }}).catch(err => {{
+        prompt('Copy all profile IDs manually:', pids);
+      }});
+    }}
+
+    // Initial render: DEFAULT TO ALL 180 PROFILES
     updateCounters();
-    applyFilters();
+    setFilter('all');
   </script>
 </body>
 </html>
 """
 
-# Save to both Shaadi_180_Elite_33_Gunas_Review.html and Shaadi_150_Elite_33_Gunas_Review.html
+# Output paths for HTML
 out_180_html = os.path.join(BASE_DIR, 'Shaadi_180_Elite_33_Gunas_Review.html')
 out_150_html = os.path.join(BASE_DIR, 'Shaadi_150_Elite_33_Gunas_Review.html')
 
@@ -632,51 +733,60 @@ try:
     shutil.copy2(out_180_html, os.path.join(DOCS_DIR, 'Shaadi_180_Elite_33_Gunas_Review.html'))
     shutil.copy2(out_150_html, os.path.join(DOCS_DIR, 'Shaadi_150_Elite_33_Gunas_Review.html'))
 except Exception as e:
-    print('Docs mirror error:', e)
+    print('Docs save error:', e)
 
-# 2. Generate Excel Workbook for 180
+# Also copy to pradeep-workspace if different
+PRADEEP_WORKSPACE = '/home/upc/pradeep-workspace'
+if os.path.exists(PRADEEP_WORKSPACE) and os.path.realpath(PRADEEP_WORKSPACE) != os.path.realpath(BASE_DIR):
+    shutil.copy2(out_180_html, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_180_Elite_33_Gunas_Review.html'))
+    shutil.copy2(out_150_html, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_150_Elite_33_Gunas_Review.html'))
+
+# 2. Generate Professional Excel Workbook (180 Candidates)
 wb = openpyxl.Workbook()
 ws = wb.active
 ws.title = "Elite 180 - 33 Gunas"
+ws.views.sheetView[0].showGridLines = True
 
 headers = [
     "#", "Profile ID", "Candidate Name", "Gunas Score", "Celestial Tier",
     "Career Sector", "Income Tier", "Annual Income", "Occupation", "Employer",
     "Education", "College", "Age", "Height", "Mother Tongue",
-    "Caste / Community", "Nakshatra", "City", "State", "Managed By",
-    "Outreach Status", "Shaadi Profile URL"
+    "Caste / Community", "Nakshatra", "City", "State", "Managed By", "Outreach Status", "Shaadi Profile URL"
 ]
+ws.append(headers)
 
-header_fill = PatternFill(start_color="0F172A", end_color="0F172A", fill_type="solid")
-header_font = Font(name="Calibri", size=11, bold=True, color="F59E0B")
-center_align = Alignment(horizontal="center", vertical="center")
-left_align = Alignment(horizontal="left", vertical="center")
+header_fill = PatternFill(start_color="1E1B4B", end_color="1E1B4B", fill_type="solid")
+gold_font = Font(name="Calibri", size=11, bold=True, color="FDE047")
 thin_border = Border(
     left=Side(style='thin', color='CBD5E1'),
     right=Side(style='thin', color='CBD5E1'),
     top=Side(style='thin', color='CBD5E1'),
     bottom=Side(style='thin', color='CBD5E1')
 )
+center_align = Alignment(horizontal="center", vertical="center")
+left_align = Alignment(horizontal="left", vertical="center")
 
-ws.append(headers)
+contacted_fill = PatternFill(start_color="DCFCE7", end_color="DCFCE7", fill_type="solid")
+fresh_fill = PatternFill(start_color="FEF3C7", end_color="FEF3C7", fill_type="solid")
+
 for col_idx in range(1, len(headers) + 1):
     cell = ws.cell(row=1, column=col_idx)
     cell.fill = header_fill
-    cell.font = header_font
+    cell.font = gold_font
     cell.alignment = center_align
+    cell.border = thin_border
+ws.row_dimensions[1].height = 28
 
-contacted_fill = PatternFill(start_color="ECFDF5", end_color="ECFDF5", fill_type="solid")
-
-for idx, c in enumerate(candidates, 1):
-    inc = c.get('income', 'Confidential')
-    cat = c.get('career_category', 'Professional')
+for idx, c in enumerate(candidates, start=1):
+    inc = c.get('income') or 'Confidential'
+    cat = c.get('career_category') or 'Professional'
     
     if is_high_salary(inc):
         inc_tier = "High Earner (₹10L+)"
-    elif inc and 'not' in inc.lower():
-        inc_tier = "Family Focus / Non-earning"
-    elif inc and 'dont' in inc.lower():
-        inc_tier = "Private / Confidential"
+    elif any(k in inc.lower() for k in ['7 lakh', '6 lakh', '5 lakh', '4 lakh']):
+        inc_tier = "Mid Earner (₹4-10L)"
+    elif 'homemaker' in cat.lower():
+        inc_tier = "Family Homemaker"
     else:
         inc_tier = "Standard Professional"
 
@@ -719,6 +829,8 @@ for idx, c in enumerate(candidates, 1):
             
         if c.get('contacted') and col_idx == 21:
             cell.fill = contacted_fill
+        elif not c.get('contacted') and col_idx == 21:
+            cell.fill = fresh_fill
 
 for col in ws.columns:
     max_len = max(len(str(cell.value or '')) for cell in col)
@@ -733,9 +845,12 @@ wb.save(out_150_xlsx)
 try:
     shutil.copy2(out_180_xlsx, os.path.join(DOCS_DIR, 'Shaadi_180_Elite_33_Gunas_Curation.xlsx'))
     shutil.copy2(out_150_xlsx, os.path.join(DOCS_DIR, 'Shaadi_150_Elite_33_Gunas_Curation.xlsx'))
+    if os.path.exists(PRADEEP_WORKSPACE) and os.path.realpath(PRADEEP_WORKSPACE) != os.path.realpath(BASE_DIR):
+        shutil.copy2(out_180_xlsx, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_180_Elite_33_Gunas_Curation.xlsx'))
+        shutil.copy2(out_150_xlsx, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_150_Elite_33_Gunas_Curation.xlsx'))
 except Exception as e:
     print('Docs save error:', e)
 
-print(f"Artifacts successfully written for 180 candidates:")
+print(f"Artifacts successfully written for {len(candidates)} candidates:")
 print(f" - HTML Review Hub: {out_180_html}")
 print(f" - Excel Workbook: {out_180_xlsx}")
