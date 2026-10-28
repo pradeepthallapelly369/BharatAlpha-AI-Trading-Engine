@@ -3,8 +3,10 @@ import os
 import sys
 import json
 import time
+import random
 import argparse
 import urllib.request
+import urllib.error
 from datetime import datetime
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +22,6 @@ os.makedirs(LOG_DIR, exist_ok=True)
 
 CONFIG_FILE = os.path.join(DATA_DIR, 'inbound_auto_config.json')
 SESSION_FILE = os.path.join(DATA_DIR, 'shaadi_session.json')
-MASTER_FILE = os.path.join(DATA_DIR, 'shaadi_outreach_master.json')
 AUTO_REPLIES_FILE = os.path.join(DATA_DIR, 'shaadi_auto_replies.json')
 WHATSAPP_QUEUE_FILE = os.path.join(SERVICE_DIR, 'whatsapp_outbox_queue.json')
 WHATSAPP_DISPATCHED_FILE = os.path.join(DATA_DIR, 'whatsapp_dispatched.json')
@@ -78,6 +79,68 @@ def fetch_live_accepted(member_id, token, app_key):
     except Exception as e:
         log(f'Error fetching live accepted inbox: {e}')
         return []
+
+def check_chat_replies_status(member_id, target_pid, token, app_key):
+    url = f'https://ww4.shaadi.com/api/messages/{member_id}?recipient_ids={target_pid}&type=unified'
+    req = urllib.request.Request(url, headers=get_headers(token, app_key), method='GET')
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode('utf-8')).get('data', {}).get(target_pid, {})
+            msgs = data.get('messages', [])
+            sent_replies = [m for m in msgs if m.get('from') == member_id and m.get('type') == 'chat']
+            her_msgs = [m for m in msgs if m.get('from') == target_pid]
+            latest_inbound_id = her_msgs[0].get('message_id') if her_msgs else ''
+            latest_inbound_type = her_msgs[0].get('type', 'chat') if her_msgs else 'chat'
+            return len(sent_replies) > 0, latest_inbound_id, latest_inbound_type, msgs
+    except Exception as e:
+        log(f'Error checking chat status for {target_pid}: {e}')
+        return False, '', 'chat', []
+
+def mark_message_as_read(member_id, target_pid, msg_id, msg_type, token, app_key):
+    if not msg_id:
+        return
+    ts_ms = str(int(time.time() * 1000))
+    payload = {
+        'message_id': msg_id,
+        'recipient_id': target_pid,
+        'type': msg_type,
+        'status': 'read',
+        'client_time': ts_ms,
+        'server_time': ts_ms
+    }
+    url = f'https://ww4.shaadi.com/api/messages/{member_id}'
+    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers=get_headers(token, app_key), method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            log(f'-> Marked inbound message {msg_id} as read for {target_pid}.')
+    except Exception as e:
+        log(f'Error marking message as read for {target_pid}: {e}')
+
+def send_shaadi_chat_reply(member_id, target_pid, text_msg, token, app_key):
+    rand_hex = hex(random.randint(0x10000000, 0xffffffff))[2:]
+    ts_ms = str(int(time.time() * 1000))
+    msg_id = f'web-{member_id}-{target_pid}-{rand_hex[:4]}-{rand_hex[4:]}-{ts_ms}'
+    payload = {
+        'message_id': msg_id,
+        'recipient_id': target_pid,
+        'type': 'chat',
+        'status': 'sent',
+        'client_time': ts_ms,
+        'server_time': ts_ms,
+        'message': text_msg,
+        'raw_message': text_msg
+    }
+    url = f'https://ww4.shaadi.com/api/messages/{member_id}'
+    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers=get_headers(token, app_key), method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            res = json.loads(resp.read().decode('utf-8'))
+            sent_msg_id = res.get('data', {}).get('msg_id', msg_id)
+            log(f'-> SENT SHAADI CHAT REPLY to {target_pid}: msg_id={sent_msg_id}')
+            return True, sent_msg_id
+    except Exception as e:
+        log(f'Error sending Shaadi chat reply to {target_pid}: {e}')
+        return False, None
 
 def unmask_contact_details(member_id, target_pid, token, app_key):
     payload = {
@@ -138,6 +201,7 @@ def run_inbound_cycle():
     templates = config.get('templates', {})
 
     wa_dispatched = load_json(WHATSAPP_DISPATCHED_FILE, default={})
+    shaadi_replies = load_json(AUTO_REPLIES_FILE, default={})
 
     accepted_items = fetch_live_accepted(member_id, token, app_key)
     log(f'Scanned live inbox: found {len(accepted_items)} accepted connections.')
@@ -152,17 +216,52 @@ def run_inbound_cycle():
             target_pid = conn.get('from') or brief_id
 
         name = pb.get('Name', {}).get('displayName') or target_pid
+        posted_by = item.get('account', {}).get('posted_by', '')
 
-        msg_details = item.get('messages', [])
-        has_inbound_msg = len(msg_details) > 0
-        latest_msg = msg_details[0].get('message', '') if has_inbound_msg else ''
+        # 1. SHAADI CHAT AUTO-REPLY CHECK & DISPATCH
+        has_replied, inbound_msg_id, inbound_msg_type, _ = check_chat_replies_status(member_id, target_pid, token, app_key)
+        
+        if not has_replied and target_pid not in shaadi_replies:
+            log(f'Found pending Shaadi reply for: {name} ({target_pid})')
+            if inbound_msg_id:
+                mark_message_as_read(member_id, target_pid, inbound_msg_id, inbound_msg_type, token, app_key)
 
+            if 'Parent' in posted_by or 'Guardian' in posted_by:
+                chat_msg = (
+                    f'Hello! Thank you so much for your kind response. '
+                    f'We are truly glad you liked my profile and would love to take this conversation forward. '
+                    f'Since messages on the portal can sometimes experience delays, we would be delighted to connect directly on WhatsApp / Phone: {my_whatsapp}. '
+                    f'Please let us know if the elders would like to speak or if we can connect on WhatsApp. '
+                    f'Looking forward to speaking with you and your family! 😊'
+                )
+            else:
+                first_name = name.split()[0] if name else ''
+                greeting = f'Hello {first_name}!' if first_name else 'Hello!'
+                chat_msg = (
+                    f'{greeting} Thank you for your positive response. '
+                    f'I am really glad you liked my profile and would love to take the conversation forward. '
+                    f'Since messages here on the portal can sometimes experience delays, please feel free to connect with me directly on WhatsApp / Phone: {my_whatsapp}. '
+                    f'Looking forward to speaking with you! 😊'
+                )
+
+            chat_msg = chat_msg.replace('Namaskaram', 'Hello').replace('namaskaram', 'hello')
+            success, msg_id = send_shaadi_chat_reply(member_id, target_pid, chat_msg, token, app_key)
+            if success:
+                shaadi_replies[target_pid] = {
+                    'name': name,
+                    'profile_id': target_pid,
+                    'sent_at': datetime.now().isoformat(),
+                    'message_id': msg_id,
+                    'message': chat_msg
+                }
+                save_json(AUTO_REPLIES_FILE, shaadi_replies)
+
+        # 2. WHATSAPP AUTO-DISPATCH
         clean_target = ''.join(c for c in target_pid if c.isdigit())
         if target_pid in wa_dispatched or any(clean_target in k for k in wa_dispatched.keys()):
             continue
 
-        log(f'Processing candidate: {name} ({target_pid}) | Message: "{latest_msg[:60]}..."')
-
+        log(f'Processing WhatsApp dispatch for: {name} ({target_pid})')
         mobile, email = unmask_contact_details(member_id, target_pid, token, app_key)
         if not mobile and brief_id and brief_id != target_pid:
             mobile, email = unmask_contact_details(member_id, brief_id, token, app_key)
@@ -202,7 +301,6 @@ def run_inbound_cycle():
             'phone': clean_phone,
             'email': email,
             'profile_id': target_pid,
-            'inbound_message': latest_msg,
             'queued_at': datetime.now().isoformat(),
             'message': wa_template
         }
