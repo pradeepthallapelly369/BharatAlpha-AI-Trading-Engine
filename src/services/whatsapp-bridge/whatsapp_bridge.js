@@ -113,26 +113,21 @@ client.on("ready", async () => {
             cleanPhone = "91" + cleanPhone;
         }
 
-        const chatId = cleanPhone + "@c.us";
-        log("Checking if +" + cleanPhone + " is registered on WhatsApp...");
+        log("Resolving WhatsApp recipient ID for +" + cleanPhone + "...");
 
         try {
-            const isRegistered = await client.isRegisteredUser(chatId);
-            if (!isRegistered) {
-                log("Warning: +" + cleanPhone + " is not registered on WhatsApp.");
-                console.log(JSON.stringify({ success: false, error: "number_not_registered", phone: cleanPhone }));
-                await client.destroy();
-                process.exit(2);
-            }
-
-            log("Sending autonomous message to +" + cleanPhone + "...");
-            const sendResult = await client.sendMessage(chatId, targetMessage);
-            log("Message successfully dispatched to +" + cleanPhone + "! (ID: " + sendResult.id._serialized + ")");
+            const numberDetails = await client.getNumberId(cleanPhone);
+            const targetId = numberDetails ? numberDetails._serialized : (cleanPhone + "@c.us");
+            
+            log("Sending autonomous message to +" + cleanPhone + " (target ID: " + targetId + ")...");
+            const sendResult = await client.sendMessage(targetId, targetMessage);
+            const msgId = sendResult && sendResult.id ? sendResult.id._serialized : "sent_ok";
+            log("Message successfully dispatched to +" + cleanPhone + "! (ID: " + msgId + ")");
 
             console.log(JSON.stringify({
                 success: true,
                 phone: cleanPhone,
-                message_id: sendResult.id._serialized,
+                message_id: msgId,
                 timestamp: new Date().toISOString()
             }));
 
@@ -169,16 +164,13 @@ function startQueuePoller() {
                 if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
 
                 if (cleanPhone && message) {
-                    log("[Daemon] Sending message to " + (name || candidate_id) + " (+" + cleanPhone + ")...");
-                    const chatId = cleanPhone + "@c.us";
+                    log("[Daemon] Resolving recipient ID for " + (name || candidate_id) + " (+" + cleanPhone + ")...");
                     try {
-                        const isReg = await client.isRegisteredUser(chatId);
-                        if (isReg) {
-                            await client.sendMessage(chatId, message);
-                            log("[Daemon] Dispatched to +" + cleanPhone + " successfully.");
-                        } else {
-                            log("[Daemon] +" + cleanPhone + " is not on WhatsApp.");
-                        }
+                        const numberDetails = await client.getNumberId(cleanPhone);
+                        const targetId = numberDetails ? numberDetails._serialized : (cleanPhone + "@c.us");
+                        log("[Daemon] Dispatched to +" + cleanPhone + " (target: " + targetId + ")...");
+                        await client.sendMessage(targetId, message);
+                        log("[Daemon] Dispatched to +" + cleanPhone + " successfully.");
                     } catch (e) {
                         log("[Daemon] Error sending to +" + cleanPhone + ": " + e.message);
                     }
