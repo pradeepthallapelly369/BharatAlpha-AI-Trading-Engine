@@ -117,7 +117,7 @@ client.on("ready", async () => {
 
         try {
             const numberDetails = await client.getNumberId(cleanPhone);
-            const targetId = numberDetails ? numberDetails._serialized : (cleanPhone + "@c.us");
+            const targetId = cleanPhone + "@c.us"; // ALWAYS send to phone@c.us, NEVER @lid
             
             log("Sending autonomous message to +" + cleanPhone + " (target ID: " + targetId + ")...");
             const sendResult = await client.sendMessage(targetId, targetMessage);
@@ -167,7 +167,7 @@ function startQueuePoller() {
                     log("[Daemon] Resolving recipient ID for " + (name || candidate_id) + " (+" + cleanPhone + ")...");
                     try {
                         const numberDetails = await client.getNumberId(cleanPhone);
-                        const targetId = numberDetails ? numberDetails._serialized : (cleanPhone + "@c.us");
+                        const targetId = cleanPhone + "@c.us"; // ALWAYS send to phone@c.us, NEVER @lid
                         log("[Daemon] Dispatched to +" + cleanPhone + " (target: " + targetId + ")...");
                         await client.sendMessage(targetId, message);
                         log("[Daemon] Dispatched to +" + cleanPhone + " successfully.");
