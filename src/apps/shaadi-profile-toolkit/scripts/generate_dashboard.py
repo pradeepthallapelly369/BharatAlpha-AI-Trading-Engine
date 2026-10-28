@@ -1503,8 +1503,8 @@ html_content = f"""<!DOCTYPE html>
         const hasPhoto = p.Photo_Thumbnail && p.Photo_Status !== 'photo_request' && !p.Photo_Thumbnail.includes('photo-request');
         
         const photoEl = hasPhoto
-          ? '<img src="' + p.Photo_Thumbnail + '" alt="' + (p.Full_Name || '') + '" class="w-10 h-10 rounded-xl object-cover ring-1 ring-rose-500/30 flex-shrink-0" onerror="this.outerHTML=\'<div class=\"w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-xs\">' + initials + '</div>\'">'
-          : '<div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-xs flex-shrink-0">' + initials + '</div>';
+          ? '<div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-xs flex-shrink-0 relative overflow-hidden ring-1 ring-rose-500/30"><span class="absolute">' + initials + '</span><img src="' + p.Photo_Thumbnail + '" alt="' + (p.Full_Name || '') + '" class="w-full h-full object-cover relative z-10" onerror="this.remove()"></div>'
+          : '<div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-xs flex-shrink-0 ring-1 ring-rose-500/30">' + initials + '</div>';
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/40 transition';
