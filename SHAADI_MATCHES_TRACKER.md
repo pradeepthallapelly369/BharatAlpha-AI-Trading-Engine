@@ -2,7 +2,7 @@
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-10-28 16:28:18 IST
+**Last Refresh:** 2026-10-28 19:19:51 IST
 
 ---
 
@@ -13,9 +13,9 @@
 | **Total Profiles In Pool** | **370** | Sourcing |
 | **Total Invitations Delivered** | **229** | Delivery (100% 200 OK) |
 | **Telugu / Hyderabad Priority Matches** | **125** | Community Focus |
-| **"Uttama" (Top 0.1% Compatibility) Profiles** | **184** | High-Astro (>= 28 Gunas) |
+| **"Uttama" (Top 0.1% Compatibility) Profiles** | **183** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
-| **Average Kundali Score** | **27.4 / 36** | Quality |
+| **Average Kundali Score** | **27.3 / 36** | Quality |
 | **Account Safety Status** | **100% Clean** | 12s Rate Pacing (Zero Flagging) |
 
 ---
@@ -36,7 +36,7 @@
 | 10 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Pallavi Gangwar](https://my.shaadi.com/profile?profileid=9SH35639335)** | **Self** | Hindi • Hyderabad | Teacher (INR 15 Lakh to 20 Lakh) | 2 Brothers, 2 Sisters | **31.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SH35639335) |
 | 11 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Sonali Sutar](https://my.shaadi.com/profile?profileid=HSHr5549691)** | **Parent / Guardian** | Marathi • Pune | Software Professional (Others) (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **31.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=HSHr5549691) |
 | 12 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Sarakshi Srivastava](https://my.shaadi.com/profile?profileid=2SHu0834820)** | **Self** | Hindi • Delhi | Legal Professional (Others) (INR 10 Lakh to 15 Lakh) | 1 Sister | **31.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=2SHu0834820) |
-| 13 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Prathiksha Rs](https://my.shaadi.com/profile?profileid=hSHr9118869)** | **Parent / Guardian** | Telugu • Other | Marketing Professional (Confidential / Undisclosed) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=hSHr9118869) |
+| 13 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Prathiksha Rs](https://my.shaadi.com/profile?profileid=hSHr9118869)** | **Parent / Guardian** | Telugu • Other | Marketing Professional (Confidential / Undisclosed) | No siblings (Only child) | **7.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=hSHr9118869) |
 | 14 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Lakshmi Mahender](https://my.shaadi.com/profile?profileid=aSH85270115)** | **Parent / Guardian** | Telugu • Hyderabad | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | 1 Sister | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=aSH85270115) |
 | 15 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Sumithra Panduga](https://my.shaadi.com/profile?profileid=7SH76398971)** | **Sibling** | Telugu • Hyderabad | Teacher (INR 4 Lakh to 7 Lakh) | 1 Brother, 2 Sisters (2 Married) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=7SH76398971) |
 | 16 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Jyothi Swaroopa U](https://my.shaadi.com/profile?profileid=NSH21665749)** | **Parent / Guardian** | Telugu • Hyderabad | Consultant / Supervisor / Team Leads (INR 15 Lakh to 20 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=NSH21665749) |
