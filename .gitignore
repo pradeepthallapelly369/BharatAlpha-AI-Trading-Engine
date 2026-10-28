@@ -98,3 +98,4 @@ world-clocks/
 yarn-debug.log*
 yarn-error.log*
 /scripts/
+.wwebjs_cache/
