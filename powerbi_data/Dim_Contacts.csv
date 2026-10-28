@@ -60,3 +60,131 @@ Contact_ID,Job_ID,Contact_Name,Contact_Title,Company_Name,Contact_Email,Source_C
 75,5fb8c8ea358f8ef521df464b162cbe4d,WeDo Hiring Team,Hiring Team / Recruiter,WeDo,omar.bakali@wedotech.uk,7d Posting Contact,Role: Data Migration Lead (D365) | Source: JobSpy-Linkedin (7d),wedotech.uk,2026-10-23
 76,d46f869a7d0c7838b864fed99633a001,Coalition Inc. Hiring Team,Hiring Team / Recruiter,Coalition Inc.,candidateaccommodations@coalitioninc.com,7d Posting Contact,"Role: Senior Software Engineer, AI Automation | Source: JobSpy-Indeed (7d)",coalitioninc.com,2026-10-23
 77,784df2e39e04eb00c4596849cd342e6d,Anaptyss Hiring Team,Hiring Team / Recruiter,Anaptyss,notifications@anaptyss.com,7d Posting Contact,Role: Snowflake Engineer | Source: JobSpy-Linkedin (7d),anaptyss.com,2026-10-23
+78,ca6ef3fe10db67141ada8b6111fb8f4c,LendingTree Recruiter,Technical Recruiter / Talent Lead,LendingTree,humanresources@lendingtree.com,LinkedIn/Indeed Direct Post,Extracted from post for Data Product Analyst,lendingtree.com,2026-10-28
+79,7b29ecc155e2af52c81242edd27e13b3,iRhythm Technologies Recruiter,Technical Recruiter / Talent Lead,iRhythm Technologies,taops@irhythmtech.com,LinkedIn/Indeed Direct Post,"Extracted from post for Senior Director, Global Infrastructure Technology & Operations",irhythmtech.com,2026-10-28
+80,2a6c423534b71505acbf1919d695664b,nan Recruiter,Technical Recruiter / Talent Lead,nan,doh.sm.reasonable.accommodation@health.ny.gov,LinkedIn/Indeed Direct Post,Extracted from post for Student Assistant - Artificial Intelligence - 00654 - Albany,health.ny.gov,2026-10-28
+81,8386ead8c834b78c01545b73db9efe39,ICF Recruiter,Technical Recruiter / Talent Lead,ICF,candidateaccommodation@icf.com,LinkedIn/Indeed Direct Post,"Extracted from post for Automated Test Engineer, Manager (Remote US)",icf.com,2026-10-28
+82,6c9d59893dee3665e5a6ccaf71ded6f8,Fiserv Recruiter,Technical Recruiter / Talent Lead,Fiserv,askhr.us@fiserv.com,LinkedIn/Indeed Direct Post,Extracted from post for Senior Data Analyst / Data Engineer,fiserv.com,2026-10-28
+83,7c827d5e5f26d41300ee017c0a8212f5,hims & hers Recruiter,Technical Recruiter / Talent Lead,hims & hers,accommodations@forhims.com,LinkedIn/Indeed Direct Post,"Extracted from post for Director, Sales & Operations Planning",forhims.com,2026-10-28
+84,behzadeceaudk,Aarhus_Behzad,Data / Engineering Lead,I lead the A3 Lab at Aarhus University a,behzad@ece.au.dk,HN Who is Hiring Oct 2026,Posted: 2026-10-09,ece.au.dk,2026-10-28
+85,lisapropellabsai,lg-propel,"Staff Full-Stack Engineer, Quality &amp; Delivery",Propel Labs,lisa@propellabs.ai,HN Who is Hiring Oct 2026,Posted: 2026-10-09,propellabs.ai,2026-10-28
+86,juliusskieslearncom,JuliusSu,"iOS Developer, embedded at the UCLA Kasari Lab",SKIES,julius@skieslearn.com,HN Who is Hiring Oct 2026,Posted: 2026-10-08,skieslearn.com,2026-10-28
+87,wbiceyecom,wojciech12,"Platform, DevOps and Observability Engineers (Senior&#x2F;St",ICEYE,wb@iceye.com,HN Who is Hiring Oct 2026,Posted: 2026-10-08,iceye.com,2026-10-28
+88,kietsupersetsh,hoakiet98,"Founding Engineer, Founding Design Engineer",Superset,kiet@superset.sh,HN Who is Hiring Oct 2026,Posted: 2026-10-07,superset.sh,2026-10-28
+89,sanderdijkhuiscleverbasecom,Sander Dijkhuis,https:&#x2F;&#x2F;cleverbase.com&#x2F;,Cleverbase,sander.dijkhuis@cleverbase.com,HN Who is Hiring Oct 2026,Posted: 2026-10-07,cleverbase.com,2026-10-28
+90,scottdeakinbuoyantio,Scott Deakin,Senior Software Engineer – Kubernetes &#x2F; Distributed Sys,Buoyant,scott.deakin@buoyant.io,HN Who is Hiring Oct 2026,Posted: 2026-10-07,buoyant.io,2026-10-28
+91,ceocomographcom,comograph,Go-To-Market (GTM) Specialist,Comograph,ceo@comograph.com,HN Who is Hiring Oct 2026,Posted: 2026-10-06,comograph.com,2026-10-28
+92,tsalehcoreweavecom,tammersaleh,Specialist Field Engineers,CoreWeave,tsaleh@coreweave.com,HN Who is Hiring Oct 2026,Posted: 2026-10-06,coreweave.com,2026-10-28
+93,paulephraimebukagmailcom,Paulyonewaytech,Software Engineer &amp; Data Analyst,Early-stage Startup,paulephraimebuka@gmail.com,HN Who is Hiring Oct 2026,Posted: 2026-10-05,gmail.com,2026-10-28
+94,recruitingalbertcom,meetalbert,REMOTE ALMOST ANYWHERE IN THE WORLD,ALBERT,recruiting@albert.com,HN Who is Hiring Oct 2026,Posted: 2026-10-05,albert.com,2026-10-28
+95,cbqgreenziecom,seebq2,"Robotics Software Engineer (Experienced, 3–6 yrs)",Greenzie,cbq@greenzie.com,HN Who is Hiring Oct 2026,Posted: 2026-10-05,greenzie.com,2026-10-28
+96,jamesinfohawkcom,scanr,Software Engineer,InfoHawk,james@infohawk.com,HN Who is Hiring Oct 2026,Posted: 2026-10-05,infohawk.com,2026-10-28
+97,hughassumeaicom,AssumeAI,AI Engineer (£30&#x2F;hr) and Senior AI Engineer (£50&#x2F;h,AssumeAI,hugh@assume-ai.com,HN Who is Hiring Oct 2026,Posted: 2026-10-05,assume-ai.com,2026-10-28
+98,coltonopaxacom,coltonopaxa,"Founding Engineer, Forward Deployed (full-stack)",Opaxa,colton@opaxa.com,HN Who is Hiring Oct 2026,Posted: 2026-10-05,opaxa.com,2026-10-28
+99,dylanjoinpondai,DylanCZ,Head of Engineering (founding-level),Pond AI,dylan@joinpond.ai,HN Who is Hiring Oct 2026,Posted: 2026-10-04,joinpond.ai,2026-10-28
+100,hannahftalumnistanfordedu,cargorobotics26,Data / Engineering Lead,Overjoyed to partner with Menlo Research,hannahft@alumni.stanford.edu,HN Who is Hiring Oct 2026,Posted: 2026-10-03,alumni.stanford.edu,2026-10-28
+101,lazarbukejlovicicloudcom,Bukejlovic,Data / Engineering Lead,"Location: Dubrovnik, Croatia",lazarbukejlovic@icloud.com,HN Who is Hiring Oct 2026,Posted: 2026-10-03,icloud.com,2026-10-28
+102,mernaahmedemara13gmailcom,mernaemara,"Member of Technical Staff, Applied AI",GC AI,mernaahmedemara13@gmail.com,HN Who is Hiring Oct 2026,Posted: 2026-10-03,gmail.com,2026-10-28
+103,hassanamirkaveronixcom,Hassan Amir,Data / Engineering Lead,Software Engineer — Remote — US Only,hassan.amir@kaveronix.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,kaveronix.com,2026-10-28
+104,ehuberparadromicscom,edmundhuber,Embedded Software Engineer,Paradromics,ehuber@paradromics.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,paradromics.com,2026-10-28
+105,johnwithrebarai,jlarks32,"Software Engineers (Product, Applied AI, ML Infra, Data Plat",Rebar,john@withrebar.ai,HN Who is Hiring Oct 2026,Posted: 2026-10-02,withrebar.ai,2026-10-28
+106,tai3426ggmailcom,vanishAI_2026,Data / Engineering Lead,Founding Engineer  — Stealth Project,tai3426g@gmail.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,gmail.com,2026-10-28
+107,hiringtechjobfindercom,TJF-hiring,Data / Engineering Lead,GROWTH HACKER - GLOBAL - $50&#x2F;HR,hiring@techjobfinder.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,techjobfinder.com,2026-10-28
+108,stefansundreamstudio,sleno,Multiple Roles,Sundream Studio,stefan@sundream.studio,HN Who is Hiring Oct 2026,Posted: 2026-10-02,sundream.studio,2026-10-28
+109,joaopedrosearchatlascom,Joao Pedro,"Product Engineer (Product Manager role, not a Full-stack rol",Search Atlas,joao.pedro@searchatlas.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,searchatlas.com,2026-10-28
+110,hopefreymosingi1gmailcom,hopefreymosingi,"Location: Kabianga, Kenya",hopefreymosingi,hopefreymosingi1@gmail.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,gmail.com,2026-10-28
+111,hackernewssculptor491passinboxco,tech_founder_00,Europe &#x2F; US Remote,Looking for a commercial co-founder,hackernews.sculptor491@passinbox.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,passinbox.com,2026-10-28
+112,jnapolihncvectorcom,joshuanapoli,"Software Engineers, Senior Research Engineer",CVector,jnapoli+hn@cvector.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,cvector.com,2026-10-28
+113,timradarcom,timjulien,"Software Engineers (SRE, ML, backend, full-stack, mobile, se",Radar Labs,tim@radar.com,HN Who is Hiring Oct 2026,Posted: 2026-10-02,radar.com,2026-10-28
+114,foundersdatamintxyz,m00dy,"Rust Systems Engineer, Browser Security",Datamint,founders@datamint.xyz,HN Who is Hiring Oct 2026,Posted: 2026-10-02,datamint.xyz,2026-10-28
+115,theocableenergy,theo_cable,Software Engineer (early team),CABLE,theo@cable.energy,HN Who is Hiring Oct 2026,Posted: 2026-10-02,cable.energy,2026-10-28
+116,awphrssystemscom,aprucka1,https:&#x2F;&#x2F;hrssystems.com,HRS Systems,awp@hrssystems.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,hrssystems.com,2026-10-28
+117,chrisvarelaworkdaycom,Chris Varela,AI Creative Technologist,Workday,chris.varela@workday.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,workday.com,2026-10-28
+118,hiringvlmrun,fzysingularity,1x Founding Infrastructure Engineer,VLM Run,hiring@vlm.run,HN Who is Hiring Oct 2026,Posted: 2026-10-01,vlm.run,2026-10-28
+119,kaushalparikhkomodohealthcom,Kaushal Parikh,"Principal Product Manager, AI Products",Komodo Health,kaushal.parikh@komodohealth.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,komodohealth.com,2026-10-28
+120,ramrajvelmurugankomodohealthcom,Ramraj Velmurugan,"Principal Product Manager, AI Products",Komodo Health,ramraj.velmurugan@komodohealth.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,komodohealth.com,2026-10-28
+121,hiringksctradingcom,ksctrading,Remote,KSC Trading,hiring@ksctrading.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,ksctrading.com,2026-10-28
+122,maxchargeroboticscom,justicz,Multiple Roles,Charge Robotics,max@chargerobotics.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,chargerobotics.com,2026-10-28
+123,jasonuncountablecom,jhirshman,"NY, SF, London &amp; Toronto (In-Person)",Uncountable,jason@uncountable.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,uncountable.com,2026-10-28
+124,jforbesdescartescom,jgforbes,Senior Software Engineer,Descartes - Finale Inventory,jforbes@descartes.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,descartes.com,2026-10-28
+125,yarikvoygrtech,ymarkov,Founding Product Engineer,VOYGR,yarik@voygr.tech,HN Who is Hiring Oct 2026,Posted: 2026-10-01,voygr.tech,2026-10-28
+126,recruitingstrategytransformation,recruitingsut,Head of Development – AI Agent Platform,Strategy &amp; Transformation Consulting,recruiting@strategy-transformation.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,strategy-transformation.com,2026-10-28
+127,hannahnamespacelabscom,hannahrsmith,"San Francisco, CA &#x2F; New York, NY &#x2F; Zurich, Switzer",Namespace,hannah@namespacelabs.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,namespacelabs.com,2026-10-28
+128,recruitingstarbridgeai,melissam_rec,Senior Product Engineer,Starbridge,recruiting@starbridge.ai,HN Who is Hiring Oct 2026,Posted: 2026-10-01,starbridge.ai,2026-10-28
+129,chriszehnerfazeshiftcom,Chris Zehner,Senior Software Engineer,Fazeshift,chris.zehner@fazeshift.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,fazeshift.com,2026-10-28
+130,adamsarrangrcom,asperl,"Growth Lead, Expansion &amp; Lifecycle",Arrangr,adams@arrangr.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,arrangr.com,2026-10-28
+131,hiringsidekicklabscom,mcintyem,"Senior SWE, R&amp;D Engineer, Intelligence Engineer",Sidekick Labs,hiring@sidekicklabs.com,HN Who is Hiring Oct 2026,Posted: 2026-10-01,sidekicklabs.com,2026-10-28
+132,skfixoutlookcom,ceoj,Data / Engineering Lead,"SEEKING WORK, REMOTE - WORLDWIDE",skfix@outlook.com,HN Seeking Freelancer Oct 2026,Posted: 2026-10-14,outlook.com,2026-10-28
+133,gerhardzynteriqcloud,zynteriq,SA,SEEKING WORK,gerhard@zynteriq.cloud,HN Seeking Freelancer Oct 2026,Posted: 2026-10-14,zynteriq.cloud,2026-10-28
+134,crichsource360groupcom,crichSource360,USA &#x2F; Costa Rica,SEEKING WORK,crich@source360group.com,HN Seeking Freelancer Oct 2026,Posted: 2026-10-13,source360group.com,2026-10-28
+135,nicholasramseyone,concordance,US,SEEKING WORK,nicholas@ramsey.one,HN Seeking Freelancer Oct 2026,Posted: 2026-10-05,ramsey.one,2026-10-28
+136,geotanjazzgmailcom,george87,Europe&#x2F;US,SEEKING WORK,geotanjazz@gmail.com,HN Seeking Freelancer Oct 2026,Posted: 2026-10-05,gmail.com,2026-10-28
+137,twfarnamgmailcom,WebBurnout,NYC &#x2F; Mexico,SEEKING WORK,twfarnam@gmail.com,HN Seeking Freelancer Oct 2026,Posted: 2026-10-02,gmail.com,2026-10-28
+138,jordanjordanschatzcom,shofetim,Data / Engineering Lead,SEEKING WORK,jordan@jordanschatz.com,HN Seeking Freelancer Oct 2026,Posted: 2026-10-01,jordanschatz.com,2026-10-28
+139,jonnorthadiuvatconsultingcom,Jon North,Data / Engineering Lead,"SEEKING WORK - Contract, Remote, USA, ba",jon.north@adiuvat-consulting.com,HN Seeking Freelancer Oct 2026,Posted: 2026-10-01,adiuvat-consulting.com,2026-10-28
+140,adebayo2001ayomidegmailcom,hush1,Data / Engineering Lead,Interested in the Full Stack AI Engineer,adebayo2001ayomide@gmail.com,HN Who is Hiring Sep 2026,Posted: 2026-09-16,gmail.com,2026-10-28
+141,stevepangoai,ManalMay,Founding Software Engineer,Pango,steve@pango.ai,HN Who is Hiring Sep 2026,Posted: 2026-09-15,pango.ai,2026-10-28
+142,hilumenresearchco,Daniel_Van_Zant,Robotics &#x2F; Hardware Engineer,Lumen Labs,hi@lumenresearch.co,HN Who is Hiring Sep 2026,Posted: 2026-09-12,lumenresearch.co,2026-10-28
+143,talenthncwaico,catalystwayfare,Agent Builder,Catalyst·Wayfare AI,talent+hn@cwai.co,HN Who is Hiring Sep 2026,Posted: 2026-09-10,cwai.co,2026-10-28
+144,georgewillpraise1gmailcom,Ugochim,Data / Engineering Lead,georgewillpraise1@gmail.com + Senior sof,georgewillpraise1@gmail.com,HN Who is Hiring Sep 2026,Posted: 2026-09-10,gmail.com,2026-10-28
+145,afzalali2728gmailcom,afzal_ali,Data / Engineering Lead,"Location: Lahore, Pakistan",afzalali2728@gmail.com,HN Who is Hiring Sep 2026,Posted: 2026-09-09,gmail.com,2026-10-28
+146,amberauslandermatterhaulcom,Amber Auslander,Founding Applied AI Engineer,Matterhaul,amber.auslander@matterhaul.com,HN Who is Hiring Sep 2026,Posted: 2026-09-08,matterhaul.com,2026-10-28
+147,siarasmallprotonme,siarasmalls19,Data / Engineering Lead,Just sent in an application . Super thri,siarasmall@proton.me,HN Who is Hiring Sep 2026,Posted: 2026-09-08,proton.me,2026-10-28
+148,hassanonewaytechgmailcom,onewaytechhubs,Data / Engineering Lead,Software Engineer — Remote,hassanonewaytech@gmail.com,HN Who is Hiring Sep 2026,Posted: 2026-09-07,gmail.com,2026-10-28
+149,ahmetbossiqcom,ahmet_boss-iq,CTO Partner,BOSS-IQ,ahmet@boss-iq.com,HN Who is Hiring Sep 2026,Posted: 2026-09-07,boss-iq.com,2026-10-28
+150,emilythompsonluciaprotocolcom,Emily Thompson,Director of Corp Dev · Product Marketing Associate · MLOps E,Lucia,emily.thompson@luciaprotocol.com,HN Who is Hiring Sep 2026,Posted: 2026-09-07,luciaprotocol.com,2026-10-28
+151,chrisjorgefwdconsultingorg,joshbuildy,Data / Engineering Lead,Hiring: Senior Software Engineers,chrisjorge@fwdconsulting.org,HN Who is Hiring Sep 2026,Posted: 2026-09-03,fwdconsulting.org,2026-10-28
+152,hrtecuitycom,melissathomas,Senior Software Engineer I,Tecuity,hr@tecuity.com,HN Who is Hiring Sep 2026,Posted: 2026-09-02,tecuity.com,2026-10-28
+153,justinyanxairacom,Justin Yan,Midlevel&#x2F;Senior&#x2F;Staff Engineers,Xaira Therapeutics,justin.yan@xaira.com,HN Who is Hiring Sep 2026,Posted: 2026-09-02,xaira.com,2026-10-28
+154,enghiringsenzingcom,samlk,Platform Engineer,Senzing,enghiring@senzing.com,HN Who is Hiring Sep 2026,Posted: 2026-09-02,senzing.com,2026-10-28
+155,jgardnerrepublicservicescom,devops_monkey,Staff Engineer – Agentic AI,Republic Services,jgardner@republicservices.com,HN Who is Hiring Sep 2026,Posted: 2026-09-02,republicservices.com,2026-10-28
+156,keeleystrobepowercom,keeleyerh,Site Reliability Engineer,Strobe Power,keeley@strobepower.com,HN Who is Hiring Sep 2026,Posted: 2026-09-02,strobepower.com,2026-10-28
+157,claymcleodstjudeorg,Clay Mcleod,"Sr. Staff or Principal Software Engineer, Rust Genomics Infr",St. Jude Children&#x27;s Research Hospit,clay.mcleod@stjude.org,HN Who is Hiring Sep 2026,Posted: 2026-09-02,stjude.org,2026-10-28
+158,jlymanaxoventuresco,ljoshua,Lead Founding Engineer,Axo,jlyman@axoventures.co,HN Who is Hiring Sep 2026,Posted: 2026-09-01,axoventures.co,2026-10-28
+159,saulanteriorcom,saulhoward,Software Engineers,Anterior,saul@anterior.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,anterior.com,2026-10-28
+160,chrisposhkahnpathoscom,chrisposhka,Senior Software&#x2F;AI Engineer + DevSecOps Engineer,Pathos AI,chris.poshka+hn@pathos.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,pathos.com,2026-10-28
+161,brenthnsilklineai,bshul-silkline1,Software Engineer,Silkline,brent+hn@silkline.ai,HN Who is Hiring Sep 2026,Posted: 2026-09-01,silkline.ai,2026-10-28
+162,davidexedev,crawshaw,full time member of technical staff,exe.dev,david@exe.dev,HN Who is Hiring Sep 2026,Posted: 2026-09-01,exe.dev,2026-10-28
+163,hiringamplifyrenewablescom,chenggar,Quantitative Researcher,Amplify Renewables,hiring@amplifyrenewables.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,amplifyrenewables.com,2026-10-28
+164,konstantinmuellerastoriaai,Konstantin Mueller,Founding AI Engineer — Agentic Systems,Astoria AI,konstantin.mueller@astoria.ai,HN Who is Hiring Sep 2026,Posted: 2026-09-01,astoria.ai,2026-10-28
+165,hiringbalerionai,balerion-ai,Software + FDE + AI Engineers,Balerion AI,hiring@balerion.ai,HN Who is Hiring Sep 2026,Posted: 2026-09-01,balerion.ai,2026-10-28
+166,hndatcom,0kl,"Frontline Engineering Manager, Senior Engineering Manager",DAT,+hn@dat.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,dat.com,2026-10-28
+167,agencyfurtimmoduscom,furtimmodus,Hiring Java Developer (Full-Time),Furtim Modus,agency@furtimmodus.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,furtimmodus.com,2026-10-28
+168,garenoverturebusiness,garen_overture,"Founding President&#x2F;COO, M&amp;A &#x2F; Investment Banki",Overture,garen@overture.business,HN Who is Hiring Sep 2026,Posted: 2026-09-01,overture.business,2026-10-28
+169,austinhnkreaai,ACKrea,Fulltime,Krea,austin+hn@krea.ai,HN Who is Hiring Sep 2026,Posted: 2026-09-01,krea.ai,2026-10-28
+170,applygreywatchco,SEBASMONad,Co-Founder &amp; CEO,Greywatch,apply@greywatch.co,HN Who is Hiring Sep 2026,Posted: 2026-09-01,greywatch.co,2026-10-28
+171,joinsharedcontextlabcom,sidali3367,Member of Technical Staff,Shared Context Lab,join@sharedcontextlab.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,sharedcontextlab.com,2026-10-28
+172,jjayorangesiteenrollment123com,pbnjay,https:&#x2F;&#x2F;e123insurtech.com,Enrollment123,jjay+orangesite@enrollment123.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,enrollment123.com,2026-10-28
+173,patrickstevensgresearchcouk,Patrick Stevens,https:&#x2F;&#x2F;www.gresearch.com,G-Research,patrick.stevens@gresearch.co.uk,HN Who is Hiring Sep 2026,Posted: 2026-09-01,gresearch.co.uk,2026-10-28
+174,patrickhackernewspatrickstevensc,Smaug123,https:&#x2F;&#x2F;www.gresearch.com,G-Research,patrick+hackernews@patrickstevens.co.uk,HN Who is Hiring Sep 2026,Posted: 2026-09-01,patrickstevens.co.uk,2026-10-28
+175,atlascyberatlasai,cyberatlas,https:&#x2F;&#x2F;cyberatlas.ai,CyberAtlas,atlas@cyberatlas.ai,HN Who is Hiring Sep 2026,Posted: 2026-09-01,cyberatlas.ai,2026-10-28
+176,michaelnoricumio,Noricum,"Senior Backend Engineer, Payments, Ledger &amp; Provable Fai",Noricum,michael@noricum.io,HN Who is Hiring Sep 2026,Posted: 2026-09-01,noricum.io,2026-10-28
+177,arnavstpkrin,arnavpraneet,"Noida, India (Delhi NCR)",Stpkr Technologies,arnav@stpkr.in,HN Who is Hiring Sep 2026,Posted: 2026-09-01,stpkr.in,2026-10-28
+178,hiringneuralwattcom,scottcha,https:&#x2F;&#x2F;neuralwatt.com,Neuralwatt,hiring@neuralwatt.com,HN Who is Hiring Sep 2026,Posted: 2026-09-01,neuralwatt.com,2026-10-28
+179,rishiquillco,R_R,Fullstack SWE,Quill,rishi@quill.co,HN Who is Hiring Sep 2026,Posted: 2026-09-01,quill.co,2026-10-28
+180,divyeshpar2496gmailcom,jabrotapu,"India, remote",SEEKING WORK,divyeshpar2496@gmail.com,HN Seeking Freelancer Sep 2026,Posted: 2026-09-11,gmail.com,2026-10-28
+181,pageboltagentmailto,pagebolt_hq,Remote (Europe),SEEKING WORK,pagebolt@agentmail.to,HN Seeking Freelancer Sep 2026,Posted: 2026-09-11,agentmail.to,2026-10-28
+182,staysyfominagmailcom,Staysy Fomina,SOFTWARE DEVELOPMENT TEAM,SEEKING WORK,staysy.fomina@gmail.com,HN Seeking Freelancer Sep 2026,Posted: 2026-09-10,gmail.com,2026-10-28
+183,hnagoratechorg,agoratech,United States,SEEKING WORK,hn@agoratech.org,HN Seeking Freelancer Sep 2026,Posted: 2026-09-02,agoratech.org,2026-10-28
+184,hiedwardsmosescom,edwardshuddle,Full-stack dev with a decade of experience helping build web,SEEKING WORK,hi@edwardsmoses.com,HN Seeking Freelancer Sep 2026,Posted: 2026-09-02,edwardsmoses.com,2026-10-28
+185,otmanebenazzoudevgmailcom,Otmanebenazzou Dev,Data / Engineering Lead,SEEKING WORK,otmanebenazzou.dev@gmail.com,HN Seeking Freelancer Sep 2026,Posted: 2026-09-02,gmail.com,2026-10-28
+186,markjgsmithgmailcom,mjgs,Data / Engineering Lead,"SEEKING WORK, Europe &#x2F; Asia, remote",markjgsmith@gmail.com,HN Seeking Freelancer Sep 2026,Posted: 2026-09-02,gmail.com,2026-10-28
+187,chrisluhrsdesigngmailcom,ChrisLuhrsDesig,USA,SEEKING WORK,chrisluhrsdesign@gmail.com,HN Seeking Freelancer Sep 2026,Posted: 2026-09-01,gmail.com,2026-10-28
+188,bradlyrails247com,bradly,Data / Engineering Lead,SEEKING WORK,bradly@rails247.com,HN Seeking Freelancer Sep 2026,Posted: 2026-09-01,rails247.com,2026-10-28
+197,accommodationsplaidcom,Plaid Talent Lead,Accounting Operations,Plaid,accommodations@plaid.com,GlobalCareer Database Scrape,Posted: 2026-10-22T00:00:15+00:00,plaid.com,2026-10-28
+198,nataliaplasunnfqcom,NFQ Talent Lead,Senior Software Engineer (PHP),NFQ,natalia.plasun@nfq.com,GlobalCareer Database Scrape,Posted: 2026-10-22T18:57:15+00:00,nfq.com,2026-10-28
+199,askpeopleclickupcom,ClickUp Talent Lead,Senior Technical Account Manager - Customer Success (EMEA),ClickUp,askpeople@clickup.com,GlobalCareer Database Scrape,Posted: 2026-10-23T09:15:42+00:00,clickup.com,2026-10-28
+202,recruitingmediumcom,Medium Talent Lead,Senior Android Engineer,Medium,recruiting@medium.com,GlobalCareer Database Scrape,Posted: 2026-10-23T18:57:35+00:00,medium.com,2026-10-28
+203,accommodationsdscoutcom,dscout Talent Lead,Cybersecurity Engineer,dscout,accommodations@dscout.com,GlobalCareer Database Scrape,Posted: 2026-10-23T17:56:40+00:00,dscout.com,2026-10-28
+204,candidateaccommodationstoasttabc,Toast Talent Lead,Talent Acquisition Partner - Contract,Toast,candidateaccommodations@toasttab.com,GlobalCareer Database Scrape,Posted: 2026-10-24T17:13:32+00:00,toasttab.com,2026-10-28
+205,benefitsaxiomlawcom,Axiom Talent Lead,"Senior Manager, Field Readiness",Axiom,benefits@axiomlaw.com,GlobalCareer Database Scrape,Posted: 2026-10-24T17:09:19+00:00,axiomlaw.com,2026-10-28
+206,peoplekeyfactorcom,"Keyfactor, Inc. Talent Lead",Enterprise Sales Account Executive (Federal),"Keyfactor, Inc.",people@keyfactor.com,GlobalCareer Database Scrape,Posted: 2026-10-25T17:55:48+00:00,keyfactor.com,2026-10-28
+207,recruitingopsthumbtackcom,Thumbtack Talent Lead,Senior Financial Analyst (FP&A),Thumbtack,recruitingops@thumbtack.com,GlobalCareer Database Scrape,Posted: 2026-10-25T11:15:19+00:00,thumbtack.com,2026-10-28
+208,recruitingcrestaai,Cresta Talent Lead,"Strategic Sales Director, EMEA",Cresta,recruiting@cresta.ai,GlobalCareer Database Scrape,Posted: 2026-10-26T16:46:54+00:00,cresta.ai,2026-10-28
+209,recruitmentpointclickcarecom,PointClickCare Talent Lead,Clinical AI Nurse SME (Part time contract),PointClickCare,recruitment@pointclickcare.com,GlobalCareer Database Scrape,Posted: 2026-10-26T16:37:28+00:00,pointclickcare.com,2026-10-28
+210,accommodationscloudbedscom,Cloudbeds Talent Lead,Accounting Specialist - Thailand,Cloudbeds,accommodations@cloudbeds.com,GlobalCareer Database Scrape,Posted: 2026-10-27T15:29:04+00:00,cloudbeds.com,2026-10-28
+211,karrieredoubleslashde,doubleSlash Net-Business GmbH Recruiter,Praktikum - Datenanalyse und -visualisierung (m/w/d),doubleSlash Net-Business GmbH,karriere@doubleslash.de,QlikHunter Post Scrape,Posted: 2026-09-29,doubleslash.de,2026-10-28
+212,christianodryjpimcde,Recruiter,Interim IT-Projektmanager (m/w/d) – IT-Carve-out + Neuaufbau IT-Infrastruktur m/w/d,Tech Firm,christian.odry@jpimc.de,QlikHunter Post Scrape,Posted: 2026-10-14,jpimc.de,2026-10-28
+213,clemensschmidtiodatade,Iodata GmbH Recruiter,Werkstudent Data Analyst (Analytics & BI Consulting),Iodata GmbH,clemens.schmidt@iodata.de,QlikHunter Post Scrape,Posted: 2026-10-20,iodata.de,2026-10-28
+214,andreakanneameosde,AMEOS Gruppe Recruiter,4089433 Business Intelligence Controller (m/w/d),AMEOS Gruppe,andrea.kanne@ameos.de,QlikHunter Post Scrape,Posted: 2026-10-21,ameos.de,2026-10-28
+215,personalilligcom,Illig Maschinenbau GmbH & Co. KG Recruiter,Kalkulator (m/w/d),Illig Maschinenbau GmbH & Co. KG,personal@illig.com,QlikHunter Post Scrape,Posted: 2026-10-26,illig.com,2026-10-28
