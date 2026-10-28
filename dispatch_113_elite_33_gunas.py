@@ -2,7 +2,7 @@
 """
 Autonomous Dispatch Engine for Elite 180 (33.0 / 36 Gunas) Candidates
 ======================================================================
-Scheduled for 9:00 AM IST.
+Scheduled for 6:30 AM IST.
 Pacing: 30 to 60 seconds randomized anti-bot jitter between every candidate.
 
 Features:
@@ -129,13 +129,13 @@ def main():
     parser.add_argument('--limit', type=int, default=113, help="Max candidates to send in this run (default: 113)")
     parser.add_argument('--offset', type=int, default=0, help="Offset to start from")
     parser.add_argument('--min-delay', type=float, default=30.0, help="Minimum anti-bot delay in seconds (default: 30.0)")
-    parser.add_argument('--max-delay', type=float, default=60.0, help="Maximum anti-bot delay in seconds (default: 60.0)")
+    parser.add_argument('--max-delay', type=float, default=55.0, help="Maximum anti-bot delay in seconds (default: 60.0)")
     parser.add_argument('--dry-run', action='store_true', help="Preview notes and targets without sending")
     parser.add_argument('--telugu-first', action='store_true', default=True, help="Sort Telugu cultural matches to the top")
     args = parser.parse_args()
 
     log("==========================================================================")
-    log("🚀 COMMENCING ELITE 180 (33.0 / 36 GUNAS) MORNING DISPATCH RUN (9:00 AM)")
+    log("🚀 COMMENCING ELITE 180 (33.0 / 36 GUNAS) MORNING DISPATCH RUN (6:30 AM)")
     log(f"Config: Pacing {args.min_delay}-{args.max_delay}s per candidate | Telugu-First: {args.telugu_first}")
     log("==========================================================================")
     
