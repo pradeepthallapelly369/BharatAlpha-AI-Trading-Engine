@@ -2,61 +2,28 @@
 
 **Owner:** Pradeep Thallapelly (Senior Data Engineer, Remote, Hyderabad)
 **Astrological Baseline:** Krittika Nakshatra, Vrishabh Rasi (Taurus), Non-Manglik
-**Generated:** 2026-10-28 14:01:49 IST
+**Generated:** 2026-10-28 15:00:16 IST
 
 > [!IMPORTANT]
-> **STRICT ZERO-BATCH OVERLAP GUARANTEE**: This tracker strictly catalogues the **417 Manual Applications** sent prior to the automated batches. All 208 automated batch profiles are **100% excluded** to ensure zero double-messaging or conflict.
+> **STRICT ZERO-BATCH OVERLAP GUARANTEE**: This tracker strictly catalogues the **0 Manual Applications** sent prior to the automated batches. All 208 automated batch profiles are **100% excluded** to ensure zero double-messaging or conflict.
 
 ## 📊 Executive Summary
 
 | Metric | Count | Priority Action Category |
 | :--- | :---: | :--- |
-| **Total Manual Applications (Non-Declined)** | **417** | Comprehensive Pre-Batch Pool |
-| **🌟 Accepted Connections (Hot Leads)** | **33** | **Immediate WhatsApp / Direct Phone Contact** |
-| **📞 Verified Direct Phone Numbers Acquired** | **32** | Direct calling & WhatsApp available |
-| **💬 Custom Inbound Notes / Replies Received** | **30** | Handled with personalized replies |
-| **⏳ Awaiting Retouch Candidates** | **384** | High-EQ gentle follow-up ready |
-| **🪐 'Uttama' Top Compatibility ($\ge 28$ Gunas)** | **101** | Rare Top 0.1% astrological match |
+| **Total Manual Applications (Non-Declined)** | **0** | Comprehensive Pre-Batch Pool |
+| **🌟 Accepted Connections (Hot Leads)** | **0** | **Immediate WhatsApp / Direct Phone Contact** |
+| **📞 Verified Direct Phone Numbers Acquired** | **0** | Direct calling & WhatsApp available |
+| **💬 Custom Inbound Notes / Replies Received** | **0** | Handled with personalized replies |
+| **⏳ Awaiting Retouch Candidates** | **0** | High-EQ gentle follow-up ready |
+| **🪐 'Uttama' Top Compatibility ($\ge 28$ Gunas)** | **0** | Rare Top 0.1% astrological match |
 
 ---
 
-## 🌟 Directory of 33 Accepted Hot Leads
+## 🌟 Directory of 0 Accepted Hot Leads
 
 | # | Candidate Name & ID | Age & Loc | Education & Career | Kundali | Direct Phone & Email | Inbound Note Received | Profile Link |
 | :-: | :--- | :--- | :--- | :-: | :--- | :--- | :-: |
-| 1 | **[SHk4987398](https://my.shaadi.com/profile?profileid=wSHk4987398)**<br>`wSHk4987398` | 29 yrs • Hyderabad | B.E / B.Tech<br>Human Resources Professional | **33.0/36** | 📞 **+91 8520XXXXXX**<br>✉️ venuladdu@gmail.com | `Hello, We read your profile and liked it. Would like to know...` | [View Profile](https://my.shaadi.com/profile?profileid=wSHk4987398) |
-| 2 | **[SH31941855](https://my.shaadi.com/profile?profileid=FSH31941855)**<br>`FSH31941855` | 25 yrs • Ranchi | MBA<br>Sr. Manager / Manager | **33.0/36** | 📞 **+91 8757597217**<br>✉️ awadhesh1966engineer@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=FSH31941855) |
-| 3 | **[Neelima Vendra](https://my.shaadi.com/profile?profileid=3SH03836756)**<br>`3SH03836756` | 29 yrs • Tenali | B.E / B.Tech<br>Software Professional (Others) | **33.0/36** | 📞 **+91 9553002964**<br>✉️ vendraneelima123@gmail.com | `Hello, Thank you for showing interest. I liked your profile ...` | [View Profile](https://my.shaadi.com/profile?profileid=3SH03836756) |
-| 4 | **[Keerthi Priya](https://my.shaadi.com/profile?profileid=WSH07157665)**<br>`WSH07157665` | 26 yrs • Erode | CA / CPA<br>Chartered Accountant | **29.5/36** | 📞 **+91 8610228284**<br>✉️ jakshayamurugan@gmail.com | `Hello, Thank you for showing interest. I liked your profile ...` | [View Profile](https://my.shaadi.com/profile?profileid=WSH07157665) |
-| 5 | **[Usha Rani](https://my.shaadi.com/profile?profileid=rSHj3267225)**<br>`rSHj3267225` | 27 yrs • Paris | M.Sc<br>Not working | **28.5/36** | 📞 **+33 745508592**<br>✉️ pusharani6767@gmail.com | *(Accepted without note)* | [View Profile](https://my.shaadi.com/profile?profileid=rSHj3267225) |
-| 6 | **[SHk2781955](https://my.shaadi.com/profile?profileid=iSHk2781955)**<br>`iSHk2781955` | 31 yrs • Matsuyama | GNM<br>Nurse | **27.0/36** | 📞 **+91 6379905469**<br>✉️ muruganshanmugavalli735@gmail.com | `Hi! I liked your profile too. Lets connect further and take ...` | [View Profile](https://my.shaadi.com/profile?profileid=iSHk2781955) |
-| 7 | **[Nikita Singh](https://my.shaadi.com/profile?profileid=VSH19461017)**<br>`VSH19461017` | 28 yrs • Other | B.E / B.Tech<br>Non IT Engineer (Others) | **26.5/36** | 📞 **+91 7079XXXXXX**<br>✉️ nikita.singh000007@gmail.com | `Hey,Thank you for the invite. I went through your profile an...` | [View Profile](https://my.shaadi.com/profile?profileid=VSH19461017) |
-| 8 | **[Sony Donderiya](https://my.shaadi.com/profile?profileid=uSHf1121857)**<br>`uSHf1121857` | 27 yrs • Other | B.A<br>Not working | **26.5/36** | 📞 **+91 7909758904**<br>✉️ donderiyasony@gmail.com | `Hello, Thank you for showing interest. I liked your profile ...` | [View Profile](https://my.shaadi.com/profile?profileid=uSHf1121857) |
-| 9 | **[Chebolu Ramyasre](https://my.shaadi.com/profile?profileid=RSHt5097954)**<br>`RSHt5097954` | 29 yrs • Rajahmundry | B.Ed<br>Teacher | **26.5/36** | 📞 **+91 8688849855**<br>✉️ narasimhaswamich105@gmail.com | `I am writing this on behalf of my daughter, Chebolu, who is ...` | [View Profile](https://my.shaadi.com/profile?profileid=RSHt5097954) |
-| 10 | **[Varshini Narsing](https://my.shaadi.com/profile?profileid=5SHq1641206)**<br>`5SHq1641206` | 24 yrs • Hyderabad | B.E / B.Tech<br>Software Professional (Others) | **26.0/36** | 📞 **+91 7406225661**<br>✉️ shivakrishna.charka@gmail.com | `Hello, I liked your profile as well. It would be good to com...` | [View Profile](https://my.shaadi.com/profile?profileid=5SHq1641206) |
-| 11 | **[Archana Dappu](https://my.shaadi.com/profile?profileid=5SHk0040555)**<br>`5SHk0040555` | 26 yrs • Hyderabad | B.E / B.Tech<br>Not working | **25.0/36** | 📞 **+91 7989084020**<br>✉️ dappuarchana100@gmail.com | `Hello, I read your profile details and liked it too. Would l...` | [View Profile](https://my.shaadi.com/profile?profileid=5SHk0040555) |
-| 12 | **[Foram Parekh](https://my.shaadi.com/profile?profileid=fSH09627831)**<br>`fSH09627831` | 30 yrs • Rotterdam | B.Com<br>Sr. Manager / Manager | **25.0/36** | 📞 **+91 7738XXXXXX**<br>✉️ foramparekh96@gmail.com | `Hello, I liked your profile as well. It would be good to com...` | [View Profile](https://my.shaadi.com/profile?profileid=fSH09627831) |
-| 13 | **[Vidya Gowda](https://my.shaadi.com/profile?profileid=8SHt7042178)**<br>`8SHt7042178` | 26 yrs • Bengaluru | MBA<br>Finance Professional | **25.0/36** | 📞 **+91 7090742564**<br>✉️ vidyavidya60162@gmail.com | `Hey,Thank you for the invite. I went through your profile an...` | [View Profile](https://my.shaadi.com/profile?profileid=8SHt7042178) |
-| 14 | **[Jahnavi Sahare](https://my.shaadi.com/profile?profileid=4SHk4333978)**<br>`4SHk4333978` | 28 yrs • Hyderabad | B.E / B.Tech<br>Software Developer / Programmer | **22.5/36** | 📞 **+91 9704429369**<br>✉️ jahnavisahare@gmail.com | `Hello, I read your profile and liked it. Would like to know ...` | [View Profile](https://my.shaadi.com/profile?profileid=4SHk4333978) |
-| 15 | **[Namratha Kola](https://my.shaadi.com/profile?profileid=tSH63411409)**<br>`tSH63411409` | 28 yrs • Hyderabad | B.E / B.Tech<br>Non IT Engineer (Others) | **22.5/36** | 📞 **+91 9959XXXXXX**<br>✉️ jhanujhanavi690@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=tSH63411409) |
-| 16 | **[Veeranki Lavanya](https://my.shaadi.com/profile?profileid=oSHd6918311)**<br>`oSHd6918311` | 24 yrs • Other | B.E / B.Tech<br>Software Developer / Programmer | **22.5/36** | 📞 **+91 9490335158**<br>✉️ sraoveeranki123@gmail.com | `Hello, We read your profile and liked it. Would like to know...` | [View Profile](https://my.shaadi.com/profile?profileid=oSHd6918311) |
-| 17 | **[Susmitha Devanaga](https://my.shaadi.com/profile?profileid=hSH60574343)**<br>`hSH60574343` | 29 yrs • Bengaluru | M.E / M.Tech<br>Software Developer / Programmer | **21.0/36** | 📞 **+91 7382328566**<br>✉️ susmitha121469@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=hSH60574343) |
-| 18 | **[Deepika Raj](https://my.shaadi.com/profile?profileid=6SH69367030)**<br>`6SH69367030` | 32 yrs • Hyderabad | M.E / M.Tech<br>Electronics / Telecom Engineer | **19.5/36** | 📞 **+91 9246560450**<br>✉️ k.deepika.raj.93@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=6SH69367030) |
-| 19 | **[Mani Chohan](https://my.shaadi.com/profile?profileid=KSHf2635754)**<br>`KSHf2635754` | 26 yrs • Hyderabad | Diploma<br>Sales Professional | **19.5/36** | 📞 **+91 7758835677**<br>✉️ chavanvarsha017@gmail.com | *(Accepted without note)* | [View Profile](https://my.shaadi.com/profile?profileid=KSHf2635754) |
-| 20 | **[Kanukula Soundarya](https://my.shaadi.com/profile?profileid=3SHc8223702)**<br>`3SHc8223702` | 30 yrs • Hyderabad | B.Sc<br> | **18.5/36** | 📞 **+91 7702671218**<br>✉️ kanukulasoundarya123@gmail.com | `Hello, I liked your profile as well. It would be good to com...` | [View Profile](https://my.shaadi.com/profile?profileid=3SHc8223702) |
-| 21 | **[Sree Lakshmi](https://my.shaadi.com/profile?profileid=qSHt8160299)**<br>`qSHt8160299` | 28 yrs • Hyderabad | Diploma<br>Wedding Photographer | **18.5/36** | 📞 **+91 9347422553**<br>✉️ fairytalesstudio24@gmail.com | `Hello, I read your profile and liked it. Would like to know ...` | [View Profile](https://my.shaadi.com/profile?profileid=qSHt8160299) |
-| 22 | **[SH60010214](https://my.shaadi.com/profile?profileid=0SH60010214)**<br>`0SH60010214` | 29 yrs • Pune | B.E / B.Tech<br>Software Developer / Programmer | **18.0/36** | 📞 **+91 8224926496**<br>✉️ bangreshrawani@gmail.com | `Hi! Thank you for showing interest. I saw your profile and f...` | [View Profile](https://my.shaadi.com/profile?profileid=0SH60010214) |
-| 23 | **[Vijaya Laxmi](https://my.shaadi.com/profile?profileid=fSH02572425)**<br>`fSH02572425` | 29 yrs • Hyderabad | MCA<br>Software Developer / Programmer | **18.0/36** | 📞 **+91 6304973943**<br>✉️ vijjuwomenlovelife@gmail.com | `Hi! I received your interest the other day and liked your pr...` | [View Profile](https://my.shaadi.com/profile?profileid=fSH02572425) |
-| 24 | **[Sadhana Panda](https://my.shaadi.com/profile?profileid=3SHv3829694)**<br>`3SHv3829694` | 30 yrs • Other | M.Sc<br>Sr. Manager / Manager | **18.0/36** | 📞 **+91 9437296017**<br>✉️ sailendu62@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=3SHv3829694) |
-| 25 | **[Akanksha Shandilya](https://my.shaadi.com/profile?profileid=4SHw2642745)**<br>`4SHw2642745` | 27 yrs • Deoghar | B.E / B.Tech<br>Non IT Engineer (Others) | **18.0/36** | 📞 **+91 6206252066**<br>✉️ manojkrmishra132@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=4SHw2642745) |
-| 26 | **[Priyanka Rao](https://my.shaadi.com/profile?profileid=NSHb6420565)**<br>`NSHb6420565` | 29 yrs • Other | B.E / B.Tech<br>DevOps Engineer | **18.0/36** | 📞 **+91 8897XXXXXX**<br>✉️ p2155423@gmail.com | `Hi! I received your interest the other day and liked your pr...` | [View Profile](https://my.shaadi.com/profile?profileid=NSHb6420565) |
-| 27 | **[Surekha Kusuma](https://my.shaadi.com/profile?profileid=VSH42581639)**<br>`VSH42581639` | 25 yrs • Hyderabad | B.E / B.Tech<br>Software Developer / Programmer | **18.0/36** | 📞 **+91 8088144698**<br>✉️ surekhakusuma2001@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=VSH42581639) |
-| 28 | **[Mamta Paherwar](https://my.shaadi.com/profile?profileid=qSH86106829)**<br>`qSH86106829` | 30 yrs • Hyderabad | MBA<br>Consultant / Supervisor / Team Leads | **18.0/36** | 📞 **+91 8106008896**<br>✉️ kailash.paherwar@gmail.com | `Hello, We liked your profile. It would be good to communicat...` | [View Profile](https://my.shaadi.com/profile?profileid=qSH86106829) |
-| 29 | **[Suman Gouda](https://my.shaadi.com/profile?profileid=pSHr0261806)**<br>`pSHr0261806` | 27 yrs • Bengaluru | MBA<br>Human Resources Professional | **18.0/36** | 📞 **+91 9483112504**<br>✉️ sumangouda77@gmail.com | `Hey,Thank you for the invite. I went through your profile an...` | [View Profile](https://my.shaadi.com/profile?profileid=pSHr0261806) |
-| 30 | **[Geeta Battini](https://my.shaadi.com/profile?profileid=ISH36097151)**<br>`ISH36097151` | 29 yrs • Hyderabad | M.Sc<br>Business Owner / Entrepreneur | **18.0/36** | 📞 **+91 9154528884**<br>✉️ bathinikamala79@gmail.com | `Hello, We went through your profile and found it to be inter...` | [View Profile](https://my.shaadi.com/profile?profileid=ISH36097151) |
-| 31 | **[Sreekavi G](https://my.shaadi.com/profile?profileid=pSH43044498)**<br>`pSH43044498` | 28 yrs • Hyderabad | MSc / MFin / MS<br>Medical / Healthcare Professional (Others) | **18.0/36** | 📞 **+91 9885622977**<br>✉️ sweetygouda77@gmail.com | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=pSH43044498) |
-| 32 | **[Srilekha Goud](https://my.shaadi.com/profile?profileid=VSHy2053742)**<br>`VSHy2053742` | 25 yrs • Bengaluru | MBA<br> | **18.0/36** | ✉️  | *(Accepted without note)* | [View Profile](https://my.shaadi.com/profile?profileid=VSHy2053742) |
-| 33 | **[Anshika Yadav](https://my.shaadi.com/profile?profileid=TSH43949528)**<br>`TSH43949528` | 31 yrs • Bareilly | MBA<br>Not working | **10.5/36** | 📞 **+91 7417774383**<br>✉️  | `Hello, We liked your profile as well. It would be good to co...` | [View Profile](https://my.shaadi.com/profile?profileid=TSH43949528) |
 
 ---
 
