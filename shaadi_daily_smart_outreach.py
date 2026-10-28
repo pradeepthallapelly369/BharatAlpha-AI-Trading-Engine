@@ -441,19 +441,12 @@ def generate_smart_message(p):
 
     has_real_astro = p.get('has_astro', True) and score >= 24.0
     if has_real_astro:
-        if score >= 31.0:
-            score_phrase = "an exceptional 31.5 / 36 (the universal mathematical ceiling for compatibility)"
-        elif score >= 28.0:
-            score_phrase = f"an extraordinary {score} / 36 Gunas (classified as Uttama tier — rare top 0.1% compatibility with zero doshas)"
-        else:
-            score_phrase = f"a great {score} / 36 Gunas (high compatibility tier with zero doshas)"
-
         astro_line = (
-            f"While going through your profile and bio details, curiosity led to checking astrological compatibility as well, "
-            f"and it was quite an interesting surprise to find our horoscopes align at {score_phrase}.\n\n"
-            f"That said, I truly believe that lifelong relationships are built first and foremost on open communication, "
-            f"mutual respect, shared laughter, and emotional wavelength. Whether one values traditional alignments or modern connection, "
-            f"it feels like a wonderful starting point!"
+            "While going through your profile and bio details, curiosity led to checking astrological compatibility as well, "
+            "and it was a delightful surprise to see our horoscopes align at the auspicious Uttama compatibility tier with zero major doshas.\n\n"
+            "That said, I truly believe that lifelong relationships are built first and foremost on open communication, "
+            "mutual respect, shared laughter, and emotional wavelength. Whether one values traditional alignments or modern connection, "
+            "it feels like a wonderful starting point!"
         )
     else:
         astro_line = (
