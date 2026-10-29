@@ -2,7 +2,7 @@
 
 **Owner:** Pradeep Thallapelly (Senior Data Engineer, Remote, Hyderabad)
 **Astrological Baseline:** Krittika Nakshatra, Vrishabh Rasi (Taurus), Non-Manglik
-**Generated:** 2026-10-28 15:00:16 IST
+**Generated:** 2026-10-29 16:01:05 IST
 
 > [!IMPORTANT]
 > **STRICT ZERO-BATCH OVERLAP GUARANTEE**: This tracker strictly catalogues the **0 Manual Applications** sent prior to the automated batches. All 208 automated batch profiles are **100% excluded** to ensure zero double-messaging or conflict.
@@ -27,4 +27,4 @@
 
 ---
 
-*(For complete 366 Awaiting Retouch candidates and full tailored message texts, see [Shaadi_Before_Batch_Manual_Tracker.xlsx](file:///home/upc/every_thing_claude/Shaadi_Before_Batch_Manual_Tracker.xlsx) and the interactive [Shaadi_Before_Batch_Dashboard.html](file:///home/upc/every_thing_claude/Shaadi_Before_Batch_Dashboard.html))*
+*(For complete 366 Awaiting Retouch candidates and full tailored message texts, see [Shaadi_Before_Batch_Manual_Tracker.xlsx](file:///home/upc/pradeep-workspace/.claude/worktrees/shaadi-engine/Shaadi_Before_Batch_Manual_Tracker.xlsx) and the interactive [Shaadi_Before_Batch_Dashboard.html](file:///home/upc/pradeep-workspace/.claude/worktrees/shaadi-engine/Shaadi_Before_Batch_Dashboard.html))*
