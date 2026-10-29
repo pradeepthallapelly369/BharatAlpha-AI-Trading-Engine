@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/shaadi_auto_visitor_beacon.py

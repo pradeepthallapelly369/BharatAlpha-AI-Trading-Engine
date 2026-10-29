@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/dispatch_approved_batch.py

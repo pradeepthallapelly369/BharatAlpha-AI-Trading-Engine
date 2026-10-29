@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/run_big_beacon_2000.py

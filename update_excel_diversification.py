@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/update_excel_diversification.py

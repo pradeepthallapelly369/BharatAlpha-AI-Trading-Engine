@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/refresh_shaadi_pipeline.py

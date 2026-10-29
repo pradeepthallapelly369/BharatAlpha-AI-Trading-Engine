@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/on_boot_shaadi_recovery.sh

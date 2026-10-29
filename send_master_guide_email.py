@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/send_master_guide_email.py

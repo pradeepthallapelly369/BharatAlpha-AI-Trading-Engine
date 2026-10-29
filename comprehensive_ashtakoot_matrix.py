@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/comprehensive_ashtakoot_matrix.py

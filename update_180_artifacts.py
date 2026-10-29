@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/update_180_artifacts.py

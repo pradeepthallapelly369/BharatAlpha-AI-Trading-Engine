@@ -8,7 +8,7 @@ import sys
 import argparse
 from datetime import datetime
 
-WORKSPACE_ROOT = os.path.dirname(os.path.abspath(__file__))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/home/upc/every_thing_claude")
 ENGINE_ROOT = os.path.join(WORKSPACE_ROOT, "src", "apps", "GlobalCareer-AI-Engine")
 sys.path.insert(0, os.path.join(ENGINE_ROOT, "engine"))
 

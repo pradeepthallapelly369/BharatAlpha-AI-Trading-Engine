@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/dispatch_remaining_above_31_gunas.py

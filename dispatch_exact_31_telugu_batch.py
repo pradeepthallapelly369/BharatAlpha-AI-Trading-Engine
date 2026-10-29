@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/dispatch_exact_31_telugu_batch.py

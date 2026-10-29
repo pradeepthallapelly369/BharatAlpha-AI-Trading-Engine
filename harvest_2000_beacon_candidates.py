@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/harvest_2000_beacon_candidates.py

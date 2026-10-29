@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/build_master_documentation.py

@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/scout_tall_elite_candidates.py

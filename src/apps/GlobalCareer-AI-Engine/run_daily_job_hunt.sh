@@ -9,12 +9,13 @@ set -e
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
-LOG_DIR="$DIR/logs"
+WORKSPACE_ROOT="$(cd "$DIR/../../.." && pwd)"
+LOG_DIR="$WORKSPACE_ROOT/logs"
 mkdir -p "$LOG_DIR"
 TIMESTAMP="$(date +'%Y-%m-%d_%H%M%S')"
 LOG_FILE="$LOG_DIR/job_hunt_${TIMESTAMP}.log"
 
-PYTHON_BIN="$DIR/src/apps/GlobalCareer-AI-Engine/venv/bin/python3"
+PYTHON_BIN="$DIR/venv/bin/python3"
 if [ ! -f "$PYTHON_BIN" ]; then
     PYTHON_BIN="python3"
 fi

@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/generate_curation_deck.py

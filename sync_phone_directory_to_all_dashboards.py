@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/sync_phone_directory_to_all_dashboards.py

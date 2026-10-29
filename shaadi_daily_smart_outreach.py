@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/shaadi_daily_smart_outreach.py

@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/send_evening_reminders_180.py

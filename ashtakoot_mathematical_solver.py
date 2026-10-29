@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/ashtakoot_mathematical_solver.py

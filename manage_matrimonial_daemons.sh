@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/manage_matrimonial_daemons.sh

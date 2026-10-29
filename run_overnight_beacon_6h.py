@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/run_overnight_beacon_6h.py

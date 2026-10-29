@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/docs/SHAADI_AUTOMATION_PLAYBOOK.md

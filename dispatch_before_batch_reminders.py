@@ -1,1 +1,0 @@
-src/apps/shaadi-profile-toolkit/scripts/dispatch_before_batch_reminders.py

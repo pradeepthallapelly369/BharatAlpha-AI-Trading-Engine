@@ -25,7 +25,7 @@ try:
 except ImportError:
     write_deltalake = None
 
-WORKSPACE_ROOT = os.path.dirname(os.path.abspath(__file__))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/home/upc/every_thing_claude")
 DB_PATH = os.path.join(WORKSPACE_ROOT, "src", "apps", "GlobalCareer-AI-Engine", "data", "applications.db")
 OUTPUT_DIR = os.path.join(WORKSPACE_ROOT, "powerbi_data")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
