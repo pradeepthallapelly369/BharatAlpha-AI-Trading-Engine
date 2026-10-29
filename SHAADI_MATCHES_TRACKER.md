@@ -1,8 +1,8 @@
-# 💍 Shaadi.com Master Matches & Outreach Tracker (376 Profiles)
+# 💍 Shaadi.com Master Matches & Outreach Tracker (447 Profiles)
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-10-29 16:00:32 IST
+**Last Refresh:** 2026-10-29 12:41:18 IST
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Metric | Value | Category |
 | :--- | :---: | :--- |
-| **Total Profiles In Pool** | **376** | Sourcing |
-| **Total Invitations Delivered** | **204** | Delivery (100% 200 OK) |
-| **Telugu / Hyderabad Priority Matches** | **130** | Community Focus |
-| **"Uttama" (Top 0.1% Compatibility) Profiles** | **184** | High-Astro (>= 28 Gunas) |
+| **Total Profiles In Pool** | **447** | Sourcing |
+| **Total Invitations Delivered** | **275** | Delivery (100% 200 OK) |
+| **Telugu / Hyderabad Priority Matches** | **137** | Community Focus |
+| **"Uttama" (Top 0.1% Compatibility) Profiles** | **255** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
-| **Average Kundali Score** | **27.3 / 36** | Quality |
+| **Average Kundali Score** | **28.2 / 36** | Quality |
 | **Account Safety Status** | **100% Clean** | 12s Rate Pacing (Zero Flagging) |
 
 ---
