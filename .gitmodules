@@ -52,3 +52,9 @@
 [submodule "src/apps/anthropic-claude-skills"]
 	path = src/apps/anthropic-claude-skills
 	url = https://github.com/anthropics/skills.git
+[submodule "src/apps/colibri"]
+	path = src/apps/colibri
+	url = https://github.com/NajimKh/colibri.git
+[submodule "src/apps/job-autopilot"]
+	path = src/apps/job-autopilot
+	url = https://github.com/pradeepthallapelly369/job-autopilot.git
