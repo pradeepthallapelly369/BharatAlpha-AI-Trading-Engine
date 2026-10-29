@@ -2,7 +2,7 @@
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-10-29 17:02:05 IST
+**Last Refresh:** 2026-10-29 22:00:35 IST
 
 ---
 
@@ -11,7 +11,7 @@
 | Metric | Value | Category |
 | :--- | :---: | :--- |
 | **Total Profiles In Pool** | **477** | Sourcing |
-| **Total Invitations Delivered** | **303** | Delivery (100% 200 OK) |
+| **Total Invitations Delivered** | **278** | Delivery (100% 200 OK) |
 | **Telugu / Hyderabad Priority Matches** | **136** | Community Focus |
 | **"Uttama" (Top 0.1% Compatibility) Profiles** | **287** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
@@ -193,7 +193,7 @@
 | 167 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Sandhiya Nithyanandhan](https://my.shaadi.com/profile?profileid=ZSH19028516)** | **Self** | Tamil • Chennai | Finance Professional (INR 10 Lakh to 15 Lakh) | 1 Sister | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ZSH19028516) |
 | 168 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Diksha Sharma](https://my.shaadi.com/profile?profileid=XSH08903860)** | **Self** | Hindi • Hyderabad | Software Professional (Others) (INR 7 Lakh to 10 Lakh) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=XSH08903860) |
 | 169 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shriya Heda](https://my.shaadi.com/profile?profileid=zSHo1643679)** | **Self** | Hindi • Other | Doctor (INR 20 Lakh to 30 Lakh) | 1 Brother | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=zSHo1643679) |
-| 170 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shreya Kapur](https://my.shaadi.com/profile?profileid=ESHw0275644)** | **Self** | Punjabi • Other | Chef / Sommelier / Food Critic (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ESHw0275644) |
+| 170 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shreya Kapur](https://my.shaadi.com/profile?profileid=ESHw0275644)** | **Self** | Punjabi • Other | Chef / Sommelier / Food Critic (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ESHw0275644) |
 | 171 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Khushi Khanduja](https://my.shaadi.com/profile?profileid=iSH39173127)** | **Self** | Hindi • Dubai | Sales Executive (Confidential / Undisclosed) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=iSH39173127) |
 | 172 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Minakshi Sardar](https://my.shaadi.com/profile?profileid=MSHi4958757)** | **Self** | Bengali • Other | Professional (Upto INR 1 Lakh) | No siblings (Only child) | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=MSHi4958757) |
 | 173 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Debasrita Bhattacharjee](https://my.shaadi.com/profile?profileid=OSHm1258539)** | **Self** | Bengali • Kolkata | Not working (Not Applicable) | No siblings (Only child) | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=OSHm1258539) |
@@ -228,7 +228,7 @@
 | 202 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Ms Sneha](https://my.shaadi.com/profile?profileid=uSH94706629)** | **Self** | Bengali • Hyderabad | Data Analyst (INR 10 Lakh to 15 Lakh) | 1 Brother | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=uSH94706629) |
 | 203 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Riya Chhabada](https://my.shaadi.com/profile?profileid=3SH27208989)** | **Self** | Punjabi • Ahmedabad | Nurse (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SH27208989) |
 | 204 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Keerthi Sri](https://my.shaadi.com/profile?profileid=OSH51849538)** | **Self** | Telugu • Other | Sr. Manager / Manager (INR 30 Lakh to 50 Lakh) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=OSH51849538) |
-| 205 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Cirikonda Shruthi](https://my.shaadi.com/profile?profileid=fSH46506496)** | **Self** | Telugu • Hyderabad | Not working (Not Applicable) | 1 Brother, 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=fSH46506496) |
+| 205 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Cirikonda Shruthi](https://my.shaadi.com/profile?profileid=fSH46506496)** | **Self** | Telugu • Hyderabad | Not working (Not Applicable) | 1 Brother, 1 Sister | **26.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=fSH46506496) |
 | 206 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Vineesha Kunisetti](https://my.shaadi.com/profile?profileid=USH93358610)** | **Self** | Telugu • Hyderabad | Professional (INR 4 Lakh to 7 Lakh) | 1 Sister | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=USH93358610) |
 | 207 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Rajashree Tripathy](https://my.shaadi.com/profile?profileid=KSH12665878)** | **Self** | Odia • Hyderabad | Software Professional (Others) (INR 10 Lakh to 15 Lakh) | 2 Sisters | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=KSH12665878) |
 | 208 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Diksha Singh](https://my.shaadi.com/profile?profileid=BSHe6350219)** | **Self** | Hindi • Delhi | Not working (Not Applicable) | 1 Brother, 1 Sister | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSHe6350219) |
