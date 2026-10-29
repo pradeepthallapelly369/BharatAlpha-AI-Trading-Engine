@@ -2,7 +2,7 @@
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-10-29 22:00:35 IST
+**Last Refresh:** 2026-10-30 00:00:33 IST
 
 ---
 
@@ -11,7 +11,7 @@
 | Metric | Value | Category |
 | :--- | :---: | :--- |
 | **Total Profiles In Pool** | **477** | Sourcing |
-| **Total Invitations Delivered** | **278** | Delivery (100% 200 OK) |
+| **Total Invitations Delivered** | **276** | Delivery (100% 200 OK) |
 | **Telugu / Hyderabad Priority Matches** | **136** | Community Focus |
 | **"Uttama" (Top 0.1% Compatibility) Profiles** | **287** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
