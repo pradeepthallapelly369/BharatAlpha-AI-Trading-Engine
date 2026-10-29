@@ -148,310 +148,323 @@ log(f"  -> Awaiting Retouch: {len(manual_awaiting_raw)}")
 total_manual = len(manual_accepted_raw) + len(manual_awaiting_raw)
 log(f"  -> Total Non-Declined Manual Candidates: {total_manual}")
 
-# 4. Fetch contact details (phone, email) for Accepted candidates
-accepted_contacts = {}
-log(f"Fetching contact details for {len(manual_accepted_raw)} accepted candidates...")
-for it in manual_accepted_raw:
-    pid = it.get('account', {}).get('memberlogin') or it.get('connect', {}).get('to')
-    url = f'https://ww4.shaadi.com/api/contacts/MSHj5543545?profileids={pid}'
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            cdata = json.loads(resp.read().decode()).get('data', {}).get(pid, {})
-            details = cdata.get('details', {})
-            email_info = cdata.get('email', {}) or cdata.get('email_privacy', {})
-            mob = details.get('mobile', '').strip()
-            mob_isd = details.get('mob_isd', '+91').strip()
-            full_phone = f"{mob_isd} {mob}".strip() if mob and mob != '0' else ''
-            email = email_info.get('emailid', '').strip()
-            accepted_contacts[pid] = {
-                'phone': full_phone,
-                'email': email,
-                'verified': details.get('mobile_verified') == 'Y'
-            }
-    except Exception as e:
-        accepted_contacts[pid] = {'phone': '', 'email': '', 'verified': False}
-    time.sleep(0.1)
-
-# 5. Enrich profiles and astro scorecards in batches of 10
-all_manual_raw = manual_accepted_raw + manual_awaiting_raw
-all_pids = [it.get('account', {}).get('memberlogin') or it.get('connect', {}).get('to') for it in all_manual_raw]
-
-enriched_profiles = {}
-astro_scores = {}
-
-log(f"Batch enriching {len(all_pids)} full profiles and astro scorecards...")
-for i in range(0, len(all_pids), 10):
-    batch = all_pids[i:i+10]
-    p_param = 'MSHj5543545,' + ','.join(batch)
-    # Full decorator
-    url_full = f"https://api.shaadi.com/v1/profiles?member=MSHj5543545&profiles={p_param}&decorator=full"
-    try:
-        req = urllib.request.Request(url_full, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode()).get('data', {})
-            enriched_profiles.update(data)
-    except Exception as e:
-        log(f"Error fetching profile batch {i}: {e}")
-
-    # Astro decorator
-    url_astro = f"https://api.shaadi.com/v1/profiles?member=MSHj5543545&profiles={p_param}&decorator=astro_score_card"
-    try:
-        req = urllib.request.Request(url_astro, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode()).get('data', {})
-            astro_scores.update(data)
-    except Exception as e:
-        log(f"Error fetching astro batch {i}: {e}")
-    time.sleep(0.15)
-
-# Helper function to generate tailored response message
-def generate_tailored_message(p_dict, status_type, inbound_msg=''):
-    name = p_dict['Full_Name']
-    first_name = name.split()[0] if name else 'there'
-    posted_by = p_dict['Managed_By'].lower()
-    is_parent = 'parent' in posted_by or 'guardian' in posted_by
-    is_sibling = 'sibling' in posted_by
-    edu = p_dict['Education'] or ''
-    occ = p_dict['Occupation'] or ''
-    city = p_dict['City'] or 'Hyderabad'
-    score = p_dict.get('Kundali_Score', 24.0)
-
-    # Clean up occupation
-    parts = [p.strip() for p in occ.split('/') if p.strip()] if occ else []
-    clean_occ = parts[0] if parts else occ
-    is_working = clean_occ and clean_occ.lower() not in ['not working', 'none', '', 'others', 'n/a', 'student', 'not specified']
-    career_phrase = f"career as a {clean_occ}" if is_working else (f"educational background in {edu}" if edu else "profile and background")
-
-    tier_text = 'classified as "Uttama" (top 0.1% compatibility with zero doshas)' if score >= 28 else 'an exceptional compatibility tier with zero doshas'
-
-    # 1. Tailored response for ACCEPTED matches
-    if status_type == 'Accepted':
-        inbound_lower = inbound_msg.lower()
-        has_phone_in_msg = any(char.isdigit() for char in inbound_msg)
-        is_whatsapp_request = 'whatsapp' in inbound_lower or 'bio' in inbound_lower or has_phone_in_msg
-
-        if is_whatsapp_request:
-            if is_parent:
-                return (
-                    f"Namaste Uncle & Aunty! Thank you so much for accepting our connection and sharing your contact details.\n\n"
-                    f"As requested, I would be delighted to share my complete marriage biodata, family background, and horoscope on WhatsApp.\n\n"
-                    f"A quick introduction from my side:\n"
-                    f"• 6'0\" Senior Data Engineer (remote Enterprise firm) based in Hyderabad, with clean vegetarian habits.\n"
-                    f"• Astrologically, our horoscopes align at an extraordinary {score} / 36 Gunas ({tier_text}).\n\n"
-                    f"I will drop a message on WhatsApp right away (from my mobile: +91-8886551138). Looking forward to speaking with your family!"
-                )
-            else:
-                return (
-                    f"Hi {first_name}! Thank you so much for accepting the connection and sharing your details.\n\n"
-                    f"As requested, I would love to share my complete biodata and take our conversation forward on WhatsApp.\n\n"
-                    f"A quick recap from my side:\n"
-                    f"• 6'0\" Senior Data Engineer (remote), based in Hyderabad, active outdoors & vegetarian lifestyle.\n"
-                    f"• Our horoscopes also align at a wonderful {score} / 36 Gunas ({tier_text})!\n\n"
-                    f"I'll connect on WhatsApp shortly (from +91-8886551138). Wishing you a great day ahead!"
-                )
-
-        if 'we liked your profile' in inbound_lower or 'good to communicate' in inbound_lower or 'feel free to contact' in inbound_lower:
-            if is_parent:
-                return (
-                    f"Namaste Uncle & Aunty! It is wonderful to hear from you, and thank you warmly for accepting our interest in {name}’s profile.\n\n"
-                    f"We have immense respect for {name}’s {career_phrase}. "
-                    f"Coming from a close-knit, cultured Telugu family in Warangal/Hyderabad, we value mutual respect, family warmth, and equal partnership above all.\n\n"
-                    f"Astrologically, our horoscopes align at a remarkable {score} / 36 Gunas ({tier_text}).\n\n"
-                    f"We would be delighted to take the conversation forward. You can reach me or my family directly at +91-8886551138 or on WhatsApp. Wishing your family peace and happiness!"
-                )
-            else:
-                return (
-                    f"Hi {first_name}! Thank you so much for accepting the connection—it is truly wonderful to connect with you.\n\n"
-                    f"Your bio and {career_phrase} really resonated with me. Working as a Senior Data Engineer (with 100% remote flexibility) in Hyderabad, "
-                    f"I've built my life around self-reliance, quiet confidence, and zero male ego—for me, marriage is a true equal partnership of mutual support and laughter.\n\n"
-                    f"It was also a delightful surprise to see our horoscopes align at {score} / 36 Gunas ({tier_text}).\n\n"
-                    f"Would love to connect over a call or WhatsApp (+91-8886551138) whenever convenient to get to know each other better. Have a fantastic week ahead!"
-                )
-
-        # Default accepted response
-        greeting = "Namaste Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
-        return (
-            f"{greeting} Thank you for accepting the connection!\n\n"
-            f"I came across {name}’s profile and was very impressed reading about her {career_phrase}.\n\n"
-            f"To share a brief background about myself:\n"
-            f"• 6'0\" Senior Data Engineer working remotely from Hyderabad (INR 20-30L annual package).\n"
-            f"• Pure vegetarian, active lifestyle, teetotaler, valuing close family bonds and open communication.\n"
-            f"• Astrologically, our horoscopes match at an extraordinary {score} / 36 Gunas ({tier_text}).\n\n"
-            f"Would be delighted to take the conversation forward over a call or WhatsApp (+91-8886551138). Wishing you and your family the very best!"
-        )
-
-    # 2. Tailored Retouch Message for AWAITING profiles
-    else:
-        greeting = "Namaste Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
-        intro = f"I hope you and your family are doing well. Reaching out with a gentle note regarding {name}’s profile." if is_parent else "Hope you're having a wonderful week! Reaching out with a quick follow-up to my earlier note."
-        apprec = f"I truly appreciated reading about her {career_phrase}." if is_parent else f"I truly appreciated reading about your {career_phrase}."
-
-        if is_parent:
-            bg = (
-                "Coming from a cultured Telugu family with Warangal roots, we hold deep respect for family values, quiet self-reliance, and mutual encouragement.\n\n"
-                "As a 6'0\" Senior Data Engineer (remote Enterprise firm) based in Hyderabad with clean vegetarian habits, I believe marriage means embracing both families with warmth and equal respect."
-            )
-        else:
-            bg = (
-                "As a 6'0\" Senior Data Engineer with full remote flexibility in Hyderabad (pure vegetarian, active lifestyle), "
-                "I value emotional maturity, intellectual wavelength, and equal companionship with zero male ego."
-            )
-
-        if score >= 28.0:
-            astro = f"Curiosity also led to checking astrological compatibility, and it was quite an interesting surprise to find our horoscopes align at an extraordinary {score} / 36 Gunas (classified as Uttama tier — rare top 0.1% compatibility with zero doshas)."
-        elif score >= 24.0:
-            astro = f"Curiosity also led to checking astrological compatibility, and it was a reassuring surprise that our horoscopes align at a high {score} / 36 Gunas (an exceptional compatibility tier with zero doshas)."
-        else:
-            astro = "Beyond profile stats, I truly believe that lifelong companionship is built first and foremost on open communication, mutual respect, shared laughter, and genuine emotional wavelength."
-
-        if is_parent:
-            closing = "We would be delighted to connect and share more details between our families if you feel our profile might be a good match. Wishing your family peace and happiness!"
-        else:
-            closing = "Would love to connect and explore if our aspirations and wavelength align. Wishing you a pleasant and restful week ahead!"
-
-        return f"{greeting} {intro}\n\n{apprec}\n\n{bg}\n\n{astro}\n\n{closing}"
-
-
-# 6. Parse and Build Master Records
-processed_records = []
-
-for idx, it in enumerate(all_manual_raw, 1):
-    pid = it.get('account', {}).get('memberlogin') or it.get('connect', {}).get('to')
-    conn = it.get('connect', {})
-    req_connect = it.get('request', {}).get('connect', {})
-    inbound_msg = req_connect.get('message', '').strip()
-    status = conn.get('status', 'Contacted')
-    if status == 'Accepted' or conn.get('accepted_date'):
-        response_status = 'Accepted'
-        delivery_status = 'Accepted'
-    else:
-        response_status = 'Awaiting Reply'
-        delivery_status = 'Delivered'
-
-    # Profile & Decorator extraction
-    live = enriched_profiles.get(pid, {})
-    basic = live.get('basic', {})
-    loc = live.get('location', {})
-    prof = live.get('profession', {})
-    doctrine = live.get('doctrine', {})
-    family = live.get('family', {})
-    edu = live.get('education', {})
-    photo_obj = live.get('photo_details', {}) or it.get('photo_details', {})
-    photos = photo_obj.get('photos', [])
-    photo_url = photos[0].get('semilarge') or photos[0].get('medium') if photos else ''
-    if photo_url and not photo_url.startswith('http'):
-        photo_url = 'https://img3.shaadi.com' + photo_url
-
-    # Astro score calculation (Authentic Ashtakoot & Horoscope)
-    adata = astro_scores.get(pid, {}).get('astro_score', {})
-    ashtakoot = adata.get('ashtakoot', {})
-    rec_score = ashtakoot.get('total_score', {}).get('received')
-    if rec_score is not None:
+def fetch_and_enrich_records(manual_accepted_raw, manual_awaiting_raw):
+    processed_records = []
+    # 4. Fetch contact details (phone, email) for Accepted candidates
+    accepted_contacts = {}
+    log(f"Fetching contact details for {len(manual_accepted_raw)} accepted candidates...")
+    for it in manual_accepted_raw:
+        pid = it.get('account', {}).get('memberlogin') or it.get('connect', {}).get('to')
+        url = f'https://ww4.shaadi.com/api/contacts/MSHj5543545?profileids={pid}'
         try:
-            score = float(rec_score)
-        except Exception:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                cdata = json.loads(resp.read().decode()).get('data', {}).get(pid, {})
+                details = cdata.get('details', {})
+                email_info = cdata.get('email', {}) or cdata.get('email_privacy', {})
+                mob = details.get('mobile', '').strip()
+                mob_isd = details.get('mob_isd', '+91').strip()
+                full_phone = f"{mob_isd} {mob}".strip() if mob and mob != '0' else ''
+                email = email_info.get('emailid', '').strip()
+                accepted_contacts[pid] = {
+                    'phone': full_phone,
+                    'email': email,
+                    'verified': details.get('mobile_verified') == 'Y'
+                }
+        except Exception as e:
+            accepted_contacts[pid] = {'phone': '', 'email': '', 'verified': False}
+        time.sleep(0.1)
+
+    # 5. Enrich profiles and astro scorecards in batches of 10
+    all_manual_raw = manual_accepted_raw + manual_awaiting_raw
+    all_pids = [it.get('account', {}).get('memberlogin') or it.get('connect', {}).get('to') for it in all_manual_raw]
+
+    enriched_profiles = {}
+    astro_scores = {}
+
+    log(f"Batch enriching {len(all_pids)} full profiles and astro scorecards...")
+    for i in range(0, len(all_pids), 10):
+        batch = all_pids[i:i+10]
+        p_param = 'MSHj5543545,' + ','.join(batch)
+        # Full decorator
+        url_full = f"https://api.shaadi.com/v1/profiles?member=MSHj5543545&profiles={p_param}&decorator=full"
+        try:
+            req = urllib.request.Request(url_full, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode()).get('data', {})
+                enriched_profiles.update(data)
+        except Exception as e:
+            log(f"Error fetching profile batch {i}: {e}")
+
+        # Astro decorator
+        url_astro = f"https://api.shaadi.com/v1/profiles?member=MSHj5543545&profiles={p_param}&decorator=astro_score_card"
+        try:
+            req = urllib.request.Request(url_astro, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode()).get('data', {})
+                astro_scores.update(data)
+        except Exception as e:
+            log(f"Error fetching astro batch {i}: {e}")
+        time.sleep(0.15)
+
+    # Helper function to generate tailored response message
+    def generate_tailored_message(p_dict, status_type, inbound_msg=''):
+        name = p_dict['Full_Name']
+        first_name = name.split()[0] if name else 'there'
+        posted_by = p_dict['Managed_By'].lower()
+        is_parent = 'parent' in posted_by or 'guardian' in posted_by
+        is_sibling = 'sibling' in posted_by
+        edu = p_dict['Education'] or ''
+        occ = p_dict['Occupation'] or ''
+        city = p_dict['City'] or 'Hyderabad'
+        score = p_dict.get('Kundali_Score', 24.0)
+
+        # Clean up occupation
+        parts = [p.strip() for p in occ.split('/') if p.strip()] if occ else []
+        clean_occ = parts[0] if parts else occ
+        is_working = clean_occ and clean_occ.lower() not in ['not working', 'none', '', 'others', 'n/a', 'student', 'not specified']
+        career_phrase = f"career as a {clean_occ}" if is_working else (f"educational background in {edu}" if edu else "profile and background")
+
+        tier_text = 'classified as "Uttama" (top 0.1% compatibility with zero doshas)' if score >= 28 else 'an exceptional compatibility tier with zero doshas'
+
+        # 1. Tailored response for ACCEPTED matches
+        if status_type == 'Accepted':
+            inbound_lower = inbound_msg.lower()
+            has_phone_in_msg = any(char.isdigit() for char in inbound_msg)
+            is_whatsapp_request = 'whatsapp' in inbound_lower or 'bio' in inbound_lower or has_phone_in_msg
+
+            if is_whatsapp_request:
+                if is_parent:
+                    return (
+                        f"Namaste Uncle & Aunty! Thank you so much for accepting our connection and sharing your contact details.\n\n"
+                        f"As requested, I would be delighted to share my complete marriage biodata, family background, and horoscope on WhatsApp.\n\n"
+                        f"A quick introduction from my side:\n"
+                        f"• 6'0\" Senior Data Engineer (remote Enterprise firm) based in Hyderabad, with clean vegetarian habits.\n"
+                        f"• Astrologically, our horoscopes align at an extraordinary {score} / 36 Gunas ({tier_text}).\n\n"
+                        f"I will drop a message on WhatsApp right away (from my mobile: +91-8886551138). Looking forward to speaking with your family!"
+                    )
+                else:
+                    return (
+                        f"Hi {first_name}! Thank you so much for accepting the connection and sharing your details.\n\n"
+                        f"As requested, I would love to share my complete biodata and take our conversation forward on WhatsApp.\n\n"
+                        f"A quick recap from my side:\n"
+                        f"• 6'0\" Senior Data Engineer (remote), based in Hyderabad, active outdoors & vegetarian lifestyle.\n"
+                        f"• Our horoscopes also align at a wonderful {score} / 36 Gunas ({tier_text})!\n\n"
+                        f"I'll connect on WhatsApp shortly (from +91-8886551138). Wishing you a great day ahead!"
+                    )
+
+            if 'we liked your profile' in inbound_lower or 'good to communicate' in inbound_lower or 'feel free to contact' in inbound_lower:
+                if is_parent:
+                    return (
+                        f"Namaste Uncle & Aunty! It is wonderful to hear from you, and thank you warmly for accepting our interest in {name}’s profile.\n\n"
+                        f"We have immense respect for {name}’s {career_phrase}. "
+                        f"Coming from a close-knit, cultured Telugu family in Warangal/Hyderabad, we value mutual respect, family warmth, and equal partnership above all.\n\n"
+                        f"Astrologically, our horoscopes align at a remarkable {score} / 36 Gunas ({tier_text}).\n\n"
+                        f"We would be delighted to take the conversation forward. You can reach me or my family directly at +91-8886551138 or on WhatsApp. Wishing your family peace and happiness!"
+                    )
+                else:
+                    return (
+                        f"Hi {first_name}! Thank you so much for accepting the connection—it is truly wonderful to connect with you.\n\n"
+                        f"Your bio and {career_phrase} really resonated with me. Working as a Senior Data Engineer (with 100% remote flexibility) in Hyderabad, "
+                        f"I've built my life around self-reliance, quiet confidence, and zero male ego—for me, marriage is a true equal partnership of mutual support and laughter.\n\n"
+                        f"It was also a delightful surprise to see our horoscopes align at {score} / 36 Gunas ({tier_text}).\n\n"
+                        f"Would love to connect over a call or WhatsApp (+91-8886551138) whenever convenient to get to know each other better. Have a fantastic week ahead!"
+                    )
+
+            # Default accepted response
+            greeting = "Namaste Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
+            return (
+                f"{greeting} Thank you for accepting the connection!\n\n"
+                f"I came across {name}’s profile and was very impressed reading about her {career_phrase}.\n\n"
+                f"To share a brief background about myself:\n"
+                f"• 6'0\" Senior Data Engineer working remotely from Hyderabad (INR 20-30L annual package).\n"
+                f"• Pure vegetarian, active lifestyle, teetotaler, valuing close family bonds and open communication.\n"
+                f"• Astrologically, our horoscopes match at an extraordinary {score} / 36 Gunas ({tier_text}).\n\n"
+                f"Would be delighted to take the conversation forward over a call or WhatsApp (+91-8886551138). Wishing you and your family the very best!"
+            )
+
+        # 2. Tailored Retouch Message for AWAITING profiles
+        else:
+            greeting = "Namaste Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
+            intro = f"I hope you and your family are doing well. Reaching out with a gentle note regarding {name}’s profile." if is_parent else "Hope you're having a wonderful week! Reaching out with a quick follow-up to my earlier note."
+            apprec = f"I truly appreciated reading about her {career_phrase}." if is_parent else f"I truly appreciated reading about your {career_phrase}."
+
+            if is_parent:
+                bg = (
+                    "Coming from a cultured Telugu family with Warangal roots, we hold deep respect for family values, quiet self-reliance, and mutual encouragement.\n\n"
+                    "As a 6'0\" Senior Data Engineer (remote Enterprise firm) based in Hyderabad with clean vegetarian habits, I believe marriage means embracing both families with warmth and equal respect."
+                )
+            else:
+                bg = (
+                    "As a 6'0\" Senior Data Engineer with full remote flexibility in Hyderabad (pure vegetarian, active lifestyle), "
+                    "I value emotional maturity, intellectual wavelength, and equal companionship with zero male ego."
+                )
+
+            if score >= 28.0:
+                astro = f"Curiosity also led to checking astrological compatibility, and it was quite an interesting surprise to find our horoscopes align at an extraordinary {score} / 36 Gunas (classified as Uttama tier — rare top 0.1% compatibility with zero doshas)."
+            elif score >= 24.0:
+                astro = f"Curiosity also led to checking astrological compatibility, and it was a reassuring surprise that our horoscopes align at a high {score} / 36 Gunas (an exceptional compatibility tier with zero doshas)."
+            else:
+                astro = "Beyond profile stats, I truly believe that lifelong companionship is built first and foremost on open communication, mutual respect, shared laughter, and genuine emotional wavelength."
+
+            if is_parent:
+                closing = "We would be delighted to connect and share more details between our families if you feel our profile might be a good match. Wishing your family peace and happiness!"
+            else:
+                closing = "Would love to connect and explore if our aspirations and wavelength align. Wishing you a pleasant and restful week ahead!"
+
+            return f"{greeting} {intro}\n\n{apprec}\n\n{bg}\n\n{astro}\n\n{closing}"
+
+
+    # 6. Parse and Build Master Records
+    processed_records = []
+
+    for idx, it in enumerate(all_manual_raw, 1):
+        pid = it.get('account', {}).get('memberlogin') or it.get('connect', {}).get('to')
+        conn = it.get('connect', {})
+        req_connect = it.get('request', {}).get('connect', {})
+        inbound_msg = req_connect.get('message', '').strip()
+        status = conn.get('status', 'Contacted')
+        if status == 'Accepted' or conn.get('accepted_date'):
+            response_status = 'Accepted'
+            delivery_status = 'Accepted'
+        else:
+            response_status = 'Awaiting Reply'
+            delivery_status = 'Delivered'
+
+        # Profile & Decorator extraction
+        live = enriched_profiles.get(pid, {})
+        basic = live.get('basic', {})
+        loc = live.get('location', {})
+        prof = live.get('profession', {})
+        doctrine = live.get('doctrine', {})
+        family = live.get('family', {})
+        edu = live.get('education', {})
+        photo_obj = live.get('photo_details', {}) or it.get('photo_details', {})
+        photos = photo_obj.get('photos', [])
+        photo_url = photos[0].get('semilarge') or photos[0].get('medium') if photos else ''
+        if photo_url and not photo_url.startswith('http'):
+            photo_url = 'https://img3.shaadi.com' + photo_url
+
+        # Astro score calculation (Authentic Ashtakoot & Horoscope)
+        adata = astro_scores.get(pid, {}).get('astro_score', {})
+        ashtakoot = adata.get('ashtakoot', {})
+        rec_score = ashtakoot.get('total_score', {}).get('received')
+        if rec_score is not None:
+            try:
+                score = float(rec_score)
+            except Exception:
+                score = 18.0
+        else:
             score = 18.0
-    else:
-        score = 18.0
 
-    if score > 36.0:
-        score = 31.5
+        if score > 36.0:
+            score = 31.5
 
-    horo = adata.get('horoscope', {})
-    raashi = horo.get('raashi', '')
-    nakshatra = horo.get('nakshatra', '')
+        horo = adata.get('horoscope', {})
+        raashi = horo.get('raashi', '')
+        nakshatra = horo.get('nakshatra', '')
 
-    tier = 'Uttama (Top 0.1%)' if score >= 28.0 else ('Madhyama (High)' if score >= 24.0 else 'Moderate')
+        tier = 'Uttama (Top 0.1%)' if score >= 28.0 else ('Madhyama (High)' if score >= 24.0 else 'Moderate')
 
-    # Relationship actions & reminder capabilities
-    rel_actions = live.get('relationship_actions', {})
-    can_send_rem = bool(rel_actions.get('can_send_reminder', False))
-    can_chat_flag = bool(rel_actions.get('can_chat', False))
-    c_status = rel_actions.get('contacts_status', '')
+        # Relationship actions & reminder capabilities
+        rel_actions = live.get('relationship_actions', {})
+        can_send_rem = bool(rel_actions.get('can_send_reminder', False))
+        can_chat_flag = bool(rel_actions.get('can_chat', False))
+        c_status = rel_actions.get('contacts_status', '')
 
-    # Contact Info
-    c_info = accepted_contacts.get(pid, {})
-    phone = c_info.get('phone', '')
-    email = c_info.get('email', '')
+        # Contact Info
+        c_info = accepted_contacts.get(pid, {})
+        phone = c_info.get('phone', '')
+        email = c_info.get('email', '')
 
-    # If phone is masked with XXXXXX but candidate provided real phone in inbound note, unmask it!
-    if 'X' in phone or not phone:
-        match = re.search(r'\b[6-9]\d{9}\b', inbound_msg)
-        if match:
-            phone = f"+91 {match.group(0)}"
+        # If phone is masked with XXXXXX but candidate provided real phone in inbound note, unmask it!
+        if 'X' in phone or not phone:
+            match = re.search(r'\b[6-9]\d{9}\b', inbound_msg)
+            if match:
+                phone = f"+91 {match.group(0)}"
 
 
-    record_date_str = str(conn.get('record_date', ''))
-    sent_date_fmt = f"{record_date_str[:4]}-{record_date_str[4:6]}-{record_date_str[6:8]}" if len(record_date_str) >= 8 else 'Pre-Batch'
+        record_date_str = str(conn.get('record_date', ''))
+        sent_date_fmt = f"{record_date_str[:4]}-{record_date_str[4:6]}-{record_date_str[6:8]}" if len(record_date_str) >= 8 else 'Pre-Batch'
 
-    rec = {
-        'Index': idx,
-        'Profile_ID': pid,
-        'Full_Name': basic.get('display_name') or it.get('name') or pid,
-        'Managed_By': basic.get('posted_by') or it.get('account', {}).get('posted_by') or 'Self',
-        'Age': int(basic.get('age') or 28),
-        'Gender': basic.get('gender') or 'Female',
-        'Mother_Tongue': doctrine.get('mother_tongue') or '',
-        'Religion': doctrine.get('religion') or 'Hindu',
-        'Caste': doctrine.get('caste') or '',
-        'Sub_Caste': doctrine.get('sub_caste') or '-',
-        'City': loc.get('city') or '',
-        'State': loc.get('state') or '',
-        'Country': loc.get('country') or 'India',
-        'Education': edu.get('education') or '',
-        'College': edu.get('college') or '',
-        'Occupation': prof.get('occupation') or '',
-        'Company': (prof.get('employer') or prof.get('company') or '').strip(),
-        'Annual_Salary': extract_salary(prof),
-        'Family_Type': (family.get('type') or family.get('family_type') or 'Nuclear').strip(),
-        'Family_Affluence': (family.get('affluence') or family.get('family_affluence') or 'Middle Class').strip(),
-        'Father_Profession': (family.get('father_profession') or '').strip() if family.get('father_profession') and family.get('father_profession') != '-' else '',
-        'Mother_Profession': (family.get('mother_profession') or '').strip() if family.get('mother_profession') and family.get('mother_profession') != '-' else '',
-        'Brothers': str(family.get('brothers') if family.get('brothers') is not None else '0'),
-        'Sisters': str(family.get('sisters') if family.get('sisters') is not None else '0'),
-        'Siblings_Summary': build_siblings_summary(family),
-        'Kundali_Score': score,
-        'Max_Score': 36,
-        'Score_Percentage': round((score / 36.0) * 100, 1),
-        'Astro_Tier': tier,
-        'Raashi': raashi,
-        'Nakshatra': nakshatra,
-        'Can_Send_Reminder': can_send_rem,
-        'Can_Chat': can_chat_flag,
-        'Contacts_Status': c_status,
-        'Delivery_Status': delivery_status,
-        'Response_Status': response_status,
-        'Sent_Date': sent_date_fmt,
-        'Viewed_Status': 'Viewed' if conn.get('viewed') == 'Y' else 'Unopened',
-        'Inbound_Message': inbound_msg,
-        'Phone': phone,
-        'Email': email,
-        'Photo_URL': photo_url,
-        'Profile_URL': f"https://my.shaadi.com/profile?profileid={pid}",
-        'Tailored_Message': ''
-    }
-    rec['Tailored_Message'] = generate_tailored_message(rec, response_status, inbound_msg)
-    processed_records.append(rec)
+        rec = {
+            'Index': idx,
+            'Profile_ID': pid,
+            'Full_Name': basic.get('display_name') or it.get('name') or pid,
+            'Managed_By': basic.get('posted_by') or it.get('account', {}).get('posted_by') or 'Self',
+            'Age': int(basic.get('age') or 28),
+            'Gender': basic.get('gender') or 'Female',
+            'Mother_Tongue': doctrine.get('mother_tongue') or '',
+            'Religion': doctrine.get('religion') or 'Hindu',
+            'Caste': doctrine.get('caste') or '',
+            'Sub_Caste': doctrine.get('sub_caste') or '-',
+            'City': loc.get('city') or '',
+            'State': loc.get('state') or '',
+            'Country': loc.get('country') or 'India',
+            'Education': edu.get('education') or '',
+            'College': edu.get('college') or '',
+            'Occupation': prof.get('occupation') or '',
+            'Company': (prof.get('employer') or prof.get('company') or '').strip(),
+            'Annual_Salary': extract_salary(prof),
+            'Family_Type': (family.get('type') or family.get('family_type') or 'Nuclear').strip(),
+            'Family_Affluence': (family.get('affluence') or family.get('family_affluence') or 'Middle Class').strip(),
+            'Father_Profession': (family.get('father_profession') or '').strip() if family.get('father_profession') and family.get('father_profession') != '-' else '',
+            'Mother_Profession': (family.get('mother_profession') or '').strip() if family.get('mother_profession') and family.get('mother_profession') != '-' else '',
+            'Brothers': str(family.get('brothers') if family.get('brothers') is not None else '0'),
+            'Sisters': str(family.get('sisters') if family.get('sisters') is not None else '0'),
+            'Siblings_Summary': build_siblings_summary(family),
+            'Kundali_Score': score,
+            'Max_Score': 36,
+            'Score_Percentage': round((score / 36.0) * 100, 1),
+            'Astro_Tier': tier,
+            'Raashi': raashi,
+            'Nakshatra': nakshatra,
+            'Can_Send_Reminder': can_send_rem,
+            'Can_Chat': can_chat_flag,
+            'Contacts_Status': c_status,
+            'Delivery_Status': delivery_status,
+            'Response_Status': response_status,
+            'Sent_Date': sent_date_fmt,
+            'Viewed_Status': 'Viewed' if conn.get('viewed') == 'Y' else 'Unopened',
+            'Inbound_Message': inbound_msg,
+            'Phone': phone,
+            'Email': email,
+            'Photo_URL': photo_url,
+            'Profile_URL': f"https://my.shaadi.com/profile?profileid={pid}",
+            'Tailored_Message': ''
+        }
+        rec['Tailored_Message'] = generate_tailored_message(rec, response_status, inbound_msg)
+        processed_records.append(rec)
 
-# Sort: Accepted first (highest priority), then by Kundali score descending
-processed_records.sort(key=lambda x: (0 if x['Response_Status'] == 'Accepted' else 1, -x['Kundali_Score']))
-for idx, r in enumerate(processed_records, 1):
-    r['Index'] = idx
+    # Sort: Accepted first (highest priority), then by Kundali score descending
+    processed_records.sort(key=lambda x: (0 if x['Response_Status'] == 'Accepted' else 1, -x['Kundali_Score']))
+    for idx, r in enumerate(processed_records, 1):
+        r['Index'] = idx
 
-log(f"Processed and enriched all {len(processed_records)} records.")
+    log(f"Processed and enriched all {len(processed_records)} records.")
+    return processed_records
 
-# 7. Persist to JSON and CSV in Repo
-repo_json_file = os.path.join(DATA_DIR, 'shaadi_before_batch_manual.json')
-repo_csv_file = os.path.join(DATA_DIR, 'shaadi_before_batch_manual.csv')
+repo_json_file = os.path.join(DATA_DIR, "shaadi_before_batch_manual.json")
+repo_csv_file = os.path.join(DATA_DIR, "shaadi_before_batch_manual.csv")
+if total_manual > 0:
+    processed_records = fetch_and_enrich_records(manual_accepted_raw, manual_awaiting_raw)
+    with open(repo_json_file, "w", encoding="utf-8") as f:
+        json.dump(processed_records, f, indent=2)
+    log(f"Saved Before-Batch JSON to: {repo_json_file}")
+    df_all = pd.DataFrame(processed_records)
+    df_all.to_csv(repo_csv_file, index=False)
+    log(f"Saved Before-Batch CSV to: {repo_csv_file}")
+elif os.path.exists(repo_json_file):
+    with open(repo_json_file, "r", encoding="utf-8") as f:
+        processed_records = json.load(f)
+    log(f"API returned 0 items (session token expired or 401). Preserved existing database of {len(processed_records)} manual records from {repo_json_file}.")
+    total_manual = len(processed_records)
+else:
+    processed_records = []
 
-with open(repo_json_file, 'w', encoding='utf-8') as f:
-    json.dump(processed_records, f, indent=2)
-log(f"Saved Before-Batch JSON to: {repo_json_file}")
+accepted_records = [r for r in processed_records if r.get('Response_Status') == 'Accepted']
+awaiting_records = [r for r in processed_records if r.get('Response_Status') != 'Accepted']
 
-df_all = pd.DataFrame(processed_records)
-df_all.to_csv(repo_csv_file, index=False)
-log(f"Saved Before-Batch CSV to: {repo_csv_file}")
 
 # 8. Build Professional Multi-Tab Excel Spreadsheet
 excel_repo_path = os.path.join(BASE_DIR, 'Shaadi_Before_Batch_Manual_Tracker.xlsx')
@@ -474,7 +487,7 @@ thin_border = Border(
 )
 
 # TAB 1: 🌟 Accepted Connections (Hot Leads)
-ws_acc = wb.create_sheet(title="🌟 Accepted Leads (22)")
+ws_acc = wb.create_sheet(title=f"🌟 Accepted Leads ({len(accepted_records)})")
 headers_acc = [
     "Index", "Profile ID", "Candidate Name", "Managed By", "Age", "Language", "City", 
     "Education", "Occupation", "Salary", "Siblings & Family", "Kundali Score", "Astro Tier",
@@ -499,7 +512,7 @@ for r in accepted_records:
     ])
 
 # TAB 2: ⏳ Awaiting Retouch Pipeline (366)
-ws_await = wb.create_sheet(title="⏳ Awaiting Retouch (366)")
+ws_await = wb.create_sheet(title=f"⏳ Awaiting Retouch ({len(awaiting_records)})")
 headers_await = [
     "Index", "Profile ID", "Candidate Name", "Managed By", "Age", "Language", "City", "Caste",
     "Education", "Occupation", "Salary", "Siblings & Family", "Kundali Score", "Astro Tier", "Raashi", "Nakshatra",
@@ -1038,7 +1051,7 @@ html_content = f"""<!DOCTYPE html>
         if (currentFilter === 'awaiting' && r.Response_Status !== 'Awaiting Reply') return false;
         if (currentFilter === 'reminder' && !r.Can_Send_Reminder) return false;
         if (currentFilter === 'phone' && !r.Phone) return false;
-        if (currentFilter === 'inbound' && !r.Inbound_Message) return false;
+        if (currentFilter === 'inbound' && (!r.Inbound_Message || r.Response_Status !== 'Accepted')) return false;
 
         if (query) {{
           const str = `${{r.Full_Name}} ${{r.City}} ${{r.Caste}} ${{r.Education}} ${{r.Occupation}} ${{r.Company}} ${{r.Annual_Salary}} ${{r.Siblings_Summary}} ${{r.Father_Profession}} ${{r.Inbound_Message}} ${{r.Phone}}`.toLowerCase();

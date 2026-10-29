@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import re
 import sys
 import json
 import time
@@ -265,6 +266,16 @@ def run_inbound_cycle():
         mobile, email = unmask_contact_details(member_id, target_pid, token, app_key)
         if not mobile and brief_id and brief_id != target_pid:
             mobile, email = unmask_contact_details(member_id, brief_id, token, app_key)
+
+        if not mobile:
+            # Fallback: Extract 10-digit Indian mobile from chat / connect messages
+            for m in msgs:
+                txt = m.get('message_text') or m.get('message') or ''
+                matches = re.findall(r'[6-9]\d{9}', txt)
+                if matches:
+                    mobile = matches[0]
+                    log(f'-> Extracted phone +91 {mobile} from message text of {name} ({target_pid})')
+                    break
 
         if not mobile:
             log(f'Notice: No mobile number available for {name} ({target_pid}).')

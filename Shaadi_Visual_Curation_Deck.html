@@ -511,11 +511,29 @@
       margin: 16px 0;
     }
   </style>
+
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('in-portal-iframe');
+    }
+  </script>
+  <style>
+    .in-portal-iframe .standalone-nav-bar,
+    .in-portal-iframe .nav-tabs,
+    .in-portal-iframe div.flex.flex-wrap.items-center.gap-3.mb-6.bg-slate-900\/60,
+    .in-portal-iframe header > div.flex.flex-wrap.items-center.justify-between.gap-4.p-4.rounded-2xl.glass-card {
+      display: none !important;
+    }
+    .in-portal-iframe body {
+      padding-top: 14px !important;
+    }
+  </style>
+
 </head>
 <body>
 
   <!-- Navigation -->
-  <div class="nav-tabs">
+  <div class="nav-tabs standalone-nav-bar standalone-nav-bar">
     <a href="Shaadi_Next_200_Queue.html" class="nav-tab">🚀 Next 200 Queue (Validate & Replace)</a>
       <a href="Shaadi_Visitor_Beacon_Tracker.html" class="nav-tab">📡 Visitor Beacons (505)</a>
     <a href="Shaadi_Visual_Curation_Deck.html" class="nav-tab active">🌟 High-Profile Visual Curation Deck</a>

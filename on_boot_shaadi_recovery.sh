@@ -39,6 +39,11 @@ cd /home/upc/every_thing_claude || exit 1
 echo "[$(date '+%Y-%m-%d %H:%M:%S IST')] Syncing repository with GitHub remote..." >> "$LOG_FILE"
 git pull origin main >> "$LOG_FILE" 2>&1
 
+# 3b. Ensure autonomous WhatsApp & Shaadi Inbound systemd daemons are active
+echo "[$(date "+%Y-%m-%d %H:%M:%S IST")] Ensuring whatsapp-bridge and shaadi-inbound services are running..." >> "$LOG_FILE"
+systemctl --user daemon-reload
+systemctl --user start whatsapp-bridge.service shaadi-inbound.service >> "$LOG_FILE" 2>&1
+
 # 4. Run catch-up refresh on live statuses, Excel, Parquet, and Dashboard
 echo "[$(date '+%Y-%m-%d %H:%M:%S IST')] Running pipeline sync and dashboard rebuild..." >> "$LOG_FILE"
 /usr/bin/python3 /home/upc/every_thing_claude/refresh_shaadi_pipeline.py >> "$LOG_FILE" 2>&1

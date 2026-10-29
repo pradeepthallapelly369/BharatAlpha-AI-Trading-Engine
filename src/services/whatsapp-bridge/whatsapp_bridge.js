@@ -8,6 +8,14 @@ const SESSION_DIR = path.join(__dirname, ".wwebjs_auth");
 const STATUS_FILE = path.join(__dirname, "status.json");
 const LOG_FILE = path.join(__dirname, "whatsapp_bridge.log");
 
+
+process.on("unhandledRejection", (reason, promise) => {
+    log("[Global] Unhandled Rejection: " + (reason && reason.stack ? reason.stack : reason));
+});
+process.on("uncaughtException", (err) => {
+    log("[Global] Uncaught Exception: " + (err && err.stack ? err.stack : err));
+});
+
 function log(msg) {
     const ts = new Date().toISOString().replace("T", " ").substring(0, 19);
     const line = "[" + ts + "] " + msg;
@@ -71,6 +79,18 @@ client.on("qr", (qr) => {
 
 client.on("authenticated", () => {
     log("WhatsApp authentication successful!");
+});
+
+
+client.on("disconnected", (reason) => {
+    log("WhatsApp disconnected: " + reason);
+    fs.writeFileSync(STATUS_FILE, JSON.stringify({
+        authenticated: false,
+        status: "disconnected",
+        reason: reason,
+        updated_at: new Date().toISOString()
+    }, null, 2));
+    process.exit(1);
 });
 
 client.on("auth_failure", (msg) => {
@@ -181,6 +201,27 @@ function startQueuePoller() {
         }
     }, 10000);
 }
+
+
+// Clean stale Chromium Singleton locks if any
+const sessionPath = path.join(SESSION_DIR, "session");
+["SingletonLock", "SingletonCookie", "SingletonSocket"].forEach(f => {
+    const lockPath = path.join(sessionPath, f);
+    try {
+        if (fs.existsSync(lockPath)) fs.unlinkSync(lockPath);
+    } catch (e) {}
+});
+
+process.on("SIGINT", async () => {
+    log("Received SIGINT. Shutting down WhatsApp client...");
+    try { await client.destroy(); } catch (e) {}
+    process.exit(0);
+});
+process.on("SIGTERM", async () => {
+    log("Received SIGTERM. Shutting down WhatsApp client...");
+    try { await client.destroy(); } catch (e) {}
+    process.exit(0);
+});
 
 log("Starting WhatsApp Web client initialization...");
 client.initialize();

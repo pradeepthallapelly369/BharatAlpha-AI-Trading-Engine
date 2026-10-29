@@ -40,6 +40,7 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    window.tailwind = window.tailwind || {};
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -62,6 +63,23 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
             }
           }
         }
+      }
+    }
+  </script>
+  <script>
+    function sanitizeEmbeddedIframe(frame) {
+      try {
+        const doc = frame.contentDocument || frame.contentWindow.document;
+        if (!doc) return;
+        const styleId = 'portal-sanitizer';
+        if (!doc.getElementById(styleId)) {
+          const style = doc.createElement('style');
+          style.id = styleId;
+          style.textContent = '.nav-tabs, .standalone-nav-bar, div.flex.flex-wrap.items-center.gap-3.mb-6.bg-slate-900\\/60, header > div.flex.flex-wrap.items-center.justify-between.gap-4.p-4.rounded-2xl.glass-card { display: none !important; } body { padding-top: 14px !important; }';
+          doc.head.appendChild(style);
+        }
+      } catch (e) {
+        // Silently ignore cross-origin or file:// restrictions
       }
     }
   </script>
@@ -271,16 +289,16 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
   <!-- MAIN TAB VIEWS CONTAINER -->
   <main class="flex-1 relative frame-container overflow-hidden">
     <!-- TAB 1: Elite 180 -->
-    <iframe id="frame-elite180" class="tab-frame active" src="Shaadi_180_Elite_33_Gunas_Review.html" loading="eager"></iframe>
+    <iframe id="frame-elite180" class="tab-frame active" src="Shaadi_180_Elite_33_Gunas_Review.html" loading="eager" onload="sanitizeEmbeddedIframe(this)"></iframe>
 
     <!-- TAB 2: Beacon Tracker -->
-    <iframe id="frame-beacon" class="tab-frame" data-src="Shaadi_Visitor_Beacon_Tracker.html"></iframe>
+    <iframe id="frame-beacon" class="tab-frame" data-src="Shaadi_Visitor_Beacon_Tracker.html" onload="sanitizeEmbeddedIframe(this)"></iframe>
 
     <!-- TAB 3: Master CRM -->
-    <iframe id="frame-crm" class="tab-frame" data-src="Shaadi_Live_Dashboard.html"></iframe>
+    <iframe id="frame-crm" class="tab-frame" data-src="Shaadi_Live_Dashboard.html" onload="sanitizeEmbeddedIframe(this)"></iframe>
 
     <!-- TAB 4: Before Batch -->
-    <iframe id="frame-beforebatch" class="tab-frame" data-src="Shaadi_Before_Batch_Dashboard.html"></iframe>
+    <iframe id="frame-beforebatch" class="tab-frame" data-src="Shaadi_Before_Batch_Dashboard.html" onload="sanitizeEmbeddedIframe(this)"></iframe>
 
     <!-- TAB 5: Native WhatsApp CRM Directory -->
     <div id="view-whatsapp" class="tab-frame custom-scrollbar overflow-y-auto p-6 bg-[#070b14]">
@@ -319,10 +337,10 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
     </div>
 
     <!-- TAB 6: Visual Deck -->
-    <iframe id="frame-deck" class="tab-frame" data-src="Shaadi_Visual_Curation_Deck.html"></iframe>
+    <iframe id="frame-deck" class="tab-frame" data-src="Shaadi_Visual_Curation_Deck.html" onload="sanitizeEmbeddedIframe(this)"></iframe>
 
     <!-- TAB 7: Next 200 Queue -->
-    <iframe id="frame-queue" class="tab-frame" data-src="Shaadi_Next_200_Queue.html"></iframe>
+    <iframe id="frame-queue" class="tab-frame" data-src="Shaadi_Next_200_Queue.html" onload="sanitizeEmbeddedIframe(this)"></iframe>
   </main>
 
   <!-- MODAL: WHATSAPP QUICK DIRECTORY -->
@@ -402,6 +420,9 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
       }
     };
 
+    
+
+
     let currentTabId = 'elite180';
 
     function switchTab(tabId) {
@@ -434,7 +455,10 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
         }
       } else if (TABS_CONFIG[tabId].type === 'native') {
         const nativeView = document.getElementById('view-whatsapp');
-        if (nativeView) nativeView.classList.add('active');
+        if (nativeView) {
+          nativeView.classList.add('active');
+          renderWhatsAppCards();
+        }
       }
 
       // Persist in hash
@@ -683,6 +707,38 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
       }
     });
 
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const query = searchInput.value.trim();
+        searchDropdown.classList.add('hidden');
+        if (currentTabId === 'whatsapp') {
+          renderWhatsAppCards(query);
+        } else {
+          const frame = document.getElementById('frame-' + currentTabId);
+          if (frame && frame.contentDocument) {
+            try {
+              const innerInput = frame.contentDocument.getElementById('search-input') || 
+                                 frame.contentDocument.getElementById('searchInput') || 
+                                 frame.contentDocument.querySelector('input[type="text"]');
+              if (innerInput) {
+                innerInput.value = query;
+                innerInput.dispatchEvent(new Event('input', { bubbles: true }));
+                innerInput.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            } catch (err) {}
+          }
+        }
+      }
+    });
+
+    // Listen for hash changes for back/forward browser navigation
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && TABS_CONFIG[hash] && hash !== currentTabId) {
+        switchTab(hash);
+      }
+    });
+
     // Initialize from URL hash or localStorage
     window.addEventListener('DOMContentLoaded', () => {
       renderWhatsAppCards();
@@ -707,14 +763,19 @@ def generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies):
     return html
 
 def main():
+    import shutil
     phone_dir, whatsapp_dispatched, auto_replies = load_data()
     portal_html = generate_portal_html(phone_dir, whatsapp_dispatched, auto_replies)
+
+    docs_dir = os.path.expanduser("~/Documents")
+    dash_dir = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard")
 
     targets = [
         os.path.join(WORKSPACE_DIR, "index.html"),
         os.path.join(WORKSPACE_DIR, "Shaadi_Suite_Portal.html"),
-        os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/index.html"),
-        os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html")
+        os.path.join(dash_dir, "index.html"),
+        os.path.join(dash_dir, "Shaadi_Suite_Portal.html"),
+        os.path.join(docs_dir, "Shaadi_Suite_Portal.html")
     ]
 
     for target in targets:
@@ -722,6 +783,28 @@ def main():
         with open(target, "w", encoding="utf-8") as f:
             f.write(portal_html)
         print(f"Generated Portal: {target} ({len(portal_html)} bytes)")
+
+    # Ensure all companion dashboard files exist in both src/apps/shaadi-profile-toolkit/dashboard and ~/Documents
+    companion_files = [
+        "Shaadi_180_Elite_33_Gunas_Review.html",
+        "Shaadi_Visitor_Beacon_Tracker.html",
+        "Shaadi_Live_Dashboard.html",
+        "Shaadi_Before_Batch_Dashboard.html",
+        "Shaadi_Visual_Curation_Deck.html",
+        "Shaadi_Next_200_Queue.html",
+        "dashboard.html",
+        "shaadi_app_icon.png",
+        "shaadi_app_icon_192.png"
+    ]
+
+    for cfile in companion_files:
+        src = os.path.join(WORKSPACE_DIR, cfile)
+        if os.path.exists(src):
+            dst_dash = os.path.join(dash_dir, cfile)
+            shutil.copy2(src, dst_dash)
+            dst_docs = os.path.join(docs_dir, cfile)
+            shutil.copy2(src, dst_docs)
+            print(f"Synced companion: {cfile} -> dashboard/ & Documents/")
 
 if __name__ == "__main__":
     main()

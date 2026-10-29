@@ -18,11 +18,29 @@
     .custom-scrollbar::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(234, 179, 8, 0.3); border-radius: 9999px; }
   </style>
+
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('in-portal-iframe');
+    }
+  </script>
+  <style>
+    .in-portal-iframe .standalone-nav-bar,
+    .in-portal-iframe .nav-tabs,
+    .in-portal-iframe div.flex.flex-wrap.items-center.gap-3.mb-6.bg-slate-900\/60,
+    .in-portal-iframe header > div.flex.flex-wrap.items-center.justify-between.gap-4.p-4.rounded-2xl.glass-card {
+      display: none !important;
+    }
+    .in-portal-iframe body {
+      padding-top: 14px !important;
+    }
+  </style>
+
 </head>
 <body class="min-h-screen p-4 md:p-8 flex flex-col justify-between">
   <!-- Top Navigation & Ecosystem Links -->
   <header class="mb-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl glass-card border-b border-white/10 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl glass-card border-b border-white/10 mb-6 standalone-nav-bar">
       <div class="flex flex-wrap items-center gap-2">
         <a href="Shaadi_Live_Dashboard.html" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
           💍 Master Tracker

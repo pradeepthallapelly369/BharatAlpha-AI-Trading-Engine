@@ -39,8 +39,43 @@ viewed_count = len([r for r in records if r.get('Viewed_Status') == 'Viewed' and
 unopened_count = len([r for r in records if r.get('Delivery_Status') == 'Delivered' and r.get('Viewed_Status') != 'Viewed'])
 declined_count = len([r for r in records if r.get('Delivery_Status') == 'Declined'])
 accepted_count = len([r for r in records if r.get('Delivery_Status') == 'Accepted'])
-today_count = len([r for r in records if r.get('Sent_Date') == '2026-10-27'])
-yesterday_count = len([r for r in records if r.get('Sent_Date') == '2026-10-26'])
+in_queue_count = len([r for r in records if r.get('Delivery_Status') == 'In Queue'])
+
+# Compute dynamic date counts
+date_counts = {}
+for r in records:
+    d = r.get('Sent_Date') or 'Unscheduled'
+    date_counts[d] = date_counts.get(d, 0) + 1
+
+import re
+valid_dates = sorted([d for d in date_counts.keys() if d and re.match(r'^\d{4}-\d{2}-\d{2}$', d)])
+latest_date = valid_dates[-1] if valid_dates else '2026-10-28'
+today_count = date_counts.get(latest_date, 0)
+yesterday_date = valid_dates[-2] if len(valid_dates) >= 2 else '2026-10-27'
+yesterday_count = date_counts.get(yesterday_date, 0)
+
+# Dynamic batch counts
+batch_counts = {}
+for r in records:
+    b = r.get('Batch') or 'Unassigned'
+    batch_counts[b] = batch_counts.get(b, 0) + 1
+
+date_options_list = [f'<option value="">All Dates ({total_eval} Profiles)</option>']
+for d in valid_dates[::-1]:
+    cnt = date_counts[d]
+    if d == latest_date:
+        date_options_list.append(f'<option value="{d}">{d} (Latest • {cnt} Profiles)</option>')
+    else:
+        date_options_list.append(f'<option value="{d}">{d} ({cnt} Profiles)</option>')
+for d, cnt in date_counts.items():
+    if d not in valid_dates:
+        date_options_list.append(f'<option value="{d}">{d} ({cnt} Profiles)</option>')
+date_options_str = '\n          '.join(date_options_list)
+
+batch_options_list = ['<option value="">All Batches</option>']
+for b, cnt in sorted(batch_counts.items(), key=lambda x: -x[1]):
+    batch_options_list.append(f'<option value="{b}">{b} ({cnt})</option>')
+batch_options_str = '\n          '.join(batch_options_list)
 
 html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -83,6 +118,9 @@ html_content = f"""<!DOCTYPE html>
   <!-- Top Header -->
   <!-- Dual Engine Dashboard Navigation -->
   <div class="flex flex-wrap items-center gap-3 mb-6 bg-slate-900/60 p-2 rounded-xl border border-slate-800 w-fit">
+    <a href="Shaadi_Suite_Portal.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-500/25 transition flex items-center gap-1.5 ring-1 ring-white/20">
+      👑 Unified Suite Portal
+    </a>
     <a href="Shaadi_Live_Dashboard.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition flex items-center gap-2">
       <img src="shaadi_app_icon.png" class="w-4 h-4 rounded-md object-cover inline" /> Automated Batches ({total_eval} Profiles)
     </a>
@@ -108,7 +146,7 @@ html_content = f"""<!DOCTYPE html>
       <div>
         <div class="flex items-center gap-3">
           <div class="relative flex-shrink-0">
-            <img src="shaadi_app_icon.png" alt="Shaadi Live App Icon" class="w-13 h-13 md:w-14 md:h-14 rounded-2xl shadow-xl shadow-indigo-500/30 ring-1 ring-white/20 object-cover" onerror="this.outerHTML='<span class=\'p-2.5 bg-gradient-to-tr from-pink-600 to-indigo-600 rounded-xl text-2xl shadow-lg shadow-indigo-500/20\'>💍</span>'" />
+            <img src="shaadi_app_icon.png" alt="Shaadi Live App Icon" class="w-13 h-13 md:w-14 md:h-14 rounded-2xl shadow-xl shadow-indigo-500/30 ring-1 ring-white/20 object-cover" onerror="this.onerror=null; this.src='shaadi_app_icon_192.png';" />
             <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Real-time Active"></div>
           </div>
           <div>
@@ -237,10 +275,10 @@ html_content = f"""<!DOCTYPE html>
     <div class="flex flex-wrap items-center gap-2 mb-5 pb-3 border-b border-slate-800/50">
       <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider mr-1">Quick Views:</span>
       <button onclick="setPreset('all')" class="preset-pill active px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" data-preset="all">
-        ⚡ All 288 Profiles
+        ⚡ All {total_eval} Profiles
       </button>
       <button onclick="setPreset('today')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" data-preset="today">
-        🔥 2026-10-27 Today ({today_count})
+        🔥 {latest_date} Latest ({today_count})
       </button>
       <button onclick="setPreset('batch5')" class="preset-pill px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30" data-preset="batch5">
         ⭐ Batch 5 (Special Affluent)
@@ -268,9 +306,7 @@ html_content = f"""<!DOCTYPE html>
       <div>
         <label class="block text-slate-400 font-medium mb-1">📅 Sent Date</label>
         <select id="date-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
-          <option value="">All Dates (2026-10-26 & 27)</option>
-          <option value="2026-10-27">2026-10-27 (Today • {today_count} Profiles)</option>
-          <option value="2026-10-26">2026-10-26 (Yesterday • {yesterday_count} Profiles)</option>
+          {date_options_str}
         </select>
       </div>
 
@@ -278,12 +314,7 @@ html_content = f"""<!DOCTYPE html>
       <div>
         <label class="block text-slate-400 font-medium mb-1">🎯 Batch Sent</label>
         <select id="batch-select" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500 transition">
-          <option value="">All Batches</option>
-          <option value="Batch 1">Batch 1</option>
-          <option value="Batch 2">Batch 2</option>
-          <option value="Batch 3">Batch 3</option>
-          <option value="Batch 4">Batch 4</option>
-          <option value="Batch 5 (Special Affluent)">Batch 5 (Special Affluent)</option>
+          {batch_options_str}
         </select>
       </div>
 
@@ -294,6 +325,7 @@ html_content = f"""<!DOCTYPE html>
           <option value="">All Statuses ({total_eval})</option>
           <option value="Viewed">👁️ Viewed by Candidate ({viewed_count})</option>
           <option value="Unopened">⏳ Not Yet Viewed ({unopened_count})</option>
+          <option value="In Queue">⏱️ In Queue ({in_queue_count})</option>
           <option value="Declined">❌ Declined ({declined_count})</option>
           <option value="Accepted">🎉 Accepted ({accepted_count})</option>
         </select>
@@ -314,9 +346,9 @@ html_content = f"""<!DOCTYPE html>
       <div>
         <div class="flex justify-between font-medium mb-1">
           <label class="text-slate-400">🪐 Min Kundali:</label>
-          <span id="score-val" class="text-indigo-400 font-semibold">20.0 / 36</span>
+          <span id="score-val" class="text-indigo-400 font-semibold">All Scores (0 - 36)</span>
         </div>
-        <input type="range" id="score-slider" min="20" max="31.5" step="0.5" value="20" 
+        <input type="range" id="score-slider" min="0" max="36" step="0.5" value="0" 
                class="w-full accent-indigo-500 cursor-pointer mt-1">
       </div>
 
@@ -982,7 +1014,7 @@ html_content = f"""<!DOCTYPE html>
 
     function filterData() {{
       const search = document.getElementById('search-input').value.toLowerCase();
-      const minScore = parseFloat(document.getElementById('score-slider').value);
+      const minScore = parseFloat(document.getElementById('score-slider').value) || 0;
       const date = document.getElementById('date-select').value;
       const batch = document.getElementById('batch-select').value;
       const status = document.getElementById('status-select').value;
@@ -993,11 +1025,15 @@ html_content = f"""<!DOCTYPE html>
       const salary = document.getElementById('salary-select').value.toLowerCase();
       const family = document.getElementById('family-select').value.toLowerCase();
 
-      document.getElementById('score-val').innerText = minScore.toFixed(1) + ' / 36';
+      if (minScore === 0) {{
+        document.getElementById('score-val').innerText = 'All Scores (0 - 36)';
+      }} else {{
+        document.getElementById('score-val').innerText = minScore.toFixed(1) + '+ / 36';
+      }}
 
       const filtered = data.filter(p => {{
         // Kundali Score
-        if (p.Kundali_Score < minScore) return false;
+        if (minScore > 0 && p.Kundali_Score < minScore) return false;
 
         // Date Sent
         if (date && p.Sent_Date !== date) return false;
@@ -1005,9 +1041,9 @@ html_content = f"""<!DOCTYPE html>
         // Batch Sent
         if (batch) {{
           if (batch === 'Batch 5 (Special Affluent)') {{
-            if (!p.Batch || !p.Batch.includes('Special')) return false;
+            if (!p.Batch || (!p.Batch.includes('Special') && !p.Batch.includes('Batch 5'))) return false;
           }} else {{
-            if (p.Batch !== batch && !(p.Batch && p.Batch.startsWith(batch + ' '))) return false;
+            if (p.Batch !== batch && !(p.Batch && p.Batch.toLowerCase().includes(batch.toLowerCase()))) return false;
           }}
         }}
 
@@ -1136,7 +1172,8 @@ html_content = f"""<!DOCTYPE html>
 
       // Clear standard controls first
       document.getElementById('search-input').value = '';
-      document.getElementById('score-slider').value = 20;
+      document.getElementById('score-slider').value = 0;
+      document.getElementById('score-val').innerText = 'All Scores (0 - 36)';
       document.getElementById('date-select').value = '';
       document.getElementById('batch-select').value = '';
       document.getElementById('status-select').value = '';
@@ -1148,7 +1185,7 @@ html_content = f"""<!DOCTYPE html>
       document.getElementById('family-select').value = '';
 
       if (name === 'today') {{
-        document.getElementById('date-select').value = '2026-10-27';
+        document.getElementById('date-select').value = '{latest_date}';
       }} else if (name === 'batch5') {{
         document.getElementById('batch-select').value = 'Batch 5 (Special Affluent)';
       }} else if (name === 'hyderabad') {{
@@ -1616,7 +1653,7 @@ html_content = f"""<!DOCTYPE html>
       if (trigger) applyDeclineFilters();
     }}
 
-    renderTable(data);
+    setPreset('all');
     applyDeclineFilters();
     initCharts();
   </script>
@@ -1626,7 +1663,10 @@ html_content = f"""<!DOCTYPE html>
 
 dash_dir = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/dashboard')
 os.makedirs(dash_dir, exist_ok=True)
-with open(os.path.join(dash_dir, 'index.html'), 'w', encoding='utf-8') as f:
+with open(os.path.join(dash_dir, 'Shaadi_Live_Dashboard.html'), 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+with open(os.path.join(dash_dir, 'dashboard.html'), 'w', encoding='utf-8') as f:
     f.write(html_content)
 
 with open(os.path.join(BASE_DIR, 'dashboard.html'), 'w', encoding='utf-8') as f:

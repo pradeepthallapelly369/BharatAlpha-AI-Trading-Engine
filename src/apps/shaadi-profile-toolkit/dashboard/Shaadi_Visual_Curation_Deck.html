@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shaadi Visual Deck">
+  <meta name="theme-color" content="#0b0f19">
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="shaadi_app_icon_192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <title>Shaadi.com High-Profile Visual AI Curation Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(18, 24, 38, 0.92);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #38bdf8;
+      --pink: #ec4899;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0d1322 0%, #080c14 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      padding-bottom: 120px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-tab.active {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, #38bdf8 60%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .filters-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-input {
+      width: 100%;
+      background: rgba(11, 15, 25, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .pill-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .pill-btn.active-t1 {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+    .pill-btn.active-t2 {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--primary);
+      color: #bae6fd;
+    }
+    .pill-btn.active-t3 {
+      background: rgba(236, 72, 153, 0.25);
+      border-color: var(--pink);
+      color: #fbcfe8;
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+    .candidate-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .candidate-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .candidate-card.is-t1 {
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .candidate-card.is-t3 {
+      border: 1px solid rgba(236, 72, 153, 0.35);
+    }
+    .card-photo-box {
+      width: 100%;
+      height: 440px;
+      background: #060911;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .card-img:hover {
+      transform: scale(1.03);
+    }
+    .photo-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .badge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(8px);
+    }
+    .tier-badge.t1 {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.95), rgba(217, 119, 6, 0.95));
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+    }
+    .tier-badge.t2 {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.9), rgba(14, 165, 233, 0.9));
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+    }
+    .tier-badge.t3 {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.95), rgba(168, 85, 247, 0.95));
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(236, 72, 153, 0.4);
+    }
+    .visual-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+    }
+    .tall-badge {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .salary-badge {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .photo-nav {
+      position: absolute;
+      bottom: 12px;
+      left: 12px; right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .photo-nav button {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .photo-nav button:hover {
+      background: var(--primary);
+      color: #090d16;
+    }
+    .photo-counter {
+      background: rgba(15, 23, 42, 0.85);
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+    }
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .candidate-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .candidate-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .info-item span:first-child {
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 11px;
+    }
+    .info-item span:last-child {
+      color: #fff;
+      font-weight: 600;
+    }
+    .astro-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .astro-gunas {
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+    .btn-action {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-approve {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+    .btn-approve:hover, .btn-approve.approved {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+    .btn-pitch {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+    .btn-pitch:hover {
+      background: var(--primary);
+      color: #090d16;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      backdrop-filter: blur(16px);
+      padding: 14px 28px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      z-index: 1000;
+    }
+    .sticky-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sticky-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Modal for Full Resolution & WhatsApp Pitch */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      max-width: 650px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .pitch-textarea {
+      width: 100%;
+      height: 240px;
+      background: #090d16;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+      margin: 16px 0;
+    }
+  </style>
+
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('in-portal-iframe');
+    }
+  </script>
+  <style>
+    .in-portal-iframe .standalone-nav-bar,
+    .in-portal-iframe .nav-tabs,
+    .in-portal-iframe div.flex.flex-wrap.items-center.gap-3.mb-6.bg-slate-900\/60,
+    .in-portal-iframe header > div.flex.flex-wrap.items-center.justify-between.gap-4.p-4.rounded-2xl.glass-card {
+      display: none !important;
+    }
+    .in-portal-iframe body {
+      padding-top: 14px !important;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div class="nav-tabs standalone-nav-bar standalone-nav-bar">
+    <a href="Shaadi_Next_200_Queue.html" class="nav-tab">🚀 Next 200 Queue (Validate & Replace)</a>
+      <a href="Shaadi_Visitor_Beacon_Tracker.html" class="nav-tab">📡 Visitor Beacons (505)</a>
+    <a href="Shaadi_Visual_Curation_Deck.html" class="nav-tab active">🌟 High-Profile Visual Curation Deck</a>
+    <a href="Shaadi_Live_Dashboard.html" class="nav-tab">⚡ Live Outreach Tracker (289 Sent)</a>
+    <a href="Shaadi_180_Elite_33_Gunas_Review.html" class="nav-tab" style="color: #f59e0b; font-weight: bold;">⭐ Elite 180 (33.0 Gunas)</a>
+    <a href="Shaadi_Before_Batch_Dashboard.html" class="nav-tab">📋 Manual Before-Batch (421 Candidates)</a>
+    <a href="dashboard.html" class="nav-tab">📊 Executive Analytics</a>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1>High-Profile Visual AI Curation Deck</h1>
+      <div class="subtitle">AI Looks Scoring (YuNet Neural Face Detection) + High Profiles First (>15 LPA & Working) + Fallback Gems</div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">⭐ Tier 1: High Profiles (>15 LPA & Working)</div>
+      <div class="kpi-val" style="color: var(--amber);">10 Candidates</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">✨ Tier 2: Balanced Working</div>
+      <div class="kpi-val" style="color: var(--primary);">14 Candidates</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">🌸 Tier 3: Visual & Cultural Gems</div>
+      <div class="kpi-val" style="color: var(--pink);">18 Candidates</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">👑 Tall Candidates (5'7"+)</div>
+      <div class="kpi-val" style="color: var(--emerald);">6 Profiles</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">❤️ Approved by You</div>
+      <div class="kpi-val" id="approvedKpi" style="color: #34d399;">0</div>
+    </div>
+  </div>
+
+  <!-- Filter Controls -->
+  <div class="filters-bar">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search by name, profession, company, salary, caste, city..." oninput="applyFilters()">
+    
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button class="pill-btn active" id="btnTierAll" onclick="setTierFilter('all', this)">All Profiles (42)</button>
+      <button class="pill-btn" id="btnTier1" onclick="setTierFilter(1, this)">⭐ Tier 1: High Profiles (10)</button>
+      <button class="pill-btn" id="btnTier2" onclick="setTierFilter(2, this)">✨ Tier 2: Balanced Working (14)</button>
+      <button class="pill-btn" id="btnTier3" onclick="setTierFilter(3, this)">🌸 Tier 3: Visual Gems (18)</button>
+      <button class="pill-btn" id="btnTall" onclick="toggleTallFilter(this)">👑 Tall Only (5'7"+)</button>
+      <button class="pill-btn" id="btnAstro" onclick="toggleAstroFilter(this)">🪐 Uttama Kundali (≥28)</button>
+      <button class="pill-btn" id="btnApprovedOnly" onclick="toggleApprovedFilter(this)">❤️ Approved Only (<span id="btnApprovedCount">0</span>)</button>
+    </div>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="deck-grid" id="cardsContainer"></div>
+
+  <!-- Sticky Footer Action -->
+  <div class="sticky-bar">
+    <div>
+      <span style="color: var(--text-muted); font-size: 13px;">Selected for Connection: </span>
+      <strong id="stickyApprovedCount" style="color: #34d399; font-size: 16px;">0 Approved</strong>
+    </div>
+    <button class="sticky-btn" onclick="exportApprovedProfiles()">
+      🚀 Queue Approved for Batch Outreach
+    </button>
+  </div>
+
+  <!-- WhatsApp Outreach Modal -->
+  <div class="modal-overlay" id="pitchModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePitchModal()">&times;</button>
+      <h3 style="font-family: 'Outfit'; font-size: 20px; color: #fff; margin-bottom: 6px;">WhatsApp / Biodata Pitch Generator</h3>
+      <p style="color: var(--text-muted); font-size: 13px;" id="pitchRecipient"></p>
+      <textarea class="pitch-textarea" id="pitchContent"></textarea>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn-action" style="background: rgba(255,255,255,0.1); color: #fff;" onclick="copyPitch()">📋 Copy Message</button>
+        <button class="btn-action" style="background: var(--emerald); color: #fff;" onclick="openShaadiProfile()">🌐 Open Shaadi Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const candidates = [{"profile_id": "2SH15170858", "full_name": "Shruti Raney", "managed_by": "Self", "age": 28, "height_inches": 66, "height_str": "5'6\"", "is_tall": false, "mother_tongue": "Sindhi", "caste": "Sindhi-Amil", "sub_caste": "-", "city": "Perth", "state": "Western Australia", "country": "Australia", "region_tag": "Abroad", "education": "Bachelor", "college": "Griffith University", "is_working": true, "occupation": "Chef / Sommelier / Food Critic", "company": "ABC", "industry": "Hotel & Hospitality", "income": "AUD 100K to 125K", "income_bracket": "high_15_plus", "kundali_score": 33.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Pisces (Meen)", "nakshatra": "Revati", "visual_score": 84, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 18.3, "sharpness": 161.7, "light_score": 20.0, "smile_ratio": 0.86, "expr_score": 24.0, "total": 84}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 191.5, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2025/05/27/2SH15170858-7674956233576069720-Female_I6F1BEOChRjTmYvW_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2025/05/27/2SH15170858-7674956233576069720-Female_I6F1BEOChRjTmYvW_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=2SH15170858", "about": "Hello, and thank you for taking the time to visit my profile.\r\n\r\nI am a shy yet outgoing, warm, and family-oriented person who values honesty, meaningful relationships, and spending quality time with loved ones. I enjoy cooking and exploring new places. I recently travelled with my sister and enjoy activities that allow me to spend time with family and create meaningful memories.\r\n\r\nI am a passionate pastry chef by profession and currently based in Perth, Australia, where I work in the culinary field. I truly enjoy what I do, especially baking and creating desserts. I have also completed a Career Counselling certification and aspire to grow further in my professional journey. Looking ahead, I am planning to start a new cafe in Australia.\r\n\r\nI come from a close-knit family and share a strong bond with my family members. My mother is my go-to person, and I value the support and connection we share. Family is an important part of my life, and I enjoy spending quality time with my loved ones.\r\n\r\nI love cooking and enjoy both Continental and home-cooked food, especially spicy dishes. I listen to smooth and English music depending on my mood and enjoy both Hollywood and Bollywood movies. I am organized in my approach and prefer keeping things well planned. Travelling is another passion of mine, and I would love to explore the world.\r\n\r\nI am looking for a supportive, understanding, and kind-hearted partner who values family, honesty, and meaningful connections. I believe a strong relationship is built on mutual respect, companionship, communication, and shared values, and I hope to find someone with whom I can build a happy and fulfilling life together.", "status": "Pending Review"}, {"profile_id": "sSH42567018", "full_name": "Prashasti Jaiswal", "managed_by": "Self", "age": 28, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Kalwar", "sub_caste": "-", "city": "Prayagraj", "state": "Uttar Pradesh", "country": "India", "region_tag": "North", "education": "CA / CPA - Chartered Accountant / Chartered Public Accountant", "college": "Shri Ram College of Commerce (SRCC)", "is_working": true, "occupation": "Accounting Professional (Others)", "company": "MNC Company", "industry": "Accounting, Banking & Finance", "income": "INR 20 Lakh to 30 Lakh", "income_bracket": "high_15_plus", "kundali_score": 30.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Capricorn (Makar)", "nakshatra": "Uttara Ashadha", "visual_score": 83, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 2735.9, "light_score": 25.0, "smile_ratio": 0.85, "expr_score": 20.0, "total": 83}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 187.2, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/06/09/sSH42567018-7294183570618399318-Female_1c608qib1I9L3GKQ_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/06/09/sSH42567018-7294183570618399318-Female_1c608qib1I9L3GKQ_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=sSH42567018", "about": "Hello, here is a quick introduction about my daughter.She has completed her CPA. Her optimistic personality is adored by one and all. We are looking for a qualified and well settled professional with a promising career path & a pleasing personality.", "status": "Pending Review"}, {"profile_id": "NSH68570787", "full_name": "Viveka Mishra", "managed_by": "Self", "age": 29, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Brahmin - Kanyakubja", "sub_caste": "-", "city": "Deoghar", "state": "Jharkhand", "country": "India", "region_tag": "East", "education": "M.D - Doctor of Medicine", "college": "KIMS Bhubaneswar", "is_working": true, "occupation": "Doctor", "company": "AIIMS Deoghar", "industry": "Medical & Healthcare", "income": "INR 15 Lakh to 20 Lakh", "income_bracket": "high_15_plus", "kundali_score": 26.0, "astro_tier": "Madhyama (High)", "raashi": "Taurus (Vrishabh)", "nakshatra": "Rohini", "visual_score": 93, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 18.3, "sharpness": 1128.5, "light_score": 25.0, "smile_ratio": 0.87, "expr_score": 24.0, "total": 92}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 185.5, "photo_count": 3, "photo_urls": ["https://img3.shaadi.com/2025/02/17/NSH68570787-8052965539247499142-Female_ApTvfTBKBtQGnLIy_400X500.jpg", "https://img3.shaadi.com/2025/03/21/NSH68570787-8393704961589840876-Female_MH0hWPxXDtslfmgF_400X500.jpg", "https://img3.shaadi.com/2025/03/21/NSH68570787-7478961465402064686-Female_Wma1HC1tVZxp0Tfr_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2025/02/17/NSH68570787-8052965539247499142-Female_ApTvfTBKBtQGnLIy_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=NSH68570787", "about": "Hello, I'm glad you are interested in my daughter's profile.She has an M.D degree in(Paediatrics). Presently working in AIIMS Deoghar as Senior Resident.Her optimistic personality is adored by one and all. We are looking preferably for a doctor who is family-oriented and knows his responsibilities towards both the families.", "status": "Pending Review"}, {"profile_id": "gSHc8274620", "full_name": "Preeti Khatwani", "managed_by": "Self", "age": 26, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Sindhi", "caste": "Sindhi-Baibhand", "sub_caste": "-", "city": "Other", "state": "Ontario", "country": "Canada", "region_tag": "Abroad", "education": "B.Com - Bachelor of Commerce", "college": "Gujarat University", "is_working": true, "occupation": "Sales Professional", "company": "The TJX Companies, Inc.", "industry": "Sales & Marketing", "income": "USD 40K to 60K", "income_bracket": "high_15_plus", "kundali_score": 28.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Virgo (Kanya)", "nakshatra": "Uttara Phalguni", "visual_score": 84, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 3031.0, "light_score": 20.0, "smile_ratio": 0.82, "expr_score": 20.0, "total": 78}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 184.8, "photo_count": 5, "photo_urls": ["https://img3.shaadi.com/2026/08/13/gSHc8274620-1786564242770863149m5b_400X500.jpg", "https://img3.shaadi.com/2026/08/13/gSHc8274620-1786564844433181160GoE_400X500.jpg", "https://img3.shaadi.com/2026/08/13/gSHc8274620-1786564822626325049cZp_400X500.jpg", "https://img3.shaadi.com/2026/08/13/gSHc8274620-1786564819552687523uV9_400X500.jpg", "https://img3.shaadi.com/2026/08/13/gSHc8274620-1786564822525923451Re7_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/08/13/gSHc8274620-1786564242770863149m5b_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=gSHc8274620", "about": "I’m a simple, positive, and family-oriented person who believes that the best relationships are built on friendship, understanding, respect, and good communication.\n\nI’ve built my career in Canada and enjoy what I do, but outside of work I’m someone who loves exploring new places, travelling, trying new experiences, spending time with family and friends, and finding little things to enjoy in everyday life. I’m also a bit of a foodie, love meaningful conversations.\nI would describe myself as caring, independent, ambitious, and grounded. I value family and traditions while also having a modern outlook on life. I’m looking for someone who is kind hearted, emotionally mature, supportive, respectful, and genuinely  interested in building a life together.\nFor me, a good relationship is about being each other’s comfort person, biggest  supporter, and best friend. I’m hoping to meet someone with whom I can grow, laugh, travel, create memories, and eventually build a happy family together.\n\nIf you’re someone who values honesty, family, companionship, and a little bit of fun along the way, I’d love to get to know you.", "status": "Pending Review"}, {"profile_id": "ESHz3541990", "full_name": "Sonarika Bangia", "managed_by": "Self", "age": 28, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Punjabi", "caste": "Arora", "sub_caste": "-", "city": "Brampton", "state": "Ontario", "country": "Canada", "region_tag": "North", "education": "BA Computer Science - Bachelor of Arts in Computer Science", "college": "St. Paul University Manila", "is_working": true, "occupation": "Admin Professional", "company": "", "industry": "Administration & HR", "income": "Upto USD 40K", "income_bracket": "high_15_plus", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Gemini (Mithun)", "nakshatra": "Ardra", "visual_score": 89, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 319.6, "light_score": 22.0, "smile_ratio": 0.86, "expr_score": 24.0, "total": 84}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 184.2, "photo_count": 7, "photo_urls": ["https://img3.shaadi.com/2026/10/19/ESHz3541990-1792362022308958198Wp3_400X500.jpg", "https://img3.shaadi.com/2026/10/19/ESHz3541990-1792361997874877006Ons_400X500.jpg", "https://img3.shaadi.com/2026/10/19/ESHz3541990-1792361993265951489rng_400X500.jpg", "https://img3.shaadi.com/2026/10/19/ESHz3541990-1792361993864806813Dt4_400X500.jpg", "https://img3.shaadi.com/2026/10/19/ESHz3541990-1792362011400597563xyW_400X500.jpg", "https://img3.shaadi.com/2026/10/19/ESHz3541990-1792362014050888539sLQ_400X500.jpg", "https://img3.shaadi.com/2026/10/19/ESHz3541990-17923619854688272826KU_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/19/ESHz3541990-1792362022308958198Wp3_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=ESHz3541990", "about": "Hello! I am Sonarika, born and raised in the Philippines, and currently living in Brampton, Ontario, Canada. I come from a close-knit, middle-class family that values honesty, respect, kindness, and strong family bonds. I hold a Bachelors degree in Computer Science from the Philippines and a Graduate Diploma in Business from Canada.\r\n\r\nProfessionally, I am currently working as an Office Administrator/Receptionist at InterGlobe Alliance Inc. I am hardworking, responsible, and focused on building a stable and fulfilling future for myself.\r\n\r\nBy nature, I may be a little shy when meeting someone for the first time, but once I feel comfortable, I am friendly, cheerful, and outgoing. I value honesty, loyalty, kindness, emotional maturity, and genuine companionship. I believe a successful relationship is built on trust, open communication, mutual understanding, quality time, and consistent effort from both partners.\r\n\r\nI am a follower of the Sant Nirankari Mission, and its teachings hold a special place in my life. I deeply value the spiritual guidance and principles it teaches, especially love, humility, compassion, selfless service, equality, and respect for everyone.My faith encourages me to become a better person, treat others with kindness, and approach life with gratitude and understanding. I hope to find a life partner who respects my spiritual beliefs and appreciates the values that guide my life.\r\n\r\nI believe in being honest and transparent from the beginning, as deceiving someone is not in keeping with my upbringing or character.I was previously married through a religious ceremony at the Sant Nirankari Mission in Canada in August 2024. However, the marriage was never legally registered, and no legal marriage certificate was issued. The relationship eventually came to an end, and we have been separated since 2025. I am legally single.I do not believe in hiding my past or allowing someone to make an important life decision without knowing my story. Every experience teaches us something, and I choose to move forward with maturity, honesty, and hope for a better future. \r\n\r\nI am ready to build a healthy, loving, and lasting relationship with someone who values sincerity and mutual understanding.\r\n\r\nI belong to a close-knit, values-oriented family. My father is a businessman, and my mother is a homemaker. Being their only child, I share a special bond with my parents and appreciate the love, guidance, and values they have instilled in me.Family is important to me, and I hope to create a happy, peaceful home of my own, where love, respect, understanding, and togetherness are always a priority.\r\n\r\nI am looking for a genuine, caring, emotionally mature, and understanding life partner who believes in commitment and values a relationship built on honesty, trust, and mutual respect. I appreciate someone who communicates openly, makes time for the relationship, shows affection through actions, and understands that a strong partnership requires effort from both sides. Someone who is family-oriented, supportive, loyal, and ready to grow together through lifes different stages would be an ideal match.It would be wonderful to meet someone who respects the Sant Nirankari Mission and understands the importance of spiritual values in my life. I believe that shared values, mutual respect, and a willingness to understand each others beliefs can help build a strong foundation for marriage.I am looking for a partner who can accept my past with understanding, just as I would respect and accept his journey. I believe that the right relationship is not about being perfect but about being honest, choosing each other every day, and working together to build a beautiful future.\r\n\r\nI am here on Shaadi.com with the genuine intention of finding a life partner and building a committed, lasting marriage. I am not looking for casual dating or a physical relationship.\r\n\r\nI DO NOT HAVE A PREMIUM MEMBERSHIP, SO KINDLY MESSAGE ME ON WHATSAPP.", "status": "Pending Review"}, {"profile_id": "pSHa1536544", "full_name": "Parnika Chandra", "managed_by": "Self", "age": 27, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Kayastha", "sub_caste": "-", "city": "Hyderabad", "state": "Andhra Pradesh", "country": "India", "region_tag": "South", "education": "B.E / B.Tech - Bachelor of Engineering / Bachelor of Technology", "college": "Vellore Institute of Technology (VIT)", "is_working": true, "occupation": "Software Consultant", "company": "HighRadius", "industry": "IT & Software Engineering", "income": "INR 30 Lakh to 50 Lakh", "income_bracket": "high_15_plus", "kundali_score": 28.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Virgo (Kanya)", "nakshatra": "Uttara Phalguni", "visual_score": 83, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 2324.6, "light_score": 25.0, "smile_ratio": 0.85, "expr_score": 20.0, "total": 83}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 184.2, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/06/25/pSHa1536544-1390646539371956967-Female_T8LWsW529ljVnFR3_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/06/25/pSHa1536544-1390646539371956967-Female_T8LWsW529ljVnFR3_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=pSHa1536544", "about": "Hello, I'm glad you are interested in my daughter's profile.She has completed her B.Tech from VIT University . She believes in having a blend of modern & traditional values and  balancing professional & family life. Currently working as a consultant in a private company. \r\nShe likes to sing, swim and travel. We want someone who understands her ambitions and supports her, as she believes in the same ideology.\r\nWe are looking for a suitable groom who is either an engineer( IIT/NIT/BITs/VIT) or lawyer or MBA graduate from top B-schools. Please reach out in case you find my daughter's profile suitable.", "status": "Pending Review"}, {"profile_id": "PSHr6602463", "full_name": "Anshu Kumari", "managed_by": "Self", "age": 26, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Kushwaha", "sub_caste": "-", "city": "Bengaluru", "state": "Karnataka", "country": "India", "region_tag": "South", "education": "B.E / B.Tech - Bachelor of Engineering / Bachelor of Technology", "college": "Indian Institute of Information Technology  Kalyani", "is_working": true, "occupation": "Software Developer / Programmer", "company": "Tavant,  Ex-Walmart", "industry": "IT & Software Engineering", "income": "INR 30 Lakh to 50 Lakh", "income_bracket": "high_15_plus", "kundali_score": 28.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Pisces (Meen)", "nakshatra": "Uttara Bhadrapada", "visual_score": 83, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 1747.9, "light_score": 25.0, "smile_ratio": 0.76, "expr_score": 20.0, "total": 83}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 183.5, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/26/PSHr6602463-1793008978861457591Egx_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/26/PSHr6602463-1793008978861457591Egx_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=PSHr6602463", "about": "Here are a few things about myself that I would love to share. Regarding my education, I have pursued Bachelors in ComputerScience. At Present, I am working as a Software Developer.As a family, we are closely connected and support each other. I want my better half to be my best friend for life and rest everything else would fall in place. Thank you for dropping by!", "status": "Pending Review"}, {"profile_id": "cSHy5293631", "full_name": "Shrushti Chavan", "managed_by": "Self", "age": 26, "height_inches": 66, "height_str": "5'6\"", "is_tall": false, "mother_tongue": "Marathi", "caste": "96 Kuli Maratha", "sub_caste": "-", "city": "Navi Mumbai", "state": "Maharashtra", "country": "India", "region_tag": "West", "education": "B.E / B.Tech - Bachelor of Engineering / Bachelor of Technology", "college": "Vidyalankar Institute of Technology", "is_working": true, "occupation": "Software Consultant", "company": "", "industry": "IT & Software Engineering", "income": "INR 20 Lakh to 30 Lakh", "income_bracket": "high_15_plus", "kundali_score": 26.0, "astro_tier": "Madhyama (High)", "raashi": "Taurus (Vrishabh)", "nakshatra": "Rohini", "visual_score": 85, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 343.5, "light_score": 25.0, "smile_ratio": 0.82, "expr_score": 20.0, "total": 83}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 181.5, "photo_count": 19, "photo_urls": ["https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020486922277189vc2_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020413464131262N1U_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020430439776499DBc_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020439429442409x9i_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020424030056016FxV_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020440287108707Av2_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-17930204286498512428Uk_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020440735669634n5z_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020430523875394XZq_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020434666341474DCu_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020428735933249rjC_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020424117318202OhH_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020499563905867ITO_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020439750373754Oci_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-17930204395407393113Yg_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020484346272282C9J_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020440396646456l4j_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-17930204844419025080g8_400X500.jpg", "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020440074387467Dvk_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/26/cSHy5293631-1793020486922277189vc2_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=cSHy5293631", "about": "Hii.....I'm Shrushti a software engineer working in IT sector at Thane. Reside in navi mumbai with my nuclear family. My native is Shirwal, Satara. I am here for a good.companion with whom i can spend my whole life peacefully,.comfortably. I am grounded and i am looking someone who's calm, understanding, intelligent, grounded and tall \r\n\r\nIf you find me suitable please feel free to connect. \r\nThanks", "status": "Pending Review"}, {"profile_id": "lSHr1572340", "full_name": "Saryu Chaddah", "managed_by": "Self", "age": 31, "height_inches": 67, "height_str": "5'7\"", "is_tall": true, "mother_tongue": "Punjabi", "caste": "Khatri", "sub_caste": "-", "city": "Delhi", "state": "Delhi-NCR", "country": "India", "region_tag": "North", "education": "M.D - Doctor of Medicine", "college": "JSS Medical College, Mysore", "is_working": true, "occupation": "Doctor", "company": "sanjay gandhi memorial hospital mangolpuri", "industry": "Medical & Healthcare", "income": "INR 15 Lakh to 20 Lakh", "income_bracket": "high_15_plus", "kundali_score": 25.0, "astro_tier": "Madhyama (High)", "raashi": "Sagittarius (Dhanu)", "nakshatra": "Mula", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 18.3, "sharpness": 189.3, "light_score": 25.0, "smile_ratio": 0.8, "expr_score": 20.0, "total": 88}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 181.5, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/14/lSHr1572340-17919908437851668534Ul_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/14/lSHr1572340-17919908437851668534Ul_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=lSHr1572340", "about": "Thank you for visiting my profile. Regarding my education, I have pursued my Masters in Medicine. I've been an active student throughout my academic years. At present, I work as a Doctor.\nHonesty and integrity are the guiding values of my life. I am looking for someone who has good moral and cultural values. Thank you for showing interest in my profile.", "status": "Pending Review"}, {"profile_id": "3SH58950630", "full_name": "Errina Datta", "managed_by": "Self", "age": 28, "height_inches": 66, "height_str": "5'6\"", "is_tall": false, "mother_tongue": "Bengali", "caste": "Kayastha", "sub_caste": "-", "city": "Berlin", "state": "Berlin", "country": "Germany", "region_tag": "Abroad", "education": "MBA - Master of Business Administration", "college": "ICFAI Business School", "is_working": true, "occupation": "Finance Professional", "company": "German Company", "industry": "Accounting, Banking & Finance", "income": "USD 40K to 60K", "income_bracket": "high_15_plus", "kundali_score": 27.0, "astro_tier": "Madhyama (High)", "raashi": "Gemini (Mithun)", "nakshatra": "Punarvasu", "visual_score": 81, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 1382.4, "light_score": 12.0, "smile_ratio": 0.84, "expr_score": 20.0, "total": 70}, "tier": "Tier 1: High Profile Elite (>15 LPA & Working)", "tier_rank": 1, "composite_score": 181.0, "photo_count": 5, "photo_urls": ["https://img3.shaadi.com/2026/09/03/3SH58950630-1788412558740911487SY9_400X500.jpg", "https://img3.shaadi.com/2026/09/03/3SH58950630-1788412562265545349WmQ_400X500.jpg", "https://img3.shaadi.com/2026/09/03/3SH58950630-1788412602055910902eXE_400X500.jpg", "https://img3.shaadi.com/2026/09/13/3SH58950630-1789286130535568864R0C_400X500.jpg", "https://img3.shaadi.com/2026/10/26/3SH58950630-1792959343961944184O7z_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/09/03/3SH58950630-1788412558740911487SY9_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=3SH58950630", "about": "It is a pleasure sharing a few words about my daughter.She has completed her MBA and working in Berlin, Germany. As parents, we have taught our daughter to respect others and live life with a positive & progressive outlook. She loves dancing (Bharatnatyam) and she is very sporty. She likes to travel and explore new places. Please reach out in case you find my daughter's profile suitable.", "status": "Pending Review"}, {"profile_id": "iSHk1831507", "full_name": "Shivani Chaudhary", "managed_by": "Self", "age": 26, "height_inches": 68, "height_str": "5'8\"", "is_tall": true, "mother_tongue": "Hindi", "caste": "Jat", "sub_caste": "-", "city": "Noida", "state": "Uttar Pradesh", "country": "India", "region_tag": "North", "education": "MBA - Master of Business Administration", "college": "GLA University", "is_working": true, "occupation": "Employed", "company": "", "industry": "", "income": "INR 7 Lakh to 10 Lakh", "income_bracket": "under_10", "kundali_score": 33.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Pisces (Meen)", "nakshatra": "Purva Bhadrapada", "visual_score": 83, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 2245.6, "light_score": 25.0, "smile_ratio": 0.85, "expr_score": 20.0, "total": 83}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 91.0, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/20/iSHk1831507-1792480464450250785TnJ_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/20/iSHk1831507-1792480464450250785TnJ_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=iSHk1831507", "about": "Thanks for visiting my profile. In terms of education, I have completed Masters. Growing up, I was a disciplined and focused student with a good academic record.\nI am a person who values relations, family and friends. Someone who believes in building a relationship with a strong foundation of respect, trust and friendship would be perfect for me. If you wish to take things forward, feel free to contact.", "status": "Pending Review"}, {"profile_id": "pSHx7935465", "full_name": "Priyangi Dixit", "managed_by": "Self", "age": 28, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Brahmin - Kanyakubja", "sub_caste": "-", "city": "Kanpur", "state": "Uttar Pradesh", "country": "India", "region_tag": "North", "education": "M.Arch - Master of Architecture", "college": "Indian Institute of Technology Kharagpur", "is_working": true, "occupation": "Architect", "company": "JLL India", "industry": "Architecture & Design", "income": "Corporate Undisclosed", "income_bracket": "undisclosed_corporate", "kundali_score": 28.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Virgo (Kanya)", "nakshatra": "Uttara Phalguni", "visual_score": 90, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 2666.5, "light_score": 25.0, "smile_ratio": 0.86, "expr_score": 24.0, "total": 87}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 87.8, "photo_count": 4, "photo_urls": ["https://img3.shaadi.com/2026/10/25/pSHx7935465-1792945814052232191WZT_400X500.jpg", "https://img3.shaadi.com/2026/10/25/pSHx7935465-179294571858403539555E_400X500.jpg", "https://img3.shaadi.com/2026/10/26/pSHx7935465-1792959585973390240nMS_400X500.jpg", "https://img3.shaadi.com/2026/10/26/pSHx7935465-1792988888808963802ue4_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/25/pSHx7935465-1792945814052232191WZT_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=pSHx7935465", "about": "Hi,I hail from a simple family in Kanpur Nagar.Academically I have completed my B.Arch and recently completed Master of Planning from IIT Kharagpur. Currently working as Analyst at JLL India.My traits include wit, humour, literary and photography inclination. Simple and comfortable lifestyle is my dream lifegoal in the long run.Looking for a humble, grounded, understandig, ambitious, smart and funny partner. If you feel we can begin conversation with vision for GENUINE longterm understanding, let's connect.", "status": "Pending Review"}, {"profile_id": "3SHy9343749", "full_name": "Jayalakshmi Ramesh", "managed_by": "Self", "age": 29, "height_inches": 66, "height_str": "5'6\"", "is_tall": false, "mother_tongue": "Tamil", "caste": "Devar/Thevar/Mukkulathor", "sub_caste": "-", "city": "Chennai", "state": "Tamil Nadu", "country": "India", "region_tag": "South", "education": "B.E / B.Tech - Bachelor of Engineering / Bachelor of Technology", "college": "Jerusalem College of Engineering - India", "is_working": true, "occupation": "Software Developer / Programmer", "company": "", "industry": "IT & Software Engineering", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 30.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Capricorn (Makar)", "nakshatra": "Uttara Ashadha", "visual_score": 83, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 1185.0, "light_score": 25.0, "smile_ratio": 0.81, "expr_score": 20.0, "total": 83}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 87.2, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/27/3SHy9343749-1793081867635756666lEA_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/27/3SHy9343749-1793081867635756666lEA_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=3SHy9343749", "about": "She is looking for a loving and understanding life partner who will not only be her husband but also her Best friend , someone with whom she can share her thoughts, dreams, laughter, and life’s little moments.", "status": "Pending Review"}, {"profile_id": "1SHx7310668", "full_name": "Maria Gulrez", "managed_by": "Self", "age": 29, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Urdu", "caste": "Syed", "sub_caste": "Syed", "city": "Delhi", "state": "Delhi-NCR", "country": "India", "region_tag": "North", "education": "BDS - Bachelor of Dental Surgery", "college": "B D Sharma University, Rohtak", "is_working": true, "occupation": "Dentist", "company": "Dental chain in UK", "industry": "Medical & Healthcare", "income": "Corporate Undisclosed", "income_bracket": "undisclosed_corporate", "kundali_score": 33.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Pisces (Meen)", "nakshatra": "Revati", "visual_score": 74, "visual_badge": "🌸 Warm & Elegant", "visual_breakdown": {"res_score": 13.3, "sharpness": 717.0, "light_score": 20.0, "smile_ratio": 0.83, "expr_score": 20.0, "total": 78}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 86.5, "photo_count": 5, "photo_urls": ["https://img3.shaadi.com/2026/09/03/1SHx7310668-1788450505111072818sil_400X500.jpg", "https://img3.shaadi.com/2026/09/03/1SHx7310668-1788450534585722043TMf_400X500_blur.jpg", "https://img3.shaadi.com/2026/09/03/1SHx7310668-1788450509751351533cyq_400X500_blur.jpg", "https://img3.shaadi.com/2026/09/03/1SHx7310668-1788450514905746985hlj_400X500_blur.jpg", "https://img3.shaadi.com/2026/09/03/1SHx7310668-1788450823056904783zw1_400X500_blur.jpg"], "primary_photo": "https://img3.shaadi.com/2026/09/03/1SHx7310668-1788450505111072818sil_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=1SHx7310668", "about": "Assalam o alaikum, \n\nIts gives me immense joy and happiness to introduce my daughter, Maria Gulrez...\nShe is a beautiful, kind hearted, religious person with a very good soul. She keeps a balance between her professional work and family values. She is soft spoken and really affable. Alhamdulillah, she is blessed with the quality of respecting elders and love for young ones. Family and traditional values are our utmost priority. \n\nAlhamdullilah, She graduated as a Dentist from Faridabad. She is currently living and working in New Delhi, She is registered with the GDC, UK and plans to move to UK to follow her passion for dentistry, In sha Allah.\n\nWe come from a very respectful, close-knit, and religious family. I am employed in the Central Government, while my wife is a devoted homemaker. As a family, we all deeply value our precious bond and traditions.\n\nWe are looking for someone who is kind-hearted, understanding, religious, and family-oriented, while also having a modern and positive outlook towards life. We value mutual respect, good communication, and a peaceful family life. Someone having a blend of religious and modern day values would be compatible with us.", "status": "Pending Review"}, {"profile_id": "KSH47311134", "full_name": "SH47311134", "managed_by": "Self", "age": 26, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Tamil", "caste": "Vanniyar", "sub_caste": "-", "city": "Cuddalore", "state": "Tamil Nadu", "country": "India", "region_tag": "South", "education": "B.E / B.Tech - Bachelor of Engineering / Bachelor of Technology", "college": "Thiagarajar College of Engineering, Madurai", "is_working": true, "occupation": "Software Consultant", "company": "Deloitte USI", "industry": "IT & Software Engineering", "income": "INR 10 Lakh to 15 Lakh", "income_bracket": "mid_10_15", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Gemini (Mithun)", "nakshatra": "Ardra", "visual_score": 89, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 18.3, "sharpness": 176.0, "light_score": 20.0, "smile_ratio": 0.89, "expr_score": 24.0, "total": 86}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 84.2, "photo_count": 2, "photo_urls": ["https://img3.shaadi.com/2026/06/09/KSH47311134-1790251296705807744-Female_dvzh9Q3qk9e5WeUa_400X500.jpg", "https://img3.shaadi.com/2026/09/17/KSH47311134-1789642327522907446FDF_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/06/09/KSH47311134-1790251296705807744-Female_dvzh9Q3qk9e5WeUa_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=KSH47311134", "about": "Hello, and thank you for visiting my profile.\r\n\r\nI am an ambiverted, ambitious, and career-oriented individual who believes in hard work, determination, and maintaining a positive outlook towards life. I have completed my bachelor's in engineering from a recognized institution and am currently working with a leading private organization. I have thrived and reached the position of a Consultant in my company. Through dedication and continuous learning, I have built a stable professional career and look forward to achieving greater milestones in the future.\r\n\r\nOne of my long-term goals is to pursue my Master's degree abroad and further enhance my academic and professional growth. I am also open to exploring new opportunities and ventures as I progress in my career.\r\n\r\nOutside of work, I enjoy working out and I also like to dance on rare occasions.\r\n\r\nComing to my family, I belong to a close-knit from Cuddalore, Tamil Nadu. My father is employed, my mother is a devoted homemaker, and I have a younger sister. Family values and togetherness are important to us, and we cherish spending time together on special occasions. I share a wonderful bond with all my family members and consider them my strongest support system.\r\n\r\nI believe in maintaining a healthy balance between personal and professional life and value honesty, respect, and understanding in relationships. I am looking for a life partner who is kind-hearted and respectful of the institution of marriage, with whom I can build a happy and meaningful future.\r\n\r\nThank you for taking the time to read my profile. I wish you the very best in your search.", "status": "Pending Review"}, {"profile_id": "1SHw9115638", "full_name": "Dinah Manumala", "managed_by": "Self", "age": 29, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Telugu", "caste": "Protestant", "sub_caste": "-", "city": "Hubbali-Dharwad", "state": "Karnataka", "country": "India", "region_tag": "South", "education": "M.Sc - Master of Science", "college": "", "is_working": true, "occupation": "Banking Professional", "company": "", "industry": "Accounting, Banking & Finance", "income": "Corporate Undisclosed", "income_bracket": "undisclosed_corporate", "kundali_score": 26.0, "astro_tier": "Madhyama (High)", "raashi": "Taurus (Vrishabh)", "nakshatra": "Rohini", "visual_score": 90, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 1863.9, "light_score": 25.0, "smile_ratio": 0.85, "expr_score": 24.0, "total": 87}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 84.0, "photo_count": 4, "photo_urls": ["https://img3.shaadi.com/2026/09/14/1SHw9115638-1789392595135726153NV9_400X500.jpg", "https://img3.shaadi.com/2026/09/14/1SHw9115638-1789392219704200194pXR_400X500.jpg", "https://img3.shaadi.com/2026/09/14/1SHw9115638-1789400875817944585tR0_400X500.jpg", "https://img3.shaadi.com/2026/09/14/1SHw9115638-17894010247139096127yo_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/09/14/1SHw9115638-1789392595135726153NV9_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=1SHw9115638", "about": "Thank you for visiting my profile. As far as my education is concerned, I have obtained a Masters degree in Science. Growing up, I was a disciplined and focused student with a good academic record. Currently, I am working as a Banking Professional based in Hyderabad.By nature, I am a caring, kind and loving person. I seek a compatible partner for life with whom I can live life to the fullest. Thank you for your valued time!", "status": "Pending Review"}, {"profile_id": "4SHv2812767", "full_name": "Anamika Gupta", "managed_by": "Self", "age": 26, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Rajput", "sub_caste": "-", "city": "Varanasi", "state": "Uttar Pradesh", "country": "India", "region_tag": "North", "education": "B.E / B.Tech - Bachelor of Engineering / Bachelor of Technology", "college": "Dr. A.P.J. Abdul Kalam Technical University", "is_working": true, "occupation": "Civil Engineer", "company": "Indian Oil Corporation Limited (Iocl)", "industry": "Engineering", "income": "INR 10 Lakh to 15 Lakh", "income_bracket": "mid_10_15", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Virgo (Kanya)", "nakshatra": "Hasta", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 18.3, "sharpness": 411.2, "light_score": 25.0, "smile_ratio": 0.85, "expr_score": 20.0, "total": 88}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 83.8, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/26/4SHv2812767-179295554030219340144X_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/26/4SHv2812767-179295554030219340144X_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=4SHv2812767", "about": "It is a pleasure sharing a few things about myself. Regarding my education, I have pursued Bachelors. I work as a Civil Engineer.\nMy dreams and aspirations constantly drive me toward success. Ideally, I'm looking for a well-cultured partner, who is open-minded, wise and forward-thinking. Your interest is most welcome!", "status": "Pending Review"}, {"profile_id": "jSHf9233121", "full_name": "Mitisha Jain", "managed_by": "Self", "age": 30, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Baniya", "sub_caste": "Bania", "city": "Hyderabad", "state": "Telangana", "country": "India", "region_tag": "South", "education": "Master", "college": "University of Manchester", "is_working": true, "occupation": "Consultant / Supervisor / Team Leads", "company": "Deloitte USI", "industry": "Corporate Professionals", "income": "Corporate Undisclosed", "income_bracket": "undisclosed_corporate", "kundali_score": 25.0, "astro_tier": "Madhyama (High)", "raashi": "Sagittarius (Dhanu)", "nakshatra": "Mula", "visual_score": 92, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 906.3, "light_score": 25.0, "smile_ratio": 0.81, "expr_score": 20.0, "total": 83}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 83.5, "photo_count": 8, "photo_urls": ["https://img3.shaadi.com/2026/10/27/jSHf9233121-1793091258023071064YKq_400X500.jpg", "https://img3.shaadi.com/2026/10/27/jSHf9233121-1793109038693127786rvr_400X500.jpg", "https://img3.shaadi.com/2026/10/27/jSHf9233121-1793109038899116306PLp_400X500.jpg", "https://img3.shaadi.com/2026/10/27/jSHf9233121-1793109043399324430dVW_400X500.jpg", "https://img3.shaadi.com/2026/10/27/jSHf9233121-17931090460215923447gI_400X500.jpg", "https://img3.shaadi.com/2026/10/27/jSHf9233121-1793109046327885895Ikx_400X500.jpg", "https://img3.shaadi.com/2026/10/27/jSHf9233121-1793109047474566744Ncv_400X500.jpg", "https://img3.shaadi.com/2026/10/27/jSHf9233121-1793109049356843751C30_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/27/jSHf9233121-1793091258023071064YKq_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=jSHf9233121", "about": "I hold an MSc in Business Analytics from the University of Manchester, UK, and am currently working in Hyderabad, India, as a Business Analyst in a project management role. I am ambitious and career-oriented, with a strong desire to continue learning, growing, and making the most of life.I believe in embracing a modern outlook while staying rooted in traditional values that hold meaning to me. Family, kindness, mutual respect, and meaningful relationships are important aspects of my life. I enjoy travelling, exploring new cultures, capturing moments through photography, and have a keen interest in fashion.I value a balance between professional aspirations and personal happiness. I hope to find a partner who is kind, understanding, and supportive, with whom I can build a relationship based on friendship, trust, mutual respect, and shared growth. I believe a strong partnership is one where two individuals encourage each others dreams while building a happy and fulfilling life together.", "status": "Pending Review"}, {"profile_id": "1SHn0439922", "full_name": "Anchal Burman", "managed_by": "Self", "age": 27, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Sonar", "sub_caste": "Kanaujia Sonar", "city": "Dhanbad", "state": "Jharkhand", "country": "India", "region_tag": "East", "education": "B.E / B.Tech - Bachelor of Engineering / Bachelor of Technology", "college": "", "is_working": true, "occupation": "Software Developer / Programmer", "company": "", "industry": "IT & Software Engineering", "income": "INR 10 Lakh to 15 Lakh", "income_bracket": "mid_10_15", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Gemini (Mithun)", "nakshatra": "Ardra", "visual_score": 87, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 996.2, "light_score": 25.0, "smile_ratio": 0.86, "expr_score": 24.0, "total": 87}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 83.2, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/26/1SHn0439922-1793015700689292127CwX_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/26/1SHn0439922-1793015700689292127CwX_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=1SHn0439922", "about": "Regarding my education, I have pursued my Bachelors in Engineering. Currently, I am working as a Software Developer.\nClarity, simplicity and effective communication are among the key qualities I believe in. I am looking for a humble person who will be with me in all phases of life. Thank you for your valuable time.", "status": "Pending Review"}, {"profile_id": "hSHn7857874", "full_name": "Deepthi Sakaray", "managed_by": "Self", "age": 25, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Marathi", "caste": "Swakula Sali", "sub_caste": "-", "city": "Chennai", "state": "Tamil Nadu", "country": "India", "region_tag": "South", "education": "MBA - Master of Business Administration", "college": "", "is_working": true, "occupation": "Human Resources Professional", "company": "Cholamandalam Investment and Finance Company Limited", "industry": "Administration & HR", "income": "Corporate Undisclosed", "income_bracket": "undisclosed_corporate", "kundali_score": 26.0, "astro_tier": "Madhyama (High)", "raashi": "Taurus (Vrishabh)", "nakshatra": "Rohini", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 1095.9, "light_score": 25.0, "smile_ratio": 0.78, "expr_score": 20.0, "total": 83}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 83.0, "photo_count": 2, "photo_urls": ["https://img3.shaadi.com/2026/10/27/hSHn7857874-1793063013428144156o0f_400X500.jpg", "https://img3.shaadi.com/2026/10/27/hSHn7857874-1793063017704800349109_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/27/hSHn7857874-1793063013428144156o0f_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=hSHn7857874", "about": "Here are few things you need to know about me. Regarding my education, I have pursued my Bachelors in Engineering. Employed as a Human Resources Professional, I am a working professional with love for what I do.\nMy dreams and aspirations constantly drive me toward success. I am looking for my better half with whom I can always be myself. Thanks for dropping by!", "status": "Pending Review"}, {"profile_id": "eSH75361732", "full_name": "Rishika Srivastava", "managed_by": "Self", "age": 27, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Kayastha", "sub_caste": "-", "city": "Other", "state": "Uttar Pradesh", "country": "India", "region_tag": "North", "education": "MBA - Master of Business Administration", "college": "Amity University, Noida", "is_working": true, "occupation": "Human Resources Professional", "company": "HUQUO Consulting", "industry": "Administration & HR", "income": "INR 7 Lakh to 10 Lakh", "income_bracket": "under_10", "kundali_score": 27.0, "astro_tier": "Madhyama (High)", "raashi": "Gemini (Mithun)", "nakshatra": "Punarvasu", "visual_score": 77, "visual_badge": "🌸 Warm & Elegant", "visual_breakdown": {"reason": "No front face detected"}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 79.0, "photo_count": 9, "photo_urls": ["https://img3.shaadi.com/2026/06/04/eSH75361732-9258059427623712358-Female_x8uK3bDozr3HeSAA_400X500.jpg", "https://img3.shaadi.com/2026/06/04/eSH75361732-8453280557643131742-Female_ebMnnMDh92bu56Nf_400X500.jpg", "https://img3.shaadi.com/2026/06/30/eSH75361732-1326848640123379968-Female_H2JTvjFMyV6WE8LR_400X500.jpg", "https://img3.shaadi.com/2026/06/30/eSH75361732-2726443270481596770-Female_6a0UUvSRKsarHW1y_400X500.jpg", "https://img3.shaadi.com/2026/06/30/eSH75361732-1856521531025226487-Female_vGPqTD0C6SfnQHc7_400X500.jpg", "https://img3.shaadi.com/2026/06/30/eSH75361732-6748075857679424984-Female_ZY0QkiWYJcHYEZDj_400X500.jpg", "https://img3.shaadi.com/2026/06/30/eSH75361732-3825272868492289873-Female_iseR9jNgAcMCoISd_400X500.jpg", "https://img3.shaadi.com/2026/06/30/eSH75361732-3407161230756635805-Female_tCqQApoWVkEJrBJ0_400X500.jpg", "https://img3.shaadi.com/2026/06/30/eSH75361732-5839564128207417654-Female_JpfTcG07NCEsEw1f_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/06/04/eSH75361732-9258059427623712358-Female_x8uK3bDozr3HeSAA_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=eSH75361732", "about": "Hello, here is a quick introduction about my daughter.\nShe is currently living in India. With hard work and determination in achieving her goals, she has built a successful career. We are looking for someone who is family-oriented and knows her responsibilities towards both the families.", "status": "Pending Review"}, {"profile_id": "7SHm6218958", "full_name": "Sehaj Bhasin", "managed_by": "Self", "age": 29, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Punjabi", "caste": "Khatri", "sub_caste": "Arora", "city": "Abbotsford", "state": "British Columbia", "country": "Canada", "region_tag": "North", "education": "BBA - Bachelor of Business Admininstration", "college": "University of the Fraser Valley", "is_working": true, "occupation": "Sr. Manager / Manager", "company": "Subway", "industry": "Corporate Professionals", "income": "Corporate Undisclosed", "income_bracket": "undisclosed_corporate", "kundali_score": 25.0, "astro_tier": "Madhyama (High)", "raashi": "Cancer (Kark)", "nakshatra": "Punarvasu", "visual_score": 83, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 566.5, "light_score": 25.0, "smile_ratio": 0.84, "expr_score": 20.0, "total": 83}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 79.0, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/24/7SHm6218958-1792832108582781388lXu_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/24/7SHm6218958-1792832108582781388lXu_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=7SHm6218958", "about": "As a mother, sharing her journey fills my heart with pride.\r\n\r\nShe has always been outgoing, open to new experiences, and is also someone who likes to plan ahead. Today, she is based in Abbotsford, British Columbia, where she is building her own journey while staying closely connected to her family back home.\r\n\r\nShe has completed her BBA and is currently working with a private company as a manager. She was always interested in pursuing this field  and now aspires to continue growing in the same professional direction. Her journey has been shaped by hard work and a willingness to keep moving forward. She is also open to exploring a new venture in the future, as her career and interests evolve.\r\n\r\nBeyond work, she enjoys the simple pleasures that make everyday life enjoyable. She can cook, enjoys reading , and likes to keep things planned. She is fond of both home-cooked meals or going out for something different. Music is a part of her downtime, giving her an easy way to relax after a busy day. Travel also brings a refreshing change to her routine. Her recent trip to Toronto, just a month ago,to witness her dream BTS concert LIVE was a lovely opportunity to explore and unwind. Our family has always been her constant support even as she has built a life away from Chandigarh. Her father is employed, I am a homemaker, and she is also blessed with a brother and sister. Diwali and family weddings are occasions that bring everyone together and keep our family bond strong. The entire family remains her go-to support, and she finds comfort in knowing that we stand with one another.\r\n\r\nAs a mother, I hope she finds a partner who appreciates her independent and outgoing nature, respects her aspirations and becomes a genuine companion in her journey. We would love to see her build a life filled with friendship, understanding, shared growth and the warmth of having a family to call her own.\r\nWe are looking for a well settled suitable partner for her who is based anywhere from Vancouver to Abbotsford (not Surrey) British Columbia,Canada.", "status": "Pending Review"}, {"profile_id": "0SH29927496", "full_name": "Varsha Kovoor", "managed_by": "Self", "age": 29, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Telugu", "caste": "Naidu", "sub_caste": "-", "city": "Hyderabad", "state": "Telangana", "country": "India", "region_tag": "South", "education": "MBA - Master of Business Administration", "college": "", "is_working": true, "occupation": "Software Professional (Others)", "company": "", "industry": "IT & Software Engineering", "income": "Corporate Undisclosed", "income_bracket": "undisclosed_corporate", "kundali_score": 26.0, "astro_tier": "Madhyama (High)", "raashi": "Taurus (Vrishabh)", "nakshatra": "Rohini", "visual_score": 80, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 2892.5, "light_score": 25.0, "smile_ratio": 0.88, "expr_score": 24.0, "total": 87}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 79.0, "photo_count": 4, "photo_urls": ["https://img3.shaadi.com/2026/03/02/0SH29927496-2322062729753588375-Female_38WfsNFpvaXLXV4e_400X500.jpg", "https://img3.shaadi.com/2025/12/25/0SH29927496-3130330891486660149-Female_nck6RrZYmWd8FRjk_400X500_blur.jpg", "https://img3.shaadi.com/2025/09/18/0SH29927496-9341291403760587438-Female_f26vOgkeHpT1r7c9_400X500_blur.jpg", "https://img3.shaadi.com/2026/06/09/0SH29927496-0379904641035630633-Female_o2AujhDBRx4faSBR_400X500_blur.jpg"], "primary_photo": "https://img3.shaadi.com/2026/03/02/0SH29927496-2322062729753588375-Female_38WfsNFpvaXLXV4e_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=0SH29927496", "about": "This is me in a nutshell. I have pursued my Masters in Management. I am backed with a strong academic background. Currently, I am working as a Software Professional.My personality can be rightly described as calm, affectionate and simple. I think it's time in life to make a fresh start and share my life with someone special. Thank you for showing interest in my profile.", "status": "Pending Review"}, {"profile_id": "zSHn0495781", "full_name": "Rimjhim Priyanshi", "managed_by": "Self", "age": 29, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Yadav", "sub_caste": "-", "city": "Noida", "state": "Uttar Pradesh", "country": "India", "region_tag": "North", "education": "M.Pharma - Master of Pharmacy", "college": "Amity University, Noida", "is_working": true, "occupation": "Research Scientist", "company": "UK based MNC", "industry": "Education & Training", "income": "INR 7 Lakh to 10 Lakh", "income_bracket": "under_10", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Virgo (Kanya)", "nakshatra": "Hasta", "visual_score": 76, "visual_badge": "🌸 Warm & Elegant", "visual_breakdown": {"res_score": 18.3, "sharpness": 155.5, "light_score": 22.0, "smile_ratio": 0.85, "expr_score": 20.0, "total": 81}, "tier": "Tier 2: Balanced Working Professional", "tier_rank": 2, "composite_score": 77.8, "photo_count": 5, "photo_urls": ["https://img3.shaadi.com/2026/03/21/zSHn0495781-6016384359340063351-Female_w8Wi3QrU7trkUbyY_400X500.jpg", "https://img3.shaadi.com/2026/05/17/zSHn0495781-6470868744673287608-Female_V0XNxlHTqY9aAMsU_400X500_blur.jpg", "https://img3.shaadi.com/2026/05/17/zSHn0495781-8544362070361743950-Female_3KjKHFGceGwpg0RF_400X500_blur.jpg", "https://img3.shaadi.com/2026/05/17/zSHn0495781-1491401958700460421-Female_FbqGMYYRYfJ2wGAx_400X500_blur.jpg", "https://img3.shaadi.com/2026/05/17/zSHn0495781-1064129912033200763-Female_x2X3Z26icjFeM8M4_400X500_blur.jpg"], "primary_photo": "https://img3.shaadi.com/2026/03/21/zSHn0495781-6016384359340063351-Female_w8Wi3QrU7trkUbyY_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=zSHn0495781", "about": "With a happy heart, I would like to share a few words about my daughter.\r\n\r\nShe is outgoing, independent, and talkative by nature. My daughter has completed her Master's in Pharmaceutics (M.Pharma) and was always interested in this field from the beginning. She is currently working as a Research Scientist in a UK-based MNC. She is dedicated to her work and continues to thrive well in her professional journey.\r\n\r\nIn her leisure time, my daughter enjoys staying active. She loves dancing and has a joyful spirit. She can cook well and enjoys savoring spicy food. She is both organized and flexible in her planning. She likes listening to trending music and enjoys watching movies during family gatherings, making those moments more fun and lively.\r\n\r\nI belong to a close-knit family originally from Noida, Uttar Pradesh. My husband is employed, and I am a warm and devoted homemaker. My daughter has one caring younger brother who has completed engineering and is preparing for the civil services. We come from a simple and caring family where values are important.\r\n\r\nAs for a life partner, we are looking for a well-settled, understanding, and supportive partner for my daughter from Puravanchal or the Bhojpuri region, preferably settled in Delhi NCR or any metro city. Someone kind, grounded, and respectful, who can support her both in personal and professional life.\r\n\r\nIf you feel this could be a good match, we would be happy to connect.", "status": "Pending Review"}, {"profile_id": "2SH13505580", "full_name": "Bharathi Palaka", "managed_by": "Self", "age": 28, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Telugu", "caste": "Padmasali", "sub_caste": "-", "city": "Hyderabad", "state": "Telangana", "country": "India", "region_tag": "South", "education": "B.Sc - Bachelor of Science", "college": "Osmania University (OU)", "is_working": true, "occupation": "Consultant / Supervisor / Team Leads", "company": "Y Axis", "industry": "Corporate Professionals", "income": "INR 2 Lakh to 4 Lakh", "income_bracket": "under_10", "kundali_score": 33.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Pisces (Meen)", "nakshatra": "Revati", "visual_score": 92, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 985.6, "light_score": 25.0, "smile_ratio": 0.82, "expr_score": 20.0, "total": 83}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 95.5, "photo_count": 2, "photo_urls": ["https://img3.shaadi.com/2025/07/28/2SH13505580-6073830476559277190-Female_KoX3HGsXHbE4I7ev_400X500.jpg", "https://img3.shaadi.com/2025/11/01/2SH13505580-9973338681636910066-Female_1ic4sNYbs8f6S57h_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2025/07/28/2SH13505580-6073830476559277190-Female_KoX3HGsXHbE4I7ev_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=2SH13505580", "about": "Hi, I've put up this profile on behalf of my sister.She has completed her B.Sc. Her optimistic personality is adored by one and all. She is looking for a boy with whom she can lead a happy and content life.", "status": "Pending Review"}, {"profile_id": "QSH88151040", "full_name": "Shreya Pan", "managed_by": "Self", "age": 27, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Bengali", "caste": "Kashyap", "sub_caste": "-", "city": "Midnapore", "state": "West Bengal", "country": "India", "region_tag": "East", "education": "M.A - Master of Arts", "college": "", "is_working": false, "occupation": "Not working", "company": "", "industry": "Non Working", "income": "Not Disclosed", "income_bracket": "undisclosed", "kundali_score": 33.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Pisces (Meen)", "nakshatra": "Purva Bhadrapada", "visual_score": 90, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 18.3, "sharpness": 824.4, "light_score": 25.0, "smile_ratio": 0.84, "expr_score": 20.0, "total": 88}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 94.5, "photo_count": 3, "photo_urls": ["https://img3.shaadi.com/2026/06/12/QSH88151040-9974059925575005189-Female_N2rlzZqHiHXEGuE7_400X500.jpg", "https://img3.shaadi.com/2026/07/10/QSH88151040-1783623448911385463nFl_400X500.jpg", "https://img3.shaadi.com/2026/08/19/QSH88151040-1787163331712291184HBJ_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/06/12/QSH88151040-9974059925575005189-Female_N2rlzZqHiHXEGuE7_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=QSH88151040", "about": "Glad you're here. I graduated in Arts. Growing up, I was a disciplined and focused student with a good academic record.\nAs a family, we are closely connected and support each other. I seek a compatible life partner; someone who is supportive and understanding would be a perfect match. If you wish to take things ahead, you are highly welcome.", "status": "Pending Review"}, {"profile_id": "9SHt2567081", "full_name": "Prerana Chaudhari", "managed_by": "Self", "age": 29, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Marathi", "caste": "Teli", "sub_caste": "-", "city": "Pune", "state": "Maharashtra", "country": "India", "region_tag": "West", "education": "MID - Master of Interior Design", "college": "Nottingham Trent University", "is_working": true, "occupation": "Architect", "company": "Divya Jain Interiors", "industry": "Architecture & Design", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 33.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Pisces (Meen)", "nakshatra": "Revati", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 1068.7, "light_score": 25.0, "smile_ratio": 0.85, "expr_score": 20.0, "total": 83}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 93.5, "photo_count": 5, "photo_urls": ["https://img3.shaadi.com/2026/08/25/9SHt2567081-1787653791934895944PE4_400X500.jpg", "https://img3.shaadi.com/2026/08/25/9SHt2567081-1787653770824995851jFo_400X500.jpg", "https://img3.shaadi.com/2026/08/24/9SHt2567081-1787511446545754848EYp_400X500.jpg", "https://img3.shaadi.com/2026/08/25/9SHt2567081-1787653803540025602xsn_400X500.jpg", "https://img3.shaadi.com/2026/08/25/9SHt2567081-1787653808254757300Hj0_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/08/25/9SHt2567081-1787653791934895944PE4_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=9SHt2567081", "about": "Greetings!\r\n\r\nAs a brother, I feel happy and proud to introduce my beloved sister and share a little about the wonderful person she is.\r\n\r\nShe is an extrovert who is focused on her career while giving equal importance to her family. She is both organised and comfortable planning things as she goes, depending on the situation.\r\n\r\nAcademically, my sister has completed her MID and has always been interested in this field of education. At present, she is working as an Interior Designer with a reputable private company. She has grown professionally from a Site Coordinator to a Project Coordinator, which is one of her proud achievements. Moving forward, she wishes to grow the company's business and continue progressing in her career.\r\n\r\nApart from her professional life, my sister loves staying active through yoga. She can cook delicious food for her loved ones and absolutely loves savoring medium-spiced food of all kinds. She is a good dancer and never misses a chance to groove during happy moments.\r\n\r\nIn her free time, she loves listening to all kinds of music and watching suspense and thriller movies to unwind and relax. Traveling to new places always excites her, and her last vacation to the UK in June 2025 was truly memorable and refreshing. Her dream is to visit Australia and Japan someday with a loving partner by her side.\r\n\r\nWe come from a very respectful, close-knit, and loving family. Our father is retired, our mother is a devoted homemaker, and I am her supportive and caring brother. In my sister's life, I am her favourite go-to person whenever she wants to share her thoughts or seek guidance. As a family, we deeply value our bond and love coming together to celebrate marriages, festivals, and other special occasions with great joy and happiness.\r\n\r\nMy sister is looking for someone who is kind, understanding, supportive, and family-oriented, with whom she can share a happy and content life. We hope she finds a loving companion who will stand by her through life's joys and challenges and build a beautiful future together.", "status": "Pending Review"}, {"profile_id": "eSH81843554", "full_name": "Parna Das", "managed_by": "Self", "age": 31, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Bengali", "caste": "Kayastha", "sub_caste": "-", "city": "Krishnanagar", "state": "West Bengal", "country": "India", "region_tag": "East", "education": "M.Sc - Master of Science", "college": "Krishnanagar women's college ", "is_working": false, "occupation": "Not working", "company": "", "industry": "Non Working", "income": "Not Disclosed", "income_bracket": "undisclosed", "kundali_score": 31.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Sagittarius (Dhanu)", "nakshatra": "Uttara Ashadha", "visual_score": 93, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 717.6, "light_score": 25.0, "smile_ratio": 0.89, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 93.0, "photo_count": 6, "photo_urls": ["https://img3.shaadi.com/2026/10/20/eSH81843554-179246785526216502795i_400X500.jpg", "https://img3.shaadi.com/2026/07/21/eSH81843554-9679139768596171381-Female_bwMpdpqPcIgbIuIO_400X500.jpg", "https://img3.shaadi.com/2026/07/21/eSH81843554-2003832418929847753-Female_Og6ZrxCB2H9eIu8V_400X500.jpg", "https://img3.shaadi.com/2026/07/21/eSH81843554-6212606791527361022-Female_xMux4ZgWh9SIeWL8_400X500.jpg", "https://img3.shaadi.com/2026/07/21/eSH81843554-8577109557506202033-Female_xG29rdHzXSNPiAYi_400X500.jpg", "https://img3.shaadi.com/2026/07/21/eSH81843554-3592013211914591978-Female_5GICz1yx8sksdBUh_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/20/eSH81843554-179246785526216502795i_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=eSH81843554", "about": "I am not a premium member. If anyone wishes to get in touch, please contact me via WhatsApp at the number provided here.", "status": "Pending Review"}, {"profile_id": "USH49069052", "full_name": "Kajal Chhabra", "managed_by": "Self", "age": 31, "height_inches": 67, "height_str": "5'7\"", "is_tall": true, "mother_tongue": "Punjabi", "caste": "Arora", "sub_caste": "-", "city": "Other", "state": "Punjab", "country": "India", "region_tag": "North", "education": "B.Sc - Bachelor of Science", "college": "Dav college", "is_working": true, "occupation": "Makeup Artist", "company": "Makeup Arist", "industry": "Beauty, Fashion & Jewellery Designers", "income": "INR 2 Lakh to 4 Lakh", "income_bracket": "under_10", "kundali_score": 31.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Sagittarius (Dhanu)", "nakshatra": "Uttara Ashadha", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 397.2, "light_score": 20.0, "smile_ratio": 0.89, "expr_score": 24.0, "total": 82}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 90.5, "photo_count": 4, "photo_urls": ["https://img3.shaadi.com/2026/01/19/USH49069052-3625308402313809535-Female_vdA8Zru7QBStvdaa_400X500.jpg", "https://img3.shaadi.com/2026/06/06/USH49069052-1562774283138745514-Female_yKrdNkitagHks8if_400X500.jpg", "https://img3.shaadi.com/2026/06/06/USH49069052-2807828425004396395-Female_75gnJDLTBbxJPXDR_400X500.jpg", "https://img3.shaadi.com/2026/06/06/USH49069052-9868313273108727669-Female_MsTjE3m7qACNvR5H_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/01/19/USH49069052-3625308402313809535-Female_vdA8Zru7QBStvdaa_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=USH49069052", "about": "It is a pleasure sharing a few things about myself. I have obtained my Bachelors in Science. Currently, I am working as a makeup artist. I am looking for a life partner who would be my friend and stand by me in every phase of life. For more information, do feel free to connect.", "status": "Pending Review"}, {"profile_id": "MSHi3867833", "full_name": "Jayashree E", "managed_by": "Self", "age": 23, "height_inches": 67, "height_str": "5'7\"", "is_tall": true, "mother_tongue": "Tamil", "caste": "Vanniyakullak Kshatriya", "sub_caste": "-", "city": "Chengalpattu", "state": "Tamil Nadu", "country": "India", "region_tag": "South", "education": "B.A. LL.B. - Bachelor of Arts and Bachelor of Laws", "college": "Crescent Engineering College - India", "is_working": false, "occupation": "Not working", "company": "", "industry": "Non Working", "income": "Not Disclosed", "income_bracket": "undisclosed", "kundali_score": 31.0, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Sagittarius (Dhanu)", "nakshatra": "Uttara Ashadha", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 689.8, "light_score": 25.0, "smile_ratio": 0.86, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 90.5, "photo_count": 2, "photo_urls": ["https://img3.shaadi.com/2026/09/05/MSHi3867833-1788587747282028322u04_400X500.jpg", "https://img3.shaadi.com/2026/09/05/MSHi3867833-1788587748663440847zUd_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/09/05/MSHi3867833-1788587747282028322u04_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=MSHi3867833", "about": "I am looking for a suitable partner for my daughter.She has completed her B.A. LL.B.. As parents, we have taught our daughter to respect others and live life with a positive & progressive outlook. We are looking for a boy who will become a part of our family.", "status": "Pending Review"}, {"profile_id": "1SH46996138", "full_name": "Kajal Shaw", "managed_by": "Self", "age": 28, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Magahi", "caste": "Teli", "sub_caste": "-", "city": "Puruliya", "state": "West Bengal", "country": "India", "region_tag": "East", "education": "M.Com - Master of Commerce", "college": "KAZI NAZRUL UNIVERSITY, ASANSOL", "is_working": true, "occupation": "Accounting Professional (Others)", "company": "Genpact, Kolkata", "industry": "Accounting, Banking & Finance", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 28.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Virgo (Kanya)", "nakshatra": "Uttara Phalguni", "visual_score": 93, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 3454.3, "light_score": 25.0, "smile_ratio": 0.88, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 89.2, "photo_count": 3, "photo_urls": ["https://img3.shaadi.com/2026/01/26/1SH46996138-4215222268103660049-Female_ZVL41VM6hU0oxppd_400X500.jpg", "https://img3.shaadi.com/2026/01/26/1SH46996138-7502783577436817174-Female_OQ5evhCoGHF9S6c0_400X500.jpg", "https://img3.shaadi.com/2026/01/26/1SH46996138-7663735667856055265-Female_CICIyPqnmpCJpDkc_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/01/26/1SH46996138-4215222268103660049-Female_ZVL41VM6hU0oxppd_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=1SH46996138", "about": "Hello, I'm glad you are interested in my sister's profile.She has completed her M.Com. Her optimistic personality is adored by one and all. We hope to find an understanding partner for her with whom she would have a happy life.", "status": "Pending Review"}, {"profile_id": "4SHb8074136", "full_name": "Varsha Sahani", "managed_by": "Self", "age": 27, "height_inches": 68, "height_str": "5'8\"", "is_tall": true, "mother_tongue": "Hindi", "caste": "Mallah", "sub_caste": "-", "city": "Betul", "state": "Madhya Pradesh", "country": "India", "region_tag": "North", "education": "BSc (Hons) - Bachelor of Science (Honours)", "college": "Renaissance College of Commerce and Management, Indore", "is_working": false, "occupation": "Not working", "company": "", "industry": "Non Working", "income": "Not Disclosed", "income_bracket": "undisclosed", "kundali_score": 30.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Capricorn (Makar)", "nakshatra": "Uttara Ashadha", "visual_score": 87, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 878.9, "light_score": 25.0, "smile_ratio": 0.91, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 89.2, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/27/4SHb8074136-1793081690958810427XOE_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/27/4SHb8074136-1793081690958810427XOE_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=4SHb8074136", "about": "Hello, I'm glad you are interested in my daughter's profile.\nShe has completed her BSc (Hons). As parents, we have taught our daughter to respect others and live life with a positive & progressive outlook. \nIn case you would like to know more about her, please leave a message.", "status": "Pending Review"}, {"profile_id": "1SHj7280553", "full_name": "Priyanka Kumari", "managed_by": "Self", "age": 27, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Kushwaha", "sub_caste": "-", "city": "Bengaluru", "state": "Karnataka", "country": "India", "region_tag": "South", "education": "BPT - Bachelor of Physiotherapy", "college": "Kempegowda Institute of Physiotherapy", "is_working": true, "occupation": "Physiotherapist / Occupational Therapist", "company": "Alleviate Health", "industry": "Medical & Healthcare", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 29.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Capricorn (Makar)", "nakshatra": "Shravana", "visual_score": 87, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 849.3, "light_score": 20.0, "smile_ratio": 0.83, "expr_score": 20.0, "total": 78}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 87.8, "photo_count": 9, "photo_urls": ["https://img3.shaadi.com/2026/09/09/1SHj7280553-1788970460222886384GZ0_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-1788971216506690216p72_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-1788971204984480882BGx_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-1788971207791746926WAF_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-1788971219322128994whe_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-1788971194740372636DyM_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-17889712047618925159fi_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-1788971207596966733ExF_400X500.jpg", "https://img3.shaadi.com/2026/09/09/1SHj7280553-17889712117435735585aq_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/09/09/1SHj7280553-1788970460222886384GZ0_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=1SHj7280553", "about": "Hi, I've put up this profile on behalf of my sister.\nShe has completed her Bachelors in PhysioTherapy. Her optimistic personality is adored by one and all. \nPlease reach out in case you find my sister's profile suitable.", "status": "Pending Review"}, {"profile_id": "4SH21982795", "full_name": "Manvi Agarwal", "managed_by": "Self", "age": 29, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Agarwal", "sub_caste": "-", "city": "Kolkata", "state": "West Bengal", "country": "India", "region_tag": "East", "education": "BBA - Bachelor of Business Admininstration", "college": "The Bhawanipur Education Society College", "is_working": true, "occupation": "Fashion Designer", "company": "", "industry": "Beauty, Fashion & Jewellery Designers", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 28.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Virgo (Kanya)", "nakshatra": "Uttara Phalguni", "visual_score": 90, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 1512.4, "light_score": 25.0, "smile_ratio": 0.91, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 87.8, "photo_count": 3, "photo_urls": ["https://img3.shaadi.com/2026/01/14/4SH21982795-7553728981708212732-Female_41mnHRBxb2eKR1bv_400X500.jpg", "https://img3.shaadi.com/2026/01/14/4SH21982795-9891781723988384773-Female_C1koQXVrgJEFGSPR_400X500.jpg", "https://img3.shaadi.com/2026/01/14/4SH21982795-8958266330733629605-Female_1rfZbDzpSEAiGMWN_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/01/14/4SH21982795-7553728981708212732-Female_41mnHRBxb2eKR1bv_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=4SH21982795", "about": "Sharing my journey fills me with gratitude!\r\n\r\nI am a blend of a shy and outgoing personality who is comfortable in my own space, yet always ready to enjoy good company and a lively moment. I am someone who values independence and believes in planning things thoughtfully, while keeping enough room for life's little surprises. My love for animals is especially close to my heart, and feeding them is something that gives me a quiet sense of happiness and purpose.\r\n\r\nI have completed my BBA along with a Diploma in Fashion Designing, and today I am pursuing my creative side professionally as a Fashion Designer, running my own boutique in Kakurgachi. I look forward to growing further in my profession and taking my boutique to newer heights while continuing to learn along the way.\r\n\r\nLife beyond work brings me equal happiness.There is a graceful, expressive side to my personality that comes out when I dance. I can also manage basic cooking, especially when home-cooked food is on the menu. Travelling is another interest close to my heart, especially beaches. Family remains one of the most cherished parts of my life. My parents are involved in business, and I share a close bond with my brother, who is one of the people I turn to. My pet is equally special and has, in its own way, earned a place among my favourite companions. As I look ahead, I hope to find a partner who is kind, understanding and supportive of my individuality, someone with whom I can share laughter, build a beautiful life, and continue growing together, while keeping family, companionship and mutual respect at the heart of it all.", "status": "Pending Review"}, {"profile_id": "NSHo9895253", "full_name": "Rupali Kushwah", "managed_by": "Self", "age": 30, "height_inches": 67, "height_str": "5'7\"", "is_tall": true, "mother_tongue": "Hindi", "caste": "Kushwaha", "sub_caste": "-", "city": "Gwalior", "state": "Madhya Pradesh", "country": "India", "region_tag": "North", "education": "BAMS - Bachelor of Ayurvedic Medicine and Surgery", "college": "Mansarowar College, Kolar Road, Bhopal", "is_working": true, "occupation": "Doctor", "company": "", "industry": "Medical & Healthcare", "income": "INR 2 Lakh to 4 Lakh", "income_bracket": "under_10", "kundali_score": 29.5, "astro_tier": "Uttama (Top 0.1%)", "raashi": "Capricorn (Makar)", "nakshatra": "Shravana", "visual_score": 86, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 1940.9, "light_score": 25.0, "smile_ratio": 0.82, "expr_score": 20.0, "total": 83}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 87.2, "photo_count": 3, "photo_urls": ["https://img3.shaadi.com/2026/10/26/NSHo9895253-1793020574244398500Mrd_400X500.jpg", "https://img3.shaadi.com/2026/10/26/NSHo9895253-1793020522371259551ihq_400X500.jpg", "https://img3.shaadi.com/2026/10/27/NSHo9895253-17930869028998268901VA_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/26/NSHo9895253-1793020574244398500Mrd_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=NSHo9895253", "about": "Hello, here is a little bit about my sister.\nShe has completed her BAMS. She believes in having a blend of modern & traditional values and  balancing professional & family life. I see my sister's life-partner to be good-natured with a modest upbringing and most importantly one who respects the institution of marriage.", "status": "Pending Review"}, {"profile_id": "9SH53450579", "full_name": "Arunima Tripathi", "managed_by": "Self", "age": 28, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Hindi", "caste": "Brahmin - Kanyakubja", "sub_caste": "-", "city": "Kanpur", "state": "Uttar Pradesh", "country": "India", "region_tag": "North", "education": "ML / LLM - Master of Law", "college": "Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur", "is_working": false, "occupation": "Not working", "company": "", "industry": "Non Working", "income": "Not Disclosed", "income_bracket": "undisclosed", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Virgo (Kanya)", "nakshatra": "Hasta", "visual_score": 90, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 1815.0, "light_score": 25.0, "smile_ratio": 0.86, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 84.8, "photo_count": 4, "photo_urls": ["https://img3.shaadi.com/2025/08/23/9SH53450579-2151156042073540585-Female_MKwMeVRhXIOiiiSW_400X500.jpg", "https://img3.shaadi.com/2025/08/23/9SH53450579-5169687647252076761-Female_khqwBGcNV0IoZ54e_400X500.jpg", "https://img3.shaadi.com/2025/08/23/9SH53450579-9877296436068092859-Female_Q2jpZHAfaKf0e4vK_400X500.jpg", "https://img3.shaadi.com/2025/08/23/9SH53450579-8675865794068462492-Female_Y1iZUvtr4dIOWAQt_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2025/08/23/9SH53450579-2151156042073540585-Female_MKwMeVRhXIOiiiSW_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=9SH53450579", "about": "Hello, here is a quick introduction about my daughter.\r\nShe has completed her B.Sc then LLB then LLM now doing PHD and preparing for PCS- J.\r\nAs parents, we have taught our daughter to respect others and live life with a positive & progressive outlook. We are looking for a boy with similar educational qualifications and good moral values.", "status": "Pending Review"}, {"profile_id": "8SH21010515", "full_name": "Priti Sardar", "managed_by": "Self", "age": 23, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Bengali", "caste": "Kashyap", "sub_caste": "-", "city": "Other", "state": "West Bengal", "country": "India", "region_tag": "East", "education": "B.A - Bachelor of Arts", "college": "", "is_working": false, "occupation": "Not Working", "company": "", "industry": "", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 27.0, "astro_tier": "Madhyama (High)", "raashi": "Gemini (Mithun)", "nakshatra": "Punarvasu", "visual_score": 87, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 406.0, "light_score": 25.0, "smile_ratio": 0.86, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 84.0, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/10/21/8SH21010515-1792565706117960872GdH_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/21/8SH21010515-1792565706117960872GdH_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=8SH21010515", "about": "Glad you'd like to know me better. I graduated in Arts from a renowned institution.Although I have a progressive mindset, I have immense respect for our values and traditions. I hope to find someone who is cheerful, funny, positive and charming, For contacting me, please message me directly on WhatsApp. I cant see messages here....", "status": "Pending Review"}, {"profile_id": "PSH73244259", "full_name": "Preethi Ravikumar", "managed_by": "Self", "age": 31, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Telugu", "caste": "Naidu", "sub_caste": "Kamma", "city": "Bengaluru", "state": "Karnataka", "country": "India", "region_tag": "South", "education": "M.Com - Master of Commerce", "college": "Jain (Deemed-to-be University)", "is_working": true, "occupation": "Finance Professional", "company": "Societe Generale Global Solution Centre", "industry": "Accounting, Banking & Finance", "income": "INR 7 Lakh to 10 Lakh", "income_bracket": "under_10", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Leo (Simha)", "nakshatra": "Uttara Phalguni", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 1187.3, "light_score": 25.0, "smile_ratio": 0.83, "expr_score": 20.0, "total": 83}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 83.8, "photo_count": 6, "photo_urls": ["https://img3.shaadi.com/2026/07/05/PSH73244259-0485179513494354891-Female_PgSEllyBXRJA7TXm_400X500.jpg", "https://img3.shaadi.com/2026/07/05/PSH73244259-0852387610193600575-Female_MNyS5nafr9GOzFUd_400X500.jpg", "https://img3.shaadi.com/2026/07/05/PSH73244259-6352234352439620657-Female_s2w88HhXxNJl90UL_400X500.jpg", "https://img3.shaadi.com/2026/07/05/PSH73244259-7229603459407575781-Female_yUffvS7H31s4Zhju_400X500.jpg", "https://img3.shaadi.com/2026/07/05/PSH73244259-6144739599824874836-Female_NL5NMfeEsdqr1hS5_400X500.jpg", "https://img3.shaadi.com/2026/07/05/PSH73244259-3360971339526142534-Female_4qkMToezx1dVGXNE_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/07/05/PSH73244259-0485179513494354891-Female_PgSEllyBXRJA7TXm_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=PSH73244259", "about": "Hello, I'm glad you are interested in my daughter's profile.She has completed her M.Com. As parents, we have taught our daughter to respect others and live life with a positive & progressive outlook. In case you would like to know more about her, please leave a message.", "status": "Pending Review"}, {"profile_id": "tSH23480430", "full_name": "Pujitha Setty", "managed_by": "Self", "age": 30, "height_inches": 64, "height_str": "5'4\"", "is_tall": false, "mother_tongue": "Telugu", "caste": "Balija - Naidu", "sub_caste": "-", "city": "Tirupati", "state": "Andhra Pradesh", "country": "India", "region_tag": "South", "education": "BDS - Bachelor of Dental Surgery", "college": "Krisnateja Dental college, Tirupati", "is_working": true, "occupation": "Medical / Healthcare Professional (Others)", "company": "Medblaze, (Health IT) Hyderabad", "industry": "Medical & Healthcare", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 26.5, "astro_tier": "Madhyama (High)", "raashi": "Virgo (Kanya)", "nakshatra": "Hasta", "visual_score": 85, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 445.6, "light_score": 20.0, "smile_ratio": 0.85, "expr_score": 24.0, "total": 82}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 82.2, "photo_count": 3, "photo_urls": ["https://img3.shaadi.com/2024/10/12/tSH23480430-0355672418975059013-Female_xkrTPIjFauSIUn3T_400X500.jpg", "https://img3.shaadi.com/2024/10/12/tSH23480430-9691251821564226389-Female_vtt5B1NWDNfdSrSE_400X500.jpg", "https://img3.shaadi.com/2024/10/12/tSH23480430-0066540838075164563-Female_UwGwjE3dc1utNdfr_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2024/10/12/tSH23480430-0355672418975059013-Female_xkrTPIjFauSIUn3T_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=tSH23480430", "about": "Introducing my daughter fills my heart with pride!\r\n\r\nShe is independent and strong-willed by nature, someone who carries herself with quiet confidence. She is organized and prefers planning things thoughtfully.\r\n\r\nHer academic journey reflects dedication and purpose. She has completed her BDS and further pursued her Master's in Hospital Administration, showing her genuine interest in her field. She is hardworking and a self-made individual who continues to move forward with focus. She aims to grow in an organized and stable professional environment and remains open to shaping her future with thoughtful decisions with her partner!\r\n\r\nBeyond her professional life, she enjoys the simple moments that bring happiness. She finds joy in dancing, occasionally experiments in the kitchen, and prefers wholesome home-cooked food. Music is her go-to companion to unwind.\r\n\r\nWe are a close-knit family. I am retired, and my wife is a loving homemaker. We live together with our son and daughter-in-law, and share a warm and supportive bond. We come together during Hindu festivals and family functions, following our traditions with a modern and balanced outlook. She shares a special bond with me, and we value togetherness in every phase of life.\r\n\r\nAs a father, I wish for my daughter to find a life partner who is understanding, respectful, and supportive. Someone who values family and companionship, and with whom she can build a life filled with trust, happiness, and mutual growth.", "status": "Pending Review"}, {"profile_id": "xSHp3776476", "full_name": "Sneha Chellapandian", "managed_by": "Self", "age": 24, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Tamil", "caste": "Vanniyakullak Kshatriya", "sub_caste": "-", "city": "Other", "state": "Tamil Nadu", "country": "India", "region_tag": "South", "education": "M.A - Master of Arts", "college": "TAMIL NADU INSTITUTE OF LABOUR STUDIES", "is_working": true, "occupation": "Human Resources Professional", "company": "TVS Motor Company", "industry": "Administration & HR", "income": "INR 4 Lakh to 7 Lakh", "income_bracket": "under_10", "kundali_score": 25.0, "astro_tier": "Madhyama (High)", "raashi": "Sagittarius (Dhanu)", "nakshatra": "Mula", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 907.1, "light_score": 25.0, "smile_ratio": 0.87, "expr_score": 24.0, "total": 87}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 81.5, "photo_count": 3, "photo_urls": ["https://img3.shaadi.com/2026/10/03/xSHp3776476-1791011473700071441zWs_400X500.jpg", "https://img3.shaadi.com/2026/09/14/xSHp3776476-1789393013063680440Hq9_400X500.jpg", "https://img3.shaadi.com/2026/08/29/xSHp3776476-1787974871343398094HOl_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/10/03/xSHp3776476-1791011473700071441zWs_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=xSHp3776476", "about": "About my daughter\nMy daughter has a Master's degree and she is employed in TVS motor company as a human resources professional currently based in Hosur. If you wish to take things forward, please get in touch.\n\nAbout our family\nWe are settled family with strong cultural roots and traditional values, balanced with a modern outlook.I am professionally associated with Ashok Leyland, and my wife is a homemaker who manages our home. Our daughter is an HR professional currently working with TVS Motor Company in Hosur, and our elder son is employed as a Software Engineer at Deloitte in Bengaluru.We own our home in Hosur along with agricultural land in Nagapattinam. We are looking for a well-educated, understanding partner for our daughter who shares similar family values and mutual respect.", "status": "Pending Review"}, {"profile_id": "SSH79117604", "full_name": "Ishita Auddy", "managed_by": "Self", "age": 23, "height_inches": 66, "height_str": "5'6\"", "is_tall": false, "mother_tongue": "Bengali", "caste": "Baniya", "sub_caste": "-", "city": "Kolkata", "state": "West Bengal", "country": "India", "region_tag": "East", "education": "BA (Hons) - Bachelor of Arts (Honours)", "college": "Bangabasi College", "is_working": true, "occupation": "Company Secretary", "company": "Jewellery shop", "industry": "Accounting, Banking & Finance", "income": "Upto INR 1 Lakh", "income_bracket": "under_10", "kundali_score": 25.0, "astro_tier": "Madhyama (High)", "raashi": "Sagittarius (Dhanu)", "nakshatra": "Mula", "visual_score": 88, "visual_badge": "🌟 Radiant Beauty (Top 1%)", "visual_breakdown": {"res_score": 13.3, "sharpness": 130.7, "light_score": 25.0, "smile_ratio": 0.85, "expr_score": 24.0, "total": 80}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 81.5, "photo_count": 4, "photo_urls": ["https://img3.shaadi.com/2025/12/22/SSH79117604-1615869720847520440-Female_TVAVJz9yELLjO79k_400X500.jpg", "https://img3.shaadi.com/2026/06/16/SSH79117604-0484832998627152810-Female_Ey8s4glIScCDIRfJ_400X500.jpg", "https://img3.shaadi.com/2026/06/16/SSH79117604-1148462445351125893-Female_toisqgPxmOqp88kj_400X500.jpg", "https://img3.shaadi.com/2026/06/16/SSH79117604-8888470880470034165-Female_Iw4Z8WPkbT3BUHwp_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2025/12/22/SSH79117604-1615869720847520440-Female_TVAVJz9yELLjO79k_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=SSH79117604", "about": "Glad you're here. Employed as a Company Secretary, I am a working professional with love for what I do.\nIn my personal life, I believe in 'simple living and high thinking'. I am looking for a humble person who will be with me in all phases of life. Thank you for your valued time!", "status": "Pending Review"}, {"profile_id": "jSH91219815", "full_name": "Vanmathi Ramu", "managed_by": "Self", "age": 30, "height_inches": 65, "height_str": "5'5\"", "is_tall": false, "mother_tongue": "Tamil", "caste": "Mudaliar - Senguntha", "sub_caste": "-", "city": "Hyderabad", "state": "Telangana", "country": "India", "region_tag": "South", "education": "M.Sc - Master of Science", "college": "", "is_working": true, "occupation": "Customer Support / BPO / KPO Professional", "company": "", "industry": "", "income": "INR 7 Lakh to 10 Lakh", "income_bracket": "under_10", "kundali_score": 26.0, "astro_tier": "Madhyama (High)", "raashi": "Taurus (Vrishabh)", "nakshatra": "Rohini", "visual_score": 84, "visual_badge": "✨ Highly Photogenic & Graceful", "visual_breakdown": {"res_score": 13.3, "sharpness": 1078.3, "light_score": 22.0, "smile_ratio": 0.93, "expr_score": 24.0, "total": 84}, "tier": "Tier 3: Visual & Cultural Gem (Pratyusha Exception)", "tier_rank": 3, "composite_score": 81.0, "photo_count": 1, "photo_urls": ["https://img3.shaadi.com/2026/07/13/jSH91219815-4060682243507221200-Female_OWyYn9OaePPUvPDx_400X500.jpg"], "primary_photo": "https://img3.shaadi.com/2026/07/13/jSH91219815-4060682243507221200-Female_OWyYn9OaePPUvPDx_400X500.jpg", "profile_url": "https://my.shaadi.com/profile?profileid=jSH91219815", "about": "I am looking for a suitable partner for my daughter. She has completed her M.Sc. When it comes to her career, She is hardworking and a self made person. We are looking for good and kind heart person to take care of my daughter. she wish to be a person in jovial and friendly nature.", "status": "Pending Review"}];
+    let approvedPids = new Set(JSON.parse(localStorage.getItem('shaadi_visual_approved') || '[]'));
+    let currentPhotoIndices = {};
+    let activeTier = 'all';
+    let filterTallOnly = false;
+    let filterAstroOnly = false;
+    let filterApprovedOnly = false;
+    let activeProfileForModal = null;
+
+    function renderCards() {
+      const container = document.getElementById('cardsContainer');
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      
+      const filtered = candidates.filter(c => {
+        if (activeTier !== 'all' && c.tier_rank !== activeTier) return false;
+        if (filterTallOnly && !c.is_tall && c.height_inches < 67) return false;
+        if (filterAstroOnly && c.kundali_score < 28.0) return false;
+        if (filterApprovedOnly && !approvedPids.has(c.profile_id)) return false;
+        
+        if (search) {
+          const text = `${c.full_name} ${c.occupation} ${c.company} ${c.income} ${c.caste} ${c.city} ${c.state} ${c.education}`.toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+            <h3>No profiles match the active filter criteria.</h3>
+            <p style="margin-top: 8px;">Try clearing filters or switching tiers above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const pid = c.profile_id;
+        const photos = c.photo_urls && c.photo_urls.length > 0 ? c.photo_urls : [c.primary_photo];
+        const curIdx = currentPhotoIndices[pid] || 0;
+        const curPhoto = photos[curIdx] || photos[0];
+        const isApproved = approvedPids.has(pid);
+        
+        let tierClass = c.tier_rank === 1 ? 'is-t1' : (c.tier_rank === 3 ? 'is-t3' : '');
+        let tierBadgeClass = c.tier_rank === 1 ? 't1' : (c.tier_rank === 2 ? 't2' : 't3');
+        let tierLabel = c.tier_rank === 1 ? '⭐ Tier 1: High Profile' : (c.tier_rank === 2 ? '✨ Tier 2: Balanced Working' : '🌸 Tier 3: Visual Gem');
+
+        return `
+          <div class="candidate-card ${tierClass}" id="card-${pid}">
+            <div class="card-photo-box">
+              <img src="${curPhoto}" class="card-img" alt="${c.full_name}" onclick="openPhotoDirect('${curPhoto}')" onerror="this.src='shaadi_app_icon.png'">
+              
+              <div class="photo-overlay">
+                <div class="badge-stack">
+                  <span class="tier-badge ${tierBadgeClass}">${tierLabel}</span>
+                  <span class="visual-score-badge">👁️ Visual: ${c.visual_score}/100</span>
+                </div>
+                <div class="badge-stack" style="align-items: flex-end;">
+                  ${c.is_tall ? `<span class="tall-badge">👑 Tall ${c.height_str}</span>` : `<span class="visual-score-badge" style="font-size:11px;">📏 ${c.height_str}</span>`}
+                  <span class="salary-badge">${c.income}</span>
+                </div>
+              </div>
+
+              ${photos.length > 1 ? `
+                <div class="photo-nav">
+                  <button onclick="prevPhoto('${pid}', event)">&lsaquo;</button>
+                  <span class="photo-counter">${curIdx + 1} / ${photos.length}</span>
+                  <button onclick="nextPhoto('${pid}', event)">&rsaquo;</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="card-body">
+              <div class="name-row">
+                <div class="candidate-name">${c.full_name}</div>
+                <div class="candidate-meta">${c.age} yrs &bull; ${c.mother_tongue}</div>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-item">
+                  <span>Profession</span>
+                  <span>${c.occupation || 'Employed'}</span>
+                </div>
+                <div class="info-item">
+                  <span>Company</span>
+                  <span>${c.company || 'Corporate'}</span>
+                </div>
+                <div class="info-item">
+                  <span>Education</span>
+                  <span>${c.education || 'Graduate'}</span>
+                </div>
+                <div class="info-item">
+                  <span>Location</span>
+                  <span>${c.city}, ${c.state}</span>
+                </div>
+              </div>
+
+              <div class="astro-pill">
+                <span>🪐 Kundali Ashtakoot:</span>
+                <span class="astro-gunas">${c.kundali_score} / 36 Gunas &bull; ${c.astro_tier}</span>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn-action btn-approve ${isApproved ? 'approved' : ''}" onclick="toggleApprove('${pid}')">
+                  ${isApproved ? '❤️ Shortlisted' : '🤍 Shortlist'}
+                </button>
+                <button class="btn-action btn-pitch" onclick="openPitchModal('${pid}')">
+                  💬 Message Pitch
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateCounters();
+    }
+
+    function prevPhoto(pid, e) {
+      e.stopPropagation();
+      const cand = candidates.find(c => c.profile_id === pid);
+      if (!cand || !cand.photo_urls) return;
+      let idx = currentPhotoIndices[pid] || 0;
+      idx = (idx - 1 + cand.photo_urls.length) % cand.photo_urls.length;
+      currentPhotoIndices[pid] = idx;
+      renderCards();
+    }
+
+    function nextPhoto(pid, e) {
+      e.stopPropagation();
+      const cand = candidates.find(c => c.profile_id === pid);
+      if (!cand || !cand.photo_urls) return;
+      let idx = currentPhotoIndices[pid] || 0;
+      idx = (idx + 1) % cand.photo_urls.length;
+      currentPhotoIndices[pid] = idx;
+      renderCards();
+    }
+
+    function openPhotoDirect(url) {
+      window.open(url, '_blank');
+    }
+
+    function toggleApprove(pid) {
+      if (approvedPids.has(pid)) {
+        approvedPids.delete(pid);
+      } else {
+        approvedPids.add(pid);
+      }
+      localStorage.setItem('shaadi_visual_approved', JSON.stringify([...approvedPids]));
+      renderCards();
+    }
+
+    function updateCounters() {
+      const count = approvedPids.size;
+      document.getElementById('approvedKpi').innerText = count;
+      document.getElementById('btnApprovedCount').innerText = count;
+      document.getElementById('stickyApprovedCount').innerText = `${count} Approved`;
+    }
+
+    function setTierFilter(tier, btn) {
+      activeTier = tier;
+      document.querySelectorAll('#btnTierAll, #btnTier1, #btnTier2, #btnTier3').forEach(b => b.classList.remove('active', 'active-t1', 'active-t2', 'active-t3'));
+      if (tier === 1) btn.classList.add('active', 'active-t1');
+      else if (tier === 2) btn.classList.add('active', 'active-t2');
+      else if (tier === 3) btn.classList.add('active', 'active-t3');
+      else btn.classList.add('active');
+      renderCards();
+    }
+
+    function toggleTallFilter(btn) {
+      filterTallOnly = !filterTallOnly;
+      btn.classList.toggle('active', filterTallOnly);
+      renderCards();
+    }
+
+    function toggleAstroFilter(btn) {
+      filterAstroOnly = !filterAstroOnly;
+      btn.classList.toggle('active', filterAstroOnly);
+      renderCards();
+    }
+
+    function toggleApprovedFilter(btn) {
+      filterApprovedOnly = !filterApprovedOnly;
+      btn.classList.toggle('active', filterApprovedOnly);
+      renderCards();
+    }
+
+    function applyFilters() {
+      renderCards();
+    }
+
+    function openPitchModal(pid) {
+      const cand = candidates.find(c => c.profile_id === pid);
+      if (!cand) return;
+      activeProfileForModal = cand;
+
+      const pitch = `Namaste Uncle & Aunty,
+
+I came across ${cand.full_name}'s profile on Shaadi.com and was very glad to read about her background and education in ${cand.education || 'Engineering'}.
+
+A few details about my background:
+• Coming from neighboring Warangal with family roots in Hyderabad, I work as a Senior Data Engineer (remote) with an enterprise technology firm.
+• With our families sharing traditional values, we hold deep respect for close family bonds, mutual encouragement, and simplicity in lifestyle.
+• Astrologically, our horoscopes align at a high ${cand.kundali_score} / 36 Gunas with zero doshas.
+
+We would be delighted to connect and share complete family biodatas and horoscopes to take the conversation forward. Wishing your family peace and happiness!
+
+— Pradeep Thallapelly
++91-8886551138`;
+
+      document.getElementById('pitchRecipient').innerText = `To: Parents of ${cand.full_name} (${cand.profile_id}) &bull; ${cand.city}, ${cand.state}`;
+      document.getElementById('pitchContent').value = pitch;
+      document.getElementById('pitchModal').style.display = 'flex';
+    }
+
+    function closePitchModal() {
+      document.getElementById('pitchModal').style.display = 'none';
+    }
+
+    function copyPitch() {
+      const text = document.getElementById('pitchContent').value;
+      navigator.clipboard.writeText(text);
+      alert('Message pitch copied to clipboard!');
+    }
+
+    function openShaadiProfile() {
+      if (activeProfileForModal) {
+        window.open(activeProfileForModal.profile_url, '_blank');
+      }
+    }
+
+    function exportApprovedProfiles() {
+      const approvedList = candidates.filter(c => approvedPids.has(c.profile_id));
+      if (approvedList.length === 0) {
+        alert('Please shortlist at least 1 candidate first by clicking the ❤️ Shortlist button.');
+        return;
+      }
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(approvedList, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `shaadi_curated_batch_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      alert(`Exported ${approvedList.length} approved profiles for next outreach run!`);
+    }
+
+    // Initial render
+    renderCards();
+  </script>
+</body>
+</html>
