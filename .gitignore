@@ -99,3 +99,9 @@ yarn-debug.log*
 yarn-error.log*
 /scripts/
 .wwebjs_cache/
+
+# Shaadi session & dispatch runtime state (do not commit credentials)
+shaadi_session.json
+*shaadi_session*.json
+shaadi_113_dispatch_log.json
+shaadi_beacon_queue_2000.json
