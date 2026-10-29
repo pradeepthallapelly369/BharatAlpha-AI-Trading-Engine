@@ -35,6 +35,34 @@ HEADERS = {
 }
 
 
+
+SC_PATTERNS = re.compile(
+    r'\b(?:'
+    r'sc|st|scheduled\s*caste|scheduled\s*tribe|'
+    r'madiga|mala|adi\s*dravida|adi\s*andhra|adi\s*karnataka|chamar|jatav|valmiki|'
+    r'meghwal|mahar|dalit|matang|paraiyar|pallan|chakkiliyan|arunthathiyar|'
+    r'bhambi|koli\s*dhor|dhanka|khatik|pasi|dhobi|balmiki|bhangi|dom|dosadh|'
+    r'namasudra|rajbanshi|poundra|sunri|bagdi|lohar|ghasi|musahar|dusadh|bhuiya|'
+    r'meena|bhil|gond|santhal|munda|oraon|khasi|garo|mizo|naga|boroboro|bodo|'
+    r'lambada|banjara|sugali|yerukula|yanadi|chenchu|koya'
+    r')\b',
+    re.IGNORECASE
+)
+
+def is_sc_st(profile):
+    if not isinstance(profile, dict):
+        return False
+    fields = [
+        str(profile.get('caste', '') or ''),
+        str(profile.get('Caste', '') or ''),
+        str(profile.get('sub_caste', '') or ''),
+        str(profile.get('Sub_Caste', '') or ''),
+        str(profile.get('community', '') or ''),
+        str(profile.get('Community', '') or '')
+    ]
+    combined = ' '.join(fields)
+    return bool(SC_PATTERNS.search(combined))
+
 def build_siblings_summary(fam):
     if not fam or not isinstance(fam, dict):
         return 'None / Not specified'
@@ -229,6 +257,10 @@ def enrich_profiles(scored_list):
                     fam = live.get('family', {})
                     
                     caste = doctrine.get('caste') or item.get('community') or ''
+                    sub_caste = doctrine.get('sub_caste') or ''
+                    if is_sc_st({'caste': caste, 'sub_caste': sub_caste}):
+                        log(f"-> [EXCLUDED_SC] Rejecting candidate {pid} - Caste: {caste}/{sub_caste}")
+                        continue
                     caste_no_bar = doctrine.get('caste_no_bar', 'N') == 'Y' or 'caste no bar' in trait.get('about_me', '').lower()
                     city = loc.get('city') or item.get('city') or ''
                     state = loc.get('state') or item.get('state') or ''
@@ -474,6 +506,9 @@ def dispatch_batch(candidates, batch_limit=30):
             break
         pid = p['pid']
         if pid in contacted:
+            continue
+        if is_sc_st(p):
+            log(f"-> [EXCLUDED_SC_GATE] Rejecting dispatch for SC/ST candidate {pid} ({p.get('caste')})")
             continue
             
         name = p['full_name']

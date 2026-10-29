@@ -55,6 +55,62 @@ def save_json(filepath, data):
     except Exception as e:
         log(f'Error saving {filepath}: {e}')
 
+
+SC_PATTERNS = re.compile(
+    r'\b(?:'
+    r'sc|st|scheduled\s*caste|scheduled\s*tribe|'
+    r'madiga|mala|adi\s*dravida|adi\s*andhra|adi\s*karnataka|chamar|jatav|valmiki|'
+    r'meghwal|mahar|dalit|matang|paraiyar|pallan|chakkiliyan|arunthathiyar|'
+    r'bhambi|koli\s*dhor|dhanka|khatik|pasi|dhobi|balmiki|bhangi|dom|dosadh|'
+    r'namasudra|rajbanshi|poundra|sunri|bagdi|lohar|ghasi|musahar|dusadh|bhuiya|'
+    r'meena|bhil|gond|santhal|munda|oraon|khasi|garo|mizo|naga|boroboro|bodo|'
+    r'lambada|banjara|sugali|yerukula|yanadi|chenchu|koya'
+    r')\b',
+    re.IGNORECASE
+)
+
+def is_sc_st(profile):
+    if not isinstance(profile, dict):
+        return False
+    fields = [
+        str(profile.get('caste', '') or ''),
+        str(profile.get('Caste', '') or ''),
+        str(profile.get('sub_caste', '') or ''),
+        str(profile.get('Sub_Caste', '') or ''),
+        str(profile.get('community', '') or ''),
+        str(profile.get('Community', '') or '')
+    ]
+    combined = ' '.join(fields)
+    return bool(SC_PATTERNS.search(combined))
+
+def cancel_connection(member_id, target_pid, token, app_key):
+    payload = {
+        'cancel': {
+            'method': 'put',
+            'relative_url': f'/requests/{member_id}',
+            'body': {
+                'data': {
+                    'action': 'cancelled'
+                }
+            },
+            'query': {
+                'from': member_id,
+                'to': target_pid,
+                'type': 'connect'
+            }
+        }
+    }
+    url = f'https://ww4.shaadi.com/api/batch/{member_id}?_debug=cancel'
+    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers=get_headers(token, app_key), method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            res = json.loads(resp.read().decode('utf-8'))
+            log(f'-> [AUTO_CANCEL_SC] Cancelled connection for SC profile {target_pid}: {res}')
+            return True
+    except Exception as e:
+        log(f'Error auto-cancelling connection for {target_pid}: {e}')
+        return False
+
 def get_headers(token, app_key):
     return {
         'X-App-Key': app_key,
@@ -218,6 +274,14 @@ def run_inbound_cycle():
 
         name = pb.get('Name', {}).get('displayName') or target_pid
         posted_by = item.get('account', {}).get('posted_by', '')
+        caste = pb.get('caste', '')
+        sub_caste = pb.get('sub_caste', '')
+
+        # STRICT SC/ST EXCLUSION GATE:
+        if is_sc_st(pb):
+            log(f'-> [EXCLUDED_SC] Rejecting candidate {name} ({target_pid}) - Caste: {caste}/{sub_caste}. Auto-cancelling via API.')
+            cancel_connection(member_id, target_pid, token, app_key)
+            continue
 
         # 1. SHAADI CHAT AUTO-REPLY CHECK & DISPATCH
         has_replied, inbound_msg_id, inbound_msg_type, _ = check_chat_replies_status(member_id, target_pid, token, app_key)

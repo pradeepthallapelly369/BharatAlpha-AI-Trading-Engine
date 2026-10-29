@@ -23,6 +23,36 @@ from datetime import datetime
 MEMBER_ID = 'MSHj5543545'
 APP_KEY = '69c3f1c1ea31d60aa5516a439bb65949cf3f8a1330679fa7ff91fc9a5681b564'
 
+import re
+SC_PATTERNS = re.compile(
+    r'\b(?:'
+    r'sc|st|scheduled\s*caste|scheduled\s*tribe|'
+    r'madiga|mala|adi\s*dravida|adi\s*andhra|adi\s*karnataka|chamar|jatav|valmiki|'
+    r'meghwal|mahar|dalit|matang|paraiyar|pallan|chakkiliyan|arunthathiyar|'
+    r'bhambi|koli\s*dhor|dhanka|khatik|pasi|dhobi|balmiki|bhangi|dom|dosadh|'
+    r'namasudra|rajbanshi|poundra|sunri|bagdi|lohar|ghasi|musahar|dusadh|bhuiya|'
+    r'meena|bhil|gond|santhal|munda|oraon|khasi|garo|mizo|naga|boroboro|bodo|'
+    r'lambada|banjara|sugali|yerukula|yanadi|chenchu|koya'
+    r')\b',
+    re.IGNORECASE
+)
+
+def is_sc_st(profile):
+    if not isinstance(profile, dict):
+        return False
+    fields = [
+        str(profile.get('caste', '') or ''),
+        str(profile.get('Caste', '') or ''),
+        str(profile.get('sub_caste', '') or ''),
+        str(profile.get('Sub_Caste', '') or ''),
+        str(profile.get('community', '') or ''),
+        str(profile.get('Community', '') or '')
+    ]
+    combined = ' '.join(fields)
+    return bool(SC_PATTERNS.search(combined))
+
+
+
 WORKSPACE_ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/data')
 SESSION_FILE = os.path.join(DATA_DIR, 'shaadi_session.json')
@@ -259,7 +289,7 @@ def main():
     log(f"Loaded {len(contacted)} already-contacted PIDs from Master Tracker.")
 
     # 3. Filter uncontacted
-    fresh = [c for c in pool if c['pid'] not in contacted and not c.get('contacted')]
+    fresh = [c for c in pool if c['pid'] not in contacted and not c.get('contacted') and not is_sc_st(c)]
     log(f"Available fresh, uncontacted 33.0 Gunas candidates: {len(fresh)}")
 
     # 4. Sort: Telugu first, then High Salary / Tech / Finance
