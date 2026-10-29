@@ -878,6 +878,7 @@ html_content = f"""<!DOCTYPE html>
 
   <div class="nav-tabs">
     <a href="Shaadi_Live_Dashboard.html" class="nav-tab"><img src="shaadi_app_icon.png" style="width: 16px; height: 16px; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 6px;">⚡ Automated Batches</a>
+    <a href="Shaadi_180_Elite_33_Gunas_Review.html" class="nav-tab" style="color: #f59e0b; font-weight: bold;">⭐ Elite 180 (33.0 Gunas)</a>
     <a href="Shaadi_Visual_Curation_Deck.html" class="nav-tab">🌟 High-Profile Visual Deck (Tier 1 >15L)</a>
     <a href="Shaadi_Before_Batch_Dashboard.html" class="nav-tab active">📜 Before-Batch Manual Outreach</a>
   </div>
