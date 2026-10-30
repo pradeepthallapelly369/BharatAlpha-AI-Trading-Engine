@@ -263,12 +263,14 @@ def is_quota_exceeded(code, res):
     return False
 
 def seconds_until_midnight_renewal():
-    """Calculates seconds until 12:01:00 AM IST of next calendar day."""
+    """Calculates seconds until 12:01:00 AM IST renewal window."""
     now = datetime.now()
-    tomorrow = now.date() + timedelta(days=1)
-    target = datetime(tomorrow.year, tomorrow.month, tomorrow.day, 0, 1, 0)
+    target = datetime(now.year, now.month, now.day, 0, 1, 0)
+    if now >= target:
+        tomorrow = now.date() + timedelta(days=1)
+        target = datetime(tomorrow.year, tomorrow.month, tomorrow.day, 0, 1, 0)
     delta = (target - now).total_seconds()
-    return max(delta, 10.0)
+    return max(delta, 0.0)
 
 def sleep_until_midnight_renewal():
     sec = seconds_until_midnight_renewal()
