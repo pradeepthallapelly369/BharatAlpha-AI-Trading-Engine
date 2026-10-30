@@ -768,7 +768,25 @@
   <script id="excludedScData" type="application/json">[{"pid": "8SHv4160531", "name": "Swetha Ep", "caste": "Scheduled Caste (SC)", "sub_caste": "-"}, {"pid": "PSH95982771", "name": "Tanu Marepalli", "caste": "Madiga", "sub_caste": "-"}, {"pid": "NSH61632460", "name": "SH61632460", "caste": "Mahar", "sub_caste": "-"}, {"pid": "1SH89584754", "name": "Deepika Deepa", "caste": "Madiga", "sub_caste": "Sc"}, {"pid": "KSH65800327", "name": "Pavani Narayana", "caste": "Scheduled Caste (SC)", "sub_caste": "-"}, {"pid": "bSH80348098", "name": "Beula Be", "caste": "Scheduled Caste (SC)", "sub_caste": "-"}, {"pid": "rSHo0574176", "name": "Saritha Pakala", "caste": "Madiga", "sub_caste": "-"}, {"pid": "NSH14879246", "name": "Rupika Valiki", "caste": "Mala", "sub_caste": "-"}, {"pid": "jSH38234463", "name": "Prathima Cherukuri", "caste": "Adi Andhra", "sub_caste": "-"}, {"pid": "rSHi8017594", "name": "Bhavana Bhavanaa", "caste": "Mala", "sub_caste": "-"}, {"pid": "hSHj5137230", "name": "Amrutha Bathula", "caste": "Scheduled Caste (SC)", "sub_caste": "-"}, {"pid": "9SHo8434178", "name": "Mutte Nagasravani", "caste": "Valmiki", "sub_caste": "-"}, {"pid": "lSHb7681563", "name": "SHb7681563", "caste": "Scheduled Caste (SC)", "sub_caste": "-"}, {"pid": "nSHt4874352", "name": "Bhavya Nutta", "caste": "Scheduled Caste (SC)", "sub_caste": "Mala"}, {"pid": "NSHd7989428", "name": "Nikhitha Niki", "caste": "Scheduled Caste (SC)", "sub_caste": "-"}, {"pid": "5SH12199182", "name": "Shruthi Nagendra", "caste": "Madiga", "sub_caste": "-"}]</script>
 
   <script>
-    const candidates = JSON.parse(document.getElementById('candidatesData').textContent);
+    let candidates = JSON.parse(document.getElementById('candidatesData').textContent);
+
+    function updateStats() {
+      const delivered = candidates.filter(c => c.Delivery_Status === 'Delivered').length;
+      const delEl = document.getElementById('deliveredCount');
+      if (delEl) delEl.textContent = delivered;
+    }
+
+    // Auto-fetch latest disk data with delivery timestamps
+    fetch('../data/telugu_10L_15L_curated.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          candidates = data;
+          renderCards();
+          updateStats();
+        }
+      })
+      .catch(e => console.log('Using static embedded candidates'));
     const excludedSc = JSON.parse(document.getElementById('excludedScData').textContent);
     let activeFilter = 'all';
     let currentEditIdx = null;
@@ -866,8 +884,8 @@
             <!-- Footer -->
             <div class="card-footer">
               <div class="card-status-indicator">
-                <span class="${isDeleted ? 'status-deleted' : 'status-active'}">
-                  ${isDeleted ? '❌ Excluded / Deleted' : '✅ Ready to Dispatch'}
+                <span class="${isDeleted ? 'status-deleted' : (c.Delivery_Status === 'Delivered' ? 'status-delivered' : 'status-active')}" style="${c.Delivery_Status === 'Delivered' ? 'background:rgba(16,185,129,0.15);color:#10b981;border:1px solid #10b981;padding:4px 10px;border-radius:20px;font-weight:700;' : ''}">
+                  ${isDeleted ? '❌ Excluded / Deleted' : (c.Delivery_Status === 'Delivered' ? '✅ Delivered • ' + (c.Sent_Timestamp || 'Today') : '🚀 Ready to Dispatch')}
                 </span>
               </div>
               <button 

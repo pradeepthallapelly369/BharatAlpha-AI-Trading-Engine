@@ -159,7 +159,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:42:14 IST"
   },
   {
     "Index": 6,
@@ -189,7 +192,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:42:33 IST"
   },
   {
     "Index": 7,
@@ -219,7 +225,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:42:54 IST"
   },
   {
     "Index": 8,
@@ -249,7 +258,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:43:11 IST"
   },
   {
     "Index": 9,
@@ -279,7 +291,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:43:28 IST"
   },
   {
     "Index": 10,
@@ -309,7 +324,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:43:49 IST"
   },
   {
     "Index": 11,
@@ -339,7 +357,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:44:09 IST"
   },
   {
     "Index": 12,
@@ -369,7 +390,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:44:30 IST"
   },
   {
     "Index": 13,
@@ -399,7 +423,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:44:49 IST"
   },
   {
     "Index": 14,
@@ -429,7 +456,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:45:06 IST"
   },
   {
     "Index": 15,
@@ -459,7 +489,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:45:24 IST"
   },
   {
     "Index": 16,
@@ -489,7 +522,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:45:43 IST"
   },
   {
     "Index": 17,
@@ -519,7 +555,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:46:01 IST"
   },
   {
     "Index": 18,
@@ -549,7 +588,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:46:20 IST"
   },
   {
     "Index": 19,
@@ -579,7 +621,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Eggetarian"
+    "Diet": "Eggetarian",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:46:36 IST"
   },
   {
     "Index": 20,
@@ -609,7 +654,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Vegan"
+    "Diet": "Vegan",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:46:56 IST"
   },
   {
     "Index": 21,
@@ -639,7 +687,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:47:16 IST"
   },
   {
     "Index": 22,
@@ -669,7 +720,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:47:38 IST"
   },
   {
     "Index": 23,
@@ -699,7 +753,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:47:56 IST"
   },
   {
     "Index": 24,
@@ -729,7 +786,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:48:15 IST"
   },
   {
     "Index": 25,
@@ -759,7 +819,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:48:34 IST"
   },
   {
     "Index": 26,
@@ -789,7 +852,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:48:51 IST"
   },
   {
     "Index": 27,
@@ -819,7 +885,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:49:13 IST"
   },
   {
     "Index": 28,
@@ -849,7 +918,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:49:30 IST"
   },
   {
     "Index": 29,
@@ -879,7 +951,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:49:46 IST"
   },
   {
     "Index": 30,
@@ -909,7 +984,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:50:06 IST"
   },
   {
     "Index": 31,
@@ -939,7 +1017,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:50:23 IST"
   },
   {
     "Index": 32,
@@ -969,7 +1050,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:50:41 IST"
   },
   {
     "Index": 33,
@@ -999,7 +1083,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:51:02 IST"
   },
   {
     "Index": 34,
@@ -1029,7 +1116,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:51:20 IST"
   },
   {
     "Index": 35,
@@ -1059,7 +1149,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:51:37 IST"
   },
   {
     "Index": 36,
@@ -1089,7 +1182,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:51:57 IST"
   },
   {
     "Index": 37,
@@ -1119,7 +1215,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:52:17 IST"
   },
   {
     "Index": 38,
@@ -1149,7 +1248,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:52:39 IST"
   },
   {
     "Index": 39,
@@ -1179,7 +1281,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:52:57 IST"
   },
   {
     "Index": 40,
@@ -1209,7 +1314,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:53:13 IST"
   },
   {
     "Index": 41,
@@ -1239,7 +1347,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:53:34 IST"
   },
   {
     "Index": 42,
@@ -1269,7 +1380,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:53:49 IST"
   },
   {
     "Index": 43,
@@ -1299,7 +1413,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:54:10 IST"
   },
   {
     "Index": 44,
@@ -1329,7 +1446,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:54:32 IST"
   },
   {
     "Index": 45,
@@ -1359,7 +1479,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:54:49 IST"
   },
   {
     "Index": 46,
@@ -1389,7 +1512,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:55:07 IST"
   },
   {
     "Index": 47,
@@ -1419,7 +1545,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:55:29 IST"
   },
   {
     "Index": 48,
@@ -1449,7 +1578,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:55:50 IST"
   },
   {
     "Index": 49,
@@ -1479,7 +1611,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:56:09 IST"
   },
   {
     "Index": 50,
@@ -1509,7 +1644,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:56:32 IST"
   },
   {
     "Index": 51,
@@ -1539,7 +1677,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:56:49 IST"
   },
   {
     "Index": 52,
@@ -1569,7 +1710,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:57:12 IST"
   },
   {
     "Index": 53,
@@ -1599,7 +1743,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:57:30 IST"
   },
   {
     "Index": 54,
@@ -1629,7 +1776,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:57:52 IST"
   },
   {
     "Index": 55,
@@ -1659,7 +1809,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:58:10 IST"
   },
   {
     "Index": 56,
@@ -1689,7 +1842,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:58:33 IST"
   },
   {
     "Index": 57,
@@ -1719,7 +1875,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:58:52 IST"
   },
   {
     "Index": 58,
@@ -1749,7 +1908,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:59:15 IST"
   },
   {
     "Index": 59,
@@ -1779,7 +1941,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:59:36 IST"
   },
   {
     "Index": 60,
@@ -1809,7 +1974,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 15:59:53 IST"
   },
   {
     "Index": 61,
@@ -1839,7 +2007,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:00:12 IST"
   },
   {
     "Index": 62,
@@ -1869,7 +2040,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Eggetarian"
+    "Diet": "Eggetarian",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:00:29 IST"
   },
   {
     "Index": 63,
@@ -1899,7 +2073,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:00:47 IST"
   },
   {
     "Index": 64,
@@ -1929,7 +2106,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:01:07 IST"
   },
   {
     "Index": 65,
@@ -1959,7 +2139,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:01:31 IST"
   },
   {
     "Index": 66,
@@ -1989,7 +2172,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:01:53 IST"
   },
   {
     "Index": 67,
@@ -2019,7 +2205,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:02:09 IST"
   },
   {
     "Index": 68,
@@ -2049,7 +2238,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:02:30 IST"
   },
   {
     "Index": 69,
@@ -2079,7 +2271,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:20:27 IST"
   },
   {
     "Index": 70,
@@ -2109,7 +2304,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": true,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:03:10 IST"
   },
   {
     "Index": 71,
@@ -2139,7 +2337,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:03:27 IST"
   },
   {
     "Index": 72,
@@ -2169,7 +2370,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:03:50 IST"
   },
   {
     "Index": 73,
@@ -2199,7 +2403,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:04:12 IST"
   },
   {
     "Index": 74,
@@ -2229,7 +2436,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:04:29 IST"
   },
   {
     "Index": 75,
@@ -2259,7 +2469,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:04:49 IST"
   },
   {
     "Index": 76,
@@ -2289,7 +2502,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:05:06 IST"
   },
   {
     "Index": 77,
@@ -2319,7 +2535,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:05:29 IST"
   },
   {
     "Index": 78,
@@ -2349,7 +2568,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:05:46 IST"
   },
   {
     "Index": 79,
@@ -2379,7 +2601,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:06:02 IST"
   },
   {
     "Index": 80,
@@ -2409,7 +2634,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:06:18 IST"
   },
   {
     "Index": 81,
@@ -2439,7 +2667,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:06:35 IST"
   },
   {
     "Index": 82,
@@ -2469,7 +2700,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:06:59 IST"
   },
   {
     "Index": 83,
@@ -2499,7 +2733,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:07:19 IST"
   },
   {
     "Index": 84,
@@ -2529,7 +2766,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:07:42 IST"
   },
   {
     "Index": 85,
@@ -2559,7 +2799,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:08:05 IST"
   },
   {
     "Index": 86,
@@ -2589,7 +2832,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:08:21 IST"
   },
   {
     "Index": 87,
@@ -2619,7 +2865,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:08:39 IST"
   },
   {
     "Index": 88,
@@ -2649,7 +2898,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:08:59 IST"
   },
   {
     "Index": 89,
@@ -2679,7 +2931,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:09:19 IST"
   },
   {
     "Index": 90,
@@ -2709,7 +2964,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:09:41 IST"
   },
   {
     "Index": 91,
@@ -2739,7 +2997,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:09:59 IST"
   },
   {
     "Index": 92,
@@ -2769,7 +3030,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:10:19 IST"
   },
   {
     "Index": 93,
@@ -2799,7 +3063,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:10:38 IST"
   },
   {
     "Index": 94,
@@ -2829,7 +3096,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:11:00 IST"
   },
   {
     "Index": 95,
@@ -2859,7 +3129,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:11:23 IST"
   },
   {
     "Index": 96,
@@ -2889,7 +3162,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:11:47 IST"
   },
   {
     "Index": 97,
@@ -2919,7 +3195,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:12:10 IST"
   },
   {
     "Index": 98,
@@ -2949,7 +3228,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:12:26 IST"
   },
   {
     "Index": 99,
@@ -2979,7 +3261,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Eggetarian"
+    "Diet": "Eggetarian",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:12:47 IST"
   },
   {
     "Index": 100,
@@ -3009,7 +3294,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Veg"
+    "Diet": "Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:13:08 IST"
   },
   {
     "Index": 101,
@@ -3039,7 +3327,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:13:28 IST"
   },
   {
     "Index": 102,
@@ -3069,7 +3360,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:13:48 IST"
   },
   {
     "Index": 103,
@@ -3099,7 +3393,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:14:07 IST"
   },
   {
     "Index": 104,
@@ -3129,7 +3426,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:14:29 IST"
   },
   {
     "Index": 105,
@@ -3159,7 +3459,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:14:52 IST"
   },
   {
     "Index": 106,
@@ -3189,7 +3492,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:15:08 IST"
   },
   {
     "Index": 107,
@@ -3219,7 +3525,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:15:29 IST"
   },
   {
     "Index": 108,
@@ -3249,7 +3558,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:15:52 IST"
   },
   {
     "Index": 109,
@@ -3279,7 +3591,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Pending 12:01 AM)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 110,
@@ -3309,7 +3623,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 111,
@@ -3339,7 +3655,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 112,
@@ -3369,7 +3687,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 113,
@@ -3399,7 +3719,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 114,
@@ -3429,7 +3751,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 115,
@@ -3459,6 +3783,8 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   }
 ]

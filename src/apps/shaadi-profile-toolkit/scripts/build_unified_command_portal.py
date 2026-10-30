@@ -23,7 +23,8 @@ import json
 import re
 from datetime import datetime
 
-WORKSPACE_ROOT = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+WORKSPACE_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '../../../../'))
 DATA_DIR = os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/data')
 CLAUDE_DATA_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data'
 
@@ -34,9 +35,14 @@ AR_FILE = os.path.join(CLAUDE_DATA_DIR, 'shaadi_auto_replies.json')
 LEADS_FILE = os.path.join(DATA_DIR, 'shaadi_inbound_warm_leads.json')
 
 OUT_PORTAL_PATHS = [
-    '/home/upc/every_thing_claude/Shaadi_Suite_Portal.html',
+    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html'),
+    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/index.html'),
+    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html',
+    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/index.html',
     os.path.join(WORKSPACE_ROOT, 'Shaadi_Suite_Portal.html'),
-    os.path.join(WORKSPACE_ROOT, 'index.html')
+    os.path.join(WORKSPACE_ROOT, 'index.html'),
+    '/home/upc/every_thing_claude/Shaadi_Suite_Portal.html',
+    '/home/upc/every_thing_claude/index.html'
 ]
 
 def load_json(path, default=None):
@@ -614,8 +620,17 @@ def main():
   </main>
 
   <!-- DATA INJECTION FOR CLIENT-SIDE REACTIVITY -->
+  <script id="waLeadsData" type="application/json">
+    {json.dumps(wa_leads, ensure_ascii=False)}
+  </script>
   <script>
-    const WA_LEADS = {json.dumps(wa_leads, ensure_ascii=False)};
+    let WA_LEADS = [];
+    try {{
+      const _el = document.getElementById('waLeadsData');
+      if (_el) WA_LEADS = JSON.parse(_el.textContent);
+    }} catch(err) {{
+      console.error('Failed to parse WA_LEADS:', err);
+    }}
     const POOL_CANDIDATES = {json.dumps(pool, ensure_ascii=False)};
     const MASTER_RECORDS = {json.dumps(master, ensure_ascii=False)};
     const WARM_LEADS = {json.dumps(leads, ensure_ascii=False)};
