@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Telugu 10L - 15L Cohort (115 Candidates) • Interactive Review & Validation</title>
@@ -820,7 +821,7 @@
 
         const fallbackUrl = 'https://img3.shaadi.com/imgs/my-shaadi/avatar-female.png';
         const photoSrc = c.Photo_URL || fallbackUrl;
-        const photoHtml = `<img src="${photoSrc}" alt="${c.Name}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackUrl}';">`;
+        const photoHtml = `<img src="${photoSrc}" alt="${c.Name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackUrl}';">`;
 
         const whitelistedBadge = c.Is_Whitelisted_SC 
           ? `<span class="badge badge-whitelisted">⭐ Whitelisted (Akshara Sarapu)</span>` 

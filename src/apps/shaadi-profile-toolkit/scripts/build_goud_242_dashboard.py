@@ -25,11 +25,14 @@ hyd_count = len([c for c in candidates if 'hyderabad' in c.get('City', '').lower
 
 json_payload = json.dumps(candidates, ensure_ascii=False)
 
+svg_avatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' fill='%23334155'><rect width='100%25' height='100%25' fill='%231e293b'/><circle cx='50' cy='35' r='20' fill='%2364748b'/><path d='M20 95c0-16.5 13.5-30 30-30s30 13.5 30 30z' fill='%2364748b'/><circle cx='50' cy='50' r='48' fill='none' stroke='%23334155' stroke-width='2'/></svg>"
+
 html_content = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>Telugu Goud Cohort (242 Candidates) • Interactive Review & Validation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -714,8 +717,8 @@ html_content = f"""<!DOCTYPE html>
   <script>
     let candidates = JSON.parse(document.getElementById('candidatesData').textContent);
     let activeFilter = 'all';
-    // State map for message tabs: index -> 'self' or 'family'
     let messageTabState = {{}};
+    window.fallbackUrl = "{svg_avatar}";
 
     // Default message tabs based on Managed_By
     candidates.forEach((c, idx) => {{
@@ -842,8 +845,9 @@ html_content = f"""<!DOCTYPE html>
         const isApproved = c.Selected;
         const cardClass = isApproved ? 'candidate-card' : 'candidate-card card-excluded';
 
-        const fallbackUrl = 'https://img3.shaadi.com/imgs/my-shaadi/avatar-female.png';
-        const photoSrc = c.Photo_URL || fallbackUrl;
+        const hasRealPhoto = c.Photo_URL && !c.Photo_URL.includes('photo-request') && c.Photo_Count > 0;
+        const photoSrc = hasRealPhoto ? c.Photo_URL : window.fallbackUrl;
+        const photoBadge = c.Photo_Count > 0 ? `📸 ${{c.Photo_Count}}` : `🔒 Private`;
 
         const currentTab = messageTabState[idx] || (c.Managed_By === 'Self' ? 'self' : 'family');
         const activeMessage = currentTab === 'self' ? c.Personalized_High_EQ_Note_Self : c.Personalized_High_EQ_Note_Family;
@@ -861,8 +865,8 @@ html_content = f"""<!DOCTYPE html>
             <div>
               <div class="card-top">
                 <div class="photo-col">
-                  <img src="${{photoSrc}}" alt="${{c.Name}}" loading="lazy" onerror="this.onerror=null; this.src='${{fallbackUrl}}';">
-                  <span class="photo-count">📸 ${{c.Photo_Count}}</span>
+                  <img src="${{photoSrc}}" alt="${{c.Name}}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src=window.fallbackUrl;">
+                  <span class="photo-count">${{photoBadge}}</span>
                 </div>
                 <div class="details-col">
                   <div class="name-row">
@@ -944,7 +948,6 @@ with open(out_file, 'w', encoding='utf-8') as f:
     f.write(html_content)
 print(f"Generated dashboard at {out_file}")
 
-# Sync to every_thing_claude
 etc_dash = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard'
 if os.path.exists(etc_dash):
     try:
