@@ -2272,7 +2272,9 @@
     "Selected": true,
     "Is_Whitelisted_SC": false,
     "Diet": "Non-Veg",
-    "Status": "Error (400)"
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:20:27 IST"
   },
   {
     "Index": 70,
@@ -3490,7 +3492,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:15:08 IST"
   },
   {
     "Index": 107,
@@ -3520,7 +3525,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:15:29 IST"
   },
   {
     "Index": 108,
@@ -3550,7 +3558,10 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Delivered",
+    "Delivery_Status": "Delivered",
+    "Sent_Timestamp": "2026-10-30 16:15:52 IST"
   },
   {
     "Index": 109,
@@ -3580,7 +3591,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Pending 12:01 AM)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 110,
@@ -3610,7 +3623,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 111,
@@ -3640,7 +3655,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 112,
@@ -3670,7 +3687,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 113,
@@ -3700,7 +3719,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 114,
@@ -3730,7 +3751,9 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Occasionally Non-Veg"
+    "Diet": "Occasionally Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   },
   {
     "Index": 115,
@@ -3760,6 +3783,8 @@
     "Photo_Status": "show_photo",
     "Selected": true,
     "Is_Whitelisted_SC": false,
-    "Diet": "Non-Veg"
+    "Diet": "Non-Veg",
+    "Status": "Quota Limit Reached (Scheduled 12:01 AM IST)",
+    "Delivery_Status": "Pending (Midnight Renewal)"
   }
 ]

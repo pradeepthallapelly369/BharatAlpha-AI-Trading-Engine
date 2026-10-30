@@ -256,7 +256,7 @@ def is_quota_exceeded(code, res):
     res_str = str(res).lower()
     if code == 429:
         return True
-    quota_terms = ['quota', 'daily_limit', 'daily invitation limit', 'limit exceeded', 'maximum requests', 'connects per day', 'invitation limit']
+    quota_terms = ['quota', 'daily_limit', 'daily invitation limit', 'limit exceeded', 'limit_exceeded', 'request_connect_limit', 'exceeded', 'maximum requests', 'connects per day', 'invitation limit']
     for term in quota_terms:
         if term in res_str:
             return True
