@@ -4,7 +4,10 @@ import re
 from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-TOOLKIT_DIR = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit')
+if os.path.exists(os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit')):
+    TOOLKIT_DIR = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit')
+else:
+    TOOLKIT_DIR = os.path.abspath(os.path.join(BASE_DIR, '..'))
 DATA_DIR = os.path.join(TOOLKIT_DIR, 'data')
 
 BEACONS_FILE = os.path.join(DATA_DIR, 'shaadi_visited_beacons.json')
@@ -472,5 +475,15 @@ try:
         f.write(html_out)
 except Exception:
     pass
+
+etc_dash = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard'
+if os.path.exists(etc_dash):
+    try:
+        with open(os.path.join(etc_dash, 'beacon.html'), 'w', encoding='utf-8') as f:
+            f.write(html_out)
+        with open(os.path.join(etc_dash, 'Shaadi_Visitor_Beacon_Tracker.html'), 'w', encoding='utf-8') as f:
+            f.write(html_out)
+    except Exception:
+        pass
 
 print(f"Successfully generated {out_path} with {phone_count} WhatsApp phone numbers mapped!")
