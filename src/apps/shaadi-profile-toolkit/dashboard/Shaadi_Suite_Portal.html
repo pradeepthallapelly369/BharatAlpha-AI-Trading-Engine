@@ -99,7 +99,24 @@
         <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-500/30 text-emerald-200 font-mono font-bold">14</span>
       </button>
 
-      <button onclick="switchTab('executive')" id="nav-executive" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white border border-transparent transition flex items-center gap-1.5">
+            <button onclick="switchTab('superelite')" id="nav-superelite" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5">
+          <span class="text-purple-400">💎</span>
+          <span>Telugu Super Elite (30L - >1Cr)</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-mono font-bold">25</span>
+        </button>
+        <button onclick="switchTab('telugu78')" id="nav-telugu78" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white border border-transparent transition flex items-center gap-1.5">
+        <span class="text-amber-400">🎯</span>
+        <span>Telugu Elite (15L-30L)</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-mono font-bold">69</span>
+      </button>
+        <button onclick="switchTab('telugu10_15')" id="nav-telugu10_15" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white border border-transparent transition flex items-center gap-1.5">
+          <span class="text-cyan-400">🎯</span>
+          <span>Telugu (10L-15L)</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-mono font-bold">115</span>
+        </button>
+
+
+<button onclick="switchTab('executive')" id="nav-executive" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white border border-transparent transition flex items-center gap-1.5">
         <span>👑</span>
         <span>Executive Pulse</span>
       </button>
@@ -202,7 +219,22 @@
 
 
     <!-- TAB 2: EXECUTIVE PULSE -->
-    <section id="tab-content-executive" class="tab-panel hidden h-full overflow-y-auto p-6">
+        <!-- TAB: TELUGU SUPER ELITE 30L-50L REVIEW -->
+    <section id="tab-content-superelite" class="tab-panel hidden h-full overflow-hidden p-0">
+      <iframe src="Shaadi_Telugu_SuperElite_Review.html" class="w-full h-full border-0"></iframe>
+    </section>
+
+    <!-- TAB: TELUGU ELITE 78 REVIEW -->
+    <section id="tab-content-telugu78" class="tab-panel hidden h-full overflow-hidden p-0">
+      <iframe src="Shaadi_Telugu_Elite_Review.html" class="w-full h-full border-0"></iframe>
+    </section>
+    <!-- TAB: TELUGU 10L - 15L REVIEW -->
+    <section id="tab-content-telugu10_15" class="tab-panel hidden h-full overflow-hidden p-0">
+      <iframe src="Shaadi_Telugu_10L_15L_Review.html" class="w-full h-full border-0"></iframe>
+    </section>
+
+
+<section id="tab-content-executive" class="tab-panel hidden h-full overflow-y-auto p-6">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
         <!-- Card 1 -->
         <div class="glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
@@ -806,7 +838,7 @@
 
       // Check hash
       const hash = window.location.hash.replace('#', '');
-      if (hash && ['whatsapp', 'executive', 'elite33', 'lakehouse', 'visitors', 'system'].includes(hash)) {
+      if (hash && ['superelite', 'telugu78', 'whatsapp', 'executive', 'elite33', 'lakehouse', 'visitors', 'system'].includes(hash)) {
         switchTab(hash);
       } else {
         switchTab('whatsapp');

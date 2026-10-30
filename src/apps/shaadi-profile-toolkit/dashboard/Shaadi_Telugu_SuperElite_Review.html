@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telugu Super Elite (INR 30L - Above 1 Crore) • Interactive Review & Validation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-card: rgba(18, 22, 34, 0.85);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --accent-gold: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-rose: #f43f5e;
+      --accent-purple: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0d1322 0%, #06080e 90%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 30px 24px 80px 24px;
+    }
+
+    .container {
+      max-width: 1540px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header-panel {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 20px;
+      padding: 28px 36px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #a7f3d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header-left p {
+      color: var(--text-muted);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-gold { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-cyan { background: rgba(6, 182, 212, 0.15); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-purple { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .badge-rose { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border: none;
+      outline: none;
+    }
+
+    .btn-delivered {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Stat Cards */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 18px 22px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .stat-val {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Filters Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border-card);
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .pill.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35));
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Candidate Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.card-delivered {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.12);
+    }
+
+    .card.sc-card {
+      opacity: 0.5;
+      border-color: rgba(244, 63, 94, 0.3);
+      filter: grayscale(0.5);
+    }
+
+    .card.deleted {
+      display: none !important;
+    }
+
+    .card-top {
+      display: flex;
+      padding: 22px;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card-photo-wrapper {
+      position: relative;
+      width: 120px;
+      height: 150px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      background: #0f172a;
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-photo {
+      transform: scale(1.06);
+    }
+
+    .card-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .candidate-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .candidate-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tier-1cr { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.35)); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); }
+    .tier-75L { background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(124, 58, 237, 0.35)); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.5); }
+    .tier-50L { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35)); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5); }
+    .tier-30L { background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(8, 145, 178, 0.35)); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.5); }
+    .tier-tech { background: linear-gradient(135deg, rgba(100, 116, 139, 0.25), rgba(71, 85, 105, 0.35)); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e1;
+    }
+
+    .detail-item strong {
+      color: #fff;
+    }
+
+    /* Message Area */
+    .card-message-section {
+      padding: 18px 22px;
+      background: rgba(10, 14, 24, 0.6);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .message-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .message-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      white-space: pre-line;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    /* Card Footer Actions */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .card-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge-delivered {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .profile-link-btn {
+      font-size: 12px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+    .profile-link-btn:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-radius: 12px;
+      padding: 14px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: none;
+      z-index: 9999;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header-panel">
+    <div class="header-left">
+      <h1>💎 Telugu Super Elite Pool (₹30L – Above 1 Crore)</h1>
+      <p>
+        <span>🎯 Active Search: <strong>Telugu | Hindu | 23-30 yrs | 5'2"–5'11" | ₹30L to &gt;₹1 Crore</strong></span>
+        <span class="badge-tag badge-gold">Total Matches: 30</span>
+        <span class="badge-tag badge-emerald">✅ All 25 Delivered</span>
+        <span class="badge-tag badge-rose">Excluded SC/ST: 5</span>
+      </p>
+    </div>
+    <div class="header-actions">
+      <div class="btn btn-delivered">
+        🎉 All 25 Invitations Delivered!
+      </div>
+      <a href="Shaadi_Suite_Portal.html" class="btn btn-secondary">
+        🏛️ Back to Suite Portal
+      </a>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val" style="color: #fbbf24;">30</div>
+      <div class="stat-label">Total Raw Sourced</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color: #34d399;">25</div>
+      <div class="stat-label">Delivered Successfully</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color: #fb7185;">5</div>
+      <div class="stat-label">Excluded SC/ST (Auto)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color: #a78bfa;">100%</div>
+      <div class="stat-label">Delivery Success Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color: #38bdf8;">₹30L – &gt;₹1Cr</div>
+      <div class="stat-label">Income Span</div>
+    </div>
+  </div>
+
+  <!-- Filters Bar -->
+  <div class="filter-bar">
+    <div class="pill-group">
+      <span class="pill active" onclick="filterTier('ALL', this)">All Profiles (30)</span>
+      <span class="pill" onclick="filterTier('DELIVERED', this)">✅ Delivered (25)</span>
+      <span class="pill" onclick="filterTier('1CR', this)">💎 ₹1 Crore+ (3)</span>
+      <span class="pill" onclick="filterTier('75L', this)">🌟 ₹75L - 1Cr (1)</span>
+      <span class="pill" onclick="filterTier('50L', this)">🏆 ₹50L - 75L (10)</span>
+      <span class="pill" onclick="filterTier('30L', this)">💼 ₹30L - 50L (10)</span>
+      <span class="pill" onclick="filterTier('TECH', this)">⚡ 30L+ Tech Pool (6)</span>
+      <span class="pill" onclick="filterTier('SC', this)">🚫 Excluded SC/ST (5)</span>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid" id="candidatesGrid">
+
+    <div class="card card-delivered" id="card-zSH05987005" data-pid="zSH05987005" data-sc="false" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/03/26/zSH05987005-2635244291385489433-Female_BSkdAECp6fuSvFQI_250X310.webp" alt="Viswaja Singupuram" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#1 Viswaja Singupuram</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ National Institute of Technology Warangal</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Google</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Other -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('zSH05987005')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-zSH05987005">Hello Viswaja,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Seeing your graduation from NIT Warangal resonated deeply given our family roots in Warangal, and your software engineering journey at Google is truly inspiring.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:57:15 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=zSH05987005" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-KSH06989353" data-pid="KSH06989353" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2025/05/06/KSH06989353-3816651213350921900-Female_cIFessxujx9yI8lk_250X310.webp" alt="Akhila Nagalla" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#2 Akhila Nagalla</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'3" (160 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Yadav Puja</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('KSH06989353')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-KSH06989353">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Akhila's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her work in Software Developer / Programmer reflects admirable dedication, intellectual clarity, and professional competence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:57:33 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=KSH06989353" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-6SH93454618" data-pid="6SH93454618" data-sc="false" data-tier="30L+ Tech Pool" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/07/25/6SH93454618-9870891762072465134-Female_BThR86ubAPtMdlju_250X310.webp" alt="Sneha S" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#3 Sneha S</span>
+              <span class="tier-badge tier-tech">⚡ 30L+ Tech Pool</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Ramaiah Institute Of Technology</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> Not disclosed</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Naidu Gavara</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('6SH93454618')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-6SH93454618">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Sneha's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her work in Software Developer / Programmer reflects admirable dedication, intellectual clarity, and professional competence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:57:53 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=6SH93454618" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card sc-card" id="card-oSH45437776" data-pid="oSH45437776" data-sc="true" data-tier="30L+ Tech Pool" data-delivered="false">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2025/02/07/oSH45437776-4472515726283449694-Female_psGSIfIPRA3z5df1_250X310.webp" alt="Priyanka Peddareddappa" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#4 Priyanka Peddareddappa</span>
+              <span class="tier-badge tier-tech">⚡ 30L+ Tech Pool</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'2" (157 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> M.S Engineering</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Carnegie Mellon University|PES University</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Professional (Others)</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Enphase Energy</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> Not disclosed</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Valmiki -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('oSH45437776')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-oSH45437776">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Priyanka's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her accomplishments as Software Professional (Others) with Enphase Energy reflect admirable dedication, intellectual sharpness, and professional excellence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span style="font-size: 11px; color: #fb7185; font-weight: 700;">🚫 Excluded (SC/ST)</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=oSH45437776" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card sc-card" id="card-uSHp2493769" data-pid="uSHp2493769" data-sc="true" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="false">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/10/20/uSHp2493769-17924855060226307660KH_250X310.webp" alt="Ushasree Sangisetty" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#5 Ushasree Sangisetty</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'3" (160 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> M.E / M.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Indian Institute of Science (IISc)</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Electronics / Telecom Engineer</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Sibling</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Scheduled Tribe (ST) Yanadi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('uSHp2493769')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-uSHp2493769">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Ushasree's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her work in Electronics / Telecom Engineer reflects admirable dedication, intellectual clarity, and professional competence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span style="font-size: 11px; color: #fb7185; font-weight: 700;">🚫 Excluded (SC/ST)</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=uSHp2493769" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-cSH56619184" data-pid="cSH56619184" data-sc="false" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2025/08/25/cSH56619184-7415054154674143826-Female_rhDhBTbn7KICrM0f_250X310.webp" alt="Akshayaa Suresh" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#6 Akshayaa Suresh</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'3" (160 cm) • Chennai, Tamil Nadu</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> Master</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Professional (Others)</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Kamma -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('cSH56619184')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-cSH56619184">Hello Akshayaa,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Her work in Software Professional (Others) reflects admirable dedication, intellectual clarity, and professional competence.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:58:10 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=cSH56619184" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-FSH92282608" data-pid="FSH92282608" data-sc="false" data-tier="30L+ Tech Pool" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/05/24/FSH92282608-3533599127785851723-Female_Hjm1TJ9cwjuqoqII_250X310.webp" alt="SH92282608" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#7 SH92282608</span>
+              <span class="tier-badge tier-tech">⚡ 30L+ Tech Pool</span>
+            </div>
+            <div class="candidate-meta">30 yrs • 5'3" (160 cm) • Hyderabad, Telangana</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> MPT</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Shadan Institute Of Medical Sciences</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Physiotherapist / Occupational Therapist</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> Not disclosed</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Kamma -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('FSH92282608')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-FSH92282608">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across your daughter's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her work in Physiotherapist / Occupational Therapist reflects admirable dedication, intellectual clarity, and professional competence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:58:28 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=FSH92282608" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-gSH12303997" data-pid="gSH12303997" data-sc="false" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2025/08/03/gSH12303997-9733497749242119624-Female_KMMsUokR1AKINTUl_250X310.webp" alt="Vallika Yv" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#8 Vallika Yv</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> MBA</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Indian Institute of Management, Indore</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Sr. Manager / Manager</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Velama -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('gSH12303997')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-gSH12303997">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Vallika's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her academic foundation from IIM Indore and executive leadership journey reflect outstanding strategic clarity, poise, and organizational vision.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:58:49 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=gSH12303997" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-BSH14158430" data-pid="BSH14158430" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/09/02/BSH14158430-1788288502165547109bEq_250X310.webp" alt="Rashmi Sudhakar" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#9 Rashmi Sudhakar</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ National Institute of Technology Tiruchirappalli</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Autodesk</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Balija -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('BSH14158430')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-BSH14158430">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Rashmi's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her foundation from NIT Tiruchirappalli and impactful work building world-class design systems at Autodesk demonstrate outstanding caliber and perseverance.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:59:09 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=BSH14158430" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-9SHm6422737" data-pid="9SHm6422737" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/09/24/9SHm6422737-1790254376884504714He8_250X310.webp" alt="Navya Reddy" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#10 Navya Reddy</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'5" (165 cm) • Hyderabad, Telangana</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ NIT, Calicut</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Sr. Manager / Manager</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 PROCTER & GAMBLE HOME PRODUCTS PRIVATE LIMITED</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Reddy -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('9SHm6422737')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-9SHm6422737">Hello Navya,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Your academic journey from NIT Calicut and leadership track record managing high-scale operations at Procter & Gamble reflect tremendous dynamism, vision, and grace.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:59:30 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=9SHm6422737" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-ySHy2986046" data-pid="ySHy2986046" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/10/20/ySHy2986046-1792491583135161799CqV_250X310.webp" alt="Yamini Pitchuka" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#11 Yamini Pitchuka</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">27 yrs • 5'2" (157 cm) • Hyderabad, Andhra Pradesh</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Anna University</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 zoom vedio comunications</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Devadiga Devanga</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('ySHy2986046')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-ySHy2986046">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Yamini's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her engineering foundation from Anna University and role advancing real-time communication platforms at Zoom reflect great technical strength and poise.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 13:59:53 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=ySHy2986046" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card sc-card" id="card-tSHd7440954" data-pid="tSHd7440954" data-sc="true" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="false">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/10/06/tSHd7440954-1791275316048160526OfV_250X310.webp" alt="Kaligiti Sangeetha" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#12 Kaligiti Sangeetha</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'3" (160 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> MBA</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Indian Institute of Management Bangalore</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Sr. Manager / Manager</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Shadowfax Technologies Pvt. Ltd.</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Mala -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('tSHd7440954')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-tSHd7440954">Hello Kaligiti,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Her accomplishments as Sr. Manager / Manager with Shadowfax Technologies Pvt. Ltd. reflect admirable dedication, intellectual sharpness, and professional excellence.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span style="font-size: 11px; color: #fb7185; font-weight: 700;">🚫 Excluded (SC/ST)</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=tSHd7440954" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-8SH98230662" data-pid="8SH98230662" data-sc="false" data-tier="30L+ Tech Pool" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/03/04/8SH98230662-3465879972720430841-Female_MheXTYzQJoRgvkwh_250X310.webp" alt="Poojitha Patalapati" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#13 Poojitha Patalapati</span>
+              <span class="tier-badge tier-tech">⚡ 30L+ Tech Pool</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> CA / CPA</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Institute of Chartered Accountants of India (ICAI)</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Chartered Accountant</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> Not disclosed</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Gandla -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('8SH98230662')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-8SH98230662">Hello Poojitha,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Earning the CA credential through ICAI demands remarkable perseverance, analytical discipline, and sharpness—qualities I hold in the highest regard.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:00:15 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=8SH98230662" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-LSHx4935644" data-pid="LSHx4935644" data-sc="false" data-tier="₹1 Crore & Above" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/10/28/LSHx4935644-1793210229268658620kMb_250X310.webp" alt="Usha Pillutla" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#14 Usha Pillutla</span>
+              <span class="tier-badge tier-1cr">💎 ₹1 Crore & Above</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'3" (160 cm) • Hyderabad, Telangana</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Lovely Professional University (LPU)</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Admin Professional</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Nilons Enterprises Pvt Ltd</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 1 Crore & above</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Other -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('LSHx4935644')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-LSHx4935644">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Usha's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her dedicated role supporting operational excellence at Nilons Enterprises, paired with an engineering mindset, reflects great commitment, organizational strength, and dignity.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:00:35 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=LSHx4935644" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card sc-card" id="card-1SH90085628" data-pid="1SH90085628" data-sc="true" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="false">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/04/26/1SH90085628-9158096330942659781-Female_sxLEfld11GZritBm_250X310.webp" alt="Aishwarya Gunti" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#15 Aishwarya Gunti</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">27 yrs • 5'3" (160 cm) • Other, Telangana</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Indian Institute of Technology Hyderabad</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 NXP Semiconductors</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Madiga -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('1SH90085628')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-1SH90085628">Hello Aishwarya,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Her accomplishments as Software Developer / Programmer with NXP Semiconductors reflect admirable dedication, intellectual sharpness, and professional excellence.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span style="font-size: 11px; color: #fb7185; font-weight: 700;">🚫 Excluded (SC/ST)</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=1SH90085628" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-2SHj7150291" data-pid="2SHj7150291" data-sc="false" data-tier="₹1 Crore & Above" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img2.shaadi.com/imgs/profiles/250-photo-request-f.gif" alt="Nikita Siddi" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#16 Nikita Siddi</span>
+              <span class="tier-badge tier-1cr">💎 ₹1 Crore & Above</span>
+            </div>
+            <div class="candidate-meta">27 yrs • 5'3" (160 cm) • Other, Telangana</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> Master</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Professional</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 1 Crore & above</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Vaishya -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('2SHj7150291')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-2SHj7150291">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Nikita's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her advanced academic background and grounded values reflect wonderful maturity, family orientation, and dedication.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:00:54 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=2SHj7150291" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-NSHm6921113" data-pid="NSHm6921113" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img2.shaadi.com/imgs/profiles/250-photo-request-f.gif" alt="Shireesha Kannuri" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#17 Shireesha Kannuri</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">23 yrs • 5'3" (160 cm) • Hyderabad, Telangana</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> null</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Intercaste -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('NSHm6921113')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-NSHm6921113">Hello Shireesha,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Her work in null reflects admirable dedication, intellectual clarity, and professional competence.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:01:17 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=NSHm6921113" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-fSH83025702" data-pid="fSH83025702" data-sc="false" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/05/03/fSH83025702-5869720156828272735-Female_9SJah8sRYZebU1ve_250X310.webp" alt="Yamini Bangarusamy" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#18 Yamini Bangarusamy</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'3" (160 cm) • Chennai, Tamil Nadu</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ DePaul University</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Sr. Manager / Manager</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Entrepreneurship for All (EforAll)</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Balija - Naidu -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('fSH83025702')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-fSH83025702">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Yamini's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her international academic journey at DePaul University and commitment to leadership and social impact at EforAll reflect inspiring warmth and global maturity.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;"></span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=fSH83025702" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-QSH82271978" data-pid="QSH82271978" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/01/11/QSH82271978-2358658825892961647-Female_kEy3dN3J7UIJFr2b_250X310.webp" alt="Vaishnavi Kancharla" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#19 Vaishnavi Kancharla</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> MBA</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Indian Institute of Management, Calcutta</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Finance Professional</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Goldman Sachs</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Viswabrahmin Goldsmiths</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('QSH82271978')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-QSH82271978">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Vaishnavi's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her educational journey from IIM Calcutta and high-impact career in finance at Goldman Sachs reflect an exceptional blend of sharp intellect, poise, and leadership.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:01:37 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=QSH82271978" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-fSH41348209" data-pid="fSH41348209" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/10/06/fSH41348209-1791286201826284454miX_250X310.webp" alt="Ratna B" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#20 Ratna B</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">25 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ PES University</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Professional (Others)</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Apple</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Viswabrahmin Goldsmiths</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('fSH41348209')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-fSH41348209">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Ratna's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her software engineering work at Apple and strong technical grounding from PES reflect remarkable caliber, creative problem-solving, and dedication.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:01:58 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=fSH41348209" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-wSH96067173" data-pid="wSH96067173" data-sc="false" data-tier="30L+ Tech Pool" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/05/19/wSH96067173-4254748841223822870-Female_QiO1nCFY0obZ4uwQ_250X310.webp" alt="Kanchana Amaresh" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#21 Kanchana Amaresh</span>
+              <span class="tier-badge tier-tech">⚡ 30L+ Tech Pool</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'3" (160 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ DAYANANDA SAGAR ACADEMY OF TECHNOLOGY AND MANAGEMENT, BANGALORE</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> Not disclosed</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Reddy -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('wSH96067173')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-wSH96067173">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Kanchana's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her work in Software Developer / Programmer reflects admirable dedication, intellectual clarity, and professional competence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:02:21 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=wSH96067173" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card sc-card" id="card-iSH08744183" data-pid="iSH08744183" data-sc="true" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="false">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2025/08/02/iSH08744183-2794725688276338120-Female_x0E4fMJnvj7RW6RV_250X310.webp" alt="Aishwarya Ammu" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#22 Aishwarya Ammu</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'5" (165 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> MBA</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ National Institute of Technology Warangal   IIM LUCKNOW MBA|Indian Institute of Management Lucknow</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Sr. Manager / Manager</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Scheduled Caste (SC) Mala</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('iSH08744183')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-iSH08744183">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Aishwarya's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her work in Sr. Manager / Manager reflects admirable dedication, intellectual clarity, and professional competence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span style="font-size: 11px; color: #fb7185; font-weight: 700;">🚫 Excluded (SC/ST)</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=iSH08744183" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-8SH33978079" data-pid="8SH33978079" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2023/12/29/8SH33978079-1703859634122225048-Female_LbLarx5H82y9fvQO_250X310.webp" alt="Ramya Gandavarapu" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#23 Ramya Gandavarapu</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'4" (162 cm) • Bengaluru, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Avodah, Inc.</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Reddy -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('8SH33978079')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-8SH33978079">Hello Ramya,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Her accomplishments as Software Developer / Programmer with Avodah, Inc. reflect admirable dedication, intellectual sharpness, and professional excellence.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:02:39 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=8SH33978079" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-gSHt2908534" data-pid="gSHt2908534" data-sc="false" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/07/06/gSHt2908534-6793436231981507203-Female_SzHBWUhEC8KcJMIP_250X310.webp" alt="Sowjanya Kalla" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#24 Sowjanya Kalla</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'4" (162 cm) • Other, Andhra Pradesh</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.Arch</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Global Institute of Technology & Management</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Architect</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 By Owner and More</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Gavara -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('gSHt2908534')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-gSHt2908534">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Sowjanya's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her creative vision as an architect designing spaces reflects a wonderful harmony of aesthetic appreciation, precision, and dedication.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:03:00 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=gSHt2908534" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-OSH06363031" data-pid="OSH06363031" data-sc="false" data-tier="30L+ Tech Pool" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img2.shaadi.com/imgs/profiles/250-photo-request-f.gif" alt="SH06363031" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#25 SH06363031</span>
+              <span class="tier-badge tier-tech">⚡ 30L+ Tech Pool</span>
+            </div>
+            <div class="candidate-meta">26 yrs • 5'3" (160 cm) • Afzalpur, Karnataka</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Indian Institute of Technology, Kanpur</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Google</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> Not disclosed</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Perika -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('OSH06363031')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-OSH06363031">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across your daughter's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her academic pedigree from IIT Kanpur and engineering career at Google reflect extraordinary intellect, dedication, and problem-solving brilliance.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:03:20 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=OSH06363031" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-xSHe9007477" data-pid="xSHe9007477" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img2.shaadi.com/imgs/profiles/250-photo-request-f.gif" alt="Pidamarthi Susmitha" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#26 Pidamarthi Susmitha</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'3" (160 cm) • Visakhapatnam, Andhra Pradesh</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> M.Arch</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ University of Melbourne</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Artist (Others)</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 AECOM MANAGEMENT SERVICES, INC.</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Gavara -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('xSHe9007477')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-xSHe9007477">Hello Pidamarthi,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Your architectural mastery from the University of Melbourne and large-scale infrastructure work with AECOM showcase a wonderful blend of global perspective and aesthetic depth.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:03:42 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=xSHe9007477" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-1SHj0299170" data-pid="1SHj0299170" data-sc="false" data-tier="₹1 Crore & Above" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/06/17/1SHj0299170-3263600094460434322-Female_YBDPR3Fkk5NZMtQI_250X310.webp" alt="Prriyanka Dora" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#27 Prriyanka Dora</span>
+              <span class="tier-badge tier-1cr">💎 ₹1 Crore & Above</span>
+            </div>
+            <div class="candidate-meta">28 yrs • 5'5" (165 cm) • Other, Orissa</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> MBA</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ NIST University</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Business Owner / Entrepreneur</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Corporate Trainer/Coaches</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 1 Crore & above</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Kshatriya -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('1SHj0299170')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-1SHj0299170">Hello Prriyanka,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Your entrepreneurial drive building an executive training and leadership coaching enterprise, paired with your management background, reflects admirable leadership and independence.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:04:00 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=1SHj0299170" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-pSH13218607" data-pid="pSH13218607" data-sc="false" data-tier="₹75 Lakh - ₹1 Crore" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img2.shaadi.com/imgs/profiles/250-photo-request-f.gif" alt="Hema Hemavathi" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#28 Hema Hemavathi</span>
+              <span class="tier-badge tier-75L">🌟 ₹75L - ₹1 Crore</span>
+            </div>
+            <div class="candidate-meta">30 yrs • 5'5" (165 cm) • Hyderabad, Telangana</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> M.S Engineering</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Professional</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 75 Lakh to 1 Crore</div>
+            <div class="detail-item"><strong>Managed By:</strong> Self</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Kamma -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('pSH13218607')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-pSH13218607">Hello Hema,
+
+I hope you are having a wonderful week.
+
+I came across your profile on Shaadi.com and was genuinely impressed learning about your journey and accomplishments.
+
+Your master's degree in engineering and senior technical standing reflect strong problem-solving capabilities, intellectual depth, and independence.
+
+A quick intro about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely with an enterprise technology firm).
+
+I come from a close-knit Telugu family with Warangal roots, maintain clean vegetarian habits, and enjoy fitness, thoughtful conversations, and purposeful work.
+
+I have tremendous respect for accomplished, independent women who pursue excellence.
+
+For me, a meaningful partnership is rooted in emotional maturity, intellectual companionship, mutual admiration, and zero ego—where both partners celebrate and elevate each other in life and career.
+
+If my background and outlook resonate with what you envision in a life partner, I would be genuinely happy to connect and have an open, thoughtful conversation.
+
+Wishing you continued success and happiness!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:04:22 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=pSH13218607" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-XSH53294807" data-pid="XSH53294807" data-sc="false" data-tier="₹50 Lakh - ₹75 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img2.shaadi.com/imgs/profiles/250-photo-request-f.gif" alt="Dhanalakshmi K" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#29 Dhanalakshmi K</span>
+              <span class="tier-badge tier-50L">🏆 ₹50L - ₹75L</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'5" (165 cm) • Other, Andhra Pradesh</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> M.S Engineering</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> Software Developer / Programmer</div>
+            
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 50 Lakh to 75 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Kamma -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('XSH53294807')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-XSH53294807">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Dhanalakshmi's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her work in Software Developer / Programmer reflects admirable dedication, intellectual clarity, and professional competence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:04:45 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=XSH53294807" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-delivered" id="card-cSH14923989" data-pid="cSH14923989" data-sc="false" data-tier="₹30 Lakh - ₹50 Lakh" data-delivered="true">
+      <div class="card-top">
+        <div class="card-photo-wrapper">
+          <img class="card-photo" src="https://img3.shaadi.com/2026/03/20/cSH14923989-0460007429170811468-Female_tsvLeyYCV4QY0Shy_250X310_blur.webp" alt="Ramya Prasad" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female-150.png'">
+        </div>
+        <div class="card-main">
+          <div>
+            <div class="card-title-row">
+              <span class="candidate-name">#30 Ramya Prasad</span>
+              <span class="tier-badge tier-30L">💼 ₹30L - ₹50L</span>
+            </div>
+            <div class="candidate-meta">29 yrs • 5'2" (157 cm) • Other, Andhra Pradesh</div>
+          </div>
+          <div class="details-list">
+            <div class="detail-item"><strong>Education:</strong> B.E / B.Tech</div>
+            <span class="badge-tag badge-gold" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏛️ Andhra University</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Career:</strong> CxO / Chairman / Director / President</div>
+            <span class="badge-tag badge-cyan" style="font-size: 11px; padding: 2px 8px; margin-top: 4px;">🏢 Make Gro</span>
+            <div class="detail-item" style="margin-top: 4px;"><strong>Reported Income:</strong> INR 30 Lakh to 50 Lakh</div>
+            <div class="detail-item"><strong>Managed By:</strong> Parent / Guardian</div>
+            <div class="detail-item" style="font-size: 11px; color: var(--text-muted);"><strong>Caste:</strong> Kapu -</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-message-section">
+        <div class="message-header">
+          <span class="message-tag">✨ High-EQ Spaced Note (Delivered)</span>
+          <button class="copy-btn" onclick="copyMessage('cSH14923989')">📋 Copy Note</button>
+        </div>
+        <div class="message-body" id="msg-cSH14923989">Namaste Uncle & Aunty,
+
+I hope this message finds you and your family in good health and peace.
+
+I came across Ramya's profile on Shaadi.com and was genuinely filled with respect learning about her accomplished journey.
+
+Her leadership as CxO / Director driving Make Gro forward demonstrates rare entrepreneurial vision, resilience, and executive excellence.
+
+A brief introduction about myself:
+I am Pradeep (30, 6'0", Senior Data Architect based in Hyderabad, working 100% remotely for an enterprise technology firm).
+
+Coming from a cultured Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, humility, and cultural harmony. I maintain clean vegetarian habits and an active, disciplined lifestyle.
+
+I hold deep admiration for ambitious women and believe marriage is an equal, empowering partnership of two families coming together with grace, dignity, and warmth.
+
+We would consider it an honor to connect with your family and share our complete family biodata and horoscope details if you feel our values and profiles could be a harmonious match.
+
+Wishing your respected family peace, good health, and continued joy!</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-actions-left">
+          <span class="status-badge-delivered">✅ Delivered</span> <span style="font-size: 11px; color: #94a3b8;">2026-10-30 14:05:07 IST</span>
+        </div>
+        <a href="https://www.shaadi.com/profile?profileid=cSH14923989" target="_blank" class="profile-link-btn">
+          🔗 Open Profile on Shaadi
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast">Toast Message</div>
+
+<script>
+  function showToast(text) {
+    const t = document.getElementById('toast');
+    t.innerText = text;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3000);
+  }
+
+  function filterTier(tier, btn) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.card').forEach(c => {
+      const isSC = c.getAttribute('data-sc') === 'true';
+      const isDelivered = c.getAttribute('data-delivered') === 'true';
+      const cTier = c.getAttribute('data-tier') || '';
+
+      if (tier === 'ALL') {
+        c.style.display = 'flex';
+      } else if (tier === 'DELIVERED') {
+        c.style.display = isDelivered ? 'flex' : 'none';
+      } else if (tier === 'SC') {
+        c.style.display = isSC ? 'flex' : 'none';
+      } else if (tier === '1CR') {
+        c.style.display = cTier === '₹1 Crore & Above' ? 'flex' : 'none';
+      } else if (tier === '75L') {
+        c.style.display = cTier === '₹75 Lakh - ₹1 Crore' ? 'flex' : 'none';
+      } else if (tier === '50L') {
+        c.style.display = cTier === '₹50 Lakh - ₹75 Lakh' ? 'flex' : 'none';
+      } else if (tier === '30L') {
+        c.style.display = cTier === '₹30 Lakh - ₹50 Lakh' ? 'flex' : 'none';
+      } else if (tier === 'TECH') {
+        c.style.display = cTier === '30L+ Tech Pool' ? 'flex' : 'none';
+      }
+    });
+  }
+
+  function copyMessage(pid) {
+    const text = document.getElementById('msg-' + pid).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Copied high-EQ note to clipboard!');
+    });
+  }
+</script>
+
+</body>
+</html>
