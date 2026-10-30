@@ -293,20 +293,48 @@ def run_inbound_cycle():
 
             if 'Parent' in posted_by or 'Guardian' in posted_by:
                 chat_msg = (
-                    f'Hello! Thank you so much for your kind response. '
-                    f'We are truly glad you liked my profile and would love to take this conversation forward. '
-                    f'Since messages on the portal can sometimes experience delays, we would be delighted to connect directly on WhatsApp / Phone: {my_whatsapp}. '
-                    f'Please let us know if the elders would like to speak or if we can connect on WhatsApp. '
-                    f'Looking forward to speaking with you and your family! 😊'
+                    f"Hello!
+
+"
+                    f"Thank you so much for your kind and positive response.
+
+"
+                    f"We are truly glad you connected with my profile and would love to take this conversation forward.
+
+"
+                    f"Since messages on the portal can sometimes experience notification delays, we would be delighted to connect directly on WhatsApp / Phone: {my_whatsapp}.
+
+"
+                    f"Please let us know if the elders would like to speak or if we can connect on WhatsApp.
+
+"
+                    f"Looking forward to speaking with you and your family! 😊
+
+"
+                    f"Warm regards,
+Pradeep Thallapelly"
                 )
             else:
                 first_name = name.split()[0] if name else ''
                 greeting = f'Hello {first_name}!' if first_name else 'Hello!'
                 chat_msg = (
-                    f'{greeting} Thank you for your positive response. '
-                    f'I am really glad you liked my profile and would love to take the conversation forward. '
-                    f'Since messages here on the portal can sometimes experience delays, please feel free to connect with me directly on WhatsApp / Phone: {my_whatsapp}. '
-                    f'Looking forward to speaking with you! 😊'
+                    f"{greeting}
+
+"
+                    f"Thank you for your kind and positive response.
+
+"
+                    f"I am really glad you connected with my profile and would love to take our conversation forward.
+
+"
+                    f"Since messages here on the portal can sometimes experience delays, please feel free to connect with me directly on WhatsApp / Phone: {my_whatsapp}.
+
+"
+                    f"Looking forward to speaking with you! 😊
+
+"
+                    f"Warm regards,
+Pradeep Thallapelly"
                 )
 
             chat_msg = chat_msg.replace('Namaskaram', 'Hello').replace('namaskaram', 'hello')
