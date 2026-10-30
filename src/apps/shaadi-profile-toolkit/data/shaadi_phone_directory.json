@@ -117,7 +117,7 @@
   },
   "7079": {
     "phone": "7079",
-    "full_phone": "+91 7079",
+    "full_phone": "7079",
     "name": "Nikita Singh",
     "pid": "VSH19461017",
     "email": "nikita.singh000007@gmail.com",
@@ -126,7 +126,7 @@
   },
   "745508592": {
     "phone": "745508592",
-    "full_phone": "+91 745508592",
+    "full_phone": "745508592",
     "name": "Usha Rani",
     "pid": "rSHj3267225",
     "email": "pusharani6767@gmail.com",
@@ -135,7 +135,7 @@
   },
   "8520": {
     "phone": "8520",
-    "full_phone": "+91 8520",
+    "full_phone": "8520",
     "name": "SHk4987398",
     "pid": "wSHk4987398",
     "email": "venuladdu@gmail.com",
@@ -144,7 +144,7 @@
   },
   "7327": {
     "phone": "7327",
-    "full_phone": "+91 7327",
+    "full_phone": "7327",
     "name": "Ayushi Chauhan",
     "pid": "eSHx4324620",
     "email": "lishkars@yahoo.com",
@@ -213,5 +213,23 @@
     "email": "barla.monika@gmail.com",
     "source": "WhatsApp Dispatched",
     "profile_url": "https://my.shaadi.com/profile?profileid=ASH80924422"
+  },
+  "8108570049": {
+    "phone": "8108570049",
+    "full_phone": "+91 8108570049",
+    "name": "Devika Kudupudi",
+    "pid": "USH74355841",
+    "email": "devikakudupudi@gmail.com",
+    "source": "WhatsApp Dispatched",
+    "profile_url": "https://my.shaadi.com/profile?profileid=USH74355841"
+  },
+  "9743396701": {
+    "phone": "9743396701",
+    "full_phone": "+91 9743396701",
+    "name": "Pooja Venkatesh",
+    "pid": "LSH99091111",
+    "email": "venkateshlakshmi002@gmail.com",
+    "source": "WhatsApp Dispatched",
+    "profile_url": "https://my.shaadi.com/profile?profileid=LSH99091111"
   }
 }
