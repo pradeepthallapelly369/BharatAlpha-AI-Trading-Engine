@@ -26,6 +26,78 @@ SESSION_FILE = os.path.join(DATA_DIR, 'shaadi_session.json')
 AUTO_REPLIES_FILE = os.path.join(DATA_DIR, 'shaadi_auto_replies.json')
 WHATSAPP_QUEUE_FILE = os.path.join(SERVICE_DIR, 'whatsapp_outbox_queue.json')
 WHATSAPP_DISPATCHED_FILE = os.path.join(DATA_DIR, 'whatsapp_dispatched.json')
+SENT_REGISTRY_FILE = os.path.join(DATA_DIR, 'whatsapp_sent_registry.json')
+BRIDGE_SENT_REGISTRY_FILE = os.path.join(SERVICE_DIR, 'whatsapp_sent_registry.json')
+
+def load_sent_registry():
+    candidates = [
+        SENT_REGISTRY_FILE,
+        BRIDGE_SENT_REGISTRY_FILE,
+        '/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
+        '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json',
+        '/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
+        '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json'
+    ]
+    for fpath in candidates:
+        if os.path.exists(fpath):
+            try:
+                with open(fpath, 'r', encoding='utf-8') as f:
+                    return json.load(f)
+            except Exception:
+                pass
+    return {'phones': {}, 'profile_ids': {}, 'updated_at': datetime.now().isoformat()}
+
+def save_sent_registry(reg):
+    reg['updated_at'] = datetime.now().isoformat()
+    all_paths = [
+        SENT_REGISTRY_FILE,
+        BRIDGE_SENT_REGISTRY_FILE,
+        '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json',
+        '/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
+        '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json',
+        '/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry.json'
+    ]
+    for fpath in set(all_paths):
+        try:
+            os.makedirs(os.path.dirname(fpath), exist_ok=True)
+            with open(fpath, 'w', encoding='utf-8') as f:
+                json.dump(reg, f, indent=2, ensure_ascii=False)
+        except Exception:
+            pass
+
+def is_already_sent_history(phone=None, pid=None):
+    reg = load_sent_registry()
+    wa_dispatched = load_json(WHATSAPP_DISPATCHED_FILE, default={})
+
+    # Check PID
+    if pid:
+        pid_clean = str(pid).strip()
+        pid_digits = ''.join(c for c in pid_clean if c.isdigit())
+        if pid_clean in wa_dispatched:
+            return True, f"PID {pid_clean} in whatsapp_dispatched.json"
+        if pid_clean in reg.get('profile_ids', {}):
+            return True, f"PID {pid_clean} in sent_registry"
+        if pid_digits and len(pid_digits) >= 6:
+            if any(pid_digits in k for k in wa_dispatched.keys()):
+                return True, f"PID digits {pid_digits} in whatsapp_dispatched.json"
+            if pid_digits in reg.get('profile_ids', {}):
+                return True, f"PID digits {pid_digits} in sent_registry"
+
+    # Check Phone
+    if phone:
+        digits = ''.join(c for c in str(phone) if c.isdigit())
+        phone10 = digits[-10:] if len(digits) >= 10 else digits
+        phone12 = '91' + phone10
+        if phone10 in reg.get('phones', {}) or phone12 in reg.get('phones', {}):
+            return True, f"Phone +{phone12} in sent_registry"
+        for dpid, dinfo in wa_dispatched.items():
+            dp = str(dinfo.get('phone', ''))
+            dp_digits = ''.join(c for c in dp if c.isdigit())
+            if dp_digits[-10:] == phone10:
+                return True, f"Phone +{phone12} in whatsapp_dispatched under {dpid}"
+
+    return False, ""
+
 LOG_FILE = os.path.join(LOG_DIR, 'inbound_auto_daemon.log')
 
 def log(msg):
@@ -224,15 +296,23 @@ def queue_whatsapp_message(phone, name, pid, message):
     clean_phone = ''.join(c for c in phone if c.isdigit())
     if len(clean_phone) == 10:
         clean_phone = '91' + clean_phone
+    phone10 = clean_phone[-10:]
+
+    # STRICT ONCE-ONLY DEDUPLICATION CHECK
+    already_sent, reason = is_already_sent_history(phone=clean_phone, pid=pid)
+    if already_sent:
+        log(f"🛑 [STRICT DEDUPLICATION] Refusing to queue WhatsApp message for {name} ({pid}) at +{clean_phone} - ALREADY SENT IN HISTORY ({reason}).")
+        return False
 
     queue = load_json(WHATSAPP_QUEUE_FILE, default=[])
     if not isinstance(queue, list):
         queue = []
 
     for item in queue:
-        if item.get('phone') == clean_phone:
-            log(f'Message already in WhatsApp queue for {name} (+{clean_phone}), skipping.')
-            return
+        item_phone = ''.join(c for c in str(item.get('phone', '')) if c.isdigit())
+        if item_phone[-10:] == phone10 or item.get('candidate_id') == pid:
+            log(f"Message already in active WhatsApp queue for {name} (+{clean_phone}), skipping.")
+            return False
 
     queue.append({
         'phone': clean_phone,
@@ -242,7 +322,8 @@ def queue_whatsapp_message(phone, name, pid, message):
         'timestamp': datetime.now().isoformat()
     })
     save_json(WHATSAPP_QUEUE_FILE, queue)
-    log(f'-> QUEUED AUTONOMOUS WHATSAPP MESSAGE for {name} ({pid}) at +{clean_phone}')
+    log(f"-> QUEUED AUTONOMOUS WHATSAPP MESSAGE for {name} ({pid}) at +{clean_phone}")
+    return True
 
 def run_inbound_cycle():
     config = load_json(CONFIG_FILE, default={})
@@ -284,7 +365,7 @@ def run_inbound_cycle():
             continue
 
         # 1. SHAADI CHAT AUTO-REPLY CHECK & DISPATCH
-        has_replied, inbound_msg_id, inbound_msg_type, _ = check_chat_replies_status(member_id, target_pid, token, app_key)
+        has_replied, inbound_msg_id, inbound_msg_type, msgs = check_chat_replies_status(member_id, target_pid, token, app_key)
         
         if not has_replied and target_pid not in shaadi_replies:
             log(f'Found pending Shaadi reply for: {name} ({target_pid})')
@@ -326,8 +407,9 @@ def run_inbound_cycle():
                 save_json(AUTO_REPLIES_FILE, shaadi_replies)
 
         # 2. WHATSAPP AUTO-DISPATCH
-        clean_target = ''.join(c for c in target_pid if c.isdigit())
-        if target_pid in wa_dispatched or any(clean_target in k for k in wa_dispatched.keys()):
+        # Check PID against full sent history
+        already_sent_pid, pid_reason = is_already_sent_history(pid=target_pid)
+        if already_sent_pid:
             continue
 
         log(f'Processing WhatsApp dispatch for: {name} ({target_pid})')
@@ -351,6 +433,23 @@ def run_inbound_cycle():
 
         log(f'-> Unmasked verified phone for {name}: +91 {mobile} (Email: {email})')
 
+        # STRICT ONCE-ONLY CHECK ON UNMASKED MOBILE
+        already_sent_phone, phone_reason = is_already_sent_history(phone=mobile, pid=target_pid)
+        if already_sent_phone:
+            log(f'🛑 [STRICT DEDUPLICATION] Contact +91 {mobile} for {name} ({target_pid}) was ALREADY sent in history ({phone_reason}). Never sending again.')
+            clean_digits = ''.join(c for c in mobile if c.isdigit())
+            p10 = clean_digits[-10:]
+            wa_dispatched[target_pid] = {
+                'name': name,
+                'phone': '91' + p10,
+                'email': email,
+                'profile_id': target_pid,
+                'queued_at': datetime.now().isoformat(),
+                'status': 'already_sent_in_history'
+            }
+            save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
+            continue
+
         wa_template = templates.get('whatsapp_intro')
         if not wa_template:
             wa_template = (
@@ -369,22 +468,43 @@ def run_inbound_cycle():
 
         wa_template = wa_template.replace('Namaskaram', 'Hello').replace('namaskaram', 'hello')
 
-        queue_whatsapp_message(mobile, name, target_pid, wa_template)
+        queued_ok = queue_whatsapp_message(mobile, name, target_pid, wa_template)
+        if queued_ok:
+            clean_phone = ''.join(c for c in mobile if c.isdigit())
+            if len(clean_phone) == 10:
+                clean_phone = '91' + clean_phone
+            p10 = clean_phone[-10:]
 
-        clean_phone = ''.join(c for c in mobile if c.isdigit())
-        if len(clean_phone) == 10:
-            clean_phone = '91' + clean_phone
+            wa_dispatched[target_pid] = {
+                'name': name,
+                'phone': clean_phone,
+                'email': email,
+                'profile_id': target_pid,
+                'queued_at': datetime.now().isoformat(),
+                'message': wa_template
+            }
+            save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
 
-        wa_dispatched[target_pid] = {
-            'name': name,
-            'phone': clean_phone,
-            'email': email,
-            'profile_id': target_pid,
-            'queued_at': datetime.now().isoformat(),
-            'message': wa_template
-        }
-        save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
-        log(f'Successfully recorded dispatch for {name} ({target_pid}).')
+            # Record to permanent sent registry immediately
+            reg = load_sent_registry()
+            if 'phones' not in reg: reg['phones'] = {}
+            if 'profile_ids' not in reg: reg['profile_ids'] = {}
+            entry = {
+                'phone10': p10,
+                'full_phone': clean_phone,
+                'profile_id': target_pid,
+                'name': name,
+                'first_sent_at': datetime.now().isoformat(),
+                'send_count': 1
+            }
+            reg['phones'][p10] = entry
+            reg['phones'][clean_phone] = entry
+            reg['profile_ids'][target_pid] = p10
+            pid_digits = ''.join(c for c in target_pid if c.isdigit())
+            if pid_digits:
+                reg['profile_ids'][pid_digits] = p10
+            save_sent_registry(reg)
+            log(f'Successfully recorded dispatch & updated sent registry for {name} ({target_pid}).')
 
 def main():
     parser = argparse.ArgumentParser(description='Shaadi Inbound Auto-Responder Daemon')

@@ -7,7 +7,7 @@ const path = require("path");
 const SESSION_DIR = path.join(__dirname, ".wwebjs_auth");
 const STATUS_FILE = path.join(__dirname, "status.json");
 const LOG_FILE = path.join(__dirname, "whatsapp_bridge.log");
-
+const REGISTRY_FILE = path.join(__dirname, "whatsapp_sent_registry.json");
 
 process.on("unhandledRejection", (reason, promise) => {
     log("[Global] Unhandled Rejection: " + (reason && reason.stack ? reason.stack : reason));
@@ -25,6 +25,107 @@ function log(msg) {
     } catch (e) {}
 }
 
+// -------------------------------------------------------------
+// STRICT ONCE-ONLY SENT REGISTRY
+// -------------------------------------------------------------
+function loadSentRegistry() {
+    try {
+        if (fs.existsSync(REGISTRY_FILE)) {
+            const raw = fs.readFileSync(REGISTRY_FILE, "utf-8");
+            return JSON.parse(raw);
+        }
+    } catch (e) {
+        log("[Registry] Error reading sent registry: " + e.message);
+    }
+    return { phones: {}, profile_ids: {}, updated_at: new Date().toISOString() };
+}
+
+function saveSentRegistry(registry) {
+    try {
+        registry.updated_at = new Date().toISOString();
+        const jsonStr = JSON.stringify(registry, null, 2);
+        fs.writeFileSync(REGISTRY_FILE, jsonStr, "utf-8");
+
+        // Sync to auxiliary locations across workspaces
+        const altPaths = [
+            path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json"),
+            "/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json",
+            "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json",
+            "/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry.json",
+            "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json"
+        ];
+        for (const ap of altPaths) {
+            try {
+                if (fs.existsSync(path.dirname(ap))) {
+                    fs.writeFileSync(ap, jsonStr, "utf-8");
+                }
+            } catch (err) {}
+        }
+    } catch (e) {
+        log("[Registry] Error saving sent registry: " + e.message);
+    }
+}
+
+function isAlreadySent(phone, candidateId) {
+    const registry = loadSentRegistry();
+    const digits = (phone || "").replace(/\D/g, "");
+    const phone10 = digits.slice(-10);
+    const phone12 = digits.length === 10 ? "91" + digits : digits;
+
+    if (phone10 && registry.phones && (registry.phones[phone10] || registry.phones[phone12])) {
+        return true;
+    }
+
+    if (candidateId) {
+        const pidClean = String(candidateId).trim();
+        const pidDigits = pidClean.replace(/\D/g, "");
+        if (registry.profile_ids) {
+            if (registry.profile_ids[pidClean]) return true;
+            if (pidDigits && pidDigits.length >= 6 && registry.profile_ids[pidDigits]) return true;
+        }
+    }
+
+    return false;
+}
+
+function recordSent(phone, candidateId, name, msgId) {
+    const registry = loadSentRegistry();
+    if (!registry.phones) registry.phones = {};
+    if (!registry.profile_ids) registry.profile_ids = {};
+
+    const digits = (phone || "").replace(/\D/g, "");
+    const phone10 = digits.slice(-10);
+    const phone12 = "91" + phone10;
+    const nowIso = new Date().toISOString();
+
+    const existing = registry.phones[phone10] || registry.phones[phone12] || {};
+    const entry = {
+        phone10: phone10,
+        full_phone: phone12,
+        profile_id: candidateId || existing.profile_id || "unknown",
+        name: name || existing.name || "Unknown",
+        first_sent_at: existing.first_sent_at || nowIso,
+        last_sent_at: nowIso,
+        send_count: (existing.send_count || 0) + 1,
+        message_id: msgId || "sent_ok"
+    };
+
+    if (phone10) registry.phones[phone10] = entry;
+    if (phone12) registry.phones[phone12] = entry;
+
+    if (candidateId) {
+        const pidClean = String(candidateId).trim();
+        const pidDigits = pidClean.replace(/\D/g, "");
+        registry.profile_ids[pidClean] = phone10;
+        if (pidDigits && pidDigits.length >= 6) {
+            registry.profile_ids[pidDigits] = phone10;
+        }
+    }
+
+    saveSentRegistry(registry);
+    log("[Registry] Logged sent confirmation for " + (name || 'Lead') + " (+" + phone12 + " / PID: " + (candidateId || 'N/A') + ")");
+}
+
 const args = process.argv.slice(2);
 const isStatusCheck = args.includes("--status");
 const isSendMode = args.includes("--send");
@@ -32,6 +133,8 @@ const isDaemonMode = args.includes("--daemon");
 
 let targetPhone = null;
 let targetMessage = null;
+let targetCandidateId = null;
+let targetName = null;
 
 for (let i = 0; i < args.length; i++) {
     if (args[i].startsWith("--phone=")) {
@@ -43,6 +146,16 @@ for (let i = 0; i < args.length; i++) {
         targetMessage = args[i].substring("--message=".length);
     } else if (args[i] === "--message" && args[i + 1]) {
         targetMessage = args[i + 1];
+    }
+    if (args[i].startsWith("--candidate-id=")) {
+        targetCandidateId = args[i].split("=")[1].trim();
+    } else if (args[i] === "--candidate-id" && args[i + 1]) {
+        targetCandidateId = args[i + 1].trim();
+    }
+    if (args[i].startsWith("--name=")) {
+        targetName = args[i].split("=")[1].trim();
+    } else if (args[i] === "--name" && args[i + 1]) {
+        targetName = args[i + 1].trim();
     }
 }
 
@@ -80,7 +193,6 @@ client.on("qr", (qr) => {
 client.on("authenticated", () => {
     log("WhatsApp authentication successful!");
 });
-
 
 client.on("disconnected", (reason) => {
     log("WhatsApp disconnected: " + reason);
@@ -133,6 +245,20 @@ client.on("ready", async () => {
             cleanPhone = "91" + cleanPhone;
         }
 
+        // STRICT ONCE-ONLY DEDUPLICATION CHECK
+        if (isAlreadySent(cleanPhone, targetCandidateId)) {
+            log("🛑 [STRICT DEDUPLICATION FIREWALL] BLOCKED duplicate WhatsApp send to +" + cleanPhone + " / PID " + (targetCandidateId || 'N/A') + ". A message was ALREADY sent in history. Aborting send.");
+            console.log(JSON.stringify({
+                success: true,
+                duplicate_blocked: true,
+                phone: cleanPhone,
+                candidate_id: targetCandidateId,
+                reason: "Already sent in history (Strict deduplication policy: once sent, never send again)"
+            }));
+            await client.destroy();
+            process.exit(0);
+        }
+
         log("Resolving WhatsApp recipient ID for +" + cleanPhone + "...");
 
         try {
@@ -143,6 +269,8 @@ client.on("ready", async () => {
             const sendResult = await client.sendMessage(targetId, targetMessage);
             const msgId = sendResult && sendResult.id ? sendResult.id._serialized : "sent_ok";
             log("Message successfully dispatched to +" + cleanPhone + "! (ID: " + msgId + ")");
+
+            recordSent(cleanPhone, targetCandidateId, targetName, msgId);
 
             console.log(JSON.stringify({
                 success: true,
@@ -183,17 +311,29 @@ function startQueuePoller() {
                 let cleanPhone = (phone || "").replace(/[^0-9]/g, "");
                 if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
 
-                if (cleanPhone && message) {
-                    log("[Daemon] Resolving recipient ID for " + (name || candidate_id) + " (+" + cleanPhone + ")...");
-                    try {
-                        const numberDetails = await client.getNumberId(cleanPhone);
-                        const targetId = cleanPhone + "@c.us"; // ALWAYS send to phone@c.us, NEVER @lid
-                        log("[Daemon] Dispatched to +" + cleanPhone + " (target: " + targetId + ")...");
-                        await client.sendMessage(targetId, message);
-                        log("[Daemon] Dispatched to +" + cleanPhone + " successfully.");
-                    } catch (e) {
-                        log("[Daemon] Error sending to +" + cleanPhone + ": " + e.message);
-                    }
+                if (!cleanPhone || !message) {
+                    log("[Daemon] Skipping invalid queue item: " + JSON.stringify(item));
+                    return;
+                }
+
+                // STRICT ONCE-ONLY DEDUPLICATION FIREWALL
+                if (isAlreadySent(cleanPhone, candidate_id)) {
+                    log("🛑 [STRICT DEDUPLICATION FIREWALL] BLOCKED duplicate WhatsApp send to +" + cleanPhone + " / PID " + (candidate_id || 'N/A') + " (" + (name || 'Unknown') + "). A message was ALREADY sent in history. Dropping item permanently.");
+                    return;
+                }
+
+                log("[Daemon] Resolving recipient ID for " + (name || candidate_id) + " (+" + cleanPhone + ")...");
+                try {
+                    const numberDetails = await client.getNumberId(cleanPhone);
+                    const targetId = cleanPhone + "@c.us"; // ALWAYS send to phone@c.us, NEVER @lid
+                    log("[Daemon] Dispatched to +" + cleanPhone + " (target: " + targetId + ")...");
+                    const sendResult = await client.sendMessage(targetId, message);
+                    const msgId = sendResult && sendResult.id ? sendResult.id._serialized : "sent_ok";
+                    log("[Daemon] Dispatched to +" + cleanPhone + " successfully. (ID: " + msgId + ")");
+
+                    recordSent(cleanPhone, candidate_id, name, msgId);
+                } catch (e) {
+                    log("[Daemon] Error sending to +" + cleanPhone + ": " + e.message);
                 }
             }
         } catch (e) {
@@ -201,7 +341,6 @@ function startQueuePoller() {
         }
     }, 10000);
 }
-
 
 // Clean stale Chromium Singleton locks if any
 const sessionPath = path.join(SESSION_DIR, "session");
