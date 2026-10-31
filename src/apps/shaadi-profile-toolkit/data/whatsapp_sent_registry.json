@@ -144,22 +144,6 @@
       "first_sent_at": "2026-10-29T19:24:51.386626",
       "send_count": 1
     },
-    "7079": {
-      "phone10": "7079",
-      "full_phone": "917079",
-      "profile_id": "VSH19461017",
-      "name": "Nikita Singh",
-      "first_sent_at": "2026-10-29T19:24:52.284052",
-      "send_count": 1
-    },
-    "917079": {
-      "phone10": "7079",
-      "full_phone": "917079",
-      "profile_id": "VSH19461017",
-      "name": "Nikita Singh",
-      "first_sent_at": "2026-10-29T19:24:52.284052",
-      "send_count": 1
-    },
     "7909758904": {
       "phone10": "7909758904",
       "full_phone": "917909758904",
@@ -176,52 +160,12 @@
       "first_sent_at": "2026-10-29T21:57:21.941133",
       "send_count": 1
     },
-    "745508592": {
-      "phone10": "745508592",
-      "full_phone": "91745508592",
-      "profile_id": "rSHj3267225",
-      "name": "Usha Rani",
-      "first_sent_at": "2026-10-29T21:58:27.181714",
-      "send_count": 1
-    },
     "91745508592": {
       "phone10": "745508592",
       "full_phone": "91745508592",
       "profile_id": "rSHj3267225",
       "name": "Usha Rani",
       "first_sent_at": "2026-10-29T21:58:27.181714",
-      "send_count": 1
-    },
-    "8520": {
-      "phone10": "8520",
-      "full_phone": "918520",
-      "profile_id": "wSHk4987398",
-      "name": "SHk4987398",
-      "first_sent_at": "2026-10-29T21:59:36.442816",
-      "send_count": 1
-    },
-    "918520": {
-      "phone10": "8520",
-      "full_phone": "918520",
-      "profile_id": "wSHk4987398",
-      "name": "SHk4987398",
-      "first_sent_at": "2026-10-29T21:59:36.442816",
-      "send_count": 1
-    },
-    "7327": {
-      "phone10": "7327",
-      "full_phone": "917327",
-      "profile_id": "eSHx4324620",
-      "name": "Ayushi Chauhan",
-      "first_sent_at": "2026-10-29T22:29:51.394034",
-      "send_count": 1
-    },
-    "917327": {
-      "phone10": "7327",
-      "full_phone": "917327",
-      "profile_id": "eSHx4324620",
-      "name": "Ayushi Chauhan",
-      "first_sent_at": "2026-10-29T22:29:51.394034",
       "send_count": 1
     },
     "8871507012": {
@@ -398,22 +342,6 @@
       "profile_id": "rSH34366187",
       "name": "Yd Anusha",
       "first_sent_at": "2026-10-31T00:56:31.919036",
-      "send_count": 1
-    },
-    "9584": {
-      "phone10": "9584",
-      "full_phone": "919584",
-      "profile_id": "pSHn5519315",
-      "name": "Arti Uikey",
-      "first_sent_at": "2026-10-31T02:18:50.131521",
-      "send_count": 1
-    },
-    "919584": {
-      "phone10": "9584",
-      "full_phone": "919584",
-      "profile_id": "pSHn5519315",
-      "name": "Arti Uikey",
-      "first_sent_at": "2026-10-31T02:18:50.131521",
       "send_count": 1
     },
     "7849042076": {
@@ -786,7 +714,9 @@
     "82878411": "6307434552",
     "5SH60611599": "7569897963",
     "560611599": "7569897963",
-    "nandini_uikey": "6268194604"
+    "nandini_uikey": "6268194604",
+    "GSHv9848244": "9493",
+    "9848244": "9493"
   },
-  "updated_at": "2026-10-31T15:02:55.685215"
+  "updated_at": "2026-10-31T15:09:41.067182"
 }

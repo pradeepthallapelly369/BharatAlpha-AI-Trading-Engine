@@ -287,6 +287,9 @@ def unmask_contact_details(member_id, target_pid, token, app_key):
             details = c_data.get('details', {})
             mobile = details.get('mobile') or details.get('telephone') or ''
             email = c_data.get('email_privacy', {}).get('emailid') or c_data.get('email', {}).get('emailid') or ''
+            digits = ''.join(c for c in mobile if c.isdigit())
+            if len(digits) < 10 or 'X' in str(mobile).upper():
+                mobile = ''  # Masked or incomplete
             return mobile, email
     except Exception as e:
         log(f'Error unmasking contact for {target_pid}: {e}')
@@ -294,6 +297,9 @@ def unmask_contact_details(member_id, target_pid, token, app_key):
 
 def queue_whatsapp_message(phone, name, pid, message):
     clean_phone = ''.join(c for c in phone if c.isdigit())
+    if len(clean_phone) < 10:
+        log(f"Notice: Invalid or incomplete phone number '{phone}' for {name} ({pid}), skipping queue.")
+        return False
     if len(clean_phone) == 10:
         clean_phone = '91' + clean_phone
     phone10 = clean_phone[-10:]

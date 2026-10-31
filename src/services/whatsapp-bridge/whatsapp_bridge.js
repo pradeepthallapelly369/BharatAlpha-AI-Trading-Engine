@@ -311,7 +311,7 @@ function startQueuePoller() {
                 let cleanPhone = (phone || "").replace(/[^0-9]/g, "");
                 if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
 
-                if (!cleanPhone || !message) {
+                if (!cleanPhone || cleanPhone.length < 10 || !message) {
                     log("[Daemon] Skipping invalid queue item: " + JSON.stringify(item));
                     return;
                 }
