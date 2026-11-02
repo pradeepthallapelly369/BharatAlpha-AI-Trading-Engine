@@ -1,0 +1,220 @@
+Dimension,Segment_Value,Total_Sent,Accepted_Count,Declined_Count,Pending_Count,Decided_Count,Decided_Acceptance_Rate_Pct,Total_Acceptance_Rate_Pct,Wilson_95_CI_Lower_Pct,Wilson_95_CI_Upper_Pct
+Age_Group,24–26,385,6,96,273,102,5.88,1.56,2.72,12.24
+Age_Group,27–29,641,17,177,421,194,8.76,2.65,5.54,13.58
+Age_Group,30–32,236,7,71,148,78,8.97,2.97,4.42,17.38
+Age_Group,Below 24,8,0,4,3,4,0.0,0.0,0.0,48.99
+Income_Tier,< ₹4 LPA,170,2,37,128,39,5.13,1.18,1.42,16.89
+Income_Tier,Above ₹50 LPA,62,1,15,43,16,6.25,1.61,1.11,28.33
+Income_Tier,Other,109,4,22,81,26,15.38,3.67,6.15,33.53
+Income_Tier,Undisclosed,508,14,131,349,145,9.66,2.76,5.84,15.55
+Income_Tier,₹10–15 LPA,68,0,25,39,25,0.0,0.0,0.0,13.32
+Income_Tier,₹15–20 LPA,84,4,37,40,41,9.76,4.76,3.86,22.55
+Income_Tier,₹20–30 LPA,69,1,24,39,25,4.0,1.45,0.71,19.54
+Income_Tier,₹4–7 LPA,113,3,31,72,34,8.82,2.65,3.05,22.96
+Income_Tier,₹7–10 LPA,87,1,26,54,27,3.7,1.15,0.66,18.28
+Region_Tier,Bengaluru Metro,119,2,42,70,44,4.55,1.68,1.26,15.14
+Region_Tier,Hyderabad Metro,189,5,65,110,70,7.14,2.65,3.09,15.66
+Region_Tier,International,34,1,17,14,18,5.56,2.94,0.99,25.76
+Region_Tier,Tier-2 Domestic,928,22,224,651,246,8.94,2.37,5.98,13.17
+Occupation_Category,Business & Entrepreneur,10,0,3,7,3,0.0,0.0,0.0,56.15
+Occupation_Category,Core Engineering,11,0,4,7,4,0.0,0.0,0.0,48.99
+Occupation_Category,Creative & Design,40,0,16,20,16,0.0,0.0,0.0,19.36
+Occupation_Category,Education & Research,55,3,15,37,18,16.67,5.45,5.84,39.22
+Occupation_Category,Finance & Banking,126,5,31,86,36,13.89,3.97,6.08,28.66
+Occupation_Category,Government & Public Sector,1,0,0,1,0,0.0,0.0,0.0,0.0
+Occupation_Category,HR & Talent,43,1,19,21,20,5.0,2.33,0.89,23.61
+Occupation_Category,Healthcare & Medicine,68,0,22,45,22,0.0,0.0,0.0,14.87
+Occupation_Category,Management & Consulting,97,0,30,64,30,0.0,0.0,0.0,11.35
+Occupation_Category,Not Working / Homemaker,212,6,46,154,52,11.54,2.83,5.4,22.97
+Occupation_Category,Other Corporate Roles,280,10,58,202,68,14.71,3.57,8.19,25.0
+Occupation_Category,Software & Technology,327,5,104,201,109,4.59,1.53,1.98,10.29
+Caste,24 Manai Telugu Chettiar,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Adi Dravida,4,0,2,2,2,0.0,0.0,0.0,65.76
+Caste,Agamudayar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Agarwal,10,0,4,6,4,0.0,0.0,0.0,48.99
+Caste,Ahir,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Ahom,1,0,0,0,0,0.0,0.0,0.0,0.0
+Caste,Arekatica,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Arora,11,0,6,5,6,0.0,0.0,0.0,39.03
+Caste,Arora / Punjabi / Caste No Bar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Arunthathiyar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Arya Vysya,10,0,4,6,4,0.0,0.0,0.0,48.99
+Caste,Baishnab,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Baishya,4,0,2,2,2,0.0,0.0,0.0,65.76
+Caste,Balija / Naidu,48,1,13,32,14,7.14,2.08,1.27,31.47
+Caste,Baniya,20,0,10,10,10,0.0,0.0,0.0,27.75
+Caste,Bengali,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Besta,9,0,2,7,2,0.0,0.0,0.0,65.76
+Caste,Bhatraju,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Bhovi,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Billava,3,0,3,0,3,0.0,0.0,0.0,56.15
+Caste,Boya/Nayak/Naik,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Boyer,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Brahmbatt,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Brahmin,94,2,32,58,34,5.88,2.13,1.63,19.09
+Caste,Bunt (Shetty),4,0,3,0,3,0.0,0.0,0.0,56.15
+Caste,Chattada Sri Vaishnava,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Chaurasia,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Chettiar,3,0,0,3,0,0.0,0.0,0.0,0.0
+Caste,Chippolu/Mera,2,1,0,1,1,100.0,50.0,20.65,100.0
+Caste,Devadiga,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Devanga,9,0,2,7,2,0.0,0.0,0.0,65.76
+Caste,Devar/Thevar/Mukkulathor,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Devendra Kula Vellalar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Dhangar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Dheevara,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Dhiman,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Digambar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Ezhava,2,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Ezhava (Ezhava),1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Gandla,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Ganiga,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Gavara,4,0,1,3,1,0.0,0.0,0.0,79.35
+Caste,Goala,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Goan,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Goud,409,9,52,329,61,14.75,2.2,7.96,25.72
+Caste,Gounder,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Gowda,3,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Gudia,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Gujarati,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Gupta,6,1,1,4,2,50.0,16.67,9.45,90.55
+Caste,Hindu,5,0,0,5,0,0.0,0.0,0.0,0.0
+Caste,Intercaste,6,0,0,5,0,0.0,0.0,0.0,0.0
+Caste,Jaiswal,3,0,0,3,0,0.0,0.0,0.0,0.0
+Caste,Jangam,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Jat,5,0,2,3,2,0.0,0.0,0.0,65.76
+Caste,Jatav,5,1,1,3,2,50.0,20.0,9.45,90.55
+Caste,Kaibarta,3,0,2,1,2,0.0,0.0,0.0,65.76
+Caste,Kalar,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Kalinga,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Kalinga Vysya,6,0,2,2,2,0.0,0.0,0.0,65.76
+Caste,Kalita,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Kamma,22,0,4,15,4,0.0,0.0,0.0,48.99
+Caste,Kapu,36,1,18,16,19,5.26,2.78,0.94,24.64
+Caste,Karana,5,0,2,3,2,0.0,0.0,0.0,65.76
+Caste,Karmakar,2,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Kasar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Kashyap,3,0,0,3,0,0.0,0.0,0.0,0.0
+Caste,Kashyap (Kahar),1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Kayastha,32,1,11,19,12,8.33,3.12,1.49,35.39
+Caste,Khandayat,3,0,2,1,2,0.0,0.0,0.0,65.76
+Caste,Khandayat (khandayat),1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Kharwar,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Khatik,3,0,0,3,0,0.0,0.0,0.0,0.0
+Caste,Khatri,9,0,3,6,3,0.0,0.0,0.0,56.15
+Caste,Kongu Vellala Gounder (Aanthai),1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Kori,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Koshti,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Kshatriya,44,2,15,25,17,11.76,4.55,3.29,34.34
+Caste,Kumbhakar/Kumbhar,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Kummari,6,0,3,3,3,0.0,0.0,0.0,56.15
+Caste,Kunbi,4,0,2,1,2,0.0,0.0,0.0,65.76
+Caste,Kurmi,5,0,4,1,4,0.0,0.0,0.0,48.99
+Caste,Kuruba,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Kuruhina Shetty,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Kushwaha,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Leva Patil,2,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Lingayath,5,0,0,5,0,0.0,0.0,0.0,0.0
+Caste,Lohana,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Lohar,4,0,1,3,1,0.0,0.0,0.0,79.35
+Caste,Madiga,2,1,0,1,1,100.0,50.0,20.65,100.0
+Caste,Mahar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Maharashtrian,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Mahendra,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Maheshwari,4,0,2,1,2,0.0,0.0,0.0,65.76
+Caste,Mahishya,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Mala,5,0,5,0,5,0.0,0.0,0.0,43.45
+Caste,Mali,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Mallah,3,1,0,2,1,100.0,33.33,20.65,100.0
+Caste,Maratha,17,2,4,10,6,33.33,11.76,9.68,70.0
+Caste,Marwari,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Matang,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Maurya,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Meena,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Mehra,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Menon,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Meru Darji,2,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Mogaveera,2,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Mudaliar,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Mudaliar - Arcot,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Mudaliar - Senguntha,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Mudiraj,7,1,2,3,3,33.33,14.29,6.15,79.23
+Caste,Muthuraja,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Nadar,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Nai,6,1,3,2,4,25.0,16.67,4.56,69.94
+Caste,Nair,8,0,3,5,3,0.0,0.0,0.0,56.15
+Caste,Nair - Vaniya,1,0,0,0,0,0.0,0.0,0.0,0.0
+Caste,Namasudra,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Nambiar,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Namdev,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Nayak,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Nayaka,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Nepali,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,OBC - Barber/Naayee,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Other,37,2,11,23,13,15.38,5.41,4.33,42.24
+Caste,Padmasali,21,0,9,12,9,0.0,0.0,0.0,29.92
+Caste,Panchal,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Pasi,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Patnaick,3,0,0,3,0,0.0,0.0,0.0,0.0
+Caste,Pentecost,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Perika,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Pillai,4,0,1,3,1,0.0,0.0,0.0,79.35
+Caste,Prajapati,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Punjabi,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Rajaka/Chakali/Dhobi,2,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Rajput,17,0,3,14,3,0.0,0.0,0.0,56.15
+Caste,Ravidasia,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Reddy,23,1,5,17,6,16.67,4.35,3.01,56.35
+Caste,SC / ST,15,0,7,8,7,0.0,0.0,0.0,35.43
+Caste,Sadgop (General ),1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sagara - Uppara,1,0,0,0,0,0.0,0.0,0.0,0.0
+Caste,Saha,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sahu,4,0,3,1,3,0.0,0.0,0.0,56.15
+Caste,Scheduled Tribe (ST),1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Shah,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sindhi - Bhatia,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sindhi-Amil,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sindhi-Baibhand,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Sindhi-Larkana,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sindhi-Sahiti,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Sonar,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Sozhiya Vellalar,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Spiritual - not religious,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sri Vaishnava,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Subarna Banik,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Sundhi,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Sutar,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Syed (Syed),1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Tamboli,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Tanti,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Telaga,4,0,2,2,2,0.0,0.0,0.0,65.76
+Caste,Teli,7,0,2,5,2,0.0,0.0,0.0,65.76
+Caste,Thakur,3,0,0,3,0,0.0,0.0,0.0,0.0
+Caste,Thiyya,5,0,4,1,4,0.0,0.0,0.0,48.99
+Caste,Togata,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Udayar,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Vaddera,3,0,3,0,3,0.0,0.0,0.0,56.15
+Caste,Vaishnav,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Vaishnav - Vania,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Vaishya,2,0,0,2,0,0.0,0.0,0.0,0.0
+Caste,Valmiki,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Vannar,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Vanniyar,2,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Veerashaiva,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Velama,3,0,2,1,2,0.0,0.0,0.0,65.76
+Caste,Vellalar,2,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Veluthedathu - Nair,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Vishwakarma,6,0,1,4,1,0.0,0.0,0.0,79.35
+Caste,Viswabrahmin,5,1,2,2,3,33.33,20.0,6.15,79.23
+Caste,Viswabrahmin Goldsmiths,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Vokkaliga,3,0,1,2,1,0.0,0.0,0.0,79.35
+Caste,Yadav,23,0,11,11,11,0.0,0.0,0.0,25.88
+Education_Category,B.E / B.Tech (Engineering),313,6,94,200,100,6.0,1.92,2.78,12.48
+Education_Category,Bachelor / Graduate,220,6,54,155,60,10.0,2.73,4.66,20.15
+Education_Category,CA / CFA / Finance,49,1,18,28,19,5.26,2.04,0.94,24.64
+Education_Category,M.Tech / M.S (Postgrad Tech),76,2,20,50,22,9.09,2.63,2.53,27.82
+Education_Category,MBA / Postgrad Management,214,5,66,137,71,7.04,2.34,3.05,15.45
+Education_Category,Master / Postgrad,139,1,36,94,37,2.7,0.72,0.48,13.82
+Education_Category,Medicine (MBBS / MD),54,0,16,36,16,0.0,0.0,0.0,19.36
+Education_Category,Other,1,0,0,1,0,0.0,0.0,0.0,0.0
+Education_Category,Professional Degree / Other,204,9,44,144,53,16.98,4.41,9.2,29.23

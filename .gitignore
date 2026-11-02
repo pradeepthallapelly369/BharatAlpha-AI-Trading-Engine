@@ -73,7 +73,6 @@ __pycache__/
 /QlikHunter
 qlik-job-alert/
 .ruff_cache/
-/scripts/
 # ─── Secrets & Credentials (CRITICAL) ───────────────────────────────────────
 *.so
 *.sqlite
@@ -97,7 +96,6 @@ venvs/
 world-clocks/
 yarn-debug.log*
 yarn-error.log*
-/scripts/
 .wwebjs_cache/
 
 # Shaadi session & dispatch runtime state (do not commit credentials)
@@ -120,3 +118,9 @@ whatsapp_qr.*
 
 # Large temporary beacon queues
 shaadi_beacon_queue_*.json
+
+# Allow tracking of dashboard generator & analytics scripts
+!/scripts/parts/
+!/scripts/cloud/
+!/scripts/export_tableau_data.py
+!/scripts/generate_pdf_report.py
