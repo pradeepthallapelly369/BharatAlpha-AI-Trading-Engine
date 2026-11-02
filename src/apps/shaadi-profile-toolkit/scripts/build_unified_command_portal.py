@@ -84,6 +84,8 @@ def main():
     super_elite = load_json('telugu_super_elite_30L_1Cr_curated.json', [])
     telugu_elite = load_json('telugu_elite_78_curated.json', [])
     telugu_10_15 = load_json('telugu_10L_15L_curated.json', [])
+    tall_elite_355 = load_json('tall_elite_355_curated.json', [])
+    tall_elite_pids = get_pid_set(tall_elite_355)
     upcoming_data = load_json('shaadi_upcoming_queue.json', {})
     phone_dir = load_json('shaadi_phone_directory.json', {})
     beacons = load_json('shaadi_visited_beacons.json', [])
@@ -202,6 +204,8 @@ def main():
             cohorts.append('TELUGU_ELITE')
         if pid in telugu_10_15_pids:
             cohorts.append('TELUGU_10_15')
+        if pid in tall_elite_pids:
+            cohorts.append('TALL_ELITE')
         if r.get('Response_Status') == 'Accepted' or pid in ar:
             cohorts.append('ACCEPTED')
         if pid in upcoming_pids:
@@ -282,6 +286,48 @@ def main():
                 'is_excluded': upid in excluded_pids
             })
 
+    # Also append Tall Elite 355 candidates
+    for te in tall_elite_355:
+        te_pid = te.get('Profile_ID')
+        if te_pid and te_pid not in seen_all_pids:
+            seen_all_pids.add(te_pid)
+            c_tags = ['ALL', 'TALL_ELITE']
+            g_score = te.get('Kundali_Gunas')
+            if g_score and g_score >= 28.0:
+                c_tags.append('ELITE33')
+            
+            candidates_list.append({
+                'pid': te_pid,
+                'name': te.get('Full_Name') or te_pid,
+                'age': te.get('Age', 28),
+                'height': te.get('Height', "5'7\""),
+                'caste': te.get('Caste', 'Caste No Bar'),
+                'gotra': te.get('Sub_Caste', '-'),
+                'religion': te.get('Religion', 'Hindu'),
+                'mother_tongue': te.get('Mother_Tongue', 'Telugu'),
+                'city': te.get('City', 'India'),
+                'state': te.get('State', ''),
+                'education': te.get('Education', '-'),
+                'occupation': te.get('Occupation', '-'),
+                'employer': te.get('Employer', '-'),
+                'salary': te.get('Annual_Salary', 'Not Specified'),
+                'kundali_score': f"{te.get('Kundali_Gunas')}/36" if te.get('Kundali_Gunas') is not None else '-',
+                'phone': '',
+                'clean_phone': '',
+                'email': '',
+                'status': 'Pending Validation',
+                'photo': te.get('Photo_Thumbnail', ''),
+                'photo_list': te.get('Photo_List', []),
+                'about': te.get('About_Me', ''),
+                'profile_url': te.get('Shaadi_URL', f"https://my.shaadi.com/profile?profileid={te_pid}"),
+                'wa_link': '',
+                'cohorts': c_tags,
+                'is_excluded': te_pid in excluded_pids,
+                'high_eq_family': te.get('High_EQ_Message_Family', ''),
+                'high_eq_self': te.get('High_EQ_Message_Self', ''),
+                'source': te.get('Source', 'Tall Elite Batch (355)')
+            })
+
     print(f"Compiled {len(candidates_list)} total unified candidate profiles.")
 
     # 3. KPI METRICS
@@ -292,6 +338,7 @@ def main():
     goud_count = sum(1 for c in candidates_list if 'GOUD' in c['cohorts'])
     elite_count = sum(1 for c in candidates_list if 'ELITE33' in c['cohorts'])
     super_elite_count = sum(1 for c in candidates_list if 'SUPER_ELITE' in c['cohorts'])
+    tall_elite_count = sum(1 for c in candidates_list if 'TALL_ELITE' in c['cohorts'])
     beacons_count = len(beacons)
 
     # Convert data to compact JSON strings
@@ -571,6 +618,10 @@ def main():
           <button onclick="selectCohort('ALL')" id="chip-ALL" class="cohort-chip chip-active px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-slate-300 border border-white/10 transition flex items-center gap-1.5">
             <span>🌐 All Pipeline</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 font-mono">{total_profiles}</span>
+          </button>
+          <button onclick="selectCohort('TALL_ELITE')" id="chip-TALL_ELITE" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 hover:text-white border border-amber-500/40 transition flex items-center gap-1.5 shadow-sm">
+            <span>👑 Tall Elite 352+3 (Validation Batch)</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/30 text-amber-200 font-mono font-bold">{tall_elite_count}</span>
           </button>
           <button onclick="selectCohort('GOUD')" id="chip-GOUD" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-slate-300 hover:text-white border border-white/10 transition flex items-center gap-1.5">
             <span>🌟 Goud Matrimony</span>
