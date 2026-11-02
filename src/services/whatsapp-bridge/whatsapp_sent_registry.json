@@ -1289,36 +1289,40 @@
       "full_phone": "919553776685",
       "profile_id": "OSH35198848",
       "name": "Srivalli Vaka",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+      "first_sent_at": "2026-11-01T02:22:36.112Z",
+      "last_sent_at": "2026-11-01T02:22:36.112Z",
       "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     },
     "919553776685": {
       "phone10": "9553776685",
       "full_phone": "919553776685",
       "profile_id": "OSH35198848",
       "name": "Srivalli Vaka",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+      "first_sent_at": "2026-11-01T02:22:36.112Z",
+      "last_sent_at": "2026-11-01T02:22:36.112Z",
       "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     },
     "7989110923": {
       "phone10": "7989110923",
       "full_phone": "917989110923",
       "profile_id": "cSHv4533501",
       "name": "Ramya Bandi",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+      "first_sent_at": "2026-11-01T03:53:50.542Z",
+      "last_sent_at": "2026-11-01T03:53:50.542Z",
       "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     },
     "917989110923": {
       "phone10": "7989110923",
       "full_phone": "917989110923",
       "profile_id": "cSHv4533501",
       "name": "Ramya Bandi",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+      "first_sent_at": "2026-11-01T03:53:50.542Z",
+      "last_sent_at": "2026-11-01T03:53:50.542Z",
       "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     },
     "8523062663": {
       "phone10": "8523062663",
@@ -1365,54 +1369,40 @@
       "full_phone": "919966842628",
       "profile_id": "zSH61298762",
       "name": "Ananthalakshmi Naragani",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+      "first_sent_at": "2026-11-01T06:48:08.168Z",
+      "last_sent_at": "2026-11-01T06:48:08.168Z",
       "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     },
     "919966842628": {
       "phone10": "9966842628",
       "full_phone": "919966842628",
       "profile_id": "zSH61298762",
       "name": "Ananthalakshmi Naragani",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+      "first_sent_at": "2026-11-01T06:48:08.168Z",
+      "last_sent_at": "2026-11-01T06:48:08.168Z",
       "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     },
-    "9392720264": {
-      "phone10": "9392720264",
-      "full_phone": "919392720264",
-      "profile_id": "4SHv3437160",
-      "name": "Bandari Akhila",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+    "8080065166": {
+      "phone10": "8080065166",
+      "full_phone": "918080065166",
+      "profile_id": "3SH14425945",
+      "name": "Lead 8080065166",
+      "first_sent_at": "2026-11-02T12:45:20.737718",
+      "last_sent_at": "2026-11-02T12:45:20.737718",
       "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     },
-    "919392720264": {
-      "phone10": "9392720264",
-      "full_phone": "919392720264",
-      "profile_id": "4SHv3437160",
-      "name": "Bandari Akhila",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
+    "918080065166": {
+      "phone10": "8080065166",
+      "full_phone": "918080065166",
+      "profile_id": "3SH14425945",
+      "name": "Lead 8080065166",
+      "first_sent_at": "2026-11-02T12:45:20.737718",
+      "last_sent_at": "2026-11-02T12:45:20.737718",
       "send_count": 1,
-      "status": "replied"
-    },
-    "9949965273": {
-      "phone10": "9949965273",
-      "full_phone": "919949965273",
-      "profile_id": "inbound_lead_9949965273",
-      "name": "Shaadi WhatsApp Inbound Lead",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
-      "send_count": 1,
-      "status": "replied"
-    },
-    "919949965273": {
-      "phone10": "9949965273",
-      "full_phone": "919949965273",
-      "profile_id": "inbound_lead_9949965273",
-      "name": "Shaadi WhatsApp Inbound Lead",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
-      "send_count": 1,
-      "status": "replied"
+      "message_id": "sent_ok"
     }
   },
   "profile_ids": {
@@ -1570,44 +1560,12 @@
     "00069197": "9866199824",
     "CSHz2099764": "7972108789",
     "7SHn2945278": "7007304668",
-    "OSH35198848": {
-      "phone10": "9553776685",
-      "full_phone": "919553776685",
-      "profile_id": "OSH35198848",
-      "name": "Srivalli Vaka",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
-      "send_count": 1,
-      "status": "replied"
-    },
-    "cSHv4533501": {
-      "phone10": "7989110923",
-      "full_phone": "917989110923",
-      "profile_id": "cSHv4533501",
-      "name": "Ramya Bandi",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
-      "send_count": 1,
-      "status": "replied"
-    },
+    "OSH35198848": "9553776685",
+    "cSHv4533501": "7989110923",
     "vSHo6238676": "8523062663",
     "2SH58360459": "8589807588",
-    "zSH61298762": {
-      "phone10": "9966842628",
-      "full_phone": "919966842628",
-      "profile_id": "zSH61298762",
-      "name": "Ananthalakshmi Naragani",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
-      "send_count": 1,
-      "status": "replied"
-    },
-    "4SHv3437160": {
-      "phone10": "9392720264",
-      "full_phone": "919392720264",
-      "profile_id": "4SHv3437160",
-      "name": "Bandari Akhila",
-      "first_sent_at": "2026-11-01T17:54:06.967112",
-      "send_count": 1,
-      "status": "replied"
-    }
+    "zSH61298762": "9966842628",
+    "3SH14425945": "8080065166"
   },
   "updated_at": "2026-11-01T06:48:08.168Z"
 }

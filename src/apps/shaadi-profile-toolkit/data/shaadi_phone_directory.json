@@ -6,7 +6,7 @@
     "pid": "wSH73281934",
     "email": "kanusha2210@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:42.811857",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=wSH73281934"
@@ -18,7 +18,7 @@
     "pid": "USH43030303",
     "email": "Bhavana10465@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:43.509311",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=USH43030303"
@@ -30,7 +30,7 @@
     "pid": "1SH26784601",
     "email": "bvramana.director@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:44.330665",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=1SH26784601"
@@ -42,7 +42,7 @@
     "pid": "jSHp1288282",
     "email": "anuradhamucholla@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:45.046517",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=jSHp1288282"
@@ -50,11 +50,11 @@
   "8179928258": {
     "phone": "8179928258",
     "full_phone": "+91 8179928258",
-    "name": "Lead",
+    "name": "Cirikonda Shruthi",
     "pid": "extracted_from_log",
     "email": "",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T15:02:55.678398",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=extracted_from_log"
@@ -66,7 +66,7 @@
     "pid": "2SH13505580",
     "email": "mamidiyesubabu94@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:50.640462",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=2SH13505580"
@@ -78,7 +78,7 @@
     "pid": "oSH56590911",
     "email": "shashishetty281975@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:51.386626",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=oSH56590911"
@@ -90,7 +90,7 @@
     "pid": "uSHf1121857",
     "email": "donderiyasony@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T21:57:21.941133",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=uSHf1121857"
@@ -102,7 +102,7 @@
     "pid": "LSHb7685007",
     "email": "mitalikonwar20@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:41.934909",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=LSHb7685007"
@@ -114,7 +114,7 @@
     "pid": "nSH07510819",
     "email": "ankolusarada602@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:41.122820",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=nSH07510819"
@@ -126,16 +126,22 @@
     "pid": "extracted_from_log",
     "email": "",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T15:02:55.679003",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=extracted_from_log"
   },
-  "TSHt1643529": {
-    "phone": "918017171878",
+  "8017171878": {
+    "phone": "8017171878",
+    "full_phone": "+91 8017171878",
     "name": "Diya Bhattacharjee",
+    "pid": "TSHt1643529",
     "email": "bhattacharyasiddhartha66@gmail.com",
-    "source": "whatsapp_dispatched"
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-10-30T11:46:00.063802",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=TSHt1643529"
   },
   "9892594913": {
     "phone": "9892594913",
@@ -144,46 +150,10 @@
     "pid": "KSHd7623843",
     "email": "bedattu@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T19:24:40.395327",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=KSHd7623843"
-  },
-  "7079": {
-    "phone": "7079",
-    "full_phone": "7079",
-    "name": "Nikita Singh",
-    "pid": "VSH19461017",
-    "email": "nikita.singh000007@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "profile_url": "https://my.shaadi.com/profile?profileid=VSH19461017"
-  },
-  "745508592": {
-    "phone": "745508592",
-    "full_phone": "745508592",
-    "name": "Usha Rani",
-    "pid": "rSHj3267225",
-    "email": "pusharani6767@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "profile_url": "https://my.shaadi.com/profile?profileid=rSHj3267225"
-  },
-  "8520": {
-    "phone": "8520",
-    "full_phone": "8520",
-    "name": "SHk4987398",
-    "pid": "wSHk4987398",
-    "email": "venuladdu@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "profile_url": "https://my.shaadi.com/profile?profileid=wSHk4987398"
-  },
-  "7327": {
-    "phone": "7327",
-    "full_phone": "7327",
-    "name": "Ayushi Chauhan",
-    "pid": "eSHx4324620",
-    "email": "lishkars@yahoo.com",
-    "source": "WhatsApp Dispatched",
-    "profile_url": "https://my.shaadi.com/profile?profileid=eSHx4324620"
   },
   "8871507012": {
     "phone": "8871507012",
@@ -192,7 +162,7 @@
     "pid": "SSH85500095",
     "email": "sunitadewani@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-29T22:42:54.631343",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=SSH85500095"
@@ -204,22 +174,10 @@
     "pid": "8SH81119892",
     "email": "vidhyashreek1504@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-30T00:06:18.675633",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=8SH81119892"
-  },
-  "8017171878": {
-    "phone": "8017171878",
-    "full_phone": "+91 8017171878",
-    "name": "Diya Bhattacharjee",
-    "pid": "TSHt1643529",
-    "email": "bhattacharyasiddhartha66@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
-    "sent_at": "2026-10-30T11:46:00.063802",
-    "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com/profile?profileid=TSHt1643529"
   },
   "9848151924": {
     "phone": "9848151924",
@@ -228,7 +186,7 @@
     "pid": "BSH78800381",
     "email": "k.pavani.gandham@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-30T11:51:10.362838",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=BSH78800381"
@@ -240,7 +198,7 @@
     "pid": "rSHk6937303",
     "email": "gopalakgk1965@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-30T14:07:32.324327",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=rSHk6937303"
@@ -252,7 +210,7 @@
     "pid": "6SH11687758",
     "email": "shraddhachaudhary221@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-30T15:48:00.292042",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=6SH11687758"
@@ -264,7 +222,7 @@
     "pid": "ASH80924422",
     "email": "barla.monika@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-30T16:01:15.882624",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=ASH80924422"
@@ -276,7 +234,7 @@
     "pid": "USH74355841",
     "email": "devikakudupudi@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-30T16:51:51.653584",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=USH74355841"
@@ -288,226 +246,10 @@
     "pid": "LSH99091111",
     "email": "venkateshlakshmi002@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-30T17:18:20.233306",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=LSH99091111"
-  },
-  "KSHd7623843": {
-    "phone": "919892594913",
-    "name": "Lucky B",
-    "email": "bedattu@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "nSH07510819": {
-    "phone": "917416195147",
-    "name": "Sai Manasa",
-    "email": "ankolusarada602@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "LSHb7685007": {
-    "phone": "919326246824",
-    "name": "Bithiika Konwar",
-    "email": "mitalikonwar20@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "wSH73281934": {
-    "phone": "919963128065",
-    "name": "Anusha Kukkadam",
-    "email": "kanusha2210@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "USH43030303": {
-    "phone": "918217416700",
-    "name": "Bhavana S",
-    "email": "Bhavana10465@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "1SH26784601": {
-    "phone": "919848005295",
-    "name": "Sanjana Boddapati",
-    "email": "bvramana.director@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "jSHp1288282": {
-    "phone": "919581618124",
-    "name": "Anuradha Mucholla",
-    "email": "anuradhamucholla@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "2SH13505580": {
-    "phone": "916309128846",
-    "name": "Bharathi Palaka",
-    "email": "mamidiyesubabu94@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "oSH56590911": {
-    "phone": "919343648087",
-    "name": "Disha Shetty",
-    "email": "shashishetty281975@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "VSH19461017": {
-    "phone": "7079",
-    "name": "Nikita Singh",
-    "email": "nikita.singh000007@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "uSHf1121857": {
-    "phone": "917909758904",
-    "name": "Sony Donderiya",
-    "email": "donderiyasony@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "rSHj3267225": {
-    "phone": "745508592",
-    "name": "Usha Rani",
-    "email": "pusharani6767@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "wSHk4987398": {
-    "phone": "8520",
-    "name": "SHk4987398",
-    "email": "venuladdu@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "eSHx4324620": {
-    "phone": "7327",
-    "name": "Ayushi Chauhan",
-    "email": "lishkars@yahoo.com",
-    "source": "whatsapp_dispatched"
-  },
-  "SSH85500095": {
-    "phone": "918871507012",
-    "name": "Lavi Dewani",
-    "email": "sunitadewani@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "8SH81119892": {
-    "phone": "916363544824",
-    "name": "Vidhya Shree",
-    "email": "vidhyashreek1504@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "BSH78800381": {
-    "phone": "919848151924",
-    "name": "Kumaripavani Gandham",
-    "email": "k.pavani.gandham@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "rSHk6937303": {
-    "phone": "919553711007",
-    "name": "Sai Namratha",
-    "email": "gopalakgk1965@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "6SH11687758": {
-    "phone": "917218826156",
-    "name": "Shraddha Chaudhary",
-    "email": "shraddhachaudhary221@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "ASH80924422": {
-    "phone": "919700106416",
-    "name": "Barla Monika",
-    "email": "barla.monika@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "USH74355841": {
-    "phone": "918108570049",
-    "name": "Devika Kudupudi",
-    "email": "devikakudupudi@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "LSH99091111": {
-    "phone": "919743396701",
-    "name": "Pooja Venkatesh",
-    "email": "venkateshlakshmi002@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "XSHa9381897": {
-    "phone": "916307434552",
-    "name": "Archishaa Mishra",
-    "email": "madhu72mishra@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "rSH34366187": {
-    "phone": "917569897963",
-    "name": "Yd Anusha",
-    "email": "divyaanusha0801@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "pSHn5519315": {
-    "phone": "9584",
-    "name": "Arti Uikey",
-    "email": "090arti@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "3SH33432868": {
-    "phone": "919640794856",
-    "name": "Dharani Murala",
-    "email": "murala.neelaveni@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "9SHk1303825": {
-    "phone": "919848618001",
-    "name": "Cp Goud",
-    "email": "sirisha.praveen10@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "xSH02850886": {
-    "phone": "918208094249",
-    "name": "Janhavi Chandanwar",
-    "email": "vaishnavichandanwar1410@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "cSHo9457245": {
-    "phone": "918790366050",
-    "name": "Lakshmi Lucky",
-    "email": "g.lakshmi731996@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "lSHt9876674": {
-    "phone": "919009279118",
-    "name": "Ranu Udaste",
-    "email": "ranuudaste940@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "3SHy8340114": {
-    "phone": "916302040568",
-    "name": "Chandana Priya",
-    "email": "chandanapriyagoud111@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "mSH80191243": {
-    "phone": "917036110612",
-    "name": "Akhila Adimoolam",
-    "email": "akhilaakhila040@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "3SHq8324963": {
-    "phone": "919703559596",
-    "name": "Saranya Arepalli",
-    "email": "workearnmoney7@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "7SH43536416": {
-    "phone": "918428301577",
-    "name": "Ss Lakshmi",
-    "email": "achievers.saraswathy@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "3SH18749420": {
-    "phone": "916268194604",
-    "name": "Nandini Uikey",
-    "email": "nandiniuikey120@gmail.com",
-    "source": "whatsapp_dispatched"
-  },
-  "4SHa4346201": {
-    "phone": "917849042076",
-    "name": "Chalasani Ammulya",
-    "email": "chalasaniammulya9971@atomicmail.io",
-    "source": "whatsapp_dispatched"
   },
   "6307434552": {
     "phone": "6307434552",
@@ -515,8 +257,8 @@
     "name": "Archishaa Mishra",
     "pid": "XSHa9381897",
     "email": "madhu72mishra@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T00:56:30.729731",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=XSHa9381897"
@@ -527,35 +269,11 @@
     "name": "Yd Anusha",
     "pid": "rSH34366187",
     "email": "divyaanusha0801@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T00:56:31.919036",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=rSH34366187"
-  },
-  "7849042076": {
-    "phone": "7849042076",
-    "full_phone": "+91 7849042076",
-    "name": "Chalasani Ammulya",
-    "pid": "4SHa4346201",
-    "email": "chalasaniammulya9971@atomicmail.io",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
-    "sent_at": "2026-10-31T14:32:46.683745",
-    "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com/profile?profileid=4SHa4346201"
-  },
-  "6268194604": {
-    "phone": "6268194604",
-    "full_phone": "+91 6268194604",
-    "name": "Nandini Uikey",
-    "pid": "3SH18749420",
-    "email": "nandiniuikey120@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
-    "sent_at": "2026-10-31T14:32:47.424154",
-    "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com/profile?profileid=3SH18749420"
   },
   "9640794856": {
     "phone": "9640794856",
@@ -563,8 +281,8 @@
     "name": "Dharani Murala",
     "pid": "3SH33432868",
     "email": "murala.neelaveni@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:48.190361",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SH33432868"
@@ -575,8 +293,8 @@
     "name": "Cp Goud",
     "pid": "9SHk1303825",
     "email": "sirisha.praveen10@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:48.875217",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=9SHk1303825"
@@ -587,8 +305,8 @@
     "name": "Janhavi Chandanwar",
     "pid": "xSH02850886",
     "email": "vaishnavichandanwar1410@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:49.575113",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=xSH02850886"
@@ -599,8 +317,8 @@
     "name": "Lakshmi Lucky",
     "pid": "cSHo9457245",
     "email": "g.lakshmi731996@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:50.287188",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=cSHo9457245"
@@ -611,8 +329,8 @@
     "name": "Ranu Udaste",
     "pid": "lSHt9876674",
     "email": "ranuudaste940@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:51.005713",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=lSHt9876674"
@@ -623,8 +341,8 @@
     "name": "Chandana Priya",
     "pid": "3SHy8340114",
     "email": "chandanapriyagoud111@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:51.729539",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SHy8340114"
@@ -635,8 +353,8 @@
     "name": "Akhila Adimoolam",
     "pid": "mSH80191243",
     "email": "akhilaakhila040@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:52.492651",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=mSH80191243"
@@ -647,11 +365,47 @@
     "name": "Saranya Arepalli",
     "pid": "3SHq8324963",
     "email": "workearnmoney7@gmail.com",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:32:53.406357",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SHq8324963"
+  },
+  "8428301577": {
+    "phone": "8428301577",
+    "full_phone": "+91 8428301577",
+    "name": "Ss Lakshmi",
+    "pid": "extracted_from_log",
+    "email": "achievers.saraswathy@gmail.com",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-10-31T15:02:55.680639",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=extracted_from_log"
+  },
+  "6268194604": {
+    "phone": "6268194604",
+    "full_phone": "+91 6268194604",
+    "name": "Nandini Uikey",
+    "pid": "3SH18749420",
+    "email": "nandiniuikey120@gmail.com",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-10-31T14:32:47.424154",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=3SH18749420"
+  },
+  "7849042076": {
+    "phone": "7849042076",
+    "full_phone": "+91 7849042076",
+    "name": "Chalasani Ammulya",
+    "pid": "4SHa4346201",
+    "email": "chalasaniammulya9971@atomicmail.io",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-10-31T14:32:46.683745",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=4SHa4346201"
   },
   "9441285296": {
     "phone": "9441285296",
@@ -660,7 +414,7 @@
     "pid": "9SH75320774",
     "email": "muraliprasuna74@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:43:35.493465",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=9SH75320774"
@@ -672,7 +426,7 @@
     "pid": "8SHz0915489",
     "email": "rajesh@samsact.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T14:55:25.633947",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=8SHz0915489"
@@ -684,7 +438,7 @@
     "pid": "extracted_from_log",
     "email": "",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T15:02:55.677973",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=extracted_from_log"
@@ -696,7 +450,7 @@
     "pid": "extracted_from_log",
     "email": "",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T15:02:55.679250",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=extracted_from_log"
@@ -708,20 +462,8 @@
     "pid": "extracted_from_log",
     "email": "",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T15:02:55.679306",
-    "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com/profile?profileid=extracted_from_log"
-  },
-  "8428301577": {
-    "phone": "8428301577",
-    "full_phone": "+91 8428301577",
-    "name": "Lead",
-    "pid": "extracted_from_log",
-    "email": "",
-    "source": "WhatsApp Dispatched",
-    "status": "dispatched",
-    "sent_at": "2026-10-31T15:02:55.680639",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=extracted_from_log"
   },
@@ -732,7 +474,7 @@
     "pid": "OSHt7949338",
     "email": "vamsinaiduarava665@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T21:51:54.797491",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=OSHt7949338"
@@ -744,7 +486,7 @@
     "pid": "jSH42036088",
     "email": "konchada.sowmya@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T21:51:56.574586",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=jSH42036088"
@@ -756,7 +498,7 @@
     "pid": "6SH32770667",
     "email": "drdilipkumard@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:22:45.662Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=6SH32770667"
@@ -768,7 +510,7 @@
     "pid": "WSH07157665",
     "email": "jakshayamurugan@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:23:09.941Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=WSH07157665"
@@ -780,7 +522,7 @@
     "pid": "FSH31941855",
     "email": "awadhesh1966engineer@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:23:24.895Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=FSH31941855"
@@ -792,7 +534,7 @@
     "pid": "kSH63760192",
     "email": "shubhu.kumbhe@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:23:39.873Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=kSH63760192"
@@ -804,7 +546,7 @@
     "pid": "1SHp1480576",
     "email": "baskartrichy@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:24:00.098Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=1SHp1480576"
@@ -816,7 +558,7 @@
     "pid": "3SH03836756",
     "email": "vendraneelima123@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:24:19.902Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SH03836756"
@@ -828,7 +570,7 @@
     "pid": "iSHk2781955",
     "email": "muruganshanmugavalli735@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:24:40.030Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=iSHk2781955"
@@ -840,7 +582,7 @@
     "pid": "4SHk4333978",
     "email": "jahnavisahare@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:24:59.893Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=4SHk4333978"
@@ -852,7 +594,7 @@
     "pid": "6SH69367030",
     "email": "k.deepika.raj.93@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:25:20.291Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=6SH69367030"
@@ -864,7 +606,7 @@
     "pid": "OSH51849538",
     "email": "keerthiramesh1974@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:25:39.886Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=OSH51849538"
@@ -876,7 +618,7 @@
     "pid": "fSH02572425",
     "email": "vijjuwomenlovelife@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:26:00.164Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=fSH02572425"
@@ -888,7 +630,7 @@
     "pid": "3SHp9722806",
     "email": "yagavijhanwar@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:26:20.293Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SHp9722806"
@@ -900,7 +642,7 @@
     "pid": "5SHq1641206",
     "email": "shivakrishna.charka@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:26:35.336Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=5SHq1641206"
@@ -912,7 +654,7 @@
     "pid": "3SHv3829694",
     "email": "sailendu62@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:26:55.174Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SHv3829694"
@@ -924,7 +666,7 @@
     "pid": "8SHt7042178",
     "email": "vidyavidya60162@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:27:15.180Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=8SHt7042178"
@@ -936,7 +678,7 @@
     "pid": "3SHc8223702",
     "email": "kanukulasoundarya123@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:27:29.997Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SHc8223702"
@@ -948,7 +690,7 @@
     "pid": "KSHf2635754",
     "email": "chavanvarsha017@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:27:50.226Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=KSHf2635754"
@@ -960,7 +702,7 @@
     "pid": "4SHw2642745",
     "email": "manojkrmishra132@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:28:10.159Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=4SHw2642745"
@@ -972,7 +714,7 @@
     "pid": "VSH42581639",
     "email": "surekhakusuma2001@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:28:35.252Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=VSH42581639"
@@ -984,7 +726,7 @@
     "pid": "oSHd6918311",
     "email": "sraoveeranki123@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:28:54.998Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=oSHd6918311"
@@ -996,7 +738,7 @@
     "pid": "qSH86106829",
     "email": "kailash.paherwar@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:29:15.193Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=qSH86106829"
@@ -1008,7 +750,7 @@
     "pid": "pSHr0261806",
     "email": "sumangouda77@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:29:35.303Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=pSHr0261806"
@@ -1020,7 +762,7 @@
     "pid": "ISH36097151",
     "email": "bathinikamala79@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:29:55.222Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=ISH36097151"
@@ -1032,7 +774,7 @@
     "pid": "RSHt5097954",
     "email": "narasimhaswamich105@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:30:10.279Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=RSHt5097954"
@@ -1044,7 +786,7 @@
     "pid": "pSH43044498",
     "email": "sweetygouda77@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:30:30.281Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=pSH43044498"
@@ -1056,7 +798,7 @@
     "pid": "TSH43949528",
     "email": "",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:30:50.154Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=TSH43949528"
@@ -1068,7 +810,7 @@
     "pid": "qSHt8160299",
     "email": "fairytalesstudio24@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T16:31:05.118Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=qSHt8160299"
@@ -1080,7 +822,7 @@
     "pid": "9SH46173278",
     "email": "rajeshwari29.narote@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T00:09:58.518852",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=9SH46173278"
@@ -1092,7 +834,7 @@
     "pid": "2SHu0834820",
     "email": "sarakshi2828@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T00:10:15.689114",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=2SHu0834820"
@@ -1104,7 +846,7 @@
     "pid": "mSH00069197",
     "email": "Vedavathitaruvu@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T00:10:26.656765",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=mSH00069197"
@@ -1116,7 +858,7 @@
     "pid": "CSHz2099764",
     "email": "shivaniwarkade502@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T01:00:35.634742",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=CSHz2099764"
@@ -1128,7 +870,7 @@
     "pid": "7SHn2945278",
     "email": "dilipkumargond56@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T01:56:21.342559",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=7SHn2945278"
@@ -1142,9 +884,8 @@
     "source": "WhatsApp Inbound/Outreach",
     "status": "replied",
     "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=OSH35198848",
-    "caste": "Goud",
-    "location": "Tenali, Andhra Pradesh"
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=OSH35198848"
   },
   "7989110923": {
     "phone": "7989110923",
@@ -1155,9 +896,8 @@
     "source": "WhatsApp Inbound/Outreach",
     "status": "replied",
     "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=cSHv4533501",
-    "caste": "Goud",
-    "location": "Mancherial, Telangana"
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=cSHv4533501"
   },
   "8523062663": {
     "phone": "8523062663",
@@ -1166,7 +906,7 @@
     "pid": "vSHo6238676",
     "email": "chollangiramyabhanu@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T10:22:41.985714",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=vSHo6238676"
@@ -1178,7 +918,7 @@
     "pid": "2SH58360459",
     "email": "nehamp1996@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T10:28:36.804478",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=2SH58360459"
@@ -1192,9 +932,8 @@
     "source": "WhatsApp Inbound/Outreach",
     "status": "replied",
     "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=zSH61298762",
-    "caste": "Goud",
-    "location": "Eluru, Andhra Pradesh"
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=zSH61298762"
   },
   "6305064177": {
     "phone": "6305064177",
@@ -1203,7 +942,7 @@
     "pid": "CSHn3835884",
     "email": "dhivydhivs@gmail.com",
     "source": "WhatsApp Dispatched",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-01T12:24:01.961950",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=CSHn3835884"
@@ -1215,20 +954,21 @@
     "pid": "rSHj3267225",
     "email": "",
     "source": "WhatsApp Sent Registry",
-    "status": "dispatched",
+    "status": "WhatsApp Dispatched",
     "sent_at": "",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=rSHj3267225"
   },
-  "60109634703": {
-    "phone": "60109634703",
-    "full_phone": "+60 109634703",
+  "0109634703": {
+    "phone": "0109634703",
+    "full_phone": "+91 0109634703",
     "name": "Bhavana Choudhary",
     "pid": "YSHp3594455",
     "email": "bhavanachoudhary98987@atomicmail.io",
     "source": "Shaadi Contacts API",
     "status": "Shaadi Auto-Replied",
     "sent_at": "2026-11-01T13:48:06",
+    "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=YSHp3594455"
   },
   "9392720264": {
@@ -1240,63 +980,8 @@
     "source": "WhatsApp Inbound/Outreach",
     "status": "replied",
     "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=4SHv3437160",
-    "caste": "Goud",
-    "location": "Hyderabad, Telangana",
-    "occupation": "Software Professional (Tech Mahindra)"
-  },
-  "4SHv3437160": {
-    "phone": "9392720264",
-    "full_phone": "+91 9392720264",
-    "name": "Bandari Akhila",
-    "pid": "4SHv3437160",
-    "email": "bandariakhila9899@gmail.com",
-    "source": "WhatsApp Inbound/Outreach",
-    "status": "replied",
-    "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=4SHv3437160",
-    "caste": "Goud",
-    "location": "Hyderabad, Telangana",
-    "occupation": "Software Professional (Tech Mahindra)"
-  },
-  "cSHv4533501": {
-    "phone": "7989110923",
-    "full_phone": "+91 7989110923",
-    "name": "Ramya Bandi",
-    "pid": "cSHv4533501",
-    "email": "ramyabandi996@gmail.com",
-    "source": "WhatsApp Inbound/Outreach",
-    "status": "replied",
-    "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=cSHv4533501",
-    "caste": "Goud",
-    "location": "Mancherial, Telangana"
-  },
-  "OSH35198848": {
-    "phone": "9553776685",
-    "full_phone": "+91 9553776685",
-    "name": "Srivalli Vaka",
-    "pid": "OSH35198848",
-    "email": "vakavenkateswaramma9@gmail.com",
-    "source": "WhatsApp Inbound/Outreach",
-    "status": "replied",
-    "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=OSH35198848",
-    "caste": "Goud",
-    "location": "Tenali, Andhra Pradesh"
-  },
-  "zSH61298762": {
-    "phone": "9966842628",
-    "full_phone": "+91 9966842628",
-    "name": "Ananthalakshmi Naragani",
-    "pid": "zSH61298762",
-    "email": "anunaragani801@gmail.com",
-    "source": "WhatsApp Inbound/Outreach",
-    "status": "replied",
-    "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com/profile?profileid=zSH61298762",
-    "caste": "Goud",
-    "location": "Eluru, Andhra Pradesh"
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=4SHv3437160"
   },
   "9949965273": {
     "phone": "9949965273",
@@ -1307,7 +992,91 @@
     "source": "WhatsApp Inbound Reply",
     "status": "replied",
     "sent_at": "2026-11-01T17:54:06.967112",
-    "profile_url": "https://my.shaadi.com",
-    "notes": "Replied on WhatsApp to Pradeep (+91 8886551138) - Parent/Guardian Contact"
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=inbound_lead_9949965273"
+  },
+  "8080065166": {
+    "phone": "8080065166",
+    "full_phone": "+91 8080065166",
+    "name": "Chanchal Goud",
+    "pid": "3SH14425945",
+    "email": "ramratigaud468624@vipshaadi.in",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-01T15:42:57.263992",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=3SH14425945"
+  },
+  "9348004983": {
+    "phone": "9348004983",
+    "full_phone": "+91 9348004983",
+    "name": "Puja Parida",
+    "pid": "PSHq6024398",
+    "email": "pujaparida181@gmail.com",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T00:10:23.166884",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=PSHq6024398"
+  },
+  "9645462574": {
+    "phone": "9645462574",
+    "full_phone": "+91 9645462574",
+    "name": "Krishnapriya Udayakumar",
+    "pid": "GSH02002136",
+    "email": "krishnapriyaudhayakumar17@gmail.com",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T00:10:24.293104",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=GSH02002136"
+  },
+  "7721848069": {
+    "phone": "7721848069",
+    "full_phone": "+91 7721848069",
+    "name": "Divyasri Koshike",
+    "pid": "0SH94847311",
+    "email": "k.divyasri12@gmail.com",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T00:10:27.351057",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=0SH94847311"
+  },
+  "7077128956": {
+    "phone": "7077128956",
+    "full_phone": "+91 7077128956",
+    "name": "Jharana Perua",
+    "pid": "VSH05637115",
+    "email": "jharanaperua@gmail.com",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T10:25:15.021936",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=VSH05637115"
+  },
+  "9400715990": {
+    "phone": "9400715990",
+    "full_phone": "+91 9400715990",
+    "name": "Chandni Aravind",
+    "pid": "2SHp8047610",
+    "email": "aravindanmster@gmail.com",
+    "source": "whatsapp_dispatched",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T12:00:00.462704",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=2SHp8047610"
+  },
+  "9440118468": {
+    "phone": "9440118468",
+    "full_phone": "+91 9440118468",
+    "name": "Pratyusha Rachabattuni",
+    "pid": "nSH20397393",
+    "email": "",
+    "source": "shaadi_outreach_master",
+    "status": "WhatsApp Contacted",
+    "sent_at": "",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=nSH20397393"
   }
 }

@@ -96,6 +96,12 @@ def main():
 
     # Profile lookup map from master
     by_pid = {r.get('Profile_ID'): r for r in master if r.get('Profile_ID')}
+    by_phone = {}
+    for r in master:
+        raw_ph = r.get('Phone') or r.get('Clean_Phone') or ''
+        d10 = re.sub(r'\D', '', str(raw_ph))[-10:]
+        if len(d10) == 10:
+            by_phone[d10] = r
 
     goud_pids = get_pid_set(goud_242)
     elite_pids = get_pid_set(elite_180)
@@ -125,7 +131,9 @@ def main():
         if pid and any(x['pid'] == pid for x in wa_leads if x.get('pid') and not x['pid'].startswith('inbound_')):
             continue
 
-        prof = by_pid.get(pid, {})
+        prof = by_pid.get(pid, {}) or by_phone.get(clean_p, {})
+        if not pid and prof.get('Profile_ID'):
+            pid = prof.get('Profile_ID')
         name = pinfo.get('name') or prof.get('Full_Name') or (f"Contact {clean_p}" if clean_p else "Lead")
         photo = prof.get('Photo_Thumbnail') or (prof.get('Photo_List', [''])[0] if prof.get('Photo_List') else '')
 
@@ -453,7 +461,7 @@ def main():
               <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> HIGH-EQ WHATSAPP CRM
               </span>
-              <span class="text-xs text-slate-400">131 Verified Contacts Mapped</span>
+              <span class="text-xs text-slate-400">{{len(wa_leads)}} Verified Contacts Mapped</span>
             </div>
             <h2 class="text-2xl font-bold font-display text-white mt-1">Instant Phone & Match Resolver</h2>
             <p class="text-xs text-slate-400 mt-0.5">Lookup any incoming WhatsApp reply number to reveal their complete verified Shaadi profile, photos, and horoscope.</p>
@@ -1026,7 +1034,7 @@ def main():
         renderWaCards(WA_LEADS);
         return;
       }}
-      const digits = query.replace(/\D/g, '');
+      const digits = query.replace(/\\D/g, '');
       const filtered = WA_LEADS.filter(l => {{
         return (l.name && l.name.toLowerCase().includes(query)) ||
                (l.pid && l.pid.toLowerCase().includes(query)) ||

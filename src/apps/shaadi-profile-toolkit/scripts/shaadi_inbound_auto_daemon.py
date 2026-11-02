@@ -9,6 +9,11 @@ import argparse
 import urllib.request
 import urllib.error
 from datetime import datetime
+try:
+    from whatsapp_crm_sync import sync_contact_to_crm
+except Exception:
+    sync_contact_to_crm = None
+
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if os.path.exists(os.path.join(SCRIPT_DIR, 'src/apps')):
@@ -521,6 +526,12 @@ def run_inbound_cycle():
             }
             save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
             log(f'Successfully queued WhatsApp message for {name} ({target_pid}) at +{clean_phone}.')
+            if sync_contact_to_crm:
+                try:
+                    sync_contact_to_crm(mobile, pid=target_pid, name=name, email=email, status='WhatsApp Dispatched', rebuild=True)
+                    log(f'✓ Auto-synced {name} (+{clean_phone}) into WhatsApp CRM & rebuilt dashboards!')
+                except Exception as e_sync:
+                    log(f'Notice: Error syncing to WhatsApp CRM: {e_sync}')
 
 def main():
     parser = argparse.ArgumentParser(description='Shaadi Inbound Auto-Responder Daemon')

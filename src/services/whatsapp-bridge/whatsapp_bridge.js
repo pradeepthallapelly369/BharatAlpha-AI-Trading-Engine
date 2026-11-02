@@ -125,7 +125,78 @@ function recordSent(phone, candidateId, name, msgId) {
 
     saveSentRegistry(registry);
     log("[Registry] Logged sent confirmation for " + (name || 'Lead') + " (+" + phone12 + " / PID: " + (candidateId || 'N/A') + ")");
+    syncToWhatsAppCRM(phone10, candidateId, name, msgId, "WhatsApp Dispatched");
 }
+
+function syncToWhatsAppCRM(phone, candidateId, name, msgId, status = "WhatsApp Dispatched") {
+    try {
+        const digits = (phone || "").replace(/\D/g, "");
+        const phone10 = digits.slice(-10);
+        if (!phone10 || phone10.length !== 10) return;
+        const phone12 = "91" + phone10;
+        const nowIso = new Date().toISOString();
+
+        // 1. Direct synchronous update of shaadi_phone_directory.json
+        const phoneDirPaths = [
+            path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/shaadi_phone_directory.json"),
+            "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/shaadi_phone_directory.json",
+            "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/shaadi_phone_directory.json"
+        ];
+
+        let phoneDir = {};
+        for (const p of phoneDirPaths) {
+            if (fs.existsSync(p)) {
+                try {
+                    phoneDir = JSON.parse(fs.readFileSync(p, "utf-8"));
+                    break;
+                } catch (e) {}
+            }
+        }
+
+        const existing = phoneDir[phone10] || {};
+        phoneDir[phone10] = {
+            phone: phone10,
+            full_phone: "+91 " + phone10,
+            name: name || existing.name || (candidateId ? candidateId : "Lead " + phone10),
+            pid: candidateId || existing.pid || "",
+            email: existing.email || "",
+            source: "whatsapp_bridge",
+            status: status,
+            sent_at: existing.sent_at || nowIso,
+            last_activity: nowIso,
+            message_id: msgId || existing.message_id || "sent_ok",
+            profile_url: (candidateId && !String(candidateId).startsWith("inbound_")) ? ("https://my.shaadi.com/profile?profileid=" + candidateId) : (existing.profile_url || "https://my.shaadi.com")
+        };
+
+        const phoneDirStr = JSON.stringify(phoneDir, null, 2);
+        for (const p of phoneDirPaths) {
+            try {
+                if (fs.existsSync(path.dirname(p))) {
+                    fs.writeFileSync(p, phoneDirStr, "utf-8");
+                }
+            } catch (e) {}
+        }
+
+        // 2. Spawn python crm sync in background to enrich with master and rebuild portal
+        const syncScript = "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/scripts/whatsapp_crm_sync.py";
+        if (fs.existsSync(syncScript)) {
+            const { spawn } = require("child_process");
+            const syncArgs = ["--phone=" + phone10];
+            if (candidateId) syncArgs.push("--pid=" + candidateId);
+            if (name) syncArgs.push("--name=" + name);
+            if (status) syncArgs.push("--status=" + status);
+            const child = spawn("python3", [syncScript, ...syncArgs], {
+                detached: true,
+                stdio: "ignore"
+            });
+            child.unref();
+            log("[CRM Auto-Sync] Triggered live CRM sync and portal rebuild for +91 " + phone10);
+        }
+    } catch (e) {
+        log("[CRM Sync Error] " + e.message);
+    }
+}
+
 
 const args = process.argv.slice(2);
 const isStatusCheck = args.includes("--status");
@@ -167,6 +238,8 @@ const client = new Client({
     puppeteer: {
         executablePath: "/usr/bin/google-chrome",
         headless: true,
+        protocolTimeout: 180000,
+        timeout: 180000,
         args: [
             "--no-sandbox",
             "--disable-setuid-sandbox",
@@ -210,6 +283,39 @@ client.on("qr", async (qr) => {
         }
     } catch (e) {
         log("[QR] Error exporting QR asset: " + e.message);
+    }
+});
+
+
+client.on("message_create", async (msg) => {
+    try {
+        if (!msg.fromMe) return;
+        if (!msg.to || msg.to.endsWith("@g.us") || msg.to.endsWith("@newsletter") || msg.to.includes("status@broadcast")) return;
+        
+        const raw = msg.to.replace("@c.us", "").replace(/\D/g, "");
+        const phone10 = raw.slice(-10);
+        if (phone10.length === 10) {
+            log("[Auto CRM] Outbound WhatsApp message detected to +91 " + phone10 + ". Auto-registering in WhatsApp CRM...");
+            recordSent(phone10, null, null, msg.id ? msg.id._serialized : "manual_send");
+        }
+    } catch (e) {
+        log("[Auto CRM Message Error]: " + e.message);
+    }
+});
+
+client.on("message", async (msg) => {
+    try {
+        if (msg.fromMe) return;
+        if (!msg.from || msg.from.endsWith("@g.us") || msg.from.endsWith("@newsletter")) return;
+        
+        const raw = msg.from.replace("@c.us", "").replace(/\D/g, "");
+        const phone10 = raw.slice(-10);
+        if (phone10.length === 10) {
+            log("[Auto CRM] Inbound WhatsApp reply from +91 " + phone10 + ". Updating CRM status to 'Replied'...");
+            syncToWhatsAppCRM(phone10, null, null, msg.id ? msg.id._serialized : "reply", "Replied");
+        }
+    } catch (e) {
+        log("[Auto CRM Inbound Error]: " + e.message);
     }
 });
 
