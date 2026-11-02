@@ -23,7 +23,7 @@ import urllib.request
 from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-TOOLKIT_DIR = os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit')
+TOOLKIT_DIR = os.path.dirname(BASE_DIR)
 DATA_DIR = os.path.join(TOOLKIT_DIR, 'data')
 MASTER_JSON = os.path.join(DATA_DIR, 'shaadi_outreach_master.json')
 CANDIDATES_JSON = os.path.join(DATA_DIR, 'candidates_180_elite_33_gunas.json')

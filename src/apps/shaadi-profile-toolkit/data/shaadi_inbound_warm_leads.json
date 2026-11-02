@@ -419,5 +419,50 @@
     "detected_at": "2026-10-30T22:19:38.243304",
     "was_beaconed": false,
     "contact_status": "Uncontacted"
+  },
+  "mSH30096160": {
+    "pid": "mSH30096160",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "pSH85281858": {
+    "pid": "pSH85281858",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "7SH42702364": {
+    "pid": "7SH42702364",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "3SHn7223296": {
+    "pid": "3SHn7223296",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "0SH18496952": {
+    "pid": "0SH18496952",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "RSH72129899": {
+    "pid": "RSH72129899",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "RSH68428114": {
+    "pid": "RSH68428114",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "7SH68801982": {
+    "pid": "7SH68801982",
+    "discovered_at": "2026-11-01 02:38:16 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "tSH93865904": {
+    "pid": "tSH93865904",
+    "discovered_at": "2026-11-01 04:16:38 IST",
+    "source": "Sunday Mega Beacon Reciprocal View"
   }
 }

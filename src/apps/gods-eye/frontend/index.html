@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOD'S EYE // Unified Autonomous OSINT & Intelligence Reconnaissance Portal</title>
+
+  <!-- Google Fonts: Rajdhani, JetBrains Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vis.js Network for Knowledge Graph -->
+  <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+  <!-- Leaflet CSS & JS for Geospatial Intelligence -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+  <!-- Top HUD Telemetry Bar -->
+  <header class="hud-header">
+    <div class="brand-section">
+      <div class="brand-logo-eye"></div>
+      <div class="brand-titles">
+        <h1>GOD'S EYE <span style="font-size:0.8rem;color:var(--accent-crimson);font-family:var(--font-mono);border:1px solid var(--accent-crimson);padding:2px 6px;border-radius:4px;">ALPHA-RECON</span></h1>
+        <div class="tagline">Unified Autonomous OSINT & Entity Intelligence Engine</div>
+      </div>
+    </div>
+
+    <div class="telemetry-bar">
+      <div class="hud-pill">
+        <span class="status-dot"></span>
+        <span>GRID LOCK: ORBITAL ACTIVE</span>
+      </div>
+      <div class="hud-pill">
+        <span style="color:var(--accent-cyan);">692 SIGNATURES</span>
+      </div>
+      <div class="hud-pill">
+        <span style="color:var(--accent-amber);">AI BRAIN: CHATGPT ASTRA</span>
+      </div>
+      <button id="btn-sound-toggle" class="sound-btn">
+        <span>🔊 AUDIO HUD [ON]</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Application Body -->
+  <main class="app-layout">
+
+    <!-- Mode Navigation Tabs -->
+    <nav class="nav-hud-tabs">
+      <button class="hud-tab-btn active" data-tab="view-omni">👁️ OMNISCIENCE (FUSION SEARCH)</button>
+      <button class="hud-tab-btn" data-tab="view-image">📷 VISUAL & EXIF RECON</button>
+      <button class="hud-tab-btn" data-tab="view-identity">👤 IDENTITY & 600+ FOOTPRINT</button>
+      <button class="hud-tab-btn" data-tab="view-geo">🛰️ GEOSPATIAL & CHRONOLOCATION</button>
+      <button class="hud-tab-btn" data-tab="view-dorks">🔍 GOOGLE DORKS & WIKI INTEL</button>
+    </nav>
+
+    <!-- TAB 1: OMNISCIENCE FUSION SEARCH -->
+    <section id="view-omni" class="tab-view-content" style="display:block;">
+      <div class="grid-recon-columns">
+        
+        <!-- Left: Target Input Radar HUD -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title">🎯 MULTIMODAL TARGET SEED</div>
+            <span class="badge-hud cyan">CONVERGENCE</span>
+          </div>
+
+          <div class="radar-hud-box">
+            <div class="radar-sweep-beam"></div>
+          </div>
+
+          <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;">Quick Presets:</span>
+            <button onclick="loadPresetDemo('pradeep')" class="badge-hud cyan" style="cursor:pointer;border:none;">Pradeep Thallapelly</button>
+            <button onclick="loadPresetDemo('osint_landmark')" class="badge-hud emerald" style="cursor:pointer;border:none;">Charminar Geotag</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Name / Entity</label>
+            <input type="text" id="omni-name" class="input-hud" placeholder="e.g. Pradeep Thallapelly, John Doe, Satya Nadella">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Known Handle / Username / Nickname</label>
+            <input type="text" id="omni-handle" class="input-hud" placeholder="e.g. pradeepthallapelly, johndoe">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Location / Landmark / City / Country</label>
+            <input type="text" id="omni-loc" class="input-hud" placeholder="e.g. Hyderabad, India, or London UK, or GPS coordinates">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Photo / Avatar (Upload File or URL)</label>
+            <input type="file" id="omni-file" accept="image/*" class="input-hud" style="margin-bottom:8px;">
+            <input type="text" id="omni-img-url" class="input-hud" placeholder="Or paste public image URL: https://...">
+          </div>
+
+          <button id="btn-launch-omni" onclick="launchOmniscienceRecon()" class="btn-recon-launch">
+            <span>👁️ INITIALIZE GOD'S EYE RECONNAISSANCE</span>
+          </button>
+        </div>
+
+        <!-- Right: Visualization & Graph Canvas -->
+        <div class="results-container">
+          <div class="glass-panel">
+            <div class="panel-header">
+              <div class="panel-title">🕸️ SYNAPSE KNOWLEDGE GRAPH</div>
+              <div class="badges-row">
+                <span class="badge-hud crimson">Target Core</span>
+                <span class="badge-hud cyan">Accounts</span>
+                <span class="badge-hud emerald">Locations</span>
+                <span class="badge-hud purple">Media</span>
+              </div>
+            </div>
+            <div id="synapse-graph-canvas"></div>
+            <div style="font-size:0.8rem;color:var(--text-dim);margin-top:8px;">
+              Tip: Drag nodes, scroll to zoom, click any node to inspect deep attributes in the terminal feed.
+            </div>
+          </div>
+
+          <!-- Discovered Profiles & Map Preview -->
+          <div class="glass-panel">
+            <div class="panel-header">
+              <div class="panel-title">⚡ REAL-TIME DISCOVERED ACCOUNTS & DIGITAL ASSETS</div>
+            </div>
+            <div id="omni-discovered-profiles" class="profiles-cards-grid">
+              <div style="color:var(--text-dim);padding:20px;grid-column:1/-1;">Run search to correlate profiles across 600+ platforms.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: IMAGE & VISUAL RECON -->
+    <section id="view-image" class="tab-view-content" style="display:none;">
+      <div class="grid-recon-columns">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title">📷 VISUAL FORENSICS & REVERSE SEARCH</div>
+          </div>
+
+          <div id="img-dropzone" class="dropzone-container">
+            <div class="dropzone-icon">⤓</div>
+            <div class="dropzone-text">Drag & Drop Image Here or Click to Browse</div>
+            <input type="file" id="img-file-input" accept="image/*" style="display:none;">
+            <img id="img-preview-tag" class="preview-thumb" style="display:none;" alt="Preview">
+          </div>
+
+          <div class="form-group" style="margin-top:16px;">
+            <label class="form-label">Or Image URL</label>
+            <input type="text" id="img-url-input" class="input-hud" placeholder="https://example.com/photo.jpg">
+          </div>
+
+          <button onclick="launchImageRecon()" class="btn-recon-launch">
+            <span>🔍 EXTRACT FORENSICS & REVERSE PIVOT</span>
+          </button>
+        </div>
+
+        <div id="img-results-box" class="glass-panel" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title">📊 FORENSIC SIGNATURE & MULTI-ENGINE REVERSE LAUNCHER</div>
+          </div>
+
+          <div id="img-hashes-display" class="badges-row"></div>
+
+          <h3 style="font-family:var(--font-hud);color:var(--accent-cyan);margin:16px 0 8px 0;">🌐 Direct Multi-Engine Search Pivots</h3>
+          <div id="img-reverse-pivots" class="pivot-buttons-grid"></div>
+
+          <h3 style="font-family:var(--font-hud);color:var(--accent-emerald);margin:24px 0 8px 0;">📝 EXIF Metadata Tags</h3>
+          <table style="width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:0.85rem;">
+            <tbody id="img-exif-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IDENTITY & 600+ PLATFORMS -->
+    <section id="view-identity" class="tab-view-content" style="display:none;">
+      <div class="glass-panel" style="margin-bottom:20px;">
+        <div class="panel-header">
+          <div class="panel-title">👤 USERNAME RECONNAISSANCE SCANNER</div>
+          <span class="badge-hud emerald">WHATSMYNAME 600+ INTEGRATION</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 200px 220px;gap:14px;align-items:flex-end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Username / Account Handle</label>
+            <input type="text" id="ident-username" class="input-hud" placeholder="e.g. pradeepthallapelly">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Category</label>
+            <select id="ident-category" class="input-hud" style="background:#0b111e;">
+              <option value="all">All Categories</option>
+              <option value="coding">Coding & Tech</option>
+              <option value="social">Social Media</option>
+              <option value="business">Business / Career</option>
+              <option value="media">Media & Video</option>
+              <option value="messaging">Messaging & Chat</option>
+              <option value="gaming">Gaming</option>
+            </select>
+          </div>
+
+          <button onclick="launchIdentityRecon()" class="btn-recon-launch" style="height:46px;">
+            <span>🚀 SCAN FOOTPRINT</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="panel-header">
+          <div class="panel-title">🌐 DISCOVERED PROFILES & METRICS</div>
+        </div>
+        <div id="ident-results-grid" class="profiles-cards-grid">
+          <div style="color:var(--text-dim);padding:20px;grid-column:1/-1;">Enter username and click 'Scan Footprint'.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GEOSPATIAL & CHRONOLOCATION -->
+    <section id="view-geo" class="tab-view-content" style="display:none;">
+      <div class="grid-recon-columns">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title">🛰️ GEOSPATIAL RECONNAISSANCE</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Location / Address / Landmark</label>
+            <input type="text" id="geo-query-input" class="input-hud" placeholder="e.g. Charminar Hyderabad, or Eiffel Tower">
+          </div>
+
+          <button onclick="launchGeoRecon()" class="btn-recon-launch">
+            <span>📍 LOCK COORDINATES</span>
+          </button>
+
+          <h3 style="font-family:var(--font-hud);color:var(--accent-amber);margin:24px 0 8px 0;">☀️ Chronolocation (Shadow Azimuth)</h3>
+          <div id="geo-solar-box" style="background:rgba(6,9,15,0.7);padding:14px;border-radius:6px;border:1px solid var(--border-subtle);">
+            <div style="color:var(--text-dim);font-size:0.85rem;">Lock coordinates to compute solar altitude and shadow multiplier.</div>
+          </div>
+
+          <h3 style="font-family:var(--font-hud);color:var(--accent-cyan);margin:24px 0 8px 0;">🏢 Nearby Critical Infrastructure (Overpass)</h3>
+          <div id="geo-pois-list" style="display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;">
+            <div style="color:var(--text-dim);font-size:0.85rem;">No POIs loaded yet.</div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title">🗺️ SATELLITE & TACTICAL MAP HUD</div>
+          </div>
+          <div id="geo-map-canvas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DORKS & WIKI INTEL -->
+    <section id="view-dorks" class="tab-view-content" style="display:none;">
+      <div class="glass-panel" style="margin-bottom:20px;">
+        <div class="panel-header">
+          <div class="panel-title">🔍 TARGETED GOOGLE DORKS GENERATOR</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 200px;gap:14px;align-items:flex-end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Target Name / Entity</label>
+            <input type="text" id="dork-name-input" class="input-hud" placeholder="e.g. Pradeep Thallapelly">
+          </div>
+
+          <button onclick="launchDorkRecon()" class="btn-recon-launch" style="height:46px;">
+            <span>⚡ GENERATE DORKS</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="dork-wiki-box" style="margin-bottom:20px;"></div>
+      <div id="dork-categories-container"></div>
+    </section>
+
+    <!-- Live Telemetry Terminal Log -->
+    <div class="glass-panel" style="padding:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-emerald);">// GOD'S EYE TELEMETRY & LIVE RECON FEED</span>
+        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);">SYSTEM: ONLINE</span>
+      </div>
+      <div id="terminal-logs" class="terminal-card"></div>
+    </div>
+
+  </main>
+
+  <!-- Executive Intelligence Dossier Modal -->
+  <div id="dossier-modal" class="modal-backdrop">
+    <div class="dossier-modal-window">
+      <div class="dossier-modal-header">
+        <div class="dossier-classification">
+          <span>⚠️</span>
+          <span>INTELLIGENCE DOSSIER // CHATGPT ASTRA (1.05M REASONING)</span>
+        </div>
+        <button onclick="closeDossierModal()" class="btn-secondary">&times; CLOSE</button>
+      </div>
+
+      <div id="dossier-markdown-body" class="dossier-content-scroll"></div>
+
+      <div class="dossier-modal-footer">
+        <button onclick="copyDossier()" class="btn-secondary">📋 COPY TO CLIPBOARD</button>
+        <button onclick="downloadDossier()" class="btn-recon-launch" style="width:auto;padding:8px 18px;font-size:1rem;">
+          <span>💾 DOWNLOAD DOSSIER (.MD)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App -->
+  <script src="/static/app.js"></script>
+</body>
+</html>

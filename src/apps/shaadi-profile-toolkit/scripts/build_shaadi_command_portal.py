@@ -803,7 +803,10 @@ def main():
             dst_dash = os.path.join(dash_dir, cfile)
             shutil.copy2(src, dst_dash)
             dst_docs = os.path.join(docs_dir, cfile)
-            shutil.copy2(src, dst_docs)
+            try:
+                shutil.copy2(src, dst_docs)
+            except shutil.SameFileError:
+                pass
             print(f"Synced companion: {cfile} -> dashboard/ & Documents/")
 
 if __name__ == "__main__":

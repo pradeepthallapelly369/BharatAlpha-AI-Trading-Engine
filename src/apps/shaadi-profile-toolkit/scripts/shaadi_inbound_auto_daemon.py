@@ -68,6 +68,9 @@ def save_sent_registry(reg):
 def is_already_sent_history(phone=None, pid=None):
     reg = load_sent_registry()
     wa_dispatched = load_json(WHATSAPP_DISPATCHED_FILE, default={})
+    queue = load_json(WHATSAPP_QUEUE_FILE, default=[])
+    if not isinstance(queue, list):
+        queue = []
 
     # Check PID
     if pid:
@@ -82,6 +85,9 @@ def is_already_sent_history(phone=None, pid=None):
                 return True, f"PID digits {pid_digits} in whatsapp_dispatched.json"
             if pid_digits in reg.get('profile_ids', {}):
                 return True, f"PID digits {pid_digits} in sent_registry"
+        for q_item in queue:
+            if str(q_item.get('candidate_id', '')).strip() == pid_clean:
+                return True, f"PID {pid_clean} currently in outbox queue"
 
     # Check Phone
     if phone:
@@ -95,6 +101,11 @@ def is_already_sent_history(phone=None, pid=None):
             dp_digits = ''.join(c for c in dp if c.isdigit())
             if dp_digits[-10:] == phone10:
                 return True, f"Phone +{phone12} in whatsapp_dispatched under {dpid}"
+        for q_item in queue:
+            qp = str(q_item.get('phone', ''))
+            qp_digits = ''.join(c for c in qp if c.isdigit())
+            if qp_digits[-10:] == phone10:
+                return True, f"Phone +{phone12} currently in outbox queue"
 
     return False, ""
 
@@ -192,22 +203,40 @@ def get_headers(token, app_key):
         'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
     }
 
-def fetch_live_accepted(member_id, token, app_key):
-    payload = {
-        'accepted': {
-            'method': 'get',
-            'relative_url': f'/inbox/{member_id}?type=connect&action=accepted'
+def fetch_live_accepted(member_id, token, app_key, max_pages=12):
+    all_accepted = []
+    seen_ids = set()
+    for page in range(1, max_pages + 1):
+        payload = {
+            'accepted': {
+                'method': 'get',
+                'relative_url': f'/inbox/{member_id}?type=connect&action=accepted&page={page}'
+            }
         }
-    }
-    url = f'https://ww4.shaadi.com/api/batch/{member_id}'
-    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers=get_headers(token, app_key), method='POST')
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            res = json.loads(resp.read().decode('utf-8'))
-            return res.get('accepted', {}).get('data', [])
-    except Exception as e:
-        log(f'Error fetching live accepted inbox: {e}')
-        return []
+        url = f'https://ww4.shaadi.com/api/batch/{member_id}'
+        req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers=get_headers(token, app_key), method='POST')
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                res = json.loads(resp.read().decode('utf-8'))
+                items = res.get('accepted', {}).get('data', [])
+                if not items:
+                    break
+                for item in items:
+                    pb = item.get('profileBrief', {})
+                    brief_id = pb.get('id')
+                    conn = item.get('connect', {})
+                    pid = conn.get('to') or conn.get('from') or brief_id
+                    if pid and pid in seen_ids:
+                        continue
+                    if pid:
+                        seen_ids.add(pid)
+                    all_accepted.append(item)
+                if len(items) < 10:
+                    break
+        except Exception as e:
+            log(f'Error fetching live accepted inbox (page {page}): {e}')
+            break
+    return all_accepted
 
 def check_chat_replies_status(member_id, target_pid, token, app_key):
     url = f'https://ww4.shaadi.com/api/messages/{member_id}?recipient_ids={target_pid}&type=unified'
@@ -487,30 +516,11 @@ def run_inbound_cycle():
                 'email': email,
                 'profile_id': target_pid,
                 'queued_at': datetime.now().isoformat(),
+                'status': 'queued',
                 'message': wa_template
             }
             save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
-
-            # Record to permanent sent registry immediately
-            reg = load_sent_registry()
-            if 'phones' not in reg: reg['phones'] = {}
-            if 'profile_ids' not in reg: reg['profile_ids'] = {}
-            entry = {
-                'phone10': p10,
-                'full_phone': clean_phone,
-                'profile_id': target_pid,
-                'name': name,
-                'first_sent_at': datetime.now().isoformat(),
-                'send_count': 1
-            }
-            reg['phones'][p10] = entry
-            reg['phones'][clean_phone] = entry
-            reg['profile_ids'][target_pid] = p10
-            pid_digits = ''.join(c for c in target_pid if c.isdigit())
-            if pid_digits:
-                reg['profile_ids'][pid_digits] = p10
-            save_sent_registry(reg)
-            log(f'Successfully recorded dispatch & updated sent registry for {name} ({target_pid}).')
+            log(f'Successfully queued WhatsApp message for {name} ({target_pid}) at +{clean_phone}.')
 
 def main():
     parser = argparse.ArgumentParser(description='Shaadi Inbound Auto-Responder Daemon')

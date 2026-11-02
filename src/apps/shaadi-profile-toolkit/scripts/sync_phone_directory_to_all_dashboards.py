@@ -110,6 +110,7 @@ if os.path.exists(review_file):
         )
 
         # Add WhatsApp filter button in HTML
+        content = re.sub(r'💬 WhatsApp Replied \(\d+\)', f'💬 WhatsApp Replied ({len(phone_dir)})', content)
         if 'id="btn-whatsapp"' not in content:
             wa_btn = '<button onclick="setFilter(\'whatsapp\')" id="btn-whatsapp" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-800 transition">💬 WhatsApp Replied (' + str(len(phone_dir)) + ')</button>'
             content = content.replace(
@@ -129,7 +130,7 @@ if os.path.exists(review_file):
         print("Updated Shaadi_180_Elite_33_Gunas_Review.html with WhatsApp phone search!")
 
 # 2. Re-run build_visitor_beacon_dashboard.py
-subprocess.run([sys.executable, os.path.join(BASE_DIR, 'build_visitor_beacon_dashboard.py')])
+subprocess.run([sys.executable, os.path.join(BASE_DIR, 'src/apps/shaadi-profile-toolkit/scripts/build_visitor_beacon_dashboard.py')])
 
 # 3. Update shaadi_outreach_master.json with all phone numbers
 master_file = os.path.join(TOOLKIT_DATA, 'shaadi_outreach_master.json')

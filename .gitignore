@@ -105,3 +105,18 @@ shaadi_session.json
 *shaadi_session*.json
 shaadi_113_dispatch_log.json
 shaadi_beacon_queue_2000.json
+
+# Root copies of curation workbooks (canonical in src/apps/shaadi-profile-toolkit/data)
+/Shaadi_150_Elite_33_Gunas_Curation.xlsx
+/Shaadi_180_Elite_33_Gunas_Curation.xlsx
+
+# Root clone of God's Eye (canonical in src/apps/gods-eye and github:pradeepthallapelly369/gods-eye)
+/gods-eye
+/gods-eye/
+
+# WhatsApp QR Code ephemeral authentication tokens
+whatsapp_qr.*
+*whatsapp_qr*
+
+# Large temporary beacon queues
+shaadi_beacon_queue_*.json

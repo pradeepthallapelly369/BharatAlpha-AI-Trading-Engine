@@ -192,8 +192,10 @@ def is_quota_exceeded(code, res):
     return False
 
 def seconds_until_midnight_renewal():
-    """Calculates seconds until 12:01:00 AM IST of the next calendar renewal window."""
+    """Calculates seconds until renewal window. If right around midnight (<00:20), sleep 5m for server clock rollover."""
     now = datetime.now()
+    if now.hour == 0 and now.minute < 20:
+        return 300.0
     target = datetime(now.year, now.month, now.day, 0, 1, 0)
     if now >= target:
         tomorrow = now.date() + timedelta(days=1)
@@ -202,18 +204,22 @@ def seconds_until_midnight_renewal():
     return max(delta, 0.0)
 
 def sleep_until_midnight_renewal():
+    now = datetime.now()
+    if now.hour == 0 and now.minute < 20:
+        log('⏳ Quota limit reported near midnight (Shaadi server clock lag ~10m). Retrying in 5 minutes...')
+        time.sleep(300)
+        return
     sec = seconds_until_midnight_renewal()
     target_dt = datetime.now() + timedelta(seconds=sec)
     log(f'🌙 [DAILY QUOTA LIMIT REACHED] Entering standby mode until 12:01:00 AM IST.')
     log(f'⏰ Renewal target time: {target_dt.strftime("%Y-%m-%d %H:%M:%S IST")} (sleeping {sec/3600:.2f} hours / {sec:.0f} seconds)')
 
-    # Periodic heartbeats while sleeping
     while True:
         remaining = seconds_until_midnight_renewal()
         if remaining <= 15:
             time.sleep(remaining)
             break
-        step = min(remaining - 10, 600)  # check every 10 min
+        step = min(remaining - 10, 600)
         log(f'⏳ Standby countdown: {remaining/3600:.2f}h remaining until 12:01 AM renewal...')
         time.sleep(step)
 

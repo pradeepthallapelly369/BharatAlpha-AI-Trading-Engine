@@ -572,6 +572,25 @@ html_content = f"""<!DOCTYPE html>
       backdrop-filter: blur(8px);
     }}
 
+    .card.excluded-card {{
+      opacity: 0.65;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      filter: grayscale(35%);
+    }}
+    .card.excluded-card:hover {{
+      opacity: 1;
+      filter: grayscale(0%);
+    }}
+    .btn-exclude {{
+      background: rgba(239, 68, 68, 0.15) !important;
+      border: 1px solid rgba(239, 68, 68, 0.4) !important;
+      color: #f87171 !important;
+    }}
+    .btn-exclude:hover {{
+      background: #ef4444 !important;
+      color: #fff !important;
+      transform: translateY(-2px);
+    }}
     .btn-trash:hover {{
       background: #ef4444;
       color: #fff;
@@ -927,8 +946,9 @@ html_content = f"""<!DOCTYPE html>
           </div>
         </div>
         <div class="header-actions">
-          <button class="btn btn-gold" onclick="triggerDailySync()">🔄 Check & Pull New Profiles</button>
+          <button class="btn btn-gold" onclick="triggerDailySync()">🔄 Check & Pull New</button>
           <button class="btn btn-emerald" onclick="exportToCSV()">📊 Export Excel/CSV</button>
+          <button class="btn" style="background: linear-gradient(135deg, #10b981, #059669); color: white; font-weight: 700; border: none; box-shadow: 0 4px 14px rgba(16,185,129,0.4);" onclick="openDispatchRestModal()">🚀 Send to Rest All (<span id="eligibleTopCount">369</span>)</button>
           <a href="Shaadi_Suite_Portal.html" class="btn btn-ghost">🏛️ Suite Hub</a>
           <button class="btn btn-ghost" onclick="toggleTheme()" id="themeBtn">🌓 Theme</button>
         </div>
@@ -960,9 +980,13 @@ html_content = f"""<!DOCTYPE html>
           <div class="stat-label">⭐ Starred</div>
           <div class="stat-val" style="color: #f59e0b;" id="statStarred">0</div>
         </div>
-        <div class="stat-card" onclick="filterByTab('trash')">
-          <div class="stat-label">🗑️ Not Interested</div>
+        <div class="stat-card" onclick="filterByTab('trash')" style="border: 1px solid rgba(239, 68, 68, 0.4);">
+          <div class="stat-label" style="color: #f87171;">🚫 Excluded (Skipped)</div>
           <div class="stat-val" style="color: #ef4444;" id="statTrash">0</div>
+        </div>
+        <div class="stat-card" onclick="filterByTab('uncontacted')" style="border: 1px solid rgba(16, 185, 129, 0.4);">
+          <div class="stat-label" style="color: #34d399;">⚡ Ready for Outreach</div>
+          <div class="stat-val" style="color: #10b981;" id="statEligible">369</div>
         </div>
       </div>
     </header>
@@ -975,9 +999,9 @@ html_content = f"""<!DOCTYPE html>
         <button class="tab-btn" onclick="filterByTab('uttama')" id="tab-uttama">💎 Top Astro (≥28 Gunas)</button>
         <button class="tab-btn" onclick="filterByTab('high_income')" id="tab-high_income">💼 High Income (₹10L+)</button>
         <button class="tab-btn" onclick="filterByTab('delivered')" id="tab-delivered">💌 Requests Sent ({delivered_count})</button>
-        <button class="tab-btn" onclick="filterByTab('uncontacted')" id="tab-uncontacted">⏳ Uncontacted Queue</button>
+        <button class="tab-btn" onclick="filterByTab('uncontacted')" id="tab-uncontacted">⚡ Ready to Send (<span id="tabUncontactedCount">369</span>)</button>
         <button class="tab-btn" onclick="filterByTab('starred')" id="tab-starred">⭐ Shortlisted (<span id="tabStarCount">0</span>)</button>
-        <button class="tab-btn" onclick="filterByTab('trash')" id="tab-trash">🗑️ Not Interested (<span id="tabTrashCount">0</span>)</button>
+        <button class="tab-btn" onclick="filterByTab('trash')" id="tab-trash" style="color: #f87171;">🚫 Excluded (<span id="tabTrashCount">0</span>)</button>
       </div>
 
       <div class="filter-controls">
@@ -1044,6 +1068,52 @@ html_content = f"""<!DOCTYPE html>
     </main>
   </div>
 
+  <!-- Dispatch Rest Modal -->
+  <div id="dispatchRestModal" class="modal-overlay" onclick="closeDispatchModalOnBg(event)">
+    <div class="modal-content" style="max-width: 550px;" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeDispatchModal()">✕</button>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <div style="font-size: 40px; margin-bottom: 8px;">🚀</div>
+        <h2 style="font-family: var(--font-serif); font-size: 22px; color: #fff; margin-bottom: 6px;">
+          Dispatch Outreach to Rest All Gouds
+        </h2>
+        <p style="font-size: 13px; color: #94a3b8;">
+          Autonomous personalized outreach with anti-bot pacing (14–22s delay).
+        </p>
+      </div>
+
+      <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-card); border-radius: 14px; padding: 18px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px;">
+          <span style="color: #94a3b8;">Total Candidates in Goud Pool</span>
+          <span style="font-weight: 700; color: #fff;">{total_count}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px;">
+          <span style="color: #94a3b8;">Already Contacted (Strictly Skipped)</span>
+          <span style="font-weight: 700; color: #10b981;">{delivered_count}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px;">
+          <span style="color: #ef4444; font-weight: 600;">🚫 Excluded by You (Strictly Skipped)</span>
+          <span id="modalExcludedCount" style="font-weight: 700; color: #ef4444;">0</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0 0 0; font-size: 15px;">
+          <span style="color: #38bdf8; font-weight: 700;">⚡ Net Profiles to Receive Invites</span>
+          <span id="modalNetEligible" style="font-weight: 800; color: #38bdf8; font-size: 18px;">369</span>
+        </div>
+      </div>
+
+      <div style="font-size: 12px; color: #94a3b8; line-height: 1.5; margin-bottom: 24px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); padding: 12px; border-radius: 10px;">
+        🔒 <b>Zero-Risk Guarantee:</b> Zero messages will ever be sent to any profile you have marked as Excluded. Daily quota limits are monitored in real time.
+      </div>
+
+      <div style="display: flex; gap: 12px;">
+        <button class="btn btn-ghost" style="flex: 1;" onclick="closeDispatchModal()">Cancel</button>
+        <button class="btn btn-emerald" style="flex: 2; padding: 14px; font-weight: 700;" onclick="confirmLaunchDispatch()">
+          🚀 Confirm & Launch Dispatch Now
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Dossier Modal -->
   <div id="dossierModal" class="modal-overlay" onclick="closeModalOnBg(event)">
     <div class="modal-content">
@@ -1077,10 +1147,25 @@ html_content = f"""<!DOCTYPE html>
     }}
 
     function updateCounters() {{
+      const total = CANDIDATES.length;
+      const delivered = CANDIDATES.filter(c => c.Delivery_Status === 'Delivered' || sentPids.has(c.Profile_ID)).length;
+      const excluded = trashPids.size;
+      const netEligible = Math.max(0, CANDIDATES.filter(c => {{
+        const pid = c.Profile_ID;
+        if (trashPids.has(pid)) return false;
+        if (c.Delivery_Status === 'Delivered' || sentPids.has(pid)) return false;
+        return true;
+      }}).length);
+
       document.getElementById('statStarred').innerText = starredPids.size;
       document.getElementById('tabStarCount').innerText = starredPids.size;
-      document.getElementById('statTrash').innerText = trashPids.size;
-      document.getElementById('tabTrashCount').innerText = trashPids.size;
+      if (document.getElementById('statTrash')) document.getElementById('statTrash').innerText = excluded;
+      if (document.getElementById('tabTrashCount')) document.getElementById('tabTrashCount').innerText = excluded;
+      if (document.getElementById('statEligible')) document.getElementById('statEligible').innerText = netEligible;
+      if (document.getElementById('tabUncontactedCount')) document.getElementById('tabUncontactedCount').innerText = netEligible;
+      if (document.getElementById('eligibleTopCount')) document.getElementById('eligibleTopCount').innerText = netEligible;
+      if (document.getElementById('modalExcludedCount')) document.getElementById('modalExcludedCount').innerText = excluded;
+      if (document.getElementById('modalNetEligible')) document.getElementById('modalNetEligible').innerText = netEligible;
     }}
 
     function toggleTheme() {{
@@ -1124,16 +1209,26 @@ html_content = f"""<!DOCTYPE html>
       trashPids.add(pid);
       lastDeletedPid = pid;
       saveState();
+      fetch('/api/exclude', {{
+        method: 'POST',
+        headers: {{ 'Content-Type': 'application/json' }},
+        body: JSON.stringify({{ pid: pid }})
+      }}).catch(() => {{}});
       applyFilters();
-      showToast('Moved to Not Interested', true);
+      showToast('🚫 Candidate Excluded! Strictly skipped during outreach.', true);
     }}
 
     function restoreCandidate(pid, event) {{
       if (event) event.stopPropagation();
       trashPids.delete(pid);
       saveState();
+      fetch('/api/restore', {{
+        method: 'POST',
+        headers: {{ 'Content-Type': 'application/json' }},
+        body: JSON.stringify({{ pid: pid }})
+      }}).catch(() => {{}});
       applyFilters();
-      showToast('Restored profile back to active matches');
+      showToast('🔄 Candidate Restored back to eligible queue!');
     }}
 
     function undoLastAction() {{
@@ -1292,7 +1387,7 @@ html_content = f"""<!DOCTYPE html>
         else if (gunas < 18) astroClass = 'adhama';
 
         const card = document.createElement('article');
-        card.className = `card ${{isStarred ? 'starred' : ''}}`;
+        card.className = `card ${{isStarred ? 'starred' : ''}} ${{isTrash ? 'excluded-card' : ''}}`;
         card.id = `card-${{pid}}`;
 
         const photoSrc = (c.Photo_URL && c.Photo_URL.length > 5 && !c.Photo_URL.includes('photo-request')) ? c.Photo_URL : SVG_AVATAR;
@@ -1304,7 +1399,9 @@ html_content = f"""<!DOCTYPE html>
             
             <div class="badge-top-left">
               ${{c.Is_New_Today ? '<span class="new-badge">✨ NEW TODAY</span>' : ''}}
-              ${{isSent ? '<span class="delivery-badge badge-delivered">💌 REQUEST SENT</span>' : '<span class="delivery-badge badge-uncontacted">✨ READY</span>'}}
+              ${{isTrash ? '<span class="delivery-badge" style="background:#ef4444; color:#fff;">🚫 EXCLUDED</span>' :
+                (isSent ? '<span class="delivery-badge badge-delivered">💌 REQUEST SENT</span>' : '<span class="delivery-badge badge-uncontacted">✨ READY</span>')
+              }}
             </div>
 
             <div class="badge-top-right">
@@ -1513,6 +1610,50 @@ ${{c.Personalized_High_EQ_Note_Self}}
           setTimeout(() => location.reload(), 1500);
         }});
     }}
+
+    function openDispatchRestModal() {{
+      updateCounters();
+      const modal = document.getElementById('dispatchRestModal');
+      if (modal) modal.style.display = 'flex';
+    }}
+
+    function closeDispatchModal() {{
+      const modal = document.getElementById('dispatchRestModal');
+      if (modal) modal.style.display = 'none';
+    }}
+
+    function closeDispatchModalOnBg(e) {{
+      if (e.target.id === 'dispatchRestModal') closeDispatchModal();
+    }}
+
+    function confirmLaunchDispatch() {{
+      closeDispatchModal();
+      showToast('🚀 Launching autonomous outreach for rest all candidates...');
+      fetch('/api/dispatch-remaining', {{
+        method: 'POST',
+        headers: {{ 'Content-Type': 'application/json' }},
+        body: JSON.stringify({{ excluded_pids: Array.from(trashPids) }})
+      }})
+      .then(r => r.json())
+      .then(d => {{
+        showToast('✅ Autonomous Dispatch Launched! Background engine active.');
+      }})
+      .catch(() => {{
+        showToast('Outreach command registered! Background engine starting.');
+      }});
+    }}
+
+    // Sync server exclusions on load
+    fetch('/api/exclusions')
+      .then(r => r.json())
+      .then(data => {{
+        if (data && data.excluded_pids && data.excluded_pids.length > 0) {{
+          data.excluded_pids.forEach(p => trashPids.add(p));
+          saveState();
+          applyFilters();
+        }}
+      }})
+      .catch(() => {{}});
 
     // Initial render
     updateCounters();

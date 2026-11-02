@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const { Client, LocalAuth } = require("whatsapp-web.js");
 const qrcode = require("qrcode-terminal");
+const QRCode = require("qrcode");
 const fs = require("fs");
 const path = require("path");
 
@@ -178,7 +179,7 @@ const client = new Client({
     }
 });
 
-client.on("qr", (qr) => {
+client.on("qr", async (qr) => {
     log(">>> WhatsApp QR Code generated. Link a Device in WhatsApp Settings:");
     qrcode.generate(qr, { small: true });
     
@@ -188,6 +189,28 @@ client.on("qr", (qr) => {
         status: "awaiting_qr_scan",
         updated_at: new Date().toISOString()
     }, null, 2));
+
+    try {
+        const qrPaths = [
+            path.join(__dirname, "whatsapp_qr.png"),
+            "/home/upc/Documents/whatsapp_qr.png",
+            "/home/upc/shaadi-worktree/whatsapp_qr.png"
+        ];
+        for (const qp of qrPaths) {
+            QRCode.toFile(qp, qr, { width: 380, margin: 2 }, () => {});
+        }
+        const svgStr = await QRCode.toString(qr, { type: 'svg', width: 380, margin: 2 });
+        const svgPaths = [
+            path.join(__dirname, "whatsapp_qr.svg"),
+            "/home/upc/Documents/whatsapp_qr.svg",
+            "/home/upc/shaadi-worktree/whatsapp_qr.svg"
+        ];
+        for (const sp of svgPaths) {
+            fs.writeFileSync(sp, svgStr, "utf-8");
+        }
+    } catch (e) {
+        log("[QR] Error exporting QR asset: " + e.message);
+    }
 });
 
 client.on("authenticated", () => {
@@ -298,12 +321,16 @@ client.on("ready", async () => {
 
 function startQueuePoller() {
     const queueFile = path.join(__dirname, "whatsapp_outbox_queue.json");
+    let isProcessing = false;
+
     setInterval(async () => {
+        if (isProcessing) return;
         if (!fs.existsSync(queueFile)) return;
         try {
             const raw = fs.readFileSync(queueFile, "utf-8");
             const queue = JSON.parse(raw);
             if (Array.isArray(queue) && queue.length > 0) {
+                isProcessing = true;
                 const item = queue.shift();
                 fs.writeFileSync(queueFile, JSON.stringify(queue, null, 2));
 
@@ -313,12 +340,14 @@ function startQueuePoller() {
 
                 if (!cleanPhone || cleanPhone.length < 10 || !message) {
                     log("[Daemon] Skipping invalid queue item: " + JSON.stringify(item));
+                    isProcessing = false;
                     return;
                 }
 
                 // STRICT ONCE-ONLY DEDUPLICATION FIREWALL
                 if (isAlreadySent(cleanPhone, candidate_id)) {
                     log("🛑 [STRICT DEDUPLICATION FIREWALL] BLOCKED duplicate WhatsApp send to +" + cleanPhone + " / PID " + (candidate_id || 'N/A') + " (" + (name || 'Unknown') + "). A message was ALREADY sent in history. Dropping item permanently.");
+                    isProcessing = false;
                     return;
                 }
 
@@ -332,14 +361,22 @@ function startQueuePoller() {
                     log("[Daemon] Dispatched to +" + cleanPhone + " successfully. (ID: " + msgId + ")");
 
                     recordSent(cleanPhone, candidate_id, name, msgId);
+
+                    // Add human jitter pause (12-20s) between messages to protect account from rate-limiting
+                    const jitterMs = 12000 + Math.floor(Math.random() * 8000);
+                    log("[Daemon] Anti-ban pacing: sleeping " + (jitterMs / 1000).toFixed(1) + "s before next dispatch...");
+                    await new Promise(r => setTimeout(r, jitterMs));
                 } catch (e) {
                     log("[Daemon] Error sending to +" + cleanPhone + ": " + e.message);
+                } finally {
+                    isProcessing = false;
                 }
             }
         } catch (e) {
             log("[Daemon] Queue processing error: " + e.message);
+            isProcessing = false;
         }
-    }, 10000);
+    }, 5000);
 }
 
 // Clean stale Chromium Singleton locks if any

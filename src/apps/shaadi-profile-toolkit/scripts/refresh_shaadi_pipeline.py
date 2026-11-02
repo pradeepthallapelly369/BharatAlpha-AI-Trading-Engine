@@ -135,15 +135,15 @@ for r in master_records:
             r['Delivery_Status'] = 'Declined'
         elif conn.get('status') == 'Contacted':
             r['Delivery_Status'] = 'Delivered'
-            if r['Response_Status'] == 'Pending Send':
+            if r.get('Response_Status') == 'Pending Send' or not r.get('Response_Status'):
                 r['Response_Status'] = 'Awaiting Reply'
         is_viewed = conn.get('viewed') == 'Y' or bool(conn.get('viewed_date'))
         r['Viewed_Status'] = 'Viewed' if is_viewed else 'Unopened'
         if conn.get('viewed_date'):
             r['Viewed_Date'] = str(conn.get('viewed_date'))
             
-        if old_resp != r['Response_Status']:
-            log(f"Status changed for {r['Full_Name']} ({pid}): {old_resp} -> {r['Response_Status']}")
+        if old_resp != r.get('Response_Status'):
+            log(f"Status changed for {r.get('Full_Name', pid)} ({pid}): {old_resp} -> {r.get('Response_Status')}")
             updated_count += 1
             
     r['Last_Sync'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
