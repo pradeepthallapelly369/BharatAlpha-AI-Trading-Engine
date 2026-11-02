@@ -1,8 +1,8 @@
-# 💍 Shaadi.com Master Matches & Outreach Tracker (546 Profiles)
+# 💍 Shaadi.com Master Matches & Outreach Tracker (1457 Profiles)
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-10-30 13:01:00 IST
+**Last Refresh:** 2026-11-03 01:12:34 IST
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Metric | Value | Category |
 | :--- | :---: | :--- |
-| **Total Profiles In Pool** | **546** | Sourcing |
-| **Total Invitations Delivered** | **330** | Delivery (100% 200 OK) |
-| **Telugu / Hyderabad Priority Matches** | **205** | Community Focus |
-| **"Uttama" (Top 0.1% Compatibility) Profiles** | **287** | High-Astro (>= 28 Gunas) |
+| **Total Profiles In Pool** | **1457** | Sourcing |
+| **Total Invitations Delivered** | **976** | Delivery (100% 200 OK) |
+| **Telugu / Hyderabad Priority Matches** | **504** | Community Focus |
+| **"Uttama" (Top 0.1% Compatibility) Profiles** | **330** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
-| **Average Kundali Score** | **28.5 / 36** | Quality |
+| **Average Kundali Score** | **26.5 / 36** | Quality |
 | **Account Safety Status** | **100% Clean** | 12s Rate Pacing (Zero Flagging) |
 
 ---
@@ -24,373 +24,1460 @@
 
 | # | Batch & Sent | Profile ID & Name | Managed By | Language & Location | Career & Salary | Siblings & Family | Kundali Score | Status | Link |
 | :-: | :---: | :--- | :---: | :--- | :--- | :--- | :-: | :-: | :-: |
-| 1 | **Special Outreach**<br><small></small> | **[Geet Pawar](https://my.shaadi.com/profile?profileid=PSH26241725)** | **Self** | Telugu • Nashik | Interior Designer (INR 7 Lakh to 10 Lakh) | Not specified | **24.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=PSH26241725) |
-| 2 | **Special Outreach**<br><small></small> | **[Pujarini Das](https://my.shaadi.com/profile?profileid=GSH47230575)** | **Self** | Telugu • Bhubaneswar | Civil Engineer (INR 2 Lakh to 4 Lakh) | Not specified | **24.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=GSH47230575) |
-| 3 | **Special Outreach**<br><small></small> | **[Himani Karwal](https://my.shaadi.com/profile?profileid=7SHb5944874)** | **Self** | Telugu • Chandigarh | Investment Professional (INR 1 Lakh to 2 Lakh) | Not specified | **24.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=7SHb5944874) |
-| 4 | **Special Outreach**<br><small></small> | **[Packiashri Anbalagan](https://my.shaadi.com/profile?profileid=1SH16944662)** | **Self** | Telugu • Chennai | Data Scientist (PwC) (INR 15 Lakh to 20 Lakh) | Not specified | **24.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH16944662) |
-| 5 | **Special Outreach**<br><small></small> | **[Dr. Sakshi Borse](https://my.shaadi.com/profile?profileid=5SH03965917)** | **Self** | Telugu • Mumbai | Doctor (INR 10 Lakh to 15 Lakh) | Not specified | **24.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=5SH03965917) |
-| 6 | **Batch 1**<br><small>2026-10-28 (Pending Morning Batch 1)</small> | **[Himanshi Wadhwa](https://my.shaadi.com/profile?profileid=7SH27253726)** | **Self** | Hindi / Open • Delhi | Product Manager (Macmillan Education) (INR 10 Lakh to 15 Lakh) | 1 Brother (Unmarried) | **20.0/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=7SH27253726) |
-| 7 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[SHe1238564](https://my.shaadi.com/profile?profileid=mSHe1238564)** | **Self** | Telugu • Hyderabad | Finance Professional (INR 10 Lakh to 15 Lakh) | 1 Brother, 1 Sister | **31.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=mSHe1238564) |
-| 8 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Priya V](https://my.shaadi.com/profile?profileid=5SH04615129)** | **Self** | Tamil • Chennai | Consultant / Supervisor / Team Leads (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **31.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=5SH04615129) |
-| 9 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Pavithra Vijayakumar](https://my.shaadi.com/profile?profileid=ISH49436422)** | **Parent / Guardian** | Tamil • Chennai | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | 1 Sister | **31.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ISH49436422) |
-| 10 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Pallavi Gangwar](https://my.shaadi.com/profile?profileid=9SH35639335)** | **Self** | Hindi • Hyderabad | Teacher (INR 15 Lakh to 20 Lakh) | 2 Brothers, 2 Sisters | **31.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SH35639335) |
-| 11 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Sonali Sutar](https://my.shaadi.com/profile?profileid=HSHr5549691)** | **Parent / Guardian** | Marathi • Pune | Software Professional (Others) (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **31.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=HSHr5549691) |
-| 12 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Sarakshi Srivastava](https://my.shaadi.com/profile?profileid=2SHu0834820)** | **Self** | Hindi • Delhi | Legal Professional (Others) (INR 10 Lakh to 15 Lakh) | 1 Sister | **31.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=2SHu0834820) |
-| 13 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Prathiksha Rs](https://my.shaadi.com/profile?profileid=hSHr9118869)** | **Parent / Guardian** | Telugu • Other | Marketing Professional (Confidential / Undisclosed) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=hSHr9118869) |
-| 14 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Lakshmi Mahender](https://my.shaadi.com/profile?profileid=aSH85270115)** | **Parent / Guardian** | Telugu • Hyderabad | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | 1 Sister | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=aSH85270115) |
-| 15 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Sumithra Panduga](https://my.shaadi.com/profile?profileid=7SH76398971)** | **Sibling** | Telugu • Hyderabad | Teacher (INR 4 Lakh to 7 Lakh) | 1 Brother, 2 Sisters (2 Married) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=7SH76398971) |
-| 16 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Jyothi Swaroopa U](https://my.shaadi.com/profile?profileid=NSH21665749)** | **Parent / Guardian** | Telugu • Hyderabad | Consultant / Supervisor / Team Leads (INR 15 Lakh to 20 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=NSH21665749) |
-| 17 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[SHt1330648](https://my.shaadi.com/profile?profileid=1SHt1330648)** | **Self** | Kannada • Anekal | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SHt1330648) |
-| 18 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Gayathri Purushothaman](https://my.shaadi.com/profile?profileid=YSHp5218600)** | **Self** | Tamil • Chennai | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=YSHp5218600) |
-| 19 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Jyotirmoyee Panda](https://my.shaadi.com/profile?profileid=SSH26781297)** | **Parent / Guardian** | Odia • Los Angeles | Software Professional (Others) (Confidential / Undisclosed) | 1 Sister | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=SSH26781297) |
-| 20 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Shubhangee Verma](https://my.shaadi.com/profile?profileid=YSHw4799923)** | **Parent / Guardian** | Hindi • Ambikapur | Doctor (INR 20 Lakh to 30 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=YSHw4799923) |
-| 21 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Diti Anand](https://my.shaadi.com/profile?profileid=BSH98035970)** | **Self** | Hindi • Pune | Doctor (INR 10 Lakh to 15 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSH98035970) |
-| 22 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Palak Chauhan](https://my.shaadi.com/profile?profileid=5SHn1577100)** | **Parent / Guardian** | Hindi • Mumbai | CxO / Chairman / Director / President (Confidential / Undisclosed) | 1 Sister | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=5SHn1577100) |
-| 23 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Vaishnavi Gatla](https://my.shaadi.com/profile?profileid=9SHa1835204)** | **Self** | Telugu • Hyderabad | Professional (Confidential / Undisclosed) | No siblings (Only child) | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=9SHa1835204) |
-| 24 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Vidya Vinod](https://my.shaadi.com/profile?profileid=ySH85697438)** | **Parent / Guardian** | Malayalam • Bengaluru | Chartered Accountant (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ySH85697438) |
-| 25 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ansika Prem](https://my.shaadi.com/profile?profileid=YSH14372863)** | **Parent / Guardian** | Malayalam • Other | Dentist (Upto INR 1 Lakh) | No siblings (Only child) | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=YSH14372863) |
-| 26 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ishaa Chaudhari](https://my.shaadi.com/profile?profileid=oSHq6972195)** | **Self** | Marathi • London | Designer (Others) (Confidential / Undisclosed) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=oSHq6972195) |
-| 27 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ashi Gupta](https://my.shaadi.com/profile?profileid=BSHk8518490)** | **Parent / Guardian** | Hindi • Delhi | Banking Professional (INR 4 Lakh to 7 Lakh) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSHk8518490) |
-| 28 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Pragati Singh](https://my.shaadi.com/profile?profileid=FSHd2732927)** | **Parent / Guardian** | Hindi • Rae Bareli | Teacher (INR 2 Lakh to 4 Lakh) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=FSHd2732927) |
-| 29 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Nancy Tyagi](https://my.shaadi.com/profile?profileid=4SH68285627)** | **Parent / Guardian** | Hindi • Noida | Doctor (Confidential / Undisclosed) | 2 Brothers | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SH68285627) |
-| 30 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Deeksha Arora](https://my.shaadi.com/profile?profileid=8SH92512151)** | **Parent / Guardian** | Hindi • Noida | Marketing Professional (INR 30 Lakh to 50 Lakh) | No siblings (Only child) | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=8SH92512151) |
-| 31 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Yagavi Jhanwar](https://my.shaadi.com/profile?profileid=3SHp9722806)** | **Self** | Marwari • Other | Admin Professional (INR 30 Lakh to 50 Lakh) | 2 Brothers | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SHp9722806) |
-| 32 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ritu Chouhan](https://my.shaadi.com/profile?profileid=tSHg9893267)** | **Self** | Hindi • Other | Actor (INR 7 Lakh to 10 Lakh) | 2 Brothers, 4 Sisters | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=tSHg9893267) |
-| 33 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Rhythm Kapoor](https://my.shaadi.com/profile?profileid=lSH19237282)** | **Parent / Guardian** | Punjabi • Tonk | Not working (Not Applicable) | 1 Brother | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=lSH19237282) |
-| 34 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Chalasani Ammulya](https://my.shaadi.com/profile?profileid=4SHa4346201)** | **Self** | Telugu • London | Fashion Designer (GBP 40K to 50K) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SHa4346201) |
-| 35 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[SH66784516](https://my.shaadi.com/profile?profileid=iSH66784516)** | **Parent / Guardian** | Telugu • Hyderabad | Software Professional (Others) (Confidential / Undisclosed) | 1 Sister | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=iSH66784516) |
-| 36 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Vanitha Duraisamy](https://my.shaadi.com/profile?profileid=ySH43222086)** | **Self** | Tamil • Namakkal | Professor (INR 1 Lakh to 2 Lakh) | 1 Brother, 1 Sister | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ySH43222086) |
-| 37 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Yashashri Chavan](https://my.shaadi.com/profile?profileid=DSHo0674558)** | **Self** | Marathi • Pune | Artist (Others) (INR 15 Lakh to 20 Lakh) | 1 Brother | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=DSHo0674558) |
-| 38 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Shyamli Jadhav](https://my.shaadi.com/profile?profileid=JSHt2620590)** | **Self** | Marathi • Thane | Army (INR 15 Lakh to 20 Lakh) | 1 Brother, 1 Sister | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=JSHt2620590) |
-| 39 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Vaishnavi Badiga](https://my.shaadi.com/profile?profileid=eSH51943829)** | **Parent / Guardian** | Telugu • Chennai | Software Professional (Others) (Confidential / Undisclosed) | 1 Brother | **27.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=eSH51943829) |
-| 40 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Samanvitha Pathi](https://my.shaadi.com/profile?profileid=ISH08902151)** | **Parent / Guardian** | Telugu • Hyderabad | Software Developer / Programmer (INR 7 Lakh to 10 Lakh) | 1 Brother | **27.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ISH08902151) |
-| 41 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[SH82345051](https://my.shaadi.com/profile?profileid=wSH82345051)** | **Parent / Guardian** | Kannada • Mangaluru | Sr. Manager / Manager (INR 30 Lakh to 50 Lakh) | No siblings (Only child) | **27.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=wSH82345051) |
-| 42 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Preety Hazarika](https://my.shaadi.com/profile?profileid=9SHd5607944)** | **Self** | Assamese • Jorhat | Civil Engineer (INR 1 Lakh to 2 Lakh) | No siblings (Only child) | **27.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SHd5607944) |
-| 43 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Vaishali N](https://my.shaadi.com/profile?profileid=6SH35675729)** | **Parent / Guardian** | Kumaoni • Delhi | HR Generalist (INR 4 Lakh to 7 Lakh) | 1 Brother | **27.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH35675729) |
-| 44 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Snehalatha Ragala](https://my.shaadi.com/profile?profileid=FSH86028173)** | **Parent / Guardian** | Telugu • Hyderabad | Customer Support / BPO / KPO Professional (INR 7 Lakh to 10 Lakh) | 1 Sister | **24.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=FSH86028173) |
-| 45 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Asmita Darnal](https://my.shaadi.com/profile?profileid=1SH44245968)** | **Parent / Guardian** | Nepali • Hyderabad | Not working (Not Applicable) | 1 Sister | **24.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=1SH44245968) |
-| 46 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ishita Dhar](https://my.shaadi.com/profile?profileid=eSH20134263)** | **Parent / Guardian** | Bengali • Bengaluru | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | 1 Brother (1 Married) | **24.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=eSH20134263) |
-| 47 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Yamini Bangarusamy](https://my.shaadi.com/profile?profileid=fSH83025702)** | **Parent / Guardian** | Telugu • Chennai | Sr. Manager / Manager (INR 30 Lakh to 50 Lakh) | No siblings (Only child) | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=fSH83025702) |
-| 48 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Prathyusha Reddy](https://my.shaadi.com/profile?profileid=6SH50854022)** | **Parent / Guardian** | Telugu • Hyderabad | Finance Professional (INR 2 Lakh to 4 Lakh) | 1 Brother, 2 Sisters | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=6SH50854022) |
-| 49 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Chanda Niharika](https://my.shaadi.com/profile?profileid=DSHg8172830)** | **Parent / Guardian** | Telugu • Jagtial | Medical / Healthcare Professional (Others) (INR 4 Lakh to 7 Lakh) | 1 Sister | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=DSHg8172830) |
-| 50 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Latha Eshappa](https://my.shaadi.com/profile?profileid=sSH46369171)** | **Parent / Guardian** | Kannada • Bengaluru | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | 1 Brother | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=sSH46369171) |
-| 51 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Arya Murali](https://my.shaadi.com/profile?profileid=SSHk7044963)** | **Sibling** | Malayalam • Other | Not working (Not Applicable) | 1 Brother | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=SSHk7044963) |
-| 52 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Gopika Gopinathan](https://my.shaadi.com/profile?profileid=SSHg4139934)** | **Parent / Guardian** | Tamil • Other | Not working (Not Applicable) | 1 Brother | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=SSHg4139934) |
-| 53 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Anjali Gupta](https://my.shaadi.com/profile?profileid=jSH19718698)** | **Self** | Hindi • Rewa | Not working (Not Applicable) | 2 Brothers, 1 Sister | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=jSH19718698) |
-| 54 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Priya Jha](https://my.shaadi.com/profile?profileid=ASHt5902790)** | **Self** | Hindi • Darbhanga | Banking Professional (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=ASHt5902790) |
-| 55 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[Ruttika Nikam](https://my.shaadi.com/profile?profileid=oSH25847020)** | **Self** | Marathi • Nashik | Business Owner / Entrepreneur (Confidential / Undisclosed) | 1 Brother | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=oSH25847020) |
-| 56 | **Batch 1**<br><small>2026-10-26 02:08 IST</small> | **[SHg7470976](https://my.shaadi.com/profile?profileid=8SHg7470976)** | **Self** | Hindi • Other | Marketing Professional (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **23.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=8SHg7470976) |
-| 57 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Akhila Dulam](https://my.shaadi.com/profile?profileid=3SHi5781550)** | **Self** | Telugu • Siddipet | Software Developer / Programmer (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SHi5781550) |
-| 58 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Ramya Thallapalli](https://my.shaadi.com/profile?profileid=pSHb2365743)** | **Self** | Telugu • Suryapet | Professional (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=pSHb2365743) |
-| 59 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Anoushka Motapothula](https://my.shaadi.com/profile?profileid=wSH53710256)** | **Self** | Telugu • Bengaluru | Consultant / Supervisor / Team Leads (INR 10 Lakh to 15 Lakh) | 1 Brother | **22.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=wSH53710256) |
-| 60 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Sanjana Boddapati](https://my.shaadi.com/profile?profileid=1SH26784601)** | **Self** | Telugu • Hyderabad | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | No siblings (Only child) | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH26784601) |
-| 61 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Chandana Gummadi](https://my.shaadi.com/profile?profileid=3SHd2237177)** | **Self** | Telugu • Visakhapatnam | Software Professional (Others) (INR 20 Lakh to 30 Lakh) | 1 Brother | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=3SHd2237177) |
-| 62 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Sowjanya Ambati](https://my.shaadi.com/profile?profileid=qSH90061322)** | **Self** | Telugu • Vijayawada | Software Developer / Programmer (INR 7 Lakh to 10 Lakh) | 1 Brother, 1 Sister | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=qSH90061322) |
-| 63 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Pranita Kandikuppa](https://my.shaadi.com/profile?profileid=5SH25244048)** | **Self** | Telugu • Mumbai | Program Manager (Non-profit) (Confidential / Undisclosed) | No siblings (Only child) | **18.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=5SH25244048) |
-| 64 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Oindrila Das](https://my.shaadi.com/profile?profileid=0SH13244771)** | **Self** | Bengali • Hyderabad | Sr. Manager / Manager (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=0SH13244771) |
-| 65 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Sai Srujana](https://my.shaadi.com/profile?profileid=DSH21586679)** | **Self** | Telugu • Secunderabad | Finance Professional (INR 7 Lakh to 10 Lakh) | 1 Brother | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=DSH21586679) |
-| 66 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Sairamya Yarlagadda](https://my.shaadi.com/profile?profileid=kSHj7070115)** | **Self** | Telugu • Other | Software Consultant (INR 10 Lakh to 15 Lakh) | 1 Sister | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=kSHj7070115) |
-| 67 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Palaparthi Alekhya](https://my.shaadi.com/profile?profileid=BSH71614017)** | **Self** | Telugu • Hyderabad | Non IT Engineer (Others) (INR 20 Lakh to 30 Lakh) | 1 Sister | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSH71614017) |
-| 68 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Lucky B](https://my.shaadi.com/profile?profileid=KSHd7623843)** | **Self** | Telugu • Other | Not working (Not Applicable) | 1 Brother, 1 Sister | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=KSHd7623843) |
-| 69 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Rashmitha Poojari](https://my.shaadi.com/profile?profileid=4SH21084288)** | **Self** | Kannada • Bengaluru | Software Developer / Programmer (Confidential / Undisclosed) | No siblings (Only child) | **22.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=4SH21084288) |
-| 70 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Mahika Agrawal](https://my.shaadi.com/profile?profileid=LSH96527600)** | **Self** | Hindi • Bhopal | Software Developer / Programmer (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=LSH96527600) |
-| 71 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Ridhi Iyer](https://my.shaadi.com/profile?profileid=vSH02472219)** | **Self** | Tamil • Bengaluru | Sr. Manager / Manager (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **23.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=vSH02472219) |
-| 72 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Prutvi Shetty](https://my.shaadi.com/profile?profileid=9SHu4637214)** | **Self** | Tulu • Bengaluru | Solutions Engineer (INR 20 Lakh to 30 Lakh) | 1 Sister | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SHu4637214) |
-| 73 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Balakrishna B](https://my.shaadi.com/profile?profileid=USHp5856833)** | **Self** | Telugu • Other | Software Consultant (INR 15 Lakh to 20 Lakh) | No siblings (Only child) | **20.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=USHp5856833) |
-| 74 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Pranitha Perka](https://my.shaadi.com/profile?profileid=vSH52437140)** | **Self** | Telugu • Other | Software Professional (Others) (Confidential / Undisclosed) | 1 Brother | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=vSH52437140) |
-| 75 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Vaishnavi Meedigeri](https://my.shaadi.com/profile?profileid=CSH20875474)** | **Self** | Telugu • Hyderabad | Civil Engineer (INR 10 Lakh to 15 Lakh) | 2 Sisters | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=CSH20875474) |
-| 76 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Tanya Priyadarshini](https://my.shaadi.com/profile?profileid=uSH70803292)** | **Self** | Odia • Bhubaneswar | Not working (Not Applicable) | 1 Sister | **20.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=uSH70803292) |
-| 77 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Anuradha Mucholla](https://my.shaadi.com/profile?profileid=jSHp1288282)** | **Self** | Telugu • Other | Professional (INR 2 Lakh to 4 Lakh) | No siblings (Only child) | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=jSHp1288282) |
-| 78 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[SH48489910](https://my.shaadi.com/profile?profileid=JSH48489910)** | **Self** | Hindi • Dubai | Sr. Manager / Manager (Confidential / Undisclosed) | 1 Brother | **18.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=JSH48489910) |
-| 79 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Pallavi Mahalik](https://my.shaadi.com/profile?profileid=9SH33647572)** | **Self** | Odia • Bengaluru | Sr. Manager / Manager (INR 15 Lakh to 20 Lakh) | 1 Brother, 1 Sister | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=9SH33647572) |
-| 80 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Snigdha Suluru](https://my.shaadi.com/profile?profileid=ySHi0357696)** | **Self** | Telugu • Other | Science Professional (Others) (USD 80K to 100K) | 1 Sister | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ySHi0357696) |
-| 81 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Jaya Sudhakar](https://my.shaadi.com/profile?profileid=7SHk7343566)** | **Self** | Tamil • Vellore | Hardware & Networking professional (INR 15 Lakh to 20 Lakh) | 1 Brother | **18.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=7SHk7343566) |
-| 82 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Diksha Mishra](https://my.shaadi.com/profile?profileid=ESH06272979)** | **Self** | Hindi • Raipur | Interior Designer (Confidential / Undisclosed) | 1 Brother, 2 Sisters | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ESH06272979) |
-| 83 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Shanthi Rajendran](https://my.shaadi.com/profile?profileid=6SH60273213)** | **Self** | Tamil • Bengaluru | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | 2 Brothers | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH60273213) |
-| 84 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Swarna Yemparala](https://my.shaadi.com/profile?profileid=jSH77779134)** | **Self** | Tamil • Other | Doctor (Confidential / Undisclosed) | 1 Brother | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=jSH77779134) |
-| 85 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Harshita Basavaboina](https://my.shaadi.com/profile?profileid=7SH80555819)** | **Self** | Telugu • Other | Science Professional (Others) (USD 60K to 80K) | 1 Brother | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=7SH80555819) |
-| 86 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Nalisrujana Sharon](https://my.shaadi.com/profile?profileid=OSH24435168)** | **Self** | Telugu • Visakhapatnam | Not working (Not Applicable) | 1 Brother | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=OSH24435168) |
-| 87 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Prathyusha Murari](https://my.shaadi.com/profile?profileid=9SHr6702987)** | **Self** | Telugu • Rajahmundry | Teacher (INR 15 Lakh to 20 Lakh) | 1 Sister | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SHr6702987) |
-| 88 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Likkitha Likki](https://my.shaadi.com/profile?profileid=FSH49872207)** | **Self** | Telugu • Chittoor | Not working (Not Applicable) | 1 Brother, 1 Sister | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=FSH49872207) |
-| 89 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Kanchana Subramani](https://my.shaadi.com/profile?profileid=4SH86091230)** | **Self** | Telugu • Bengaluru | Banking Professional (INR 15 Lakh to 20 Lakh) | 1 Brother | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SH86091230) |
-| 90 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Saranya Arepalli](https://my.shaadi.com/profile?profileid=3SHq8324963)** | **Self** | Telugu • Toronto | Software Professional (Others) (Confidential / Undisclosed) | 1 Brother, 1 Sister | **3.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SHq8324963) |
-| 91 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Trisha Ghosh](https://my.shaadi.com/profile?profileid=2SH26058328)** | **Self** | Bengali • Dublin | Software Consultant (USD 60K to 80K) | 1 Brother | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=2SH26058328) |
-| 92 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Priti Karmakar](https://my.shaadi.com/profile?profileid=0SH07074940)** | **Self** | Bengali • Bankura | Not working (Not Applicable) | 1 Brother | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=0SH07074940) |
-| 93 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Ashi Sharma](https://my.shaadi.com/profile?profileid=6SH61318270)** | **Self** | Punjabi • Vancouver | Banking Professional (USD 60K to 80K) | 1 Brother | **22.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=6SH61318270) |
-| 94 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Manvi Raj](https://my.shaadi.com/profile?profileid=2SHx4175310)** | **Self** | Hindi • Patna | Teacher (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **20.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=2SHx4175310) |
-| 95 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Prova Sain](https://my.shaadi.com/profile?profileid=aSH30920107)** | **Self** | Bengali • Durgapur | Research Scholar (Confidential / Undisclosed) | 1 Brother | **18.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=aSH30920107) |
-| 96 | **Batch 2**<br><small>2026-10-26 03:46 IST</small> | **[Prachi Karkera](https://my.shaadi.com/profile?profileid=MSH02696883)** | **Self** | Tulu • Mumbai | Chartered Accountant (INR 20 Lakh to 30 Lakh) | 1 Brother | **10.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=MSH02696883) |
-| 97 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Soumya Merugu](https://my.shaadi.com/profile?profileid=2SH73650811)** | **Self** | Telugu • Hyderabad | Software Developer / Programmer (Confidential / Undisclosed) | No siblings (Only child) | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=2SH73650811) |
-| 98 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Swathi Kurmilla](https://my.shaadi.com/profile?profileid=TSH92655089)** | **Self** | Telugu • Hyderabad | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | No siblings (Only child) | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=TSH92655089) |
-| 99 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Bhavana Jampani](https://my.shaadi.com/profile?profileid=4SH69914054)** | **Self** | Telugu • Hyderabad | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | 1 Sister | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SH69914054) |
-| 100 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Apoorva Vinjamoori](https://my.shaadi.com/profile?profileid=rSHi6644689)** | **Self** | Telugu • Bengaluru | Finance Professional (INR 10 Lakh to 15 Lakh) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=rSHi6644689) |
-| 101 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Sumamadhuri Vaddepalli](https://my.shaadi.com/profile?profileid=zSH37686408)** | **Self** | Telugu • Hyderabad | Not working (Not Applicable) | 1 Brother | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=zSH37686408) |
-| 102 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Dedeepya Peeramsetty](https://my.shaadi.com/profile?profileid=MSH07409220)** | **Self** | Telugu • Hyderabad | Doctor (INR 15 Lakh to 20 Lakh) | 1 Sister (1 Married) | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=MSH07409220) |
-| 103 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Suma Sree](https://my.shaadi.com/profile?profileid=RSH45182818)** | **Self** | Telugu • Hyderabad | Software Consultant (Confidential / Undisclosed) | 1 Brother | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=RSH45182818) |
-| 104 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Spandana Taruvu](https://my.shaadi.com/profile?profileid=mSH00069197)** | **Self** | Telugu • Hyderabad | Designer (Others) (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=mSH00069197) |
-| 105 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Kamala Menon](https://my.shaadi.com/profile?profileid=SSH72867212)** | **Self** | Malayalam • Hyderabad | Journalist (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=SSH72867212) |
-| 106 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Sujithra Kumaran](https://my.shaadi.com/profile?profileid=1SH40755002)** | **Self** | Tamil • Chennai | Software Professional (Others) (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=1SH40755002) |
-| 107 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[SH69638539](https://my.shaadi.com/profile?profileid=VSH69638539)** | **Self** | Bengali • Singapore | Consultant / Supervisor / Team Leads (Confidential / Undisclosed) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=VSH69638539) |
-| 108 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Nikshu Bansal](https://my.shaadi.com/profile?profileid=oSH28711516)** | **Self** | Hindi • Bengaluru | Sr. Manager / Manager (Confidential / Undisclosed) | No siblings (Only child) | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=oSH28711516) |
-| 109 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Ananya Nag](https://my.shaadi.com/profile?profileid=rSH23256010)** | **Self** | Bengali • Hyderabad | Software Consultant (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=rSH23256010) |
-| 110 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Pallavi Chandarasekaran](https://my.shaadi.com/profile?profileid=bSH94219915)** | **Self** | Telugu • Chennai | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=bSH94219915) |
-| 111 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Shivangi Singh](https://my.shaadi.com/profile?profileid=NSH01325200)** | **Self** | Hindi • Lucknow | Software Developer / Programmer (Confidential / Undisclosed) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=NSH01325200) |
-| 112 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Jayati Nandi](https://my.shaadi.com/profile?profileid=VSH82947578)** | **Self** | Bengali • Mumbai | Finance Professional (INR 10 Lakh to 15 Lakh) | No siblings (Only child) | **31.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=VSH82947578) |
-| 113 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[SH15141122](https://my.shaadi.com/profile?profileid=jSH15141122)** | **Self** | Hindi • Hyderabad | Accounting Professional (Others) (Confidential / Undisclosed) | 1 Sister | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=jSH15141122) |
-| 114 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Disha Shetty](https://my.shaadi.com/profile?profileid=0SH09764345)** | **Self** | Tulu • Toronto | Marketing Professional (USD 40K to 60K) | No siblings (Only child) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=0SH09764345) |
-| 115 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Kajal Satpute](https://my.shaadi.com/profile?profileid=qSH76129695)** | **Self** | Marathi • Mumbai | Mechanical Engineer (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=qSH76129695) |
-| 116 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[SH91534071](https://my.shaadi.com/profile?profileid=1SH91534071)** | **Self** | Marathi • Bengaluru | Software Developer / Programmer (Confidential / Undisclosed) | 1 Brother | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH91534071) |
-| 117 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Richa Kumari](https://my.shaadi.com/profile?profileid=ZSH99756941)** | **Self** | Maithili • Bengaluru | Chartered Accountant (INR 15 Lakh to 20 Lakh) | 1 Brother, 1 Sister | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ZSH99756941) |
-| 118 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Megha Mohan](https://my.shaadi.com/profile?profileid=LSH11702745)** | **Self** | Malayalam • Bengaluru | Admin Professional (INR 2 Lakh to 4 Lakh) | No siblings (Only child) | **29.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=LSH11702745) |
-| 119 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Priyanka Yadav](https://my.shaadi.com/profile?profileid=TSH91558819)** | **Self** | Hindi • Hyderabad | Fashion Designer (Confidential / Undisclosed) | 2 Brothers, 2 Sisters | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=TSH91558819) |
-| 120 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Karnika Misra](https://my.shaadi.com/profile?profileid=sSH62174817)** | **Self** | Hindi • Gurugram | Software Developer / Programmer (INR 7 Lakh to 10 Lakh) | 1 Brother | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=sSH62174817) |
-| 121 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Sonakshi Thakur](https://my.shaadi.com/profile?profileid=RSH37810641)** | **Self** | Hindi • Bhilwara | Software Consultant (INR 30 Lakh to 50 Lakh) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=RSH37810641) |
-| 122 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Rutuja Rawool](https://my.shaadi.com/profile?profileid=lSH48526991)** | **Self** | Marathi • Mumbai | Nurse (Confidential / Undisclosed) | No siblings (Only child) | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=lSH48526991) |
-| 123 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Susmita Roy](https://my.shaadi.com/profile?profileid=ram_21_65)** | **Self** | Bengali • Bengaluru | Sales Professional (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ram_21_65) |
-| 124 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Anukriti Verma](https://my.shaadi.com/profile?profileid=kSH74878152)** | **Self** | Hindi • Lucknow | Sr. Manager / Manager (INR 75 Lakh to 1 Crore) | 1 Sister | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=kSH74878152) |
-| 125 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Sirisha Duvvapu](https://my.shaadi.com/profile?profileid=JSH82506259)** | **Self** | Telugu • Hyderabad | Software Professional (Others) (INR 2 Lakh to 4 Lakh) | 1 Brother | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=JSH82506259) |
-| 126 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Shruti Soni](https://my.shaadi.com/profile?profileid=5SHy8354996)** | **Self** | Hindi • Other | Software Developer / Programmer (USD 60K to 80K) | No siblings (Only child) | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=5SHy8354996) |
-| 127 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Kavya Ganiga](https://my.shaadi.com/profile?profileid=cSH48575290)** | **Self** | Kannada • Other | Software Professional (Others) (INR 10 Lakh to 15 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=cSH48575290) |
-| 128 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Jayalakshmi Ramakrishna](https://my.shaadi.com/profile?profileid=ZSHv0293465)** | **Self** | Tamil • Hyderabad | Software Developer / Programmer (INR 20 Lakh to 30 Lakh) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ZSHv0293465) |
-| 129 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Katukuri Koushika](https://my.shaadi.com/profile?profileid=vSHv7483060)** | **Self** | Telugu • Karimnagar | Electronics / Telecom Engineer (INR 10 Lakh to 15 Lakh) | 1 Sister | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=vSHv7483060) |
-| 130 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Ritika Saha](https://my.shaadi.com/profile?profileid=LSH56326000)** | **Self** | Hindi • Hyderabad | Software Engineer (Confidential / Undisclosed) | 1 Brother, 1 Sister | **29.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=LSH56326000) |
-| 131 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Shravya Gaini](https://my.shaadi.com/profile?profileid=dSHp7757155)** | **Self** | Telugu • Other | Consultant / Supervisor / Team Leads (INR 4 Lakh to 7 Lakh) | 1 Brother | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=dSHp7757155) |
-| 132 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Aruna Kirana Kumar](https://my.shaadi.com/profile?profileid=7SH01788578)** | **Self** | Tamil • Malur | Not working (Not Applicable) | No siblings (Only child) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=7SH01788578) |
-| 133 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Manishapriyadarshini Rawla](https://my.shaadi.com/profile?profileid=8SH05981887)** | **Self** | Odia • Paris | Data Analyst (USD 40K to 60K) | 1 Sister | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=8SH05981887) |
-| 134 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Bhavani Bandhu](https://my.shaadi.com/profile?profileid=NSHv9710322)** | **Self** | Telugu • Other | Software Consultant (Confidential / Undisclosed) | No siblings (Only child) | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=NSHv9710322) |
-| 135 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Rupa Bhavani](https://my.shaadi.com/profile?profileid=qSH06695281)** | **Self** | Telugu • Hyderabad | Software Consultant (Confidential / Undisclosed) | 1 Brother | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=qSH06695281) |
-| 136 | **Batch 3**<br><small>2026-10-26 07:41 IST</small> | **[Tanushree Varma](https://my.shaadi.com/profile?profileid=uSH04972880)** | **Self** | Hindi • Toronto | IT Consultant (Confidential / Undisclosed) | 1 Brother | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=uSH04972880) |
-| 137 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Mansi Das](https://my.shaadi.com/profile?profileid=MSHy2328580)** | **Self** | Bengali • Hyderabad | Software Developer / Programmer (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=MSHy2328580) |
-| 138 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Kousalya Yanamadala](https://my.shaadi.com/profile?profileid=gSHw3885776)** | **Self** | Telugu • Hyderabad | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=gSHw3885776) |
-| 139 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Rithika Naidu](https://my.shaadi.com/profile?profileid=3SHp1646118)** | **Self** | Telugu • Hyderabad | Not working (Not Applicable) | No siblings (Only child) | **29.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=3SHp1646118) |
-| 140 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Smruthy Krishnan](https://my.shaadi.com/profile?profileid=xSH71475107)** | **Self** | Malayalam • Ernakulam | Science Professional (Others) (Not Applicable) | No siblings (Only child) | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=xSH71475107) |
-| 141 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shefali Sawant](https://my.shaadi.com/profile?profileid=WSHw7691123)** | **Self** | Marathi • Bengaluru | Software Developer / Programmer (INR 20 Lakh to 30 Lakh) | 1 Brother | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=WSHw7691123) |
-| 142 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Sravani Nk](https://my.shaadi.com/profile?profileid=tSH85752589)** | **Self** | Telugu • Other | Customer Operations Analyst (Confidential / Undisclosed) | 1 Brother | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=tSH85752589) |
-| 143 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Ramya Sn](https://my.shaadi.com/profile?profileid=XSH64029068)** | **Self** | Malayalam • Bengaluru | Business Analyst (IT focus) (Confidential / Undisclosed) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=XSH64029068) |
-| 144 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Mehak Sharma](https://my.shaadi.com/profile?profileid=3SH74637711)** | **Self** | Himachali/Pahari • Delhi | Software Professional (Others) (Confidential / Undisclosed) | 1 Brother | **29.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SH74637711) |
-| 145 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shreya Pandey](https://my.shaadi.com/profile?profileid=lSHn5406310)** | **Self** | Hindi • Other | Finance Professional (INR 7 Lakh to 10 Lakh) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=lSHn5406310) |
-| 146 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Maitrayee Khan](https://my.shaadi.com/profile?profileid=iSH16125546)** | **Self** | Bengali • Hyderabad | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | No siblings (Only child) | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=iSH16125546) |
-| 147 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Khushboo Parikh](https://my.shaadi.com/profile?profileid=ASH08473702)** | **Self** | Gujarati • Hyderabad | Human Resources Professional (Confidential / Undisclosed) | 1 Sister | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ASH08473702) |
-| 148 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Sanjana Samanta](https://my.shaadi.com/profile?profileid=9SH09845974)** | **Self** | Odia • Hyderabad | Software Professional (Others) (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SH09845974) |
-| 149 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[SH01758545](https://my.shaadi.com/profile?profileid=VSH01758545)** | **Self** | Odia • Hyderabad | Consultant / Supervisor / Team Leads (Confidential / Undisclosed) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=VSH01758545) |
-| 150 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Sneha Reddy](https://my.shaadi.com/profile?profileid=NSHw4268017)** | **Self** | Telugu • Hyderabad | Not working (Not Applicable) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=NSHw4268017) |
-| 151 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[SHb1880382](https://my.shaadi.com/profile?profileid=KSHb1880382)** | **Self** | Hindi • London | Associate (Confidential / Undisclosed) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=KSHb1880382) |
-| 152 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Prachi Bhootra](https://my.shaadi.com/profile?profileid=1SH35993892)** | **Self** | Hindi • Other | Finance Professional (INR 30 Lakh to 50 Lakh) | 1 Brother | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH35993892) |
-| 153 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Tanvi Sansare](https://my.shaadi.com/profile?profileid=4SHy3968981)** | **Self** | Marathi • Thane | Marketing Professional (INR 15 Lakh to 20 Lakh) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SHy3968981) |
-| 154 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Sukanya Sahoo](https://my.shaadi.com/profile?profileid=4SHj2966844)** | **Self** | Odia • Boudh | Banking Professional (INR 1 Lakh to 2 Lakh) | No siblings (Only child) | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SHj2966844) |
-| 155 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shreya Rao](https://my.shaadi.com/profile?profileid=dSH37114760)** | **Self** | Telugu • Hyderabad | Doctor (Not Applicable) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=dSH37114760) |
-| 156 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shagun Shrivastava](https://my.shaadi.com/profile?profileid=vSH64948856)** | **Self** | Hindi • Bengaluru | Consultant / Supervisor / Team Leads (Confidential / Undisclosed) | 1 Sister | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=vSH64948856) |
-| 157 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[SH97241737](https://my.shaadi.com/profile?profileid=CSH97241737)** | **Self** | Hindi • Mumbai | Doctor (INR 10 Lakh to 15 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=CSH97241737) |
-| 158 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Kothapeta Divya](https://my.shaadi.com/profile?profileid=ySH99362422)** | **Self** | Telugu • Ontario | Software Developer / Programmer (USD 80K to 100K) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ySH99362422) |
-| 159 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Meghna Mukherjee](https://my.shaadi.com/profile?profileid=XSHg8781213)** | **Self** | Bengali • Bankura | Not working (Not Applicable) | No siblings (Only child) | **31.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=XSHg8781213) |
-| 160 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Smriti Sahu](https://my.shaadi.com/profile?profileid=5SH20264741)** | **Self** | Hindi • Delhi | Research Scholar (Confidential / Undisclosed) | 1 Sister | **29.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=5SH20264741) |
-| 161 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Lavanya Manchala](https://my.shaadi.com/profile?profileid=FSHx2723601)** | **Self** | Telugu • Hyderabad | Software Developer / Programmer (INR 4 Lakh to 7 Lakh) | 1 Sister | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=FSHx2723601) |
-| 162 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[SH73386137](https://my.shaadi.com/profile?profileid=1SH73386137)** | **Self** | Hindi • Mumbai | VP / AVP / GM / DGM (INR 30 Lakh to 50 Lakh) | 1 Sister (1 Married) | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH73386137) |
-| 163 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[SHt7183344](https://my.shaadi.com/profile?profileid=8SHt7183344)** | **Self** | Telugu • Hyderabad | Admin Professional (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=8SHt7183344) |
-| 164 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Akshata Parase](https://my.shaadi.com/profile?profileid=sSH03216150)** | **Self** | Marathi • Pune | Software Professional (Others) (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=sSH03216150) |
-| 165 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Prachi Periwal](https://my.shaadi.com/profile?profileid=0SH29260145)** | **Self** | Marwari • Thane | Consultant / Supervisor / Team Leads (Confidential / Undisclosed) | 1 Brother | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=0SH29260145) |
-| 166 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[SH93662378](https://my.shaadi.com/profile?profileid=2SH93662378)** | **Self** | Hindi • Bareilly | Finance Professional (Confidential / Undisclosed) | 1 Brother, 1 Sister (1 Married) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=2SH93662378) |
-| 167 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Sandhiya Nithyanandhan](https://my.shaadi.com/profile?profileid=ZSH19028516)** | **Self** | Tamil • Chennai | Finance Professional (INR 10 Lakh to 15 Lakh) | 1 Sister | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ZSH19028516) |
-| 168 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Diksha Sharma](https://my.shaadi.com/profile?profileid=XSH08903860)** | **Self** | Hindi • Hyderabad | Software Professional (Others) (INR 7 Lakh to 10 Lakh) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=XSH08903860) |
-| 169 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shriya Heda](https://my.shaadi.com/profile?profileid=zSHo1643679)** | **Self** | Hindi • Other | Doctor (INR 20 Lakh to 30 Lakh) | 1 Brother | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=zSHo1643679) |
-| 170 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Shreya Kapur](https://my.shaadi.com/profile?profileid=ESHw0275644)** | **Self** | Punjabi • Other | Chef / Sommelier / Food Critic (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ESHw0275644) |
-| 171 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Khushi Khanduja](https://my.shaadi.com/profile?profileid=iSH39173127)** | **Self** | Hindi • Dubai | Sales Executive (Confidential / Undisclosed) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=iSH39173127) |
-| 172 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Minakshi Sardar](https://my.shaadi.com/profile?profileid=MSHi4958757)** | **Self** | Bengali • Other | Professional (Upto INR 1 Lakh) | No siblings (Only child) | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=MSHi4958757) |
-| 173 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Debasrita Bhattacharjee](https://my.shaadi.com/profile?profileid=OSHm1258539)** | **Self** | Bengali • Kolkata | Not working (Not Applicable) | No siblings (Only child) | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=OSHm1258539) |
-| 174 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Dude Arora](https://my.shaadi.com/profile?profileid=uSHm0001925)** | **Self** | Hindi • Other | Navy (INR 15 Lakh to 20 Lakh) | 1 Sister | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=uSHm0001925) |
-| 175 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[Aishwarya Raju](https://my.shaadi.com/profile?profileid=7SHa7949835)** | **Self** | Tamil • Pune | VP / AVP / GM / DGM (INR 20 Lakh to 30 Lakh) | 1 Sister | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=7SHa7949835) |
-| 176 | **Batch 4**<br><small>2026-10-26 11:42 IST</small> | **[SH28171644](https://my.shaadi.com/profile?profileid=BSH28171644)** | **Self** | Telugu • Hyderabad | Medical Transcriptionist (INR 4 Lakh to 7 Lakh) | 1 Sister | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSH28171644) |
-| 177 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Yandamuri Saiumajanani](https://my.shaadi.com/profile?profileid=0SHq3168283)** | **Self** | Telugu • Hyderabad | Software Professional (Others) (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=0SHq3168283) |
-| 178 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[SH64979601](https://my.shaadi.com/profile?profileid=dSH64979601)** | **Self** | Kannada • Bengaluru | Software Professional (Others) (INR 30 Lakh to 50 Lakh) | No siblings (Only child) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=dSH64979601) |
-| 179 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Neelam Alekya](https://my.shaadi.com/profile?profileid=6SH82081570)** | **Self** | Telugu • Hyderabad | Marketing Professional (Confidential / Undisclosed) | No siblings (Only child) | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=6SH82081570) |
-| 180 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Reddy Sravani](https://my.shaadi.com/profile?profileid=SSH57413923)** | **Self** | Telugu • Hyderabad | Admin Professional (Confidential / Undisclosed) | No siblings (Only child) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=SSH57413923) |
-| 181 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Aayushi Patil](https://my.shaadi.com/profile?profileid=USHe7664823)** | **Self** | Marathi • Other | Entertainment Professional (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=USHe7664823) |
-| 182 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Harshitha Kataram](https://my.shaadi.com/profile?profileid=kSH17815737)** | **Self** | Telugu • Hyderabad | Jewellery Designer (Not Applicable) | 1 Brother, 1 Sister | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=kSH17815737) |
-| 183 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Arya Shandilya](https://my.shaadi.com/profile?profileid=GSHb7817237)** | **Self** | Hindi • Gurugram | Sr. Manager / Manager (INR 15 Lakh to 20 Lakh) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=GSHb7817237) |
-| 184 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Shivani M](https://my.shaadi.com/profile?profileid=8SH95792860)** | **Self** | Telugu • Hyderabad | Not working (Confidential / Undisclosed) | 1 Brother (1 Married) | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=8SH95792860) |
-| 185 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Ankitha Ka](https://my.shaadi.com/profile?profileid=HSHv0771820)** | **Self** | Kannada • Bengaluru | Accounting Professional (Others) (INR 4 Lakh to 7 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=HSHv0771820) |
-| 186 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Harini Ns](https://my.shaadi.com/profile?profileid=nSHy2236898)** | **Self** | Tamil • Chennai | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | 1 Brother | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=nSHy2236898) |
-| 187 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[P C Yadav](https://my.shaadi.com/profile?profileid=8SH90695102)** | **Self** | Hindi • Ujjain | Sr. Manager / Manager (INR 20 Lakh to 30 Lakh) | 1 Brother, 1 Sister | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=8SH90695102) |
-| 188 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Hima Mounika](https://my.shaadi.com/profile?profileid=jSH45661697)** | **Self** | Telugu • Hyderabad | Professor (INR 4 Lakh to 7 Lakh) | 1 Brother | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=jSH45661697) |
-| 189 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Aparna R](https://my.shaadi.com/profile?profileid=PSH84678651)** | **Self** | Malayalam • Bengaluru | Chartered Accountant (INR 30 Lakh to 50 Lakh) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=PSH84678651) |
-| 190 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Drtamanna Mohapatra](https://my.shaadi.com/profile?profileid=9SHx8501412)** | **Self** | Hindi • Other | Doctor (Confidential / Undisclosed) | 1 Brother, 1 Sister | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=9SHx8501412) |
-| 191 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Kaushika Saravanan](https://my.shaadi.com/profile?profileid=aSHe1772866)** | **Self** | Tamil • Berlin | Product Manager (Confidential / Undisclosed) | 1 Brother | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=aSHe1772866) |
-| 192 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Bhavika Kalra](https://my.shaadi.com/profile?profileid=JSHr5336140)** | **Self** | Punjabi • Gurugram | Consultant / Supervisor / Team Leads (Confidential / Undisclosed) | 1 Brother | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=JSHr5336140) |
-| 193 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Harsha Tharammal](https://my.shaadi.com/profile?profileid=mSH99233272)** | **Self** | Malayalam • Kozhikode | Advertising Professional (Confidential / Undisclosed) | No siblings (Only child) | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=mSH99233272) |
-| 194 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Nainika Pradhan](https://my.shaadi.com/profile?profileid=iSH06235730)** | **Self** | Odia • Rourkela | Not working (Not Applicable) | No siblings (Only child) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=iSH06235730) |
-| 195 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Dishani Chattopadhyay](https://my.shaadi.com/profile?profileid=0SH04771602)** | **Self** | Bengali • Barasat | Lecturer (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=0SH04771602) |
-| 196 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Upasana Bhuyan](https://my.shaadi.com/profile?profileid=MSH19890353)** | **Self** | Assamese • Guwahati | Civil Engineer (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=MSH19890353) |
-| 197 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Shreyashi Roy](https://my.shaadi.com/profile?profileid=0SH39614997)** | **Self** | Bengali • Barasat | Student (Not Applicable) | No siblings (Only child) | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=0SH39614997) |
-| 198 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Simran Senapati](https://my.shaadi.com/profile?profileid=GSH12251043)** | **Self** | Odia • Berhampur | Web / UX Designers (INR 10 Lakh to 15 Lakh) | 1 Sister (1 Married) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=GSH12251043) |
-| 199 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Jonnada Vyshnavi](https://my.shaadi.com/profile?profileid=9SH07550722)** | **Self** | Telugu • Hyderabad | Interior Designer (INR 4 Lakh to 7 Lakh) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=9SH07550722) |
-| 200 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Soumya Palaparthi](https://my.shaadi.com/profile?profileid=NSH71692909)** | **Self** | Telugu • Hyderabad | Consultant / Supervisor / Team Leads (INR 7 Lakh to 10 Lakh) | 2 Sisters | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=NSH71692909) |
-| 201 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Neha Patil Patil](https://my.shaadi.com/profile?profileid=4SH52267696)** | **Self** | Kannada • Denver | Operations Coordinator (Confidential / Undisclosed) | 1 Sister | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SH52267696) |
-| 202 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Ms Sneha](https://my.shaadi.com/profile?profileid=uSH94706629)** | **Self** | Bengali • Hyderabad | Data Analyst (INR 10 Lakh to 15 Lakh) | 1 Brother | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=uSH94706629) |
-| 203 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Riya Chhabada](https://my.shaadi.com/profile?profileid=3SH27208989)** | **Self** | Punjabi • Ahmedabad | Nurse (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SH27208989) |
-| 204 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Keerthi Sri](https://my.shaadi.com/profile?profileid=OSH51849538)** | **Self** | Telugu • Other | Sr. Manager / Manager (INR 30 Lakh to 50 Lakh) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=OSH51849538) |
-| 205 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Cirikonda Shruthi](https://my.shaadi.com/profile?profileid=fSH46506496)** | **Self** | Telugu • Hyderabad | Not working (Not Applicable) | 1 Brother, 1 Sister | **26.5/36** | ⏳ In Queue | [View Profile](https://my.shaadi.com/profile?profileid=fSH46506496) |
-| 206 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Vineesha Kunisetti](https://my.shaadi.com/profile?profileid=USH93358610)** | **Self** | Telugu • Hyderabad | Professional (INR 4 Lakh to 7 Lakh) | 1 Sister | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=USH93358610) |
-| 207 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Rajashree Tripathy](https://my.shaadi.com/profile?profileid=KSH12665878)** | **Self** | Odia • Hyderabad | Software Professional (Others) (INR 10 Lakh to 15 Lakh) | 2 Sisters | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=KSH12665878) |
-| 208 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Diksha Singh](https://my.shaadi.com/profile?profileid=BSHe6350219)** | **Self** | Hindi • Delhi | Not working (Not Applicable) | 1 Brother, 1 Sister | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=BSHe6350219) |
-| 209 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Sanjita Sahoo](https://my.shaadi.com/profile?profileid=ASH58316584)** | **Self** | Odia • Hyderabad | Team Member (INR 7 Lakh to 10 Lakh) | 1 Brother | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ASH58316584) |
-| 210 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Bhawna Rajora](https://my.shaadi.com/profile?profileid=3SH56260512)** | **Self** | Hindi • Delhi | Consultant / Supervisor / Team Leads (INR 30 Lakh to 50 Lakh) | 2 Brothers | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SH56260512) |
-| 211 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Rituparna Dani](https://my.shaadi.com/profile?profileid=mSH18792863)** | **Self** | Odia • Hyderabad | Consultant / Supervisor / Team Leads (INR 30 Lakh to 50 Lakh) | 1 Sister | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=mSH18792863) |
-| 212 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Aswathisoana Sr](https://my.shaadi.com/profile?profileid=GSHr9805138)** | **Self** | Malayalam • Malappuram | Professor (Confidential / Undisclosed) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=GSHr9805138) |
-| 213 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Anusha Darsi](https://my.shaadi.com/profile?profileid=ySH69919352)** | **Self** | Telugu • Nellore | Software Professional (Others) (INR 20 Lakh to 30 Lakh) | 2 Brothers | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ySH69919352) |
-| 214 | **Batch 5 (Special Affluent)**<br><small>2026-10-26 16:59 IST</small> | **[Shruti Ranjan](https://my.shaadi.com/profile?profileid=mSHt3614725)** | **Self** | Hindi • Noida | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=mSHt3614725) |
-| 215 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Rishita Arora](https://my.shaadi.com/profile?profileid=oSH23509241)** | **Self** | Hindi • Bengaluru | Software Developer / Programmer (INR 50 Lakh to 75 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=oSH23509241) |
-| 216 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Harini Baskar](https://my.shaadi.com/profile?profileid=1SHp1480576)** | **Self** | Tamil • Ernakulam | Software Consultant (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SHp1480576) |
-| 217 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Sanjana Balu](https://my.shaadi.com/profile?profileid=fSH96865566)** | **Self** | Tamil • San Jose | Software Professional (Others) (USD 100K to 125K) | No siblings (Only child) | **29.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=fSH96865566) |
-| 218 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Yashika Dhote](https://my.shaadi.com/profile?profileid=tSHj5782480)** | **Self** | Marathi • Other | Electronics / Telecom Engineer (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=tSHj5782480) |
-| 219 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Ishu Bansal](https://my.shaadi.com/profile?profileid=fSH92807176)** | **Self** | Hindi • Sirsa | Finance Professional (INR 10 Lakh to 15 Lakh) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=fSH92807176) |
-| 220 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Sonika Shah](https://my.shaadi.com/profile?profileid=zSH18464315)** | **Self** | Hindi • Vadodara | Software Developer / Programmer (Confidential / Undisclosed) | 1 Sister | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=zSH18464315) |
-| 221 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Honey Sahu](https://my.shaadi.com/profile?profileid=DSH13663748)** | **Self** | Hindi • Bengaluru | Software Professional (Others) (INR 10 Lakh to 15 Lakh) | No siblings (Only child) | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=DSH13663748) |
-| 222 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Shambhavi Khare](https://my.shaadi.com/profile?profileid=pSHf0199981)** | **Self** | Hindi • Bhopal | Professional (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=pSHf0199981) |
-| 223 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Akanksha Singh](https://my.shaadi.com/profile?profileid=tSH69266780)** | **Self** | Hindi • Delhi | Human Resources Professional (INR 7 Lakh to 10 Lakh) | 2 Brothers | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=tSH69266780) |
-| 224 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Aleena Kapoor](https://my.shaadi.com/profile?profileid=9SH51986087)** | **Self** | Hindi • Brampton | Consultant / Supervisor / Team Leads (USD 60K to 80K) | 1 Brother | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=9SH51986087) |
-| 225 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Kanchan Chaudhary](https://my.shaadi.com/profile?profileid=YSH32615376)** | **Self** | Hindi • Haridwar | Research Scientist (Confidential / Undisclosed) | 1 Brother, 1 Sister | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=YSH32615376) |
-| 226 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Shivani Gupta](https://my.shaadi.com/profile?profileid=WSH23891674)** | **Self** | Hindi • Haridwar | Software Developer / Programmer (Confidential / Undisclosed) | No siblings (Only child) | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=WSH23891674) |
-| 227 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Prathana Balaji](https://my.shaadi.com/profile?profileid=DSH80969659)** | **Self** | Telugu • Ambur | Banking Professional (INR 2 Lakh to 4 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=DSH80969659) |
-| 228 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Aishwarya Muruganandam](https://my.shaadi.com/profile?profileid=gSH83306059)** | **Self** | Tamil • Singapore | Non IT Engineer (Others) (USD 40K to 60K) | 1 Brother | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=gSH83306059) |
-| 229 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Sampada Kumbhe](https://my.shaadi.com/profile?profileid=kSH63760192)** | **Self** | Marathi • Nagpur | Consultant / Supervisor / Team Leads (INR 7 Lakh to 10 Lakh) | 1 Brother | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=kSH63760192) |
-| 230 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Risha Pal](https://my.shaadi.com/profile?profileid=ySH06978043)** | **Self** | Bengali • Berhampore | Not working (Not Applicable) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ySH06978043) |
-| 231 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Indu Lokadas](https://my.shaadi.com/profile?profileid=7SH37827416)** | **Self** | Telugu • Hyderabad | Customer Support / BPO / KPO Professional (Confidential / Undisclosed) | 1 Brother, 1 Sister | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=7SH37827416) |
-| 232 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Shrishti Sharma](https://my.shaadi.com/profile?profileid=vSH06522677)** | **Self** | Hindi • Gurugram | Teacher (INR 4 Lakh to 7 Lakh) | 1 Brother | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=vSH06522677) |
-| 233 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Aparna Jha](https://my.shaadi.com/profile?profileid=ZSH70707052)** | **Self** | Maithili • Delhi | Software Professional (Others) (INR 7 Lakh to 10 Lakh) | 1 Brother, 2 Sisters | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ZSH70707052) |
-| 234 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Divya Kalva](https://my.shaadi.com/profile?profileid=DSHr8378545)** | **Self** | Telugu • Other | Not working (Not Applicable) | 1 Brother | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=DSHr8378545) |
-| 235 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Arpita Pandey](https://my.shaadi.com/profile?profileid=7SH13441053)** | **Self** | Hindi • Nahan | Human Resources Professional (Confidential / Undisclosed) | No siblings (Only child) | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=7SH13441053) |
-| 236 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Asmita Singh](https://my.shaadi.com/profile?profileid=1SH86610029)** | **Self** | Hindi • Delhi | Sr. Manager / Manager (INR 30 Lakh to 50 Lakh) | 1 Brother, 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH86610029) |
-| 237 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Niharika Singh](https://my.shaadi.com/profile?profileid=kSH19144724)** | **Self** | Hindi • Bengaluru | Human Resources Professional (INR 4 Lakh to 7 Lakh) | 1 Brother (1 Married) | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=kSH19144724) |
-| 238 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Shwetanjali Srivastava](https://my.shaadi.com/profile?profileid=ySH44866042)** | **Self** | Hindi • Manchester | Not working (Confidential / Undisclosed) | No siblings (Only child) | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ySH44866042) |
-| 239 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Chandni Aravind](https://my.shaadi.com/profile?profileid=2SHp8047610)** | **Self** | Malayalam • Kasaragod | Software Developer / Programmer (INR 10 Lakh to 15 Lakh) | 1 Sister | **29.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=2SHp8047610) |
-| 240 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Simran Panday](https://my.shaadi.com/profile?profileid=rSH58943596)** | **Self** | Hindi • Hyderabad | Client Support Specialist (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=rSH58943596) |
-| 241 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Vandana Ganguli](https://my.shaadi.com/profile?profileid=QSHw3995641)** | **Self** | Bengali • Chandigarh | Software Developer / Programmer (Upto INR 1 Lakh) | 1 Brother | **28.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=QSHw3995641) |
-| 242 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Sowmya R](https://my.shaadi.com/profile?profileid=fSHk2022011)** | **Self** | Telugu • Other | Not working (Not Applicable) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=fSHk2022011) |
-| 243 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Hemanshi Varma](https://my.shaadi.com/profile?profileid=DSH02314405)** | **Self** | Hindi • Hyderabad | Admin Professional (INR 7 Lakh to 10 Lakh) | 1 Sister | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=DSH02314405) |
-| 244 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Priyanka Paul](https://my.shaadi.com/profile?profileid=iSH06351461)** | **Self** | Bengali • Kolkata | Human Resources Professional (Confidential / Undisclosed) | 1 Sister | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=iSH06351461) |
-| 245 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Siddhi Shree](https://my.shaadi.com/profile?profileid=ySH10859274)** | **Self** | Hindi • Delhi | Legal Professional (Others) (INR 10 Lakh to 15 Lakh) | 1 Brother | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ySH10859274) |
-| 246 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Vidhya Haricharan](https://my.shaadi.com/profile?profileid=gSH52225593)** | **Self** | Tamil • Chennai | Accounting Professional (Others) (Confidential / Undisclosed) | 1 Brother | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=gSH52225593) |
-| 247 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Disha Shetty](https://my.shaadi.com/profile?profileid=oSH56590911)** | **Self** | Tulu • Bengaluru | Doctor (Confidential / Undisclosed) | 1 Brother | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=oSH56590911) |
-| 248 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Elakkiya Pugal](https://my.shaadi.com/profile?profileid=dSH65016481)** | **Self** | Tamil • Kallakurichi | Software Developer / Programmer (Confidential / Undisclosed) | 1 Sister | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=dSH65016481) |
-| 249 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Komal Mohapat](https://my.shaadi.com/profile?profileid=0SHo5605624)** | **Self** | Odia • Navi Mumbai | Accounting Professional (Others) (Not Applicable) | 1 Sister | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=0SHo5605624) |
-| 250 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Swapnil Chauhan](https://my.shaadi.com/profile?profileid=tSH06453825)** | **Self** | Hindi • Delhi | Chartered Accountant (INR 15 Lakh to 20 Lakh) | 1 Sister | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=tSH06453825) |
-| 251 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Vishalini Priya](https://my.shaadi.com/profile?profileid=uSH67057850)** | **Self** | Tamil • Coimbatore | Human Resources Professional (Confidential / Undisclosed) | 1 Brother | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=uSH67057850) |
-| 252 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Kirtika Chatri](https://my.shaadi.com/profile?profileid=2SHi4297119)** | **Self** | Tamil • Mumbai | Science Professional (Others) (INR 10 Lakh to 15 Lakh) | 1 Brother, 1 Sister | **29.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=2SHi4297119) |
-| 253 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Sreethu Sb](https://my.shaadi.com/profile?profileid=OSH70948251)** | **Self** | Malayalam • Thiruvananthapuram | Human Resources Professional (Not Applicable) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=OSH70948251) |
-| 254 | **Batch 1**<br><small>2026-10-27 07:42 IST</small> | **[Abinaya Mathiselvan](https://my.shaadi.com/profile?profileid=4SH34836680)** | **Self** | Tamil • Nagapattinam | Architect (Confidential / Undisclosed) | 1 Sister | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=4SH34836680) |
-| 255 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Arram Sowmya](https://my.shaadi.com/profile?profileid=aSHx2474965)** | **Self** | Telugu • Karimnagar | Not working (Upto INR 1 Lakh) | No siblings (Only child) | **29.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=aSHx2474965) |
-| 256 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Sirisha Allam](https://my.shaadi.com/profile?profileid=MSH22721749)** | **Self** | Telugu • Hyderabad | Professional (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=MSH22721749) |
-| 257 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Chinthapalli Divya](https://my.shaadi.com/profile?profileid=NSHk7996214)** | **Self** | Telugu • Hyderabad | Software Consultant (INR 15 Lakh to 20 Lakh) | 1 Brother, 1 Sister | **27.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=NSHk7996214) |
-| 258 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Vaani Tripathi](https://my.shaadi.com/profile?profileid=uSHk1807144)** | **Self** | Hindi • Other | Software Developer / Programmer (Confidential / Undisclosed) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=uSHk1807144) |
-| 259 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Darshana Jadhav](https://my.shaadi.com/profile?profileid=PSH61844616)** | **Self** | Marathi • Mumbai | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | No siblings (Only child) | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=PSH61844616) |
-| 260 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Priya Kri](https://my.shaadi.com/profile?profileid=9SHy8644451)** | **Self** | Hindi • Hyderabad | Consultant / Supervisor / Team Leads (Confidential / Undisclosed) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=9SHy8644451) |
-| 261 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Kavya Sri](https://my.shaadi.com/profile?profileid=nSHg5904875)** | **Self** | Telugu • Hyderabad | Accounting Professional (Others) (INR 7 Lakh to 10 Lakh) | No siblings (Only child) | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=nSHg5904875) |
-| 262 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Anuja Arya](https://my.shaadi.com/profile?profileid=kSH10971105)** | **Self** | Hindi • Jamshedpur | Support Operations Manager (Confidential / Undisclosed) | No siblings (Only child) | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=kSH10971105) |
-| 263 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Antara Banerjee](https://my.shaadi.com/profile?profileid=NSHq1359660)** | **Self** | Bengali • Kolkata | Banking Professional (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=NSHq1359660) |
-| 264 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Ayushi Singh](https://my.shaadi.com/profile?profileid=WSH35217999)** | **Self** | Hindi • Mumbai | Banking Professional (INR 20 Lakh to 30 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=WSH35217999) |
-| 265 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Sweety Mishra](https://my.shaadi.com/profile?profileid=qSH53731041)** | **Self** | Hindi • Prayagraj | Finance Professional (INR 10 Lakh to 15 Lakh) | 1 Brother, 2 Sisters | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=qSH53731041) |
-| 266 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Jeiyahshree Govindaraj](https://my.shaadi.com/profile?profileid=6SH71846760)** | **Self** | Tamil • Chennai | Psychologist (INR 1 Lakh to 2 Lakh) | 1 Sister | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH71846760) |
-| 267 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Oishee Biswas](https://my.shaadi.com/profile?profileid=bSH28794140)** | **Self** | Bengali • Al Ahmadi | Dentist (Confidential / Undisclosed) | No siblings (Only child) | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=bSH28794140) |
-| 268 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Anuja Ghumbre](https://my.shaadi.com/profile?profileid=1SH37914973)** | **Self** | Marathi • Parbhani | Software Developer / Programmer (INR 4 Lakh to 7 Lakh) | 1 Brother, 1 Sister | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SH37914973) |
-| 269 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Tanya Singh](https://my.shaadi.com/profile?profileid=9SH14107857)** | **Self** | Hindi • Ayodhya | Human Resources Professional (INR 2 Lakh to 4 Lakh) | 1 Brother | **30.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SH14107857) |
-| 270 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Palak Yadav](https://my.shaadi.com/profile?profileid=xSH29755801)** | **Self** | Hindi • Indore | Finance Professional (Confidential / Undisclosed) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=xSH29755801) |
-| 271 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Archishaa Mishra](https://my.shaadi.com/profile?profileid=XSHa9381897)** | **Self** | Hindi • Kanpur | Professional (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=XSHa9381897) |
-| 272 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[SH27284509](https://my.shaadi.com/profile?profileid=7SH27284509)** | **Self** | Telugu • Sangareddy | Not working (Not Applicable) | 1 Brother, 1 Sister | **28.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=7SH27284509) |
-| 273 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Jayanti Sk](https://my.shaadi.com/profile?profileid=jSH67622415)** | **Self** | Telugu • Hyderabad | Professional (INR 10 Lakh to 15 Lakh) | 1 Sister | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=jSH67622415) |
-| 274 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Devi Dk](https://my.shaadi.com/profile?profileid=6SH32770667)** | **Self** | Malayalam • Thiruvananthapuram | Software Developer / Programmer (INR 4 Lakh to 7 Lakh) | No siblings (Only child) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH32770667) |
-| 275 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Simakshi Mahajan](https://my.shaadi.com/profile?profileid=1SHu7441100)** | **Self** | Punjabi • Hamilton | Sr. Manager / Manager (Upto USD 40K) | No siblings (Only child) | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=1SHu7441100) |
-| 276 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Amishaagarwal Agrawal](https://my.shaadi.com/profile?profileid=3SHr3360243)** | **Self** | Hindi • Moradabad | Not working (Not Applicable) | 1 Brother | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=3SHr3360243) |
-| 277 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[SH74144560](https://my.shaadi.com/profile?profileid=jSH74144560)** | **Self** | Telugu • Vijayawada | Research Scholar (INR 7 Lakh to 10 Lakh) | 1 Brother | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=jSH74144560) |
-| 278 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Sayantani Mukherjee](https://my.shaadi.com/profile?profileid=HSH19787177)** | **Self** | Bengali • Midnapore | Medical / Healthcare Professional (Others) (INR 2 Lakh to 4 Lakh) | No siblings (Only child) | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=HSH19787177) |
-| 279 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Srisomanjali Kakani](https://my.shaadi.com/profile?profileid=9SHi5931428)** | **Self** | Telugu • Other | Software Professional (Others) (INR 4 Lakh to 7 Lakh) | 1 Brother | **29.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=9SHi5931428) |
-| 280 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Padma Shivanagutti](https://my.shaadi.com/profile?profileid=5SHq5482150)** | **Self** | Kannada • Gadag / Betigeri | Software Professional (Others) (INR 2 Lakh to 4 Lakh) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=5SHq5482150) |
-| 281 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Anshika Gupta](https://my.shaadi.com/profile?profileid=3SH77388096)** | **Self** | Hindi • Bengaluru | Finance Professional (INR 10 Lakh to 15 Lakh) | 1 Brother | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=3SH77388096) |
-| 282 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Upasana Khare](https://my.shaadi.com/profile?profileid=NSH46808650)** | **Self** | Hindi • Gurugram | Data Scientist (INR 20 Lakh to 30 Lakh) | 1 Brother | **26.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=NSH46808650) |
-| 283 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Bhanu Dasari](https://my.shaadi.com/profile?profileid=ESH29407896)** | **Self** | Telugu • Hyderabad | Software Developer / Programmer (Confidential / Undisclosed) | 1 Brother (1 Married) | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ESH29407896) |
-| 284 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Tanisha Chimurkar](https://my.shaadi.com/profile?profileid=8SHt4212291)** | **Self** | Marathi • Nagpur | Human Resources Professional (INR 10 Lakh to 15 Lakh) | 1 Brother | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=8SHt4212291) |
-| 285 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Himani Bhasin](https://my.shaadi.com/profile?profileid=2SH26497872)** | **Self** | Punjabi • Ambala | Chartered Accountant (INR 15 Lakh to 20 Lakh) | No siblings (Only child) | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=2SH26497872) |
-| 286 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Yashti Agrawal](https://my.shaadi.com/profile?profileid=2SH37029789)** | **Self** | Hindi • Surat | Admin Professional (INR 30 Lakh to 50 Lakh) | 1 Brother | **25.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=2SH37029789) |
-| 287 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Harshavarthini Ganesan](https://my.shaadi.com/profile?profileid=5SH51939052)** | **Self** | Tamil • Chennai | Software Professional (Others) (INR 4 Lakh to 7 Lakh) | 1 Sister | **27.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=5SH51939052) |
-| 288 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Ankitaa Arun Patil](https://my.shaadi.com/profile?profileid=iSH11233406)** | **Self** | Marathi • Mumbai | Finance Professional (Confidential / Undisclosed) | 1 Brother | **28.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=iSH11233406) |
-| 289 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Bithiika Konwar](https://my.shaadi.com/profile?profileid=LSHb7685007)** | **Self** | Assamese • Mumbai | Banking Professional (INR 7 Lakh to 10 Lakh) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=LSHb7685007) |
-| 290 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Simran Rawat](https://my.shaadi.com/profile?profileid=0SH00465564)** | **Self** | Garhwali • Vadodara | Human Resources Professional (Confidential / Undisclosed) | 1 Brother | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=0SH00465564) |
-| 291 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Chandana Dutta](https://my.shaadi.com/profile?profileid=aSH10559472)** | **Self** | Assamese • Guwahati | Civil Engineer (INR 7 Lakh to 10 Lakh) | 1 Sister | **28.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=aSH10559472) |
-| 292 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Somya Goswami](https://my.shaadi.com/profile?profileid=5SH05305361)** | **Self** | Hindi • Hyderabad | Professional (INR 7 Lakh to 10 Lakh) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=5SH05305361) |
-| 293 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Pranita Somwanshi](https://my.shaadi.com/profile?profileid=VSHm5055480)** | **Self** | Marathi • Other | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | 1 Sister | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=VSHm5055480) |
-| 294 | **Batch 2**<br><small>2026-10-27 11:42 IST</small> | **[Alisha Abhilipsa](https://my.shaadi.com/profile?profileid=MSH37324547)** | **Self** | Odia • Bhubaneswar | Accounting Professional (Others) (INR 10 Lakh to 15 Lakh) | 1 Sister | **31.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=MSH37324547) |
-| 295 | **Direct Outreach (WhatsApp)**<br><small>2026-10-27 19:17 IST</small> | **[Pratyusha Rachabattuni](https://my.shaadi.com/profile?profileid=nSH20397393)** | **Parent** | Telugu • Vijayawada | Engineering Graduate (Not Applicable) | 1 Brother | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=nSH20397393) |
-| 296 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:26 IST</small> | **[Manogna S](https://my.shaadi.com/profile?profileid=dSHq3569474)** | **Self** | Telugu • Hyderabad | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=dSHq3569474) |
-| 297 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:26 IST</small> | **[Gurulakshmi Tarigoppula](https://my.shaadi.com/profile?profileid=pSHn3008412)** | **Parent** | Telugu • Other | Consultant / Supervisor / Team Leads (INR 30 Lakh to 50 Lakh) | Not specified | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=pSHn3008412) |
-| 298 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:26 IST</small> | **[SHm6394873](https://my.shaadi.com/profile?profileid=ASHm6394873)** | **Self** | Telugu • Other | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | Not specified | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ASHm6394873) |
-| 299 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:27 IST</small> | **[Janani S K](https://my.shaadi.com/profile?profileid=zSH35536082)** | **Parent** | Telugu • Other | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | Not specified | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=zSH35536082) |
-| 300 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:27 IST</small> | **[Janvi D](https://my.shaadi.com/profile?profileid=CSH87152710)** | **Parent** | Telugu • Hyderabad | Software Consultant (INR 15 Lakh to 20 Lakh) | Not specified | **30.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=CSH87152710) |
-| 301 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:27 IST</small> | **[Pooja Ravi](https://my.shaadi.com/profile?profileid=6SH18596896)** | **Parent** | Telugu • Delhi | Legal Professional (Others) (INR 30 Lakh to 50 Lakh) | Not specified | **29.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH18596896) |
-| 302 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:28 IST</small> | **[Later G](https://my.shaadi.com/profile?profileid=TSH21101899)** | **Parent** | Telugu • Hyderabad | Product Designer (INR 30 Lakh to 50 Lakh) | Not specified | **26.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=TSH21101899) |
-| 303 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:28 IST</small> | **[Abhignya Raj](https://my.shaadi.com/profile?profileid=pSHx2525295)** | **Sibling** | Telugu • Other |  (INR 20 Lakh to 30 Lakh) | Not specified | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=pSHx2525295) |
-| 304 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:28 IST</small> | **[Nandhini Chukka](https://my.shaadi.com/profile?profileid=xSHp4549992)** | **Other** | Telugu • Visakhapatnam | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | Not specified | **26.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=xSHp4549992) |
-| 305 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:28 IST</small> | **[Deeksha Priya](https://my.shaadi.com/profile?profileid=8SHa0910653)** | **Self** | Telugu • Hyderabad | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | Not specified | **26.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=8SHa0910653) |
-| 306 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:29 IST</small> | **[Sudha Rani](https://my.shaadi.com/profile?profileid=aSH81903044)** | **Parent** | Telugu • Other |  (INR 20 Lakh to 30 Lakh) | Not specified | **25.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=aSH81903044) |
-| 307 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:29 IST</small> | **[Bhavana S](https://my.shaadi.com/profile?profileid=USH43030303)** | **Parent** | Telugu • Bengaluru | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | Not specified | **23.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=USH43030303) |
-| 308 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:29 IST</small> | **[Bindupriya Naik](https://my.shaadi.com/profile?profileid=rSHv2564345)** | **Parent** | Telugu • Hubbali-Dharwad | Sr. Manager / Manager (INR 20 Lakh to 30 Lakh) | Not specified | **23.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=rSHv2564345) |
-| 309 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:29 IST</small> | **[Mounica Dharanipragada](https://my.shaadi.com/profile?profileid=WSH93145446)** | **Parent** | Telugu • Hyderabad | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | Not specified | **22.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=WSH93145446) |
-| 310 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:30 IST</small> | **[Dhyuthi Velugula](https://my.shaadi.com/profile?profileid=wSH00006613)** | **Parent** | Telugu • Delhi | Lecturer (INR 15 Lakh to 20 Lakh) | Not specified | **21.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=wSH00006613) |
-| 311 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:30 IST</small> | **[Swarna Naidu](https://my.shaadi.com/profile?profileid=WSH04673801)** | **Parent** | Telugu • Nagpur | Research Scholar (INR 20 Lakh to 30 Lakh) | Not specified | **20.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=WSH04673801) |
-| 312 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:30 IST</small> | **[SH77936228](https://my.shaadi.com/profile?profileid=5SH77936228)** | **Parent** | Telugu • Secunderabad | Pilot / Co-Pilot (INR 30 Lakh to 50 Lakh) | Not specified | **19.5/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=5SH77936228) |
-| 313 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:31 IST</small> | **[Shree Ms](https://my.shaadi.com/profile?profileid=fSH36596160)** | **Parent** | Telugu • Chennai |  (INR 15 Lakh to 20 Lakh) | Not specified | **19.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=fSH36596160) |
-| 314 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:31 IST</small> | **[Hemalatha Gottipalli](https://my.shaadi.com/profile?profileid=sSH30593508)** | **Parent** | Telugu • Hyderabad | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | Not specified | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=sSH30593508) |
-| 315 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:31 IST</small> | **[Sahithi Muchipalli](https://my.shaadi.com/profile?profileid=rSHj6003588)** | **Parent** | Telugu • Rajahmundry | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | Not specified | **18.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=rSHj6003588) |
-| 316 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:31 IST</small> | **[Sindhu Madhavi](https://my.shaadi.com/profile?profileid=ZSHc6317490)** | **Self** | Telugu • Visakhapatnam | Team Member / Staff (INR 20 Lakh to 30 Lakh) | Not specified | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ZSHc6317490) |
-| 317 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:32 IST</small> | **[Abikshaya Venugopal](https://my.shaadi.com/profile?profileid=2SHp5571166)** | **Self** | Telugu • Other | Business Owner / Entrepreneur (INR 50 Lakh to 75 Lakh) | Not specified | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=2SHp5571166) |
-| 318 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:32 IST</small> | **[SH22572208](https://my.shaadi.com/profile?profileid=HSH22572208)** | **Parent** | Telugu • Hyderabad | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | Not specified | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=HSH22572208) |
-| 319 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:32 IST</small> | **[Shreya Reddy](https://my.shaadi.com/profile?profileid=6SH77252358)** | **Parent** | Telugu • Mumbai | Consultant / Supervisor / Team Leads (INR 15 Lakh to 20 Lakh) | Not specified | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH77252358) |
-| 320 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:33 IST</small> | **[Geeta Ammina](https://my.shaadi.com/profile?profileid=hSH71350497)** | **Parent** | Telugu • Hyderabad | Software Professional (Others) (INR 15 Lakh to 20 Lakh) | Not specified | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=hSH71350497) |
-| 321 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:33 IST</small> | **[Srinitha Pasi](https://my.shaadi.com/profile?profileid=4SHa8981899)** | **Parent** | Telugu • Other |  (INR 1 Crore & above) | Not specified | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=4SHa8981899) |
-| 322 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:33 IST</small> | **[Meghana Ambati](https://my.shaadi.com/profile?profileid=ASHb7018461)** | **Self** | Telugu • Gurugram | Sr. Manager / Manager (INR 30 Lakh to 50 Lakh) | Not specified | **18.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ASHb7018461) |
-| 323 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:33 IST</small> | **[SH02540819](https://my.shaadi.com/profile?profileid=JSH02540819)** | **Parent** | Telugu • Mumbai | Web / UX Designers (Dont want to specify) | Not specified | **17.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=JSH02540819) |
-| 324 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:34 IST</small> | **[SH29542563](https://my.shaadi.com/profile?profileid=fSH29542563)** | **Parent** | Telugu • Hyderabad | Electronics / Telecom Engineer (Dont want to specify) | Not specified | **16.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=fSH29542563) |
-| 325 | **Exact 31 Tall Telugu Batch**<br><small>2026-10-28 03:34 IST</small> | **[Masoomi Naidu](https://my.shaadi.com/profile?profileid=8SH06570931)** | **Parent** | Telugu • Gurugram | Company Secretary (INR 15 Lakh to 20 Lakh) | Not specified | **16.5/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=8SH06570931) |
-| 326 | **33.0 & 31.0 Gunas Telugu Batch**<br><small>2026-10-28 10:39 IST</small> | **[Sharada Ns](https://my.shaadi.com/profile?profileid=USH90461522)** | **Parent** | Telugu • Bengaluru | Electronics / Telecom Engineer (INR 15 Lakh to 20 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=USH90461522) |
-| 327 | **33.0 & 31.0 Gunas Telugu Batch**<br><small>2026-10-28 10:39 IST</small> | **[Sanghamitra Kasina](https://my.shaadi.com/profile?profileid=SSHk5058072)** | **Parent** | Telugu • Hyderabad |  (INR 4 Lakh to 7 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=SSHk5058072) |
-| 328 | **33.0 & 31.0 Gunas Telugu Batch**<br><small>2026-10-28 10:39 IST</small> | **[Ragnee Mantripragada](https://my.shaadi.com/profile?profileid=iSH02543438)** | **Parent** | Telugu • Hyderabad | Mechanical / Production Engineer (INR 7 Lakh to 10 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=iSH02543438) |
-| 329 | **33.0 & 31.0 Gunas Telugu Batch**<br><small>2026-10-28 10:40 IST</small> | **[Shivani Naidu](https://my.shaadi.com/profile?profileid=6SH32663486)** | **Parent** | Telugu • Houston | Team Member / Staff (Confidential) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH32663486) |
-| 330 | **33.0 & 31.0 Gunas Telugu Batch**<br><small>2026-10-28 10:40 IST</small> | **[Jahnavi Taskani](https://my.shaadi.com/profile?profileid=VSH23985435)** | **Self** | Telugu • Bengaluru | Software Developer / Programmer (INR 30 Lakh to 50 Lakh) | Not specified | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=VSH23985435) |
-| 331 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:46 IST</small> | **[Swarnam Murugan](https://my.shaadi.com/profile?profileid=6SHc6142278)** | **Parent** | Tamil • Other | Dentist (INR 2 Lakh to 4 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=6SHc6142278) |
-| 332 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:46 IST</small> | **[SH31257342](https://my.shaadi.com/profile?profileid=zSH31257342)** | **Parent** | Punjabi • Gwalior | Sr. Manager / Manager (INR 7 Lakh to 10 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=zSH31257342) |
-| 333 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:46 IST</small> | **[Avani Gaikwad](https://my.shaadi.com/profile?profileid=2SH72762629)** | **Sibling** | Marathi • Thane | Accounting Professional (Others) (INR 2 Lakh to 4 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=2SH72762629) |
-| 334 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:47 IST</small> | **[Ishani Tamuli](https://my.shaadi.com/profile?profileid=KSHi4118944)** | **Self** | Assamese • Bengaluru | Human Resources Professional (INR 2 Lakh to 4 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=KSHi4118944) |
-| 335 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:47 IST</small> | **[Charvi Datta](https://my.shaadi.com/profile?profileid=HSH68190839)** | **Self** | Hindi • Gurugram | Human Resources Professional (Confidential) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=HSH68190839) |
-| 336 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:48 IST</small> | **[Kriti Gupta](https://my.shaadi.com/profile?profileid=FSH56744157)** | **Self** | Hindi • Delhi | Public Relations Professional (INR 20 Lakh to 30 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=FSH56744157) |
-| 337 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:48 IST</small> | **[Shanmathi Chittibabu](https://my.shaadi.com/profile?profileid=ZSHj8308363)** | **Parent** | Tamil • Chennai | Team Member / Staff (INR 2 Lakh to 4 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ZSHj8308363) |
-| 338 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:48 IST</small> | **[Nidhi Karkera](https://my.shaadi.com/profile?profileid=lSH24649586)** | **Parent** | Tulu • Mangaluru | Software Developer / Programmer (INR 15 Lakh to 20 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=lSH24649586) |
-| 339 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:48 IST</small> | **[Anushree Dutta](https://my.shaadi.com/profile?profileid=8SH09075859)** | **Parent** | Bengali • Other | Architect (INR 7 Lakh to 10 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=8SH09075859) |
-| 340 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:49 IST</small> | **[Asmita Tiwari](https://my.shaadi.com/profile?profileid=JSH15140932)** | **Parent** | Hindi • Lucknow | Physiotherapist / Occupational Therapist (INR 4 Lakh to 7 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=JSH15140932) |
-| 341 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:49 IST</small> | **[Shatakshi Kandwal](https://my.shaadi.com/profile?profileid=ySH86138605)** | **Self** | Garhwali • Dehradun | Research Scholar (Confidential) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ySH86138605) |
-| 342 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:49 IST</small> | **[Tanu Malik](https://my.shaadi.com/profile?profileid=3SHk7317834)** | **Parent** | Hindi • Gurugram | Marketing Professional (INR 20 Lakh to 30 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=3SHk7317834) |
-| 343 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:49 IST</small> | **[Preetha Raman](https://my.shaadi.com/profile?profileid=nSHo6439025)** | **Parent** | Tamil • Bengaluru | Accounting Professional (Others) (Confidential) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=nSHo6439025) |
-| 344 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:50 IST</small> | **[Trisha Sadhukhan](https://my.shaadi.com/profile?profileid=kSHw7390967)** | **Self** | Bengali • Pune | Non IT Engineer (Others) (INR 20 Lakh to 30 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=kSHw7390967) |
-| 345 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:50 IST</small> | **[Vaidehi Sp](https://my.shaadi.com/profile?profileid=mSH15978700)** | **Parent** | Malayalam • Winchester | Marketing Professional (Confidential) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=mSH15978700) |
-| 346 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:50 IST</small> | **[Chaithanya Bk](https://my.shaadi.com/profile?profileid=8SHy9798504)** | **Self** | Kannada • Bengaluru | Human Resources Professional (INR 10 Lakh to 15 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=8SHy9798504) |
-| 347 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:51 IST</small> | **[Aditi Chaudhary](https://my.shaadi.com/profile?profileid=ESH11950025)** | **Parent** | Hindi • Halifax | Software Professional (Others) (Confidential) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=ESH11950025) |
-| 348 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:51 IST</small> | **[Garima Arora](https://my.shaadi.com/profile?profileid=4SH37115901)** | **Parent** | Punjabi • Mississauga | Human Resources Professional (USD 40K to 60K) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=4SH37115901) |
-| 349 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:51 IST</small> | **[Harshita Gupta](https://my.shaadi.com/profile?profileid=8SH38485128)** | **Parent** | Hindi • Jorhat | Medical / Healthcare Professional (Others) (INR 4 Lakh to 7 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=8SH38485128) |
-| 350 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:52 IST</small> | **[Manasa Veena J](https://my.shaadi.com/profile?profileid=cSH85635794)** | **Parent** | Malayalam • Bengaluru | Software Professional (Others) (Confidential) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=cSH85635794) |
-| 351 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:53 IST</small> | **[Charu Vaishnav](https://my.shaadi.com/profile?profileid=DSHn4305292)** | **Parent** | Hindi • Bengaluru | Legal Professional (Others) (INR 4 Lakh to 7 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=DSHn4305292) |
-| 352 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:53 IST</small> | **[Divya Gupta](https://my.shaadi.com/profile?profileid=HSHc9494027)** | **Parent** | Hindi • Gurugram | Finance Professional (INR 20 Lakh to 30 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=HSHc9494027) |
-| 353 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:53 IST</small> | **[Tapasya Iyer](https://my.shaadi.com/profile?profileid=uSHb3614938)** | **Parent** | Tamil • Thane | Media Professional (INR 7 Lakh to 10 Lakh) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=uSHb3614938) |
-| 354 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:54 IST</small> | **[Babita Kharwar](https://my.shaadi.com/profile?profileid=jSH34416850)** | **Self** | Hindi • Deoria | Not working (Not applicable) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=jSH34416850) |
-| 355 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:54 IST</small> | **[SHy1597387](https://my.shaadi.com/profile?profileid=gSHy1597387)** | **Self** | Odia • Other | Not working (Not applicable) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=gSHy1597387) |
-| 356 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:54 IST</small> | **[Juli Kumari](https://my.shaadi.com/profile?profileid=FSH97835521)** | **Parent** | Hindi • Begusarai | Not working (Confidential) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=FSH97835521) |
-| 357 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:54 IST</small> | **[Priya Kale](https://my.shaadi.com/profile?profileid=DSH77788825)** | **Self** | Marathi • Thane | Not working (Not applicable) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=DSH77788825) |
-| 358 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:55 IST</small> | **[Chandana Pradeep](https://my.shaadi.com/profile?profileid=RSH15037016)** | **Parent** | Malayalam • Melbourne | Not working (Not applicable) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=RSH15037016) |
-| 359 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:55 IST</small> | **[Saranya Manohar](https://my.shaadi.com/profile?profileid=USH10494602)** | **Parent** | Tamil • Chennai | Not working (Confidential) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=USH10494602) |
-| 360 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:55 IST</small> | **[Divya Jain](https://my.shaadi.com/profile?profileid=TSHm0251841)** | **Self** | Hindi • Richmond |  (USD 100K to 125K) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=TSHm0251841) |
-| 361 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:56 IST</small> | **[Diksha Thakur](https://my.shaadi.com/profile?profileid=cSH57566539)** | **Parent** | Hindi • Delhi | Not working (Not applicable) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=cSH57566539) |
-| 362 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:56 IST</small> | **[Mansi Mourya](https://my.shaadi.com/profile?profileid=1SHq6523658)** | **Self** | Hindi • Pilibhit | Not working (Confidential) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=1SHq6523658) |
-| 363 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:56 IST</small> | **[Akshita Gautam](https://my.shaadi.com/profile?profileid=5SHi3137245)** | **Parent** | Hindi • Kota | Not working (Not applicable) | Not specified | **33.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=5SHi3137245) |
-| 364 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:56 IST</small> | **[Bhavica Arora](https://my.shaadi.com/profile?profileid=ESH26211936)** | **Parent** | Punjabi • Kolkata | Team Member / Staff (INR 10 Lakh to 15 Lakh) | Not specified | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=ESH26211936) |
-| 365 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:57 IST</small> | **[Ramya Ram](https://my.shaadi.com/profile?profileid=mSH32609180)** | **Parent** | Tamil • Other | Software Developer / Programmer (INR 7 Lakh to 10 Lakh) | Not specified | **31.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=mSH32609180) |
-| 366 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:57 IST</small> | **[Priyanka Parashar](https://my.shaadi.com/profile?profileid=7SH93920965)** | **Self** | Hindi • Ajmer | Human Resources Professional (Confidential) | Not specified | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=7SH93920965) |
-| 367 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:57 IST</small> | **[Harshita Sharma](https://my.shaadi.com/profile?profileid=GSHm2635487)** | **Self** | Hindi • Etawah | Lecturer (INR 15 Lakh to 20 Lakh) | Not specified | **31.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=GSHm2635487) |
-| 368 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:57 IST</small> | **[Manisha Rani](https://my.shaadi.com/profile?profileid=2SH23465287)** | **Sibling** | Hindi • Kolkata | Finance Professional (Confidential) | Not specified | **31.0/36** | ❌ **Declined** | [View Profile](https://my.shaadi.com/profile?profileid=2SH23465287) |
-| 369 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:58 IST</small> | **[SH43496159](https://my.shaadi.com/profile?profileid=6SH43496159)** | **Parent** | Sindhi • Jaipur | Event Manager (INR 10 Lakh to 15 Lakh) | Not specified | **31.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH43496159) |
-| 370 | **33.0 & 31.0 Gunas Approved Batch**<br><small>2026-10-28 10:45 IST</small> | **[Vidya Ar](https://my.shaadi.com/profile?profileid=6SH98961075)** | **Self** | Tamil • Hyderabad | Software Developer / Programmer (INR 20 Lakh to 30 Lakh) | Not specified | **33.0/36** | ✅ **Delivered** | [View Profile](https://my.shaadi.com/profile?profileid=6SH98961075) |
+| 1 | **Special Outreach** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH26241725) |
+| 2 | **Special Outreach** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=GSH47230575) |
+| 3 | **Special Outreach** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SHb5944874) |
+| 4 | **Special Outreach** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH16944662) |
+| 5 | **Special Outreach** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SH03965917) |
+| 6 | **Batch 1** | ⏳ Pending Send | [View](https://my.shaadi.com/profile?profileid=7SH27253726) |
+| 7 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSHe1238564) |
+| 8 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH04615129) |
+| 9 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH49436422) |
+| 10 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH35639335) |
+| 11 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHr5549691) |
+| 12 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=2SHu0834820) |
+| 13 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSHr9118869) |
+| 14 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSH85270115) |
+| 15 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=7SH76398971) |
+| 16 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=NSH21665749) |
+| 17 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHt1330648) |
+| 18 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=YSHp5218600) |
+| 19 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH26781297) |
+| 20 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=YSHw4799923) |
+| 21 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSH98035970) |
+| 22 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHn1577100) |
+| 23 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHa1835204) |
+| 24 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySH85697438) |
+| 25 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=YSH14372863) |
+| 26 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=oSHq6972195) |
+| 27 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSHk8518490) |
+| 28 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=FSHd2732927) |
+| 29 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH68285627) |
+| 30 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH92512151) |
+| 31 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SHp9722806) |
+| 32 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSHg9893267) |
+| 33 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH19237282) |
+| 34 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=4SHa4346201) |
+| 35 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH66784516) |
+| 36 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH43222086) |
+| 37 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSHo0674558) |
+| 38 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSHt2620590) |
+| 39 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH51943829) |
+| 40 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISH08902151) |
+| 41 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=wSH82345051) |
+| 42 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHd5607944) |
+| 43 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH35675729) |
+| 44 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=FSH86028173) |
+| 45 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH44245968) |
+| 46 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH20134263) |
+| 47 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=fSH83025702) |
+| 48 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=6SH50854022) |
+| 49 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=DSHg8172830) |
+| 50 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=sSH46369171) |
+| 51 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=SSHk7044963) |
+| 52 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=SSHg4139934) |
+| 53 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=jSH19718698) |
+| 54 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=ASHt5902790) |
+| 55 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=oSH25847020) |
+| 56 | **Batch 1** | ⏳ In Queue | [View](https://my.shaadi.com/profile?profileid=8SHg7470976) |
+| 57 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHi5781550) |
+| 58 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=pSHb2365743) |
+| 59 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=wSH53710256) |
+| 60 | **Batch 2** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=1SH26784601) |
+| 61 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHd2237177) |
+| 62 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH90061322) |
+| 63 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SH25244048) |
+| 64 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH13244771) |
+| 65 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSH21586679) |
+| 66 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=kSHj7070115) |
+| 67 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSH71614017) |
+| 68 | **Batch 2** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=KSHd7623843) |
+| 69 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH21084288) |
+| 70 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSH96527600) |
+| 71 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=vSH02472219) |
+| 72 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHu4637214) |
+| 73 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USHp5856833) |
+| 74 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH52437140) |
+| 75 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH20875474) |
+| 76 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH70803292) |
+| 77 | **Batch 2** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=jSHp1288282) |
+| 78 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSH48489910) |
+| 79 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH33647572) |
+| 80 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHi0357696) |
+| 81 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SHk7343566) |
+| 82 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH06272979) |
+| 83 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH60273213) |
+| 84 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH77779134) |
+| 85 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH80555819) |
+| 86 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH24435168) |
+| 87 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHr6702987) |
+| 88 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH49872207) |
+| 89 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH86091230) |
+| 90 | **Batch 2** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SHq8324963) |
+| 91 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH26058328) |
+| 92 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH07074940) |
+| 93 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH61318270) |
+| 94 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SHx4175310) |
+| 95 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSH30920107) |
+| 96 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSH02696883) |
+| 97 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH73650811) |
+| 98 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=TSH92655089) |
+| 99 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH69914054) |
+| 100 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHi6644689) |
+| 101 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSH37686408) |
+| 102 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSH07409220) |
+| 103 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=RSH45182818) |
+| 104 | **Batch 3** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=mSH00069197) |
+| 105 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=SSH72867212) |
+| 106 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH40755002) |
+| 107 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH69638539) |
+| 108 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH28711516) |
+| 109 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH23256010) |
+| 110 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH94219915) |
+| 111 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH01325200) |
+| 112 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=VSH82947578) |
+| 113 | **Batch 3** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=jSH15141122) |
+| 114 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH09764345) |
+| 115 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH76129695) |
+| 116 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH91534071) |
+| 117 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH99756941) |
+| 118 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSH11702745) |
+| 119 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=TSH91558819) |
+| 120 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSH62174817) |
+| 121 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH37810641) |
+| 122 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH48526991) |
+| 123 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ram_21_65) |
+| 124 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH74878152) |
+| 125 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSH82506259) |
+| 126 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHy8354996) |
+| 127 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH48575290) |
+| 128 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHv0293465) |
+| 129 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSHv7483060) |
+| 130 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSH56326000) |
+| 131 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=dSHp7757155) |
+| 132 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH01788578) |
+| 133 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH05981887) |
+| 134 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=NSHv9710322) |
+| 135 | **Batch 3** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSH06695281) |
+| 136 | **Batch 3** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH04972880) |
+| 137 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSHy2328580) |
+| 138 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSHw3885776) |
+| 139 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHp1646118) |
+| 140 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSH71475107) |
+| 141 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSHw7691123) |
+| 142 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSH85752589) |
+| 143 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH64029068) |
+| 144 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH74637711) |
+| 145 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSHn5406310) |
+| 146 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSH16125546) |
+| 147 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ASH08473702) |
+| 148 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH09845974) |
+| 149 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH01758545) |
+| 150 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHw4268017) |
+| 151 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSHb1880382) |
+| 152 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH35993892) |
+| 153 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHy3968981) |
+| 154 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SHj2966844) |
+| 155 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH37114760) |
+| 156 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=vSH64948856) |
+| 157 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=CSH97241737) |
+| 158 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySH99362422) |
+| 159 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=XSHg8781213) |
+| 160 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SH20264741) |
+| 161 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=FSHx2723601) |
+| 162 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH73386137) |
+| 163 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHt7183344) |
+| 164 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=sSH03216150) |
+| 165 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH29260145) |
+| 166 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH93662378) |
+| 167 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ZSH19028516) |
+| 168 | **Batch 4** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=XSH08903860) |
+| 169 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSHo1643679) |
+| 170 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESHw0275644) |
+| 171 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH39173127) |
+| 172 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSHi4958757) |
+| 173 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSHm1258539) |
+| 174 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSHm0001925) |
+| 175 | **Batch 4** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHa7949835) |
+| 176 | **Batch 4** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSH28171644) |
+| 177 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHq3168283) |
+| 178 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=dSH64979601) |
+| 179 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH82081570) |
+| 180 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=SSH57413923) |
+| 181 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USHe7664823) |
+| 182 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=kSH17815737) |
+| 183 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHb7817237) |
+| 184 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH95792860) |
+| 185 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=HSHv0771820) |
+| 186 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=nSHy2236898) |
+| 187 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH90695102) |
+| 188 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=jSH45661697) |
+| 189 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH84678651) |
+| 190 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHx8501412) |
+| 191 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHe1772866) |
+| 192 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSHr5336140) |
+| 193 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH99233272) |
+| 194 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSH06235730) |
+| 195 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH04771602) |
+| 196 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSH19890353) |
+| 197 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH39614997) |
+| 198 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=GSH12251043) |
+| 199 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH07550722) |
+| 200 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH71692909) |
+| 201 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH52267696) |
+| 202 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH94706629) |
+| 203 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH27208989) |
+| 204 | **Batch 5 (Special Affluent)** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=OSH51849538) |
+| 205 | **Batch 5 (Special Affluent)** | ⏳ Cancelled_SC | [View](https://my.shaadi.com/profile?profileid=fSH46506496) |
+| 206 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH93358610) |
+| 207 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSH12665878) |
+| 208 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSHe6350219) |
+| 209 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH58316584) |
+| 210 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH56260512) |
+| 211 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH18792863) |
+| 212 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHr9805138) |
+| 213 | **Batch 5 (Special Affluent)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH69919352) |
+| 214 | **Batch 5 (Special Affluent)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSHt3614725) |
+| 215 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH23509241) |
+| 216 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=1SHp1480576) |
+| 217 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH96865566) |
+| 218 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSHj5782480) |
+| 219 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH92807176) |
+| 220 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSH18464315) |
+| 221 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSH13663748) |
+| 222 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHf0199981) |
+| 223 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSH69266780) |
+| 224 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH51986087) |
+| 225 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=YSH32615376) |
+| 226 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=WSH23891674) |
+| 227 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH80969659) |
+| 228 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSH83306059) |
+| 229 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=kSH63760192) |
+| 230 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH06978043) |
+| 231 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH37827416) |
+| 232 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH06522677) |
+| 233 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ZSH70707052) |
+| 234 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSHr8378545) |
+| 235 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH13441053) |
+| 236 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH86610029) |
+| 237 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH19144724) |
+| 238 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySH44866042) |
+| 239 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=2SHp8047610) |
+| 240 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=rSH58943596) |
+| 241 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSHw3995641) |
+| 242 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSHk2022011) |
+| 243 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH02314405) |
+| 244 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSH06351461) |
+| 245 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH10859274) |
+| 246 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSH52225593) |
+| 247 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=oSH56590911) |
+| 248 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH65016481) |
+| 249 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SHo5605624) |
+| 250 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSH06453825) |
+| 251 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH67057850) |
+| 252 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SHi4297119) |
+| 253 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH70948251) |
+| 254 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH34836680) |
+| 255 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSHx2474965) |
+| 256 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH22721749) |
+| 257 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=NSHk7996214) |
+| 258 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSHk1807144) |
+| 259 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=PSH61844616) |
+| 260 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHy8644451) |
+| 261 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=nSHg5904875) |
+| 262 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH10971105) |
+| 263 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHq1359660) |
+| 264 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSH35217999) |
+| 265 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSH53731041) |
+| 266 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH71846760) |
+| 267 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=bSH28794140) |
+| 268 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH37914973) |
+| 269 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH14107857) |
+| 270 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=xSH29755801) |
+| 271 | **Batch 2** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=XSHa9381897) |
+| 272 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH27284509) |
+| 273 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH67622415) |
+| 274 | **Batch 2** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=6SH32770667) |
+| 275 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SHu7441100) |
+| 276 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHr3360243) |
+| 277 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH74144560) |
+| 278 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=HSH19787177) |
+| 279 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHi5931428) |
+| 280 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHq5482150) |
+| 281 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SH77388096) |
+| 282 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=NSH46808650) |
+| 283 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESH29407896) |
+| 284 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SHt4212291) |
+| 285 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH26497872) |
+| 286 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH37029789) |
+| 287 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH51939052) |
+| 288 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSH11233406) |
+| 289 | **Batch 2** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=LSHb7685007) |
+| 290 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH00465564) |
+| 291 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH10559472) |
+| 292 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH05305361) |
+| 293 | **Batch 2** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHm5055480) |
+| 294 | **Batch 2** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSH37324547) |
+| 295 | **Direct Outreach (WhatsApp)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSH20397393) |
+| 296 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHq3569474) |
+| 297 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHn3008412) |
+| 298 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHm6394873) |
+| 299 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH35536082) |
+| 300 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH87152710) |
+| 301 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH18596896) |
+| 302 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=TSH21101899) |
+| 303 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=pSHx2525295) |
+| 304 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSHp4549992) |
+| 305 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHa0910653) |
+| 306 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH81903044) |
+| 307 | **Exact 31 Tall Telugu Batch** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=USH43030303) |
+| 308 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHv2564345) |
+| 309 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=WSH93145446) |
+| 310 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH00006613) |
+| 311 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=WSH04673801) |
+| 312 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SH77936228) |
+| 313 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=fSH36596160) |
+| 314 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=sSH30593508) |
+| 315 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=rSHj6003588) |
+| 316 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHc6317490) |
+| 317 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHp5571166) |
+| 318 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH22572208) |
+| 319 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH77252358) |
+| 320 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=hSH71350497) |
+| 321 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHa8981899) |
+| 322 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHb7018461) |
+| 323 | **Exact 31 Tall Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH02540819) |
+| 324 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=fSH29542563) |
+| 325 | **Exact 31 Tall Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH06570931) |
+| 326 | **33.0 & 31.0 Gunas Telugu Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH90461522) |
+| 327 | **33.0 & 31.0 Gunas Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHk5058072) |
+| 328 | **33.0 & 31.0 Gunas Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH02543438) |
+| 329 | **33.0 & 31.0 Gunas Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH32663486) |
+| 330 | **33.0 & 31.0 Gunas Telugu Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH23985435) |
+| 331 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SHc6142278) |
+| 332 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSH31257342) |
+| 333 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH72762629) |
+| 334 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSHi4118944) |
+| 335 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH68190839) |
+| 336 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH56744157) |
+| 337 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ZSHj8308363) |
+| 338 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=lSH24649586) |
+| 339 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH09075859) |
+| 340 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH15140932) |
+| 341 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySH86138605) |
+| 342 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHk7317834) |
+| 343 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=nSHo6439025) |
+| 344 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHw7390967) |
+| 345 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH15978700) |
+| 346 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SHy9798504) |
+| 347 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH11950025) |
+| 348 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH37115901) |
+| 349 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH38485128) |
+| 350 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH85635794) |
+| 351 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSHn4305292) |
+| 352 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHc9494027) |
+| 353 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSHb3614938) |
+| 354 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=jSH34416850) |
+| 355 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSHy1597387) |
+| 356 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=FSH97835521) |
+| 357 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH77788825) |
+| 358 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=RSH15037016) |
+| 359 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH10494602) |
+| 360 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSHm0251841) |
+| 361 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=cSH57566539) |
+| 362 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHq6523658) |
+| 363 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHi3137245) |
+| 364 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH26211936) |
+| 365 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH32609180) |
+| 366 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH93920965) |
+| 367 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=GSHm2635487) |
+| 368 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH23465287) |
+| 369 | **33.0 & 31.0 Gunas Approved Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH43496159) |
+| 370 | **33.0 & 31.0 Gunas Approved Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH98961075) |
+| 401 | **Targeted_High_EQ_5_Profiles** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSHb3813352) |
+| 402 | **Targeted_High_EQ_5_Profiles** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH26470004) |
+| 403 | **Targeted_High_EQ_5_Profiles** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHf9101745) |
+| 404 | **Targeted_High_EQ_5_Profiles** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH64105935) |
+| 405 | **Targeted_High_EQ_5_Profiles** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH16538915) |
+| 377 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSH24010291) |
+| 379 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=pSH05249772) |
+| 381 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SHu2432475) |
+| 383 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHf6961785) |
+| 385 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=NSH33575207) |
+| 387 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH41870613) |
+| 389 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ASH26946638) |
+| 391 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=VSH73001883) |
+| 393 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHt5118919) |
+| 395 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=NSH56927398) |
+| 397 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH53275398) |
+| 399 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USHw2672685) |
+| 401 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=lSH31112921) |
+| 403 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH63088968) |
+| 405 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH60429348) |
+| 407 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH30429638) |
+| 409 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH24154700) |
+| 411 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH24085546) |
+| 413 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH68221515) |
+| 415 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=rSH63991928) |
+| 417 | **33_Gunas_Elite_Full_Quota** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=6SH11687758) |
+| 419 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH53173165) |
+| 421 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH12522571) |
+| 423 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH02701401) |
+| 425 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ASH55380298) |
+| 427 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSHk1831507) |
+| 429 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH69109367) |
+| 431 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHa3101865) |
+| 433 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH10651537) |
+| 435 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=oSHj8061582) |
+| 437 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHy5246448) |
+| 439 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH86205751) |
+| 441 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=QSHo1115562) |
+| 443 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=xSH80801088) |
+| 445 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSHo8146424) |
+| 447 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH36993501) |
+| 449 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH33743508) |
+| 451 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH02800582) |
+| 453 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH42632344) |
+| 455 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH12896020) |
+| 457 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH58654142) |
+| 459 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SH04839527) |
+| 461 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=hSH13105870) |
+| 463 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SH04582641) |
+| 465 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH14366995) |
+| 467 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH21054869) |
+| 469 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH52183078) |
+| 471 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH53048000) |
+| 473 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ASHq8559157) |
+| 475 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=wSHp1343397) |
+| 477 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=RSH03342146) |
+| 479 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=jSHd3568720) |
+| 481 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSHy2544140) |
+| 483 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SHm5776870) |
+| 485 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH76354809) |
+| 487 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSH79909590) |
+| 489 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=sSH41771411) |
+| 491 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHv6902253) |
+| 493 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=HSHq7839083) |
+| 495 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSHn9243125) |
+| 497 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=SSH79193409) |
+| 499 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=oSH05600709) |
+| 501 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHk0666916) |
+| 503 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH13026801) |
+| 505 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH56302602) |
+| 507 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH88151040) |
+| 509 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH70226150) |
+| 511 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHx7310668) |
+| 513 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH65490844) |
+| 515 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSH69546125) |
+| 517 | **33_Gunas_Elite_Full_Quota** | ⏳ Cancelled_SC | [View](https://my.shaadi.com/profile?profileid=RSHe0519243) |
+| 519 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH48597956) |
+| 521 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=vSH77404319) |
+| 523 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHb6917644) |
+| 525 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH18446144) |
+| 527 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=CSH31350834) |
+| 529 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHt2567081) |
+| 531 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SHm9153941) |
+| 533 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHx2663438) |
+| 535 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSHv6667494) |
+| 537 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH76975691) |
+| 539 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH53961077) |
+| 541 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH29653742) |
+| 543 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=FSH12928980) |
+| 545 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHe8575848) |
+| 547 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSH26139645) |
+| 549 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHw9802531) |
+| 551 | **33_Gunas_Elite_Full_Quota** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=GSH02002136) |
+| 553 | **33_Gunas_Elite_Full_Quota** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=7SH43536416) |
+| 555 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHj5571892) |
+| 557 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH49260576) |
+| 559 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSHm8262577) |
+| 561 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH77089917) |
+| 563 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH47152819) |
+| 565 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH93054061) |
+| 567 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=oSH48659011) |
+| 569 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SHj5466360) |
+| 571 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH64179822) |
+| 573 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHm2059917) |
+| 575 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH53094327) |
+| 577 | **33_Gunas_Elite_Full_Quota** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH33213977) |
+| 579 | **33_Gunas_Elite_Full_Quota** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH91335579) |
+| 580 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSHv0139470) |
+| 581 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHk6937303) |
+| 582 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSHm0610635) |
+| 583 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSH58796411) |
+| 584 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH66011543) |
+| 585 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH01187624) |
+| 586 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSH00068391) |
+| 587 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH99869889) |
+| 588 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH66026229) |
+| 589 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH49160921) |
+| 590 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SH26369524) |
+| 591 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSH74659137) |
+| 592 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHu3382112) |
+| 593 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHp2139872) |
+| 594 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH23729517) |
+| 595 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHz2925656) |
+| 596 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=lSH90397459) |
+| 597 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH63866940) |
+| 598 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSHr9020266) |
+| 599 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH89086401) |
+| 600 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=XSHf8985259) |
+| 601 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=QSHy9565504) |
+| 602 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSHk8796036) |
+| 603 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=YSH70358479) |
+| 604 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHt6239930) |
+| 605 | **Telugu_Elite_15L_30L** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=0SHc1949949) |
+| 606 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHt2035932) |
+| 607 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SHw5351119) |
+| 608 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=cSHm0800585) |
+| 609 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH53101516) |
+| 610 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHu3070078) |
+| 611 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH10070961) |
+| 612 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH04377335) |
+| 613 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH22503254) |
+| 614 | **Telugu_Elite_15L_30L** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=rSH34366187) |
+| 615 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHn8842887) |
+| 616 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHw0279709) |
+| 617 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSHm7071816) |
+| 618 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHf2935241) |
+| 619 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=VSH92936968) |
+| 620 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH87900278) |
+| 621 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHt7385698) |
+| 622 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH08121012) |
+| 623 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSHe1146870) |
+| 624 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH68243587) |
+| 625 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSHm8495076) |
+| 626 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHj8020850) |
+| 627 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH66844077) |
+| 628 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSH10953693) |
+| 629 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=PSH36567204) |
+| 630 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHv2646447) |
+| 631 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SHq9243356) |
+| 632 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH81463498) |
+| 633 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=CSH03300017) |
+| 634 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH38543856) |
+| 635 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=bSHm5455775) |
+| 636 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHu1639208) |
+| 637 | **Telugu_Elite_15L_30L** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=8SHz0915489) |
+| 638 | **Telugu_Elite_15L_30L** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH28829243) |
+| 639 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH08961423) |
+| 640 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHy2233334) |
+| 641 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH70520714) |
+| 642 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH89356755) |
+| 643 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH18171097) |
+| 644 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSH84053013) |
+| 645 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHe7890658) |
+| 646 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH90826225) |
+| 647 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH39612470) |
+| 648 | **Telugu_Elite_15L_30L** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH35839984) |
+| 649 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH05987005) |
+| 650 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH06989353) |
+| 651 | **Telugu_Super_Elite_30L_1Cr** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH93454618) |
+| 652 | **Telugu_Super_Elite_30L_1Cr** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=cSH56619184) |
+| 653 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH92282608) |
+| 654 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH12303997) |
+| 655 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSH14158430) |
+| 656 | **Telugu_Super_Elite_30L_1Cr** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHm6422737) |
+| 657 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHy2986046) |
+| 658 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHj7150291) |
+| 659 | **Telugu_Super_Elite_30L_1Cr** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=NSHm6921113) |
+| 660 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH82271978) |
+| 661 | **Telugu_Super_Elite_30L_1Cr** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=fSH41348209) |
+| 662 | **Telugu_Super_Elite_30L_1Cr** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=wSH96067173) |
+| 663 | **Telugu_Super_Elite_30L_1Cr** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH33978079) |
+| 664 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSHt2908534) |
+| 665 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH06363031) |
+| 666 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSHe9007477) |
+| 667 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHj0299170) |
+| 668 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH13218607) |
+| 669 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH53294807) |
+| 670 | **Telugu_Super_Elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH14923989) |
+| 569 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH66176629) |
+| 570 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSH24003663) |
+| 571 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH07823570) |
+| 572 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSHy9893007) |
+| 573 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH49245708) |
+| 574 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH64759787) |
+| 575 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=USH74355841) |
+| 576 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHi5890365) |
+| 577 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH50726220) |
+| 578 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH73130740) |
+| 579 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHv5452993) |
+| 580 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSH03572805) |
+| 581 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSHy1036979) |
+| 582 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSHd9594088) |
+| 583 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=GSHn5009098) |
+| 584 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH03469597) |
+| 585 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH68974961) |
+| 586 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH46836951) |
+| 587 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH00533949) |
+| 588 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH73406747) |
+| 589 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSH10401981) |
+| 590 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH86633582) |
+| 591 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH17115128) |
+| 592 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=jSH42036088) |
+| 593 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=oSHq5170922) |
+| 594 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESH67840512) |
+| 595 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISHz2895170) |
+| 596 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=ASH80924422) |
+| 597 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISHd1281703) |
+| 598 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ASH73105854) |
+| 599 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSH20440379) |
+| 600 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSHx4652698) |
+| 601 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SHa0418781) |
+| 602 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH01346467) |
+| 603 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH92737850) |
+| 604 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH54242231) |
+| 605 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH36810493) |
+| 606 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=WSHc6094914) |
+| 607 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH75897574) |
+| 608 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHi1892719) |
+| 609 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH32163499) |
+| 610 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH95798289) |
+| 611 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSHf6791230) |
+| 612 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSHn8931832) |
+| 613 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHd7672947) |
+| 614 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=bSHr1089188) |
+| 615 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHi0350453) |
+| 616 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHj2920706) |
+| 617 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSH18756394) |
+| 618 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH74963878) |
+| 619 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=lSHp5684915) |
+| 620 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH90671250) |
+| 621 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSH12773754) |
+| 622 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH25163123) |
+| 623 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHq7589654) |
+| 624 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSH02471512) |
+| 625 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSHn9594284) |
+| 626 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH27298051) |
+| 627 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH33626653) |
+| 628 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHf3876019) |
+| 629 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH89556396) |
+| 630 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH30802511) |
+| 631 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHj5406965) |
+| 632 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=WSHo2942562) |
+| 633 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH21502141) |
+| 634 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSHi8465738) |
+| 635 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=SSHi0243405) |
+| 636 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSHd3797270) |
+| 637 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=DSHr9888940) |
+| 638 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSHy0603245) |
+| 639 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH43157282) |
+| 640 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH25091539) |
+| 641 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHx3121047) |
+| 642 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSH36984767) |
+| 643 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH25750659) |
+| 644 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH96474417) |
+| 645 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=LSH99091111) |
+| 646 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ZSHw7410610) |
+| 647 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=pSH53244419) |
+| 648 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISHm3029411) |
+| 649 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHe7838311) |
+| 650 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSHe9303839) |
+| 651 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH03481799) |
+| 652 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=9SH75320774) |
+| 653 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=nSH02734151) |
+| 654 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSHz1458282) |
+| 655 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH18336048) |
+| 656 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSH87392363) |
+| 657 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=fSH34413861) |
+| 658 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSH36726869) |
+| 659 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH27080071) |
+| 660 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSH64986263) |
+| 661 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH65762563) |
+| 662 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHu9296412) |
+| 663 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSHo6002038) |
+| 664 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH45956333) |
+| 665 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH82633346) |
+| 666 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHm2922445) |
+| 667 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH17778343) |
+| 668 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHp8214428) |
+| 669 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH10968359) |
+| 670 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH40398789) |
+| 671 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH66047676) |
+| 672 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH54281755) |
+| 673 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSHa0888212) |
+| 674 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH33226027) |
+| 675 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHw8893048) |
+| 676 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH31083875) |
+| 677 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSHj1330817) |
+| 678 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSHo3912595) |
+| 679 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSH20417570) |
+| 680 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSHw9227568) |
+| 681 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHx1008869) |
+| 682 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHu2866134) |
+| 683 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSHm4482510) |
+| 684 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=FSH44354681) |
+| 685 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH21447432) |
+| 686 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSH25058837) |
+| 687 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SHy8340114) |
+| 688 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSHc8221015) |
+| 689 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSHd8768081) |
+| 690 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=xSH50789766) |
+| 691 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHt5222537) |
+| 692 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHg0785902) |
+| 693 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=mSH80191243) |
+| 694 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSHy1203897) |
+| 695 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSHu9777233) |
+| 696 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSH96303058) |
+| 697 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=wSHf8709264) |
+| 698 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSHt2981113) |
+| 699 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH13850052) |
+| 700 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHa9160501) |
+| 701 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH30254070) |
+| 702 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySHn9155616) |
+| 703 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSH48536899) |
+| 704 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHv9848244) |
+| 705 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISHj5275963) |
+| 706 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHe9241331) |
+| 707 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSHr0008566) |
+| 708 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHo1519124) |
+| 709 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH10245010) |
+| 710 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=TSH18131913) |
+| 711 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySHm8641496) |
+| 712 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHy3498612) |
+| 713 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH44701994) |
+| 714 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SH33432868) |
+| 715 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSHt0864375) |
+| 716 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSHv7067654) |
+| 717 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHn9651240) |
+| 718 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SHx4188884) |
+| 719 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH70234810) |
+| 720 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSHt8900256) |
+| 721 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHa0218218) |
+| 722 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH04458445) |
+| 723 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSHy6937114) |
+| 724 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHo2488631) |
+| 725 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=RSHv3841013) |
+| 726 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHu1416989) |
+| 727 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=VSH05637115) |
+| 728 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHd9526214) |
+| 729 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHa7934738) |
+| 730 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHd5772011) |
+| 731 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH15148398) |
+| 732 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH94313178) |
+| 733 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSHk4988287) |
+| 734 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=FSH28159975) |
+| 735 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHj3490503) |
+| 736 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH32351059) |
+| 737 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSHj6257681) |
+| 738 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH09558234) |
+| 739 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH57304244) |
+| 740 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHb4796254) |
+| 741 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=oSH80773135) |
+| 742 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSHu4123916) |
+| 743 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH23018467) |
+| 744 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSHv1149374) |
+| 745 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH33330659) |
+| 746 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH79542241) |
+| 747 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH98861963) |
+| 748 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH43821121) |
+| 749 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSHm9935312) |
+| 750 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=zSH61298762) |
+| 751 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH34019403) |
+| 752 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSHn6424090) |
+| 753 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH42685928) |
+| 754 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSHj5716990) |
+| 755 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSHe1077254) |
+| 756 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USH57770542) |
+| 757 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH89575310) |
+| 758 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH94467189) |
+| 759 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSHx2170298) |
+| 760 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHr6685677) |
+| 761 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH38194882) |
+| 762 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSHf8330039) |
+| 763 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH77521324) |
+| 999 | **Accepted_Inbound_Goud** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SH18749420) |
+| 765 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHd9572045) |
+| 766 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH44229432) |
+| 767 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH89327529) |
+| 768 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH53761610) |
+| 769 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSHf1213864) |
+| 770 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH68882984) |
+| 771 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESHk0369461) |
+| 772 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH00141951) |
+| 773 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSH91792595) |
+| 774 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSHg0149987) |
+| 775 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH71334054) |
+| 776 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH22592880) |
+| 777 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSHg7114840) |
+| 778 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHa6373777) |
+| 779 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH65810864) |
+| 780 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH90964347) |
+| 781 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH09363370) |
+| 782 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHn0274428) |
+| 783 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHv7589580) |
+| 784 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH09140497) |
+| 785 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH23814996) |
+| 786 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH19425626) |
+| 787 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHw8748487) |
+| 788 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH76478281) |
+| 789 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH86853387) |
+| 790 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH04505581) |
+| 791 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH08780883) |
+| 792 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH77916208) |
+| 793 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSHc2067417) |
+| 794 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHi3081355) |
+| 795 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHz7791329) |
+| 796 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHe9725039) |
+| 797 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHa1264975) |
+| 798 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHj6904308) |
+| 799 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH36727246) |
+| 800 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH95259426) |
+| 801 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH48196868) |
+| 802 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH86635299) |
+| 803 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH82191117) |
+| 804 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH59451823) |
+| 805 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSHg5912750) |
+| 806 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH46675764) |
+| 807 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHe0455897) |
+| 808 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH01759165) |
+| 809 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH57812800) |
+| 810 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH10323584) |
+| 811 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH06109865) |
+| 812 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH32737744) |
+| 813 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHt0159225) |
+| 814 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH42638259) |
+| 815 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH52760466) |
+| 816 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHc4031007) |
+| 817 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH13330224) |
+| 818 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH50119388) |
+| 819 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSHc3993817) |
+| 820 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH59430351) |
+| 821 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH23085833) |
+| 822 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SHf1357309) |
+| 823 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=CSHz2099764) |
+| 824 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH19410650) |
+| 825 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHk8910710) |
+| 826 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH16233056) |
+| 827 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=9SHk1303825) |
+| 828 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH27937295) |
+| 829 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHc7564860) |
+| 830 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSHj4500500) |
+| 831 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHb6896382) |
+| 832 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH46791665) |
+| 833 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH05445869) |
+| 834 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH58210091) |
+| 835 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHo6616329) |
+| 836 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=xSH02850886) |
+| 837 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=cSHo9457245) |
+| 838 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSH26072427) |
+| 839 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH28750292) |
+| 840 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHe8793137) |
+| 841 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH19940881) |
+| 842 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH43125967) |
+| 843 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSHp4159190) |
+| 844 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHk6374649) |
+| 845 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH54023831) |
+| 846 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHc7863344) |
+| 847 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHn2553973) |
+| 848 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHz5888719) |
+| 849 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH23436037) |
+| 850 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHd7135266) |
+| 851 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH73297111) |
+| 852 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHk2751939) |
+| 853 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHt0081815) |
+| 854 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH35691466) |
+| 855 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH50763071) |
+| 856 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH71014741) |
+| 857 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHa7383671) |
+| 858 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH25876392) |
+| 859 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSHf6214858) |
+| 860 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHp6930938) |
+| 861 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHv1404249) |
+| 862 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHx3476445) |
+| 863 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSHm7840807) |
+| 864 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHe6243049) |
+| 865 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSHe0723047) |
+| 866 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHy4469708) |
+| 867 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSHj2605273) |
+| 868 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH75153074) |
+| 869 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSHo4840488) |
+| 870 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=pSHn5519315) |
+| 871 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=lSHt9876674) |
+| 872 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHj4992115) |
+| 873 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH47201534) |
+| 874 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHk0759734) |
+| 875 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHy2388469) |
+| 876 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH53544731) |
+| 877 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSHy0386624) |
+| 878 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHc1975434) |
+| 879 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHy0839035) |
+| 880 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH50122030) |
+| 881 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHo2796619) |
+| 882 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSHm0468584) |
+| 883 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH61710073) |
+| 884 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHy2080893) |
+| 885 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESHi0362796) |
+| 886 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHn2032303) |
+| 887 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH72889269) |
+| 888 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHy5266236) |
+| 889 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSH25064696) |
+| 890 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSHk9884460) |
+| 891 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHt1286124) |
+| 892 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHg6616081) |
+| 893 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH23635495) |
+| 894 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHf0874413) |
+| 895 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHu8776483) |
+| 896 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHr0710161) |
+| 897 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSHa0497946) |
+| 898 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHm6721364) |
+| 899 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHc9044925) |
+| 900 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHz0827850) |
+| 901 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH43019078) |
+| 902 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHk9207704) |
+| 903 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH91748152) |
+| 904 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH46548873) |
+| 905 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH89250798) |
+| 906 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHy0805738) |
+| 907 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH50189376) |
+| 908 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH05649267) |
+| 909 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSHe2315519) |
+| 910 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHt5589450) |
+| 911 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH41201027) |
+| 912 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHo1824468) |
+| 913 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSHi2999717) |
+| 914 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH71608804) |
+| 915 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH75673665) |
+| 916 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHq3812365) |
+| 917 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHz4675105) |
+| 918 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHk7437432) |
+| 919 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHg6931442) |
+| 920 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH41398142) |
+| 921 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSHv0217898) |
+| 922 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSHc8044632) |
+| 923 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH02787595) |
+| 924 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSHx5678115) |
+| 925 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSH73277338) |
+| 926 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH81405848) |
+| 927 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=XSH88967820) |
+| 928 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH67006324) |
+| 929 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHd9208160) |
+| 930 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=0SH94847311) |
+| 931 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSHd1037854) |
+| 932 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH13581414) |
+| 933 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH26458448) |
+| 934 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH49304287) |
+| 935 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHp5757982) |
+| 936 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSHq6081129) |
+| 937 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=RSHf8374819) |
+| 938 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH17084462) |
+| 939 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHw1128434) |
+| 940 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=vSHt3920801) |
+| 941 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSHb1667593) |
+| 942 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHr9916473) |
+| 943 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=CSHn3835884) |
+| 944 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSHk4705192) |
+| 945 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHr7011584) |
+| 946 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH57916760) |
+| 947 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=GSH41513522) |
+| 948 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSH85024433) |
+| 949 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH73140370) |
+| 950 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHa0838574) |
+| 951 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=7SHn2945278) |
+| 952 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=PSHq6024398) |
+| 953 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHd4892305) |
+| 954 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SH14425945) |
+| 955 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHg3301844) |
+| 956 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH83955506) |
+| 957 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH54464087) |
+| 958 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSH75629082) |
+| 959 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=4SHv3437160) |
+| 960 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH03757073) |
+| 961 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH27485614) |
+| 962 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHo9197089) |
+| 963 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSHp6366040) |
+| 964 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USHg8911306) |
+| 965 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH99956614) |
+| 966 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SHo2883508) |
+| 967 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=rSHu7958711) |
+| 968 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH99460708) |
+| 969 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=cSHv4533501) |
+| 970 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSHo7556992) |
+| 971 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=5SH74450635) |
+| 972 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH32913544) |
+| 973 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH24781068) |
+| 974 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=wSH23037819) |
+| 975 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=OSH35198848) |
+| 976 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH48262131) |
+| 977 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH67585356) |
+| 978 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSHk5386944) |
+| 979 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SHq5665939) |
+| 980 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH24390594) |
+| 981 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH76101504) |
+| 982 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSHw9829655) |
+| 983 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH87518108) |
+| 984 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=vSHo6238676) |
+| 985 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH50281053) |
+| 986 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHd0629521) |
+| 987 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH08997802) |
+| 988 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH47029928) |
+| 989 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSHr3973482) |
+| 990 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSH24054806) |
+| 991 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=4SHm3947630) |
+| 992 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH78332976) |
+| 993 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHz4186447) |
+| 994 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH49330234) |
+| 995 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH18824676) |
+| 996 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH99650463) |
+| 997 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSH61368448) |
+| 998 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSHm1637373) |
+| 999 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH56531567) |
+| 1000 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH62342990) |
+| 1001 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=VSHz9028519) |
+| 1002 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH85719214) |
+| 1003 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH43532483) |
+| 1004 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=xSH92713117) |
+| 1005 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH51977233) |
+| 1006 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSH66412696) |
+| 1007 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH36889131) |
+| 1008 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHd4205168) |
+| 1009 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHz9181501) |
+| 1010 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSHy0420571) |
+| 1011 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USHg1703626) |
+| 1012 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH66391157) |
+| 1013 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHi0556460) |
+| 1014 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH54780222) |
+| 1015 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSHy0863067) |
+| 1016 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH44738235) |
+| 1017 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=rSH78504871) |
+| 1018 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH12725039) |
+| 1019 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH21514795) |
+| 1020 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH11967372) |
+| 1021 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHi2281294) |
+| 1022 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH42656926) |
+| 1023 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH15268725) |
+| 1024 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH99262987) |
+| 1025 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH34684430) |
+| 1026 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHm6703610) |
+| 1027 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHp7706191) |
+| 1028 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH32278266) |
+| 1029 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHg3201353) |
+| 1030 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSHf4888477) |
+| 1031 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHt8906411) |
+| 1032 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH61005239) |
+| 1033 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH68451113) |
+| 1034 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH91909953) |
+| 1035 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHb4354471) |
+| 1036 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH83207428) |
+| 1037 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SH31694199) |
+| 1038 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSH87998580) |
+| 1039 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSH76251196) |
+| 1040 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH84677821) |
+| 1041 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH85072418) |
+| 1042 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHm3647985) |
+| 1043 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH03573565) |
+| 1044 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USHj9981395) |
+| 1045 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH80199275) |
+| 1046 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH21285106) |
+| 1047 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSHw4952825) |
+| 1048 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH84209615) |
+| 1049 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH38830747) |
+| 1050 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHx8399268) |
+| 1051 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHk5858319) |
+| 1052 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHu6448154) |
+| 1053 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH50061192) |
+| 1054 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH00235683) |
+| 1055 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH03596046) |
+| 1056 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH78570680) |
+| 1057 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH81377870) |
+| 1058 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH03094253) |
+| 1059 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH76191956) |
+| 1060 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH05560052) |
+| 1061 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHt6935516) |
+| 1062 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH36152791) |
+| 1063 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHo3046501) |
+| 1064 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH63049241) |
+| 1065 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHf0615561) |
+| 1066 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH12294339) |
+| 1067 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH91026184) |
+| 1068 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHp4897145) |
+| 1069 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH91225985) |
+| 1070 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH59039756) |
+| 1071 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH77018204) |
+| 1072 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH20917892) |
+| 1073 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSHi7768824) |
+| 1074 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSHv7784319) |
+| 1075 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH11053653) |
+| 1076 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESHd6523316) |
+| 1077 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHm5249135) |
+| 1078 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH57843518) |
+| 1079 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSHb5522466) |
+| 1080 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH06637104) |
+| 1081 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH67420559) |
+| 1082 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH11208432) |
+| 1083 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHo1169478) |
+| 1084 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH60327047) |
+| 1085 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH31935077) |
+| 1086 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH13753299) |
+| 1087 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHu1825488) |
+| 1088 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSH80967207) |
+| 1089 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH73614294) |
+| 1090 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=GSHm1520936) |
+| 1091 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH09304842) |
+| 1092 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH05009110) |
+| 1093 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USHf8926740) |
+| 1094 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH65266471) |
+| 1095 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHj4333481) |
+| 1096 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH37403522) |
+| 1097 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSHk7753827) |
+| 1098 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH05365615) |
+| 1099 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH29180260) |
+| 1100 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH28206471) |
+| 1101 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH86448320) |
+| 1102 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHf3519242) |
+| 1103 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSH77725737) |
+| 1104 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH34440161) |
+| 1105 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHe2163810) |
+| 1106 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHb8074136) |
+| 1107 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH53850415) |
+| 1108 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH57757253) |
+| 1109 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHf7146052) |
+| 1110 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH31207615) |
+| 1111 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHr7202326) |
+| 1112 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH05572320) |
+| 1113 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH79384511) |
+| 1114 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHk6289565) |
+| 1115 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH45643517) |
+| 1116 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHz9923291) |
+| 1117 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH06586274) |
+| 1118 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH78755324) |
+| 1119 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSH97363464) |
+| 1120 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHo8017912) |
+| 1121 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH45271907) |
+| 1122 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH71843262) |
+| 1123 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSH87453602) |
+| 1124 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSH92552031) |
+| 1125 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHq8883700) |
+| 1126 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHy3077396) |
+| 1127 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH29034495) |
+| 1128 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSHn3018904) |
+| 1129 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH98876474) |
+| 1130 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSHg0659988) |
+| 1131 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSHv0383989) |
+| 1132 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH02030459) |
+| 1133 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSH84460045) |
+| 1134 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHj8015955) |
+| 1135 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSHx5455930) |
+| 1136 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH01204820) |
+| 1137 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH64399208) |
+| 1138 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSH65915192) |
+| 1139 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH41260291) |
+| 1140 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH53072195) |
+| 1141 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH42199672) |
+| 1142 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHg8650096) |
+| 1143 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHr4588777) |
+| 1144 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH11163275) |
+| 1145 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH47914017) |
+| 1146 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH24876165) |
+| 1147 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSHz2661653) |
+| 1148 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHw2712997) |
+| 1149 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH12342110) |
+| 1150 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHm8243941) |
+| 1151 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSH46138039) |
+| 1152 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH66122969) |
+| 1153 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH77461765) |
+| 1154 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH89023159) |
+| 1155 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=oSH49634831) |
+| 1156 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH23845817) |
+| 1157 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH48313856) |
+| 1158 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSHp4968553) |
+| 1159 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSHt7729182) |
+| 1160 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH37849297) |
+| 1161 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ZSHr6703466) |
+| 1162 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH77493056) |
+| 1163 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH84501061) |
+| 1164 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHn4550803) |
+| 1165 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH76369908) |
+| 1166 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH65270739) |
+| 1167 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH16743929) |
+| 1168 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH99444733) |
+| 1169 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHo6765586) |
+| 1170 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH16412246) |
+| 1171 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHb3594514) |
+| 1172 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH53774510) |
+| 1173 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH28230512) |
+| 1174 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISHu6378833) |
+| 1175 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSHb8150483) |
+| 1176 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSHj2221647) |
+| 1177 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USH61231425) |
+| 1178 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH10164185) |
+| 1179 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH80213699) |
+| 1180 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH73993665) |
+| 1181 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESHb6149758) |
+| 1182 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USH24635922) |
+| 1183 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHg0131525) |
+| 1184 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH79918037) |
+| 1185 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSHr3835593) |
+| 1186 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH23560166) |
+| 1187 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH02152557) |
+| 1188 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSH51157382) |
+| 1189 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH11808261) |
+| 1190 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSHn5384535) |
+| 1191 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSHi1536509) |
+| 1192 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH20077442) |
+| 1193 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSHc3618273) |
+| 1194 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH25390283) |
+| 1195 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHw3654652) |
+| 1196 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH13764768) |
+| 1197 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=QSH42291417) |
+| 1198 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHc6886162) |
+| 1199 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSHz9901672) |
+| 1200 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSHi0346866) |
+| 1201 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH38402879) |
+| 1202 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSHe8720428) |
+| 1203 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySHt6055644) |
+| 1204 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHk6770235) |
+| 1205 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH32825947) |
+| 1206 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH15390219) |
+| 1207 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHc0114705) |
+| 1208 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USHq0988057) |
+| 1209 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHk9314266) |
+| 1210 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH60262998) |
+| 1211 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHm4754257) |
+| 1212 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH14043854) |
+| 1213 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH13462621) |
+| 1214 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH07337191) |
+| 1215 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH42208186) |
+| 1216 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH70206171) |
+| 1217 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHq7915306) |
+| 1218 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH47247326) |
+| 1219 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHf7345398) |
+| 1220 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH49739565) |
+| 1221 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSHd8849238) |
+| 1222 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH01584416) |
+| 1223 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH70162504) |
+| 1224 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH90844962) |
+| 1225 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH88552862) |
+| 1226 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHf4129868) |
+| 1227 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH95532809) |
+| 1228 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=RSH71820093) |
+| 1229 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSHc8762877) |
+| 1230 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH14214290) |
+| 1231 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH89281859) |
+| 1232 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH68287630) |
+| 1233 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSH19456425) |
+| 1234 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH31044978) |
+| 1235 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSHq0022110) |
+| 1236 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH06904400) |
+| 1237 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHx2114674) |
+| 1238 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHb5685202) |
+| 1239 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH22843232) |
+| 1240 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHk2670248) |
+| 1241 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH10139251) |
+| 1242 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH03046843) |
+| 1243 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH91472712) |
+| 1244 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH11768322) |
+| 1245 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USH48599342) |
+| 1246 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHu6668704) |
+| 1247 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSHa3654330) |
+| 1248 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH29660932) |
+| 1249 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH06744114) |
+| 1250 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH62700248) |
+| 1251 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH63815194) |
+| 1252 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH35185960) |
+| 1253 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH89997001) |
+| 1254 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHi4968634) |
+| 1255 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH71683130) |
+| 1256 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSH04053713) |
+| 1257 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSHi5508587) |
+| 1258 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH40398708) |
+| 1259 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSH29017546) |
+| 1260 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH34962726) |
+| 1261 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHk7083174) |
+| 1262 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHd7495189) |
+| 1263 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH68856754) |
+| 1264 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSHt2270501) |
+| 1265 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHu4115826) |
+| 1266 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSHi9100271) |
+| 1267 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH52474688) |
+| 1268 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHq6969462) |
+| 1269 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH42303682) |
+| 1270 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=XSH10020607) |
+| 1271 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH03366553) |
+| 1272 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHy8881695) |
+| 1273 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH15320312) |
+| 1274 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH33063134) |
+| 1275 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH43247137) |
+| 1276 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH42702364) |
+| 1277 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH21134101) |
+| 1278 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHv1523949) |
+| 1279 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH39979295) |
+| 1280 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH42639946) |
+| 1281 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHz0739828) |
+| 1282 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHb3164624) |
+| 1283 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHe7641212) |
+| 1284 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH79270408) |
+| 1285 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH18019218) |
+| 1286 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH71295405) |
+| 1287 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH30533412) |
+| 1288 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHz9084291) |
+| 1289 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHe2599611) |
+| 1290 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH37777600) |
+| 1291 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHc8930020) |
+| 1292 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH30514530) |
+| 1293 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSHz5702645) |
+| 1294 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH01660689) |
+| 1295 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH22070725) |
+| 1296 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH12607241) |
+| 1297 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSHf3280117) |
+| 1298 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHz4569812) |
+| 1299 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH66190042) |
+| 1300 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH63817969) |
+| 1301 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH89303748) |
+| 1302 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH31049977) |
+| 1303 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH04756260) |
+| 1304 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH19291069) |
+| 1305 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH72666778) |
+| 1306 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH92759537) |
+| 1307 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHr5509258) |
+| 1308 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHf1548824) |
+| 1309 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHr0986562) |
+| 1310 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH80575428) |
+| 1311 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHe2623511) |
+| 1312 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH31865420) |
+| 1313 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHk6764852) |
+| 1314 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSHa8435360) |
+| 1315 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH72045133) |
+| 1316 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH86438918) |
+| 1317 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSHe6871671) |
+| 1318 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH25301917) |
+| 1319 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH51618848) |
+| 1320 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH84766056) |
+| 1321 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH43688212) |
+| 1322 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH25734030) |
+| 1323 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH09557706) |
+| 1324 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHm2482180) |
+| 1325 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSH42085554) |
+| 1326 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHq6109235) |
+| 1327 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSHg3671088) |
+| 1328 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH16397860) |
+| 1329 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH30659002) |
+| 1330 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH19876519) |
+| 1331 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH32499769) |
+| 1332 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHu7913663) |
+| 1333 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH06793675) |
+| 1334 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH94850690) |
+| 1335 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH65263615) |
+| 1336 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH47109945) |
+| 1337 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH95418444) |
+| 1338 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHq5748064) |
+| 1339 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHu3527835) |
+| 1340 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSHe8127839) |
+| 1341 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH21851177) |
+| 1342 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHv7037547) |
+| 1343 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH89417932) |
+| 1344 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSH68504347) |
+| 1345 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH72697272) |
+| 1346 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHb2045127) |
+| 1347 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHb6302958) |
+| 1348 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH61335778) |
+| 1349 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH18913613) |
+| 1350 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHm6099874) |
+| 1351 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSH14894630) |
+| 1352 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH05925715) |
+| 1353 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSHk4857595) |
+| 1354 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH47798598) |
+| 1355 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH05683282) |
+| 1356 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHw5553101) |
+| 1357 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH41373853) |
+| 1358 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH26170477) |
+| 1359 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHc1277277) |
+| 1360 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESH49425913) |
+| 1361 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH29643210) |
+| 1362 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHx5391257) |
+| 1363 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH93865904) |
+| 1364 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHw8091606) |
+| 1365 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH07230058) |
+| 1366 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSH89153537) |
+| 1367 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH49177973) |
+| 1368 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH93018060) |
+| 1369 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHa1143112) |
+| 1370 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH87606186) |
+| 1371 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH73362685) |
+| 1372 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH12742611) |
+| 1373 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSHy0160770) |
+| 1374 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH43697747) |
+| 1375 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH74417862) |
+| 1376 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH00275630) |
+| 1377 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSHm5048692) |
+| 1378 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSHn6168867) |
+| 1379 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH62150848) |
+| 1380 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH18523736) |
+| 1381 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHb6125145) |
+| 1382 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHz2732295) |
+| 1383 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHn8156079) |
+| 1384 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSHj7687552) |
+| 1385 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSH53858044) |
+| 1386 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHr2073792) |
+| 1387 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH47562069) |
+| 1388 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH11760662) |
+| 1389 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH09039255) |
+| 1390 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH63674731) |
+| 1391 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHc3080780) |
+| 1392 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH35171199) |
+| 1393 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH53013221) |
+| 1394 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH29499432) |
+| 1395 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH92157027) |
+| 1396 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHw6569628) |
+| 1397 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSH48728798) |
+| 1398 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH28452338) |
+| 1399 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH48384963) |
+| 1400 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH28797263) |
+| 1401 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH03079337) |
+| 1402 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH91473365) |
+| 1403 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHr7756070) |
+| 1404 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH69532357) |
+| 1405 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHm6202418) |
+| 1406 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH72324163) |
+| 1407 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH16299935) |
+| 1408 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH01486286) |
+| 1409 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH21725454) |
+| 1410 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHo0935075) |
+| 1411 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHf8210087) |
+| 1412 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHd8674666) |
+| 1413 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH39780863) |
+| 1414 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=6SH70069606) |
+| 1415 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=YSHp3594455) |
+| 1416 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=2SH58360459) |
+| 1417 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=9SH46173278) |
+| 1418 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=OSHt7949338) |
+| 1419 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=BSH78800381) |
+| 1420 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=TSHt1643529) |
+| 1421 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=SSH85500095) |
+| 1422 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=eSHx4324620) |
+| 1423 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=nSH07510819) |
+| 1424 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=wSH73281934) |
+| 1425 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=2SH13505580) |
+| 1426 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=wSHk4987398) |
+| 1427 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=WSH07157665) |
+| 1428 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=FSH31941855) |
+| 1429 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SH03836756) |
+| 1430 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=iSHk2781955) |
+| 1431 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=fSH09627831) |
+| 1432 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=4SHk4333978) |
+| 1433 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=6SH69367030) |
+| 1434 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=fSH02572425) |
+| 1435 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=tSH63411409) |
+| 1436 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=5SHq1641206) |
+| 1437 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SHv3829694) |
+| 1438 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=8SHt7042178) |
+| 1439 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SHc8223702) |
+| 1440 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=KSHf2635754) |
+| 1441 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=4SHw2642745) |
+| 1442 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=NSHb6420565) |
+| 1443 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=hSH60574343) |
+| 1444 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=VSH42581639) |
+| 1445 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=oSHd6918311) |
+| 1446 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=qSH86106829) |
+| 1447 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=pSHr0261806) |
+| 1448 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=ISH36097151) |
+| 1449 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=pSH43044498) |
+| 1450 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=TSH43949528) |
+| 1451 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=qSHt8160299) |
+| 1452 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=VSHy2053742) |
+| 1453 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHm2289681) |
+| 1454 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH53406318) |
+| 1455 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH94123590) |
+| 1456 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH25433559) |
+| 1457 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH58761622) |
