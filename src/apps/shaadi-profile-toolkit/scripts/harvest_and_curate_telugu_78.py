@@ -89,9 +89,9 @@ def build_high_eq_message(candidate):
 
     if is_parent:
         if name and not name.startswith('SH'):
-            greeting = f"Namaste Uncle & Aunty,\n\nI hope you and your family are doing well. I came across {name}’s profile on Shaadi.com and was truly impressed reading about her {occ_phrase} {loc_hook}."
+            greeting = f"Hello Uncle & Aunty,\n\nI hope you and your family are doing well. I came across {name}’s profile on Shaadi.com and was truly impressed reading about her {occ_phrase} {loc_hook}."
         else:
-            greeting = f"Namaste Uncle & Aunty,\n\nI hope you and your family are doing well. I came across your daughter’s profile on Shaadi.com and was truly impressed reading about her {occ_phrase} {loc_hook}."
+            greeting = f"Hello Uncle & Aunty,\n\nI hope you and your family are doing well. I came across your daughter’s profile on Shaadi.com and was truly impressed reading about her {occ_phrase} {loc_hook}."
         
         body = (
             f"Coming from a cultured and traditional Telugu family with Warangal roots, we hold deep regard for grounded family values, mutual respect, and lifelong companionship.\n\n"

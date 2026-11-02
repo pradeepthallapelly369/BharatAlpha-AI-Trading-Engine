@@ -59,7 +59,7 @@ batch_1_messages = {
         'I would love to connect and get to know you better. Wishing you a wonderful week!'
     ),
     'rSH18344719': (
-        'Namaste Uncle & Aunty! I came across Reethika’s profile and was very impressed reading about her journey '
+        'Hello Uncle & Aunty! I came across Reethika’s profile and was very impressed reading about her journey '
         'as a self-made tech professional at JP Morgan.\n\n'
         'A few details about my background:\n'
         '• Coming from neighboring Warangal with family roots in Hyderabad, I work as a Senior Data Engineer for an enterprise technology firm.\n'
@@ -68,14 +68,14 @@ batch_1_messages = {
         'We would be delighted to connect and take the conversation forward with your family.'
     ),
     'aSH85270115': (
-        'Namaste Uncle & Aunty! It was inspiring to read about Lakshmi’s multidisciplinary exposure and her stellar achievement graduating in CS from IIT Kanpur.\n\n'
+        'Hello Uncle & Aunty! It was inspiring to read about Lakshmi’s multidisciplinary exposure and her stellar achievement graduating in CS from IIT Kanpur.\n\n'
         'As a fellow tech professional working as a Senior Data Engineer (remote) in Hyderabad, I have immense admiration for ambitious, high-achieving women. '
         'For me, marriage is an equal partnership where there is zero ego and both partners actively champion each other’s aspirations.\n\n'
         'Astrologically, our horoscopes scored a rare 30.5 / 36 Gunas—falling into the "Uttama" tier (the top 0.1% compatibility bracket).\n\n'
         'We would be honored to connect and share more details between our families.'
     ),
     'hSHr9118869': (
-        'Namaste Uncle & Aunty, and Hi Prathiksha! I really loved your bio—especially your passion for trekking, travel, and painting.\n\n'
+        'Hello Uncle & Aunty, and Hi Prathiksha! I really loved your bio—especially your passion for trekking, travel, and painting.\n\n'
         'I am based in Hyderabad, working as a Senior Data Engineer (remote), and share a very similar outlook: active outdoors, healthy lifestyle (vegetarian), and valuing close family bonds.\n\n'
         'It was also a reassuring surprise to see that our horoscopes scored an exceptional 30.5 / 36 Gunas—classified as "Uttama" (top 0.1% compatibility with zero doshas).\n\n'
         'Would love to connect and chat about your favorite trails and shared aspirations!'
@@ -107,7 +107,7 @@ def generate_msg_text(p):
     is_telugu = 'telugu' in mt.lower()
     tier_text = 'classified as "Uttama" (the rare top 0.1% compatibility tier with zero doshas)' if score >= 28 else 'an exceptional compatibility tier with zero doshas'
     first_name = name.split()[0]
-    greeting = 'Namaste Uncle & Aunty!' if is_parent else ('Hi!' if is_sibling else f'Hi {first_name}!')
+    greeting = 'Hello Uncle & Aunty!' if is_parent else ('Hi!' if is_sibling else f'Hi {first_name}!')
     lines = [greeting]
     if is_parent:
         lines.append(f'I came across {name}’s profile and was very impressed reading about her education in {edu} and career as {occ}.')

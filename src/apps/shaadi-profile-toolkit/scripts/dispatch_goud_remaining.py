@@ -260,13 +260,13 @@ def clean_greeting(c):
     )
     
     if 'parent' in managed_by or 'guardian' in managed_by:
-        return 'Namaste Uncle & Aunty,'
+        return 'Hello Uncle & Aunty,'
     elif 'sibling' in managed_by or 'brother' in managed_by or 'sister' in managed_by:
-        return 'Namaste,'
+        return 'Hello,'
         
     if not is_id_fragment and len(first) > 2:
-        return f'Namaste {first},'
-    return 'Namaste,'
+        return f'Hi {first},'
+    return 'Hello,'
 
 def generate_high_eq_note(c):
     managed_by = str(c.get('Managed_By') or '').lower()

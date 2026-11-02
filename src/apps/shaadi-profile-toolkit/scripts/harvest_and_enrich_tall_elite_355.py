@@ -117,7 +117,7 @@ def build_high_eq_notes(first_name, managed_by, occ, employer, edu, city, about,
     lang_snippet = " Being Telugu myself, shared cultural values bring a warm and familiar connection." if mother_tongue == 'Telugu' else ""
 
     note_family = (
-        f"Namaste Uncle & Aunty,\n\n"
+        f"Hello Uncle & Aunty,\n\n"
         f"I came across {first_name}'s profile and was genuinely filled with respect learning about her accomplishments and background. "
         f"{hook}\n\n"
         f"I am Pradeep (30, 6'0\", Senior Data Engineer & Analytics Lead, working remotely for an enterprise technology organization).\n\n"
@@ -128,7 +128,7 @@ def build_high_eq_notes(first_name, managed_by, occ, employer, edu, city, about,
     )
 
     note_self = (
-        f"Namaste {first_name},\n\n"
+        f"Hi {first_name},\n\n"
         f"I came across your profile and genuinely found your journey and perspective very admirable. "
         f"{hook}\n\n"
         f"I am Pradeep, working as a Senior Data Engineer & Analytics Lead in Hyderabad (100% remote for a global firm).\n\n"
@@ -141,7 +141,7 @@ def build_high_eq_notes(first_name, managed_by, occ, employer, edu, city, about,
     if 'parent' in str(managed_by).lower() or 'guardian' in str(managed_by).lower():
         default_note = note_family
     elif 'sibling' in str(managed_by).lower():
-        default_note = note_family.replace('Namaste Uncle & Aunty,', f"Namaste, I came across your sister {first_name}'s profile...")
+        default_note = note_family.replace('Hello Uncle & Aunty,', f"Hello, I came across your sister {first_name}'s profile...")
     else:
         default_note = note_self
 

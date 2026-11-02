@@ -106,9 +106,9 @@ def build_bespoke_message(p):
     # 1. Greeting & Intro
     if is_parent:
         if name:
-            greeting = f"Namaste Uncle & Aunty,\n\nI came across {name}’s profile on Shaadi.com and was very impressed reading about her {occ_phrase}."
+            greeting = f"Hello Uncle & Aunty,\n\nI came across {name}’s profile on Shaadi.com and was very impressed reading about her {occ_phrase}."
         else:
-            greeting = f"Namaste Uncle & Aunty,\n\nI came across your daughter’s profile on Shaadi.com and was very impressed reading about her {occ_phrase}."
+            greeting = f"Hello Uncle & Aunty,\n\nI came across your daughter’s profile on Shaadi.com and was very impressed reading about her {occ_phrase}."
         intro = "I am Pradeep (30, 6'0\", Senior Data Architect based in Hyderabad). Coming from a warm and cultured Telugu family with Warangal roots, we hold deep respect for family values, mutual respect, and lifelong partnership."
     elif is_sibling:
         greeting = f"Hi,\n\nReally appreciate you managing this profile for your sister {name}. Her {occ_phrase} and your family values immediately caught my attention."

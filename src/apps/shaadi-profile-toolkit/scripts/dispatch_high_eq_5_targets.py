@@ -89,7 +89,7 @@ TARGETS = [
         'already_delivered': True,
         'delivered_time': '2026-10-29 15:56:47 IST',
         'note': (
-            "Namaste Uncle/Aunty, I came across your daughter's profile and was very impressed "
+            "Hello Uncle/Aunty, I came across your daughter's profile and was very impressed "
             "by her accomplishments, including her M.Tech from JUIT. I noticed your priority regarding "
             "Kundli (Tekni) matching—pleased to share our horoscopes align wonderfully at 26.5 / 36 Gunas. "
             "I am Pradeep (6'0\", Senior Data Engineer, 100% remote). I hold deep regard for your cultural "
@@ -113,7 +113,7 @@ TARGETS = [
         'score': 18.0,
         'already_delivered': False,
         'note': (
-            "Namaste Uncle/Aunty, with deep respect for your service as a retired officer, I was glad "
+            "Hello Uncle/Aunty, with deep respect for your service as a retired officer, I was glad "
             "to read about Aishwarya. Her M.Tech from Vasavi College and her balanced focus on family reflect "
             "wonderful values. I am Pradeep (6'0\", Senior Data Engineer, 100% remote), Telugu, based in "
             "Hyderabad. I strongly believe in quiet emotional maturity, zero male ego, and an equal partnership "
@@ -136,7 +136,7 @@ TARGETS = [
         'score': 28.5,
         'already_delivered': False,
         'note': (
-            "Namaste Uncle/Aunty & Hello Akshatha, I was very impressed by Akshatha's profile—her legal "
+            "Hello Uncle/Aunty & Hello Akshatha, I was very impressed by Akshatha's profile—her legal "
             "career at Greenberg after Christ University, her love for travel and fitness, and close family bonds. "
             "I'm Pradeep (6'0\", Senior Data Engineer, 100% remote), Telugu. I believe in an empowering partnership "
             "built on mutual respect, intellectual wavelength, and zero ego. Auspiciously, our horoscopes align "
@@ -159,7 +159,7 @@ TARGETS = [
         'score': 19.5,
         'already_delivered': False,
         'note': (
-            "Namaste Uncle/Aunty, I truly appreciated your words about Saitejaswini. Balancing an ambitious "
+            "Hello Uncle/Aunty, I truly appreciated your words about Saitejaswini. Balancing an ambitious "
             "management career with grounded family traditions is admirable. I am Pradeep (6'0\", Senior Data "
             "Engineer, 100% remote), Telugu, based in Hyderabad. Resonating with your desire for a caring partner, "
             "I value quiet emotional dependability, mutual trust, and walking through every high and low together "
@@ -182,7 +182,7 @@ TARGETS = [
         'score': 16.5,
         'already_delivered': False,
         'note': (
-            "Namaste Uncle/Aunty & Hello Swapna, I deeply respect the clear note seeking a genuine, serious "
+            "Hello Uncle/Aunty & Hello Swapna, I deeply respect the clear note seeking a genuine, serious "
             "connection—I reach out with complete sincerity. Swapna's entrepreneurial courage after her career "
             "at Amazon reflects remarkable drive and self-made grit. I am Pradeep (6'0\", Senior Data Engineer, "
             "100% remote), Telugu. I value equal respect, emotional depth, and building a purposeful life together "

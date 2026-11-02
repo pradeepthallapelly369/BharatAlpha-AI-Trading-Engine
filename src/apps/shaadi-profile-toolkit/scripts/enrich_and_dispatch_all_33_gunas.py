@@ -167,7 +167,7 @@ def build_bespoke_message(p):
             career_snippet = f"Her accomplishments in {occ_clean} and education in {edu or 'her field'} stood out to me."
 
         lang_part = " Being Telugu myself, shared cultural roots are a wonderful blessing." if mother_tongue == 'Telugu' else ""
-        greeting = "Namaste Uncle/Aunty,"
+        greeting = "Hello Uncle/Aunty,"
         body = (
             f"{greeting} I came across {first_name}'s profile and was very impressed by her background. "
             f"I am Pradeep, a Senior Data Engineer (6'0\") working for a global firm. {career_snippet}{lang_part} "

@@ -418,7 +418,7 @@ def generate_smart_message(p):
 
     # 1. Opening Greeting (HER Focus)
     if is_parent:
-        greeting = f"Namaste Uncle & Aunty! I came across {name}’s profile and was very impressed reading about her {career_phrase}."
+        greeting = f"Hello Uncle & Aunty! I came across {name}’s profile and was very impressed reading about her {career_phrase}."
         intro = "As a 6\x270\" Senior Data Engineer based in Hyderabad, her grounded outlook and family values immediately stood out."
     elif is_sibling:
         greeting = f"Hi! Really appreciate you managing this profile for your sister {name}. Her {career_phrase} immediately stood out."

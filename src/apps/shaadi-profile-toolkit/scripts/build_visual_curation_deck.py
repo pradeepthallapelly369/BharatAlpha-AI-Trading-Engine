@@ -834,7 +834,7 @@ html = f"""<!DOCTYPE html>
       if (!cand) return;
       activeProfileForModal = cand;
 
-      const pitch = `Namaste Uncle & Aunty,
+      const pitch = `Hello Uncle & Aunty,
 
 I came across ${{cand.full_name}}'s profile on Shaadi.com and was very glad to read about her background and education in ${{cand.education || 'Engineering'}}.
 

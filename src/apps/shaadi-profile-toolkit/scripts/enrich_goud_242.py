@@ -134,7 +134,7 @@ for idx, it in enumerate(raw_list, 1):
     # Generate Self Note
     veg_line_self = "Coming from a traditional Telugu family, vegetarian lifestyle and mindful values hold a meaningful place in my day-to-day life.\n\n" if is_veg else ""
     note_self = (
-        f"Namaste {first_name},\n\n"
+        f"Hi {first_name},\n\n"
         f"I came across your profile and genuinely found your journey and perspective very admirable. "
         f"I am Pradeep, working as a Senior Data Architect & Analytics Lead in Hyderabad (100% remote).\n\n"
         f"{veg_line_self}"
@@ -145,7 +145,7 @@ for idx, it in enumerate(raw_list, 1):
     # Generate Family Note
     veg_line_family = "We value traditional vegetarian principles and family harmony above all.\n\n" if is_veg else ""
     note_family = (
-        f"Namaste Uncle & Aunty,\n\n"
+        f"Hello Uncle & Aunty,\n\n"
         f"I came across {first_name}'s profile and was genuinely filled with respect learning about her accomplishments and background. "
         f"I am Pradeep (30, 6'0\", Senior Data Architect based in Hyderabad, working remotely for an enterprise technology firm).\n\n"
         f"Hailing from a cultured Telugu Goud family, we hold deep regard for traditional values, mutual respect, humility, and family harmony.\n\n"
