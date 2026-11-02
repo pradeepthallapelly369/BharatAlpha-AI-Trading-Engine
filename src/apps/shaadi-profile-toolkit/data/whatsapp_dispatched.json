@@ -933,7 +933,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-02T17:37:10.193776",
-    "sent_at": "2026-11-02T20:08:16.252242",
+    "sent_at": "2026-11-02T23:06:51.088630",
     "status": "WhatsApp Dispatched",
     "message_id": "sent_ok"
   },
@@ -1003,7 +1003,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-02T21:54:40.795011",
-    "sent_at": "2026-11-02T21:54:40.795011",
+    "sent_at": "2026-11-02T23:39:20.448675",
     "status": "WhatsApp Dispatched",
     "message_id": "sent_ok"
   },
