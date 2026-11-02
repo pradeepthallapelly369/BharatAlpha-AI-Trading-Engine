@@ -106,6 +106,35 @@ for i in range(0, len(pids), 10):
     except Exception as e:
         log(f"Error fetching batch {i}: {e}")
 
+# 1.5 Fetch live accepted inbox directly to ensure 100% accuracy
+log("Fetching live accepted connections from Shaadi inbox...")
+live_accepted_map = {}
+for page in range(1, 25):
+    body = {'req': {'method': 'get', 'relative_url': f'/inbox/MSHj5543545?type=connect&action=accepted&page={page}'}}
+    url = 'https://ww4.shaadi.com/api/batch/MSHj5543545'
+    post_headers = {**headers, 'Content-Type': 'application/json'}
+    req = urllib.request.Request(url, data=json.dumps(body).encode('utf-8'), headers=post_headers, method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            res = json.loads(resp.read().decode())
+            data = res.get('req', {}).get('data', [])
+            if not data:
+                break
+            for d in data:
+                conn = d.get('connect', {})
+                pb = d.get('profileBrief', {})
+                pid = conn.get('to') or conn.get('from') or pb.get('id')
+                if pid and pid != 'MSHj5543545':
+                    live_accepted_map[pid] = d
+            if len(data) < 10:
+                break
+    except Exception as e:
+        log(f"Error fetching accepted inbox page {page}: {e}")
+        break
+    time.sleep(0.04)
+
+log(f"Live accepted inbox retrieved: {len(live_accepted_map)} verified accepted connections.")
+
 # 2. Update response statuses
 updated_count = 0
 for r in master_records:

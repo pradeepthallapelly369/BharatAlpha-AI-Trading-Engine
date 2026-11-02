@@ -240,9 +240,10 @@ excel_path = os.path.join(DOCS_DIR, 'Shaadi_Outreach_Master_Tracker.xlsx')
 total_profiles = len(df)
 delivered_count = len(df[df['Delivery_Status'] == 'Delivered'])
 telugu_count = len(df[df['Mother_Tongue'].str.lower() == 'telugu'])
-uttama_count = len(df[df['Kundali_Score'] >= 28.0])
-avg_score = round(df['Kundali_Score'].mean(), 1)
-max_score = df['Kundali_Score'].max()
+df['Kundali_Score_Num'] = pd.to_numeric(df['Kundali_Score'], errors='coerce').fillna(0.0)
+uttama_count = len(df[df['Kundali_Score_Num'] >= 28.0])
+avg_score = round(df[df['Kundali_Score_Num'] > 0]['Kundali_Score_Num'].mean(), 1) if not df[df['Kundali_Score_Num'] > 0].empty else 0.0
+max_score = df['Kundali_Score_Num'].max()
 
 kpis = [
     {'Metric': 'Total Target Profiles Evaluated', 'Value': total_profiles, 'Category': 'Outreach Volume'},
@@ -301,6 +302,9 @@ with open(os.path.join(LAKEHOUSE_DIR, 'bronze', 'raw_shaadi_profiles.json'), 'w'
     for col in ['Brothers', 'Sisters']:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype('int64')
+    for c in df.columns:
+        if df[c].dtype == 'object':
+            df[c] = df[c].fillna('').astype(str)
     df.to_parquet(os.path.join(LAKEHOUSE_DIR, 'silver', 'silver_shaadi_profiles.parquet'), index=False)
 
 dim_profile = df[['Profile_ID', 'Full_Name', 'Managed_By', 'Age', 'Gender', 'Mother_Tongue', 'Religion', 'Caste', 'Sub_Caste', 'City', 'State', 'Country', 'Profile_URL']].drop_duplicates()
@@ -358,10 +362,17 @@ with open(md_path, 'w', encoding='utf-8') as f:
 | # | Batch & Sent | Profile ID & Name | Managed By | Language & Location | Career & Salary | Siblings & Family | Kundali Score | Status | Link |
 | :-: | :---: | :--- | :---: | :--- | :--- | :--- | :-: | :-: | :-: |
 """)
-    for r in master_records:
-        status_badge = '✅ **Delivered**' if r['Delivery_Status'] == 'Delivered' else ('❌ **Declined**' if r['Delivery_Status'] == 'Declined' else '⏳ In Queue')
+    for i, r in enumerate(master_records):
+        status = r.get('Delivery_Status', '')
+        if status == 'Accepted':
+            status_badge = '🎉 **Accepted**'
+        elif status == 'Delivered':
+            status_badge = '✅ **Delivered**'
+        elif status == 'Declined':
+            status_badge = '❌ **Declined**'
+        else:
+            status_badge = f"⏳ {status}"
         batch_str = r.get('Batch', 'Batch 1')
         sent_str = f"{r.get('Sent_Date', '')} {r.get('Sent_Time', '')}".strip()
-        f.write(f"| {r['Index']} | **{batch_str}**<br><small>{sent_str}</small> | **[{r['Full_Name']}](https://my.shaadi.com/profile?profileid={r['Profile_ID']})** | **{r['Managed_By']}** | {r['Mother_Tongue']} • {r['City']} | {r['Occupation']} ({r['Annual_Salary']}) | {r['Siblings_Summary']} | **{r['Kundali_Score']}/36** | {status_badge} | [View Profile](https://my.shaadi.com/profile?profileid={r['Profile_ID']}) |\n")
-
-print('Generated SHAADI_MATCHES_TRACKER.md:', md_path)
+        idx = r.get('Index') or (i + 1)
+        f.write(f"| {idx} | **{batch_str}** | {status_badge} | [View](https://my.shaadi.com/profile?profileid={r.get('Profile_ID', '')}) |\n")
