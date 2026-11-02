@@ -909,7 +909,7 @@ html_content = f"""<!DOCTYPE html>
                 <div class="message-tabs">
                   <div class="tab-pills">
                     <button class="tab-pill ${{currentTab === 'self' ? 'active' : ''}}" onclick="setTab(${{idx}}, 'self')">Direct to Candidate</button>
-                    <button class="tab-pill ${{currentTab === 'family' ? 'active' : ''}}" onclick="setTab(${{idx}}, 'family')">Namaste Uncle & Aunty</button>
+                    <button class="tab-pill ${{currentTab === 'family' ? 'active' : ''}}" onclick="setTab(${{idx}}, 'family')">Hello Uncle & Aunty</button>
                   </div>
                   <button class="copy-btn" onclick="copyMessage(${{idx}})">📋 Copy Note</button>
                 </div>

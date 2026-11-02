@@ -61,7 +61,7 @@ def get_bespoke_message(c):
     
     if pid == 'USH90461522': # Sharada Ns
         return (
-            f"Namaste Uncle & Aunty,\n\n"
+            f"Hello Uncle & Aunty,\n\n"
             f"I came across Sharada’s profile and was very impressed reading about her engineering career in Bengaluru and your family's principled values. Uncle, your dedicated background as a practicing Homoeopathy physician and your grounded, dowry-free perspective truly command deep respect.\n\n"
             f"I am Pradeep (30, 6'0\", Senior Data Architect). Working with global enterprise data systems gives me 100% remote flexibility, making it seamless for me to base or settle in Bengaluru without geographic constraints. Coming from a cultured Telugu family with Warangal roots, we believe strongly in mutual respect, simplicity, and lifelong partnership with zero male ego.\n\n"
             f"At 6'0\", our heights complement each other naturally (5'7\"). Out of respect for tradition, we also checked our astrological alignment: it was a delightful blessing to see our horoscopes align at an extraordinary {score} / 36 Gunas (Uttama tier—top 0.1% compatibility with zero doshas).\n\n"
@@ -70,7 +70,7 @@ def get_bespoke_message(c):
         )
     elif pid == 'SSHk5058072': # Sanghamitra Kasina
         return (
-            f"Namaste Uncle & Aunty,\n\n"
+            f"Hello Uncle & Aunty,\n\n"
             f"I came across Sanghamitra’s profile and was very impressed reading about her noble medical path pursuing MD Anesthesiology in Hyderabad, as well as her optimistic, cheerful nature.\n\n"
             f"I am Pradeep (30, 6'0\", Senior Data Architect based in Hyderabad). Leading cloud data architecture allows me complete remote flexibility. Having deep respect for medical professionals and the dedication medicine demands, I believe marriage is an equal partnership of mutual encouragement where there is zero ego and each partner champions the other's noble work.\n\n"
             f"At 6'0\", our heights complement each other well (5'4\"). While mutual character, respect, and values always come first, traditional harmony was also checked: our horoscopes align at an extraordinary {score} / 36 Gunas (Uttama tier with zero doshas).\n\n"
@@ -79,7 +79,7 @@ def get_bespoke_message(c):
         )
     elif pid == 'iSH02543438': # Ragnee Mantripragada
         return (
-            f"Namaste Uncle & Aunty,\n\n"
+            f"Hello Uncle & Aunty,\n\n"
             f"I came across Ragnee’s profile and was very impressed reading about her journey as a Validation Engineer at Dr. Reddy's Laboratories and previously at Mitsubishi Power. Your family's strong grounding in education, integrity, and humility in Hyderabad resonates deeply.\n\n"
             f"I am Pradeep (30, 6'0\", Senior Data Architect based in Hyderabad). Coming from an educated Telugu family with Warangal roots, I value close family bonds, continuous learning, and an equal partnership built on mutual respect and shared growth.\n\n"
             f"At 6'0\", our heights complement each other naturally (5'3\"). While individual wavelength and family values are paramount, it was also a reassuring blessing to see our horoscopes align at an exceptional {score} / 36 Gunas (Uttama tier—top 0.1% compatibility with zero doshas).\n\n"
@@ -97,7 +97,7 @@ def get_bespoke_message(c):
         )
     elif pid == '6SH32663486': # Shivani Naidu
         return (
-            f"Namaste Uncle & Aunty,\n\n"
+            f"Hello Uncle & Aunty,\n\n"
             f"I came across Shivani’s profile and was very happy reading about her optimistic personality and career in Houston, Texas.\n\n"
             f"I am Pradeep (30, 6'0\", Senior Data Architect). Working extensively with US and global enterprise cloud data systems gives me 100% remote flexibility and international work mobility. Coming from a warm Telugu family, I value maturity, kindness, family closeness, and an equal partnership of mutual encouragement.\n\n"
             f"At 6'0\", our heights complement each other nicely (5'5\"). While personal character and family connection always take precedence, it was also wonderful to see our horoscopes align at an exceptional {score} / 36 Gunas (Uttama tier with zero doshas).\n\n"

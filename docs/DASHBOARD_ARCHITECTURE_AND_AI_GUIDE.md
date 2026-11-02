@@ -210,3 +210,16 @@ function switchTab(tabId) {
 * Follow [docs/24_7_CLOUD_AUTOMATION_GUIDE.md](file:///home/upc/shaadi-worktree/docs/24_7_CLOUD_AUTOMATION_GUIDE.md).
 * Run `./scripts/cloud/deploy_to_cloud_vps.sh` on an AWS or Oracle Cloud Always Free instance.
 * Scan the QR code once via `journalctl --user -u whatsapp-bridge -f`. WhatsApp authentication persists indefinitely in `.wwebjs_auth/`.
+
+---
+
+## 7. Mandatory Executive Communication Rule (User Mandate)
+
+> [!IMPORTANT]
+> **STRICT COMMUNICATION DIRECTIVE: NEVER USE "NAMASTE" OR "NAMASTHE"**  
+> * **Rationale:** For modern, urban, and metro-based professionals (Hyderabad, Bengaluru, USA, UK), greetings like *"Namaste"* or *"Namasthe"* read as archaic, excessively formal, synthetic, or weird.
+> * **Approved Greetings:**
+>   - **Candidate-Managed (Self):** Always use natural, clean greetings: *"Hi [First Name],"* or *"Hello [First Name],"*.
+>   - **Parent-Managed (Parents/Family):** Use respectful contemporary greetings: *"Hello Uncle & Aunty,"* or *"Hello [Family Name] Family,"*.
+>   - **WhatsApp & SMS:** *"Hello! Greetings from Pradeep Thallapelly & family."* or *"Hi [First Name], hope you're having a good week."*.
+> * **Enforcement:** Every AI agent, automated outreach script, auto-responder daemon, and communication draft must strictly adhere to this rule.

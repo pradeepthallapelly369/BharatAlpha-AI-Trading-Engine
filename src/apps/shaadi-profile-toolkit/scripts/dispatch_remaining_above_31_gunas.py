@@ -130,9 +130,9 @@ def build_bespoke_message(p):
     # Message Construction
     if is_parent:
         if name:
-            greeting = f"Namaste Uncle & Aunty,\n\nI came across {name}’s profile on Shaadi.com and was very impressed reading about her {occ_phrase} {loc_phrase}."
+            greeting = f"Hello Uncle & Aunty,\n\nI came across {name}’s profile on Shaadi.com and was very impressed reading about her {occ_phrase} {loc_phrase}."
         else:
-            greeting = f"Namaste Uncle & Aunty,\n\nI came across your daughter’s profile on Shaadi.com and was very impressed reading about her {occ_phrase} {loc_phrase}."
+            greeting = f"Hello Uncle & Aunty,\n\nI came across your daughter’s profile on Shaadi.com and was very impressed reading about her {occ_phrase} {loc_phrase}."
         intro = "I am Pradeep (30, 6'0\", Senior Data Architect based in Hyderabad). Leading cloud data architecture allows me 100% remote flexibility. Coming from a warm, close-knit family, we hold deep respect for family values, mutual respect, and lifelong partnership with zero male ego."
         partnership = f"At 6'0\", our heights complement each other naturally ({ht}). More importantly, I believe in an equal partnership where two supportive professionals actively champion each other's aspirations."
         astro = f"While we firmly believe that mutual respect, character, and individual compatibility always come first, our family also holds high regard for traditional Vedic alignment. It was a wonderful blessing to observe that our horoscopes align at an exceptional {score} / 36 Gunas (Uttama tier—top 0.1% compatibility with zero doshas)."

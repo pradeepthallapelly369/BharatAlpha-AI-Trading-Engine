@@ -116,7 +116,7 @@ def build_high_eq_notes(first_name, managed_by, occ, employer, edu, city, about,
         astro_phrase = f"Our horoscopes align at a favorable {gunas} / 36 Gunas harmony.\n\n"
 
     note_family = (
-        f"Namaste Uncle & Aunty,\n\n"
+        f"Hello Uncle & Aunty,\n\n"
         f"I came across {first_name}'s profile and was genuinely filled with respect learning about her accomplishments and background. "
         f"I am Pradeep (30, 6'0\", Senior Data Engineer based in Hyderabad, working remotely for an enterprise technology firm).\n\n"
         f"Hailing from a cultured Telugu Goud family, we hold deep regard for traditional values, mutual respect, humility, and family harmony.\n\n"
@@ -126,7 +126,7 @@ def build_high_eq_notes(first_name, managed_by, occ, employer, edu, city, about,
     )
 
     note_self = (
-        f"Namaste {first_name},\n\n"
+        f"Hi {first_name},\n\n"
         f"I came across your profile and genuinely found your journey and perspective very admirable. "
         f"I am Pradeep, working as a Senior Data Engineer & Analytics Lead in Hyderabad (100% remote).\n\n"
         f"{veg_self}"
@@ -139,7 +139,7 @@ def build_high_eq_notes(first_name, managed_by, occ, employer, edu, city, about,
     if 'parent' in managed_by.lower() or 'guardian' in managed_by.lower():
         default_note = note_family
     elif 'sibling' in managed_by.lower():
-        default_note = note_family.replace("Namaste Uncle & Aunty,", f"Namaste, I came across your sister {first_name}'s profile...")
+        default_note = note_family.replace("Hello Uncle & Aunty,", f"Hello, I came across your sister {first_name}'s profile...")
     else:
         default_note = note_self
 
@@ -406,7 +406,7 @@ def main():
             rec['Phone_Number'] = phone_map[pid]
             raw_phone = re.sub(r'[^0-9]', '', str(phone_map[pid]))
             if len(raw_phone) == 10: raw_phone = f"91{raw_phone}"
-            rec['WhatsApp_URL'] = f"https://wa.me/{raw_phone}?text={urllib.parse.quote('Namaste! Greetings from Pradeep Thallapelly & family.')}"
+            rec['WhatsApp_URL'] = f"https://wa.me/{raw_phone}?text={urllib.parse.quote('Hello! Greetings from Pradeep Thallapelly & family.')}"
             rec['Has_Phone'] = 1
         else:
             rec['Phone_Number'] = ''

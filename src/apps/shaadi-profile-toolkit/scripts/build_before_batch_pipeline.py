@@ -236,7 +236,7 @@ def fetch_and_enrich_records(manual_accepted_raw, manual_awaiting_raw):
             if is_whatsapp_request:
                 if is_parent:
                     return (
-                        f"Namaste Uncle & Aunty! Thank you so much for accepting our connection and sharing your contact details.\n\n"
+                        f"Hello Uncle & Aunty! Thank you so much for accepting our connection and sharing your contact details.\n\n"
                         f"As requested, I would be delighted to share my complete marriage biodata, family background, and horoscope on WhatsApp.\n\n"
                         f"A quick introduction from my side:\n"
                         f"• 6'0\" Senior Data Engineer (remote Enterprise firm) based in Hyderabad, with clean vegetarian habits.\n"
@@ -256,7 +256,7 @@ def fetch_and_enrich_records(manual_accepted_raw, manual_awaiting_raw):
             if 'we liked your profile' in inbound_lower or 'good to communicate' in inbound_lower or 'feel free to contact' in inbound_lower:
                 if is_parent:
                     return (
-                        f"Namaste Uncle & Aunty! It is wonderful to hear from you, and thank you warmly for accepting our interest in {name}’s profile.\n\n"
+                        f"Hello Uncle & Aunty! It is wonderful to hear from you, and thank you warmly for accepting our interest in {name}’s profile.\n\n"
                         f"We have immense respect for {name}’s {career_phrase}. "
                         f"Coming from a close-knit, cultured Telugu family in Warangal/Hyderabad, we value mutual respect, family warmth, and equal partnership above all.\n\n"
                         f"Astrologically, our horoscopes align at a remarkable {score} / 36 Gunas ({tier_text}).\n\n"
@@ -272,7 +272,7 @@ def fetch_and_enrich_records(manual_accepted_raw, manual_awaiting_raw):
                     )
 
             # Default accepted response
-            greeting = "Namaste Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
+            greeting = "Hello Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
             return (
                 f"{greeting} Thank you for accepting the connection!\n\n"
                 f"I came across {name}’s profile and was very impressed reading about her {career_phrase}.\n\n"
@@ -285,7 +285,7 @@ def fetch_and_enrich_records(manual_accepted_raw, manual_awaiting_raw):
 
         # 2. Tailored Retouch Message for AWAITING profiles
         else:
-            greeting = "Namaste Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
+            greeting = "Hello Uncle & Aunty!" if is_parent else f"Hi {first_name}!"
             intro = f"I hope you and your family are doing well. Reaching out with a gentle note regarding {name}’s profile." if is_parent else "Hope you're having a wonderful week! Reaching out with a quick follow-up to my earlier note."
             apprec = f"I truly appreciated reading about her {career_phrase}." if is_parent else f"I truly appreciated reading about your {career_phrase}."
 

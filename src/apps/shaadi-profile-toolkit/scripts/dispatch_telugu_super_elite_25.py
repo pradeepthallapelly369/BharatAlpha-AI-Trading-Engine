@@ -215,7 +215,7 @@ def build_refined_high_eq_message(c):
     if is_parent:
         recipient = f"{first_name}'s" if (first_name and not first_name.startswith('SH')) else "your daughter's"
         paragraphs = [
-            "Namaste Uncle & Aunty,",
+            "Hello Uncle & Aunty,",
             "I hope this message finds you and your family in good health and peace.",
             f"I came across {recipient} profile and was genuinely filled with respect learning about her accomplished journey.",
             hook,
