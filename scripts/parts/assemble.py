@@ -1,0 +1,113 @@
+import json
+import os
+import shutil
+
+from scripts.parts.head import get_head
+from scripts.parts.header import get_header
+from scripts.parts.slicers import get_slicers
+from scripts.parts.nav import get_nav
+from scripts.parts.tabs_overview import get_tab_overview
+from scripts.parts.tabs_bi_studio import get_tab_bi_studio
+from scripts.parts.tabs_funnel import get_tab_funnel
+from scripts.parts.tabs_intelligence import get_tab_intelligence
+from scripts.parts.tabs_demographics import get_tab_demographics
+from scripts.parts.tabs_geography import get_tab_geography
+from scripts.parts.tabs_profession_income import get_tab_profession_income
+from scripts.parts.tabs_education import get_tab_education
+from scripts.parts.tabs_conversations import get_tab_conversations
+from scripts.parts.tabs_time_trends import get_tab_time_trends
+from scripts.parts.tabs_profile_explorer import get_tab_profile_explorer
+from scripts.parts.tabs_probability_matrix import get_tab_probability_matrix
+from scripts.parts.tabs_executive_summary import get_tab_executive_summary
+from scripts.parts.tabs_data_model import get_tab_data_model
+from scripts.parts.modal_dossier import get_modal_dossier
+from scripts.parts.client_js import get_client_js
+
+WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET_PATH = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/data/executive_analytics_dataset.json")
+
+def main():
+    print("Reading master dataset...")
+    with open(DATASET_PATH) as f:
+        dataset = json.load(f)
+
+    dataset_json_str = json.dumps(dataset)
+
+    print("Assembling HTML components...")
+    html_parts = []
+    
+    # 1. Head
+    html_parts.append(get_head())
+    
+    # 2. Header
+    html_parts.append(get_header())
+    
+    # 3. Slicers
+    html_parts.append(get_slicers())
+    
+    # 4. Nav
+    html_parts.append(get_nav())
+    
+    # Main container
+    html_parts.append('<main class="max-w-7xl mx-auto px-4 lg:px-8 py-6">')
+    
+    # 5. Tab panes
+    html_parts.append(get_tab_overview())
+    html_parts.append(get_tab_bi_studio())
+    html_parts.append(get_tab_funnel())
+    html_parts.append(get_tab_intelligence())
+    html_parts.append(get_tab_demographics())
+    html_parts.append(get_tab_geography())
+    html_parts.append(get_tab_profession_income())
+    html_parts.append(get_tab_education())
+    html_parts.append(get_tab_conversations())
+    html_parts.append(get_tab_time_trends())
+    html_parts.append(get_tab_profile_explorer())
+    html_parts.append(get_tab_probability_matrix())
+    html_parts.append(get_tab_executive_summary())
+    html_parts.append(get_tab_data_model())
+    
+    html_parts.append('</main>')
+    
+    # 6. Dossier Modal
+    html_parts.append(get_modal_dossier())
+    
+    # 7. Embedded Dataset Script
+    html_parts.append(f'<script>\nwindow.EXECUTIVE_ANALYTICS_DATA = {dataset_json_str};\n</script>')
+    
+    # 8. Client JS
+    html_parts.append(get_client_js())
+    
+    # 9. Closing tags
+    html_parts.append('</body>\n</html>')
+    
+    full_html = "\n".join(html_parts)
+    
+    # Write to target locations
+    target_1 = os.path.join(WORKSPACE_DIR, "partner_search_executive_dashboard.html")
+    target_2 = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html")
+    
+    print(f"Writing to {target_1} ({len(full_html)} bytes)...")
+    with open(target_1, "w") as f:
+        f.write(full_html)
+
+    print(f"Writing to {target_2}...")
+    with open(target_2, "w") as f:
+        f.write(full_html)
+
+    # Update dashboard.html and index.html at root to serve this executive analytics dashboard
+    target_dash = os.path.join(WORKSPACE_DIR, "dashboard.html")
+    target_idx = os.path.join(WORKSPACE_DIR, "index.html")
+    with open(target_dash, "w") as f:
+        f.write(full_html)
+    with open(target_idx, "w") as f:
+        f.write(full_html)
+
+    print("Successfully deployed Partner Search Executive Analytics Dashboard to:")
+    print(f"  • {target_1}")
+    print(f"  • {target_2}")
+    print(f"  • {target_dash}")
+    print(f"  • {target_idx}")
+
+if __name__ == "__main__":
+    main()

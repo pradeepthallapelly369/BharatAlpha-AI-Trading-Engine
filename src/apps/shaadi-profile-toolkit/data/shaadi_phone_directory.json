@@ -3,27 +3,25 @@
     "phone": "1486083263",
     "full_phone": "+91 1486083263",
     "name": "Lead 1486083263",
-    "pid": "",
+    "pid": "1486083263",
     "email": "",
     "source": "whatsapp_bridge",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.133Z",
-    "last_activity": "2026-11-02T12:06:48.133Z",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=1486083263"
   },
   "1592579198": {
     "phone": "1592579198",
     "full_phone": "+91 1592579198",
     "name": "Lead 1592579198",
-    "pid": "",
+    "pid": "1592579198",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T12:07:30.214Z",
-    "last_activity": "2026-11-02T17:37:30.898279",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=1592579198"
   },
   "1745508592": {
     "phone": "1745508592",
@@ -41,14 +39,13 @@
     "phone": "1776403456",
     "full_phone": "+91 1776403456",
     "name": "Lead 1776403456",
-    "pid": "",
+    "pid": "1776403456",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.127Z",
-    "last_activity": "2026-11-02T17:36:48.188843",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=1776403456"
   },
   "1938095223": {
     "phone": "1938095223",
@@ -59,7 +56,6 @@
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.120Z",
-    "last_activity": "2026-11-02T17:36:48.186600",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com"
   },
@@ -67,53 +63,49 @@
     "phone": "2191686718",
     "full_phone": "+91 2191686718",
     "name": "Lead 2191686718",
-    "pid": "",
+    "pid": "2191686718",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:40.431Z",
-    "last_activity": "2026-11-02T17:36:40.484189",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=2191686718"
   },
   "2983081158": {
     "phone": "2983081158",
     "full_phone": "+91 2983081158",
     "name": "Lead 2983081158",
-    "pid": "",
+    "pid": "2983081158",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:25.062Z",
-    "last_activity": "2026-11-02T17:36:25.097029",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=2983081158"
   },
   "3124993079": {
     "phone": "3124993079",
     "full_phone": "+91 3124993079",
     "name": "Lead 3124993079",
-    "pid": "",
+    "pid": "3124993079",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:40.605Z",
-    "last_activity": "2026-11-02T17:36:40.686985",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=3124993079"
   },
   "4237440132": {
     "phone": "4237440132",
     "full_phone": "+91 4237440132",
     "name": "Lead 4237440132",
-    "pid": "",
+    "pid": "4237440132",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.100Z",
-    "last_activity": "2026-11-02T17:36:48.149583",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=4237440132"
   },
   "9963128065": {
     "phone": "9963128065",
@@ -1114,13 +1106,12 @@
   "9348004983": {
     "phone": "9348004983",
     "full_phone": "+91 9348004983",
-    "name": "SHq6024398",
+    "name": "Puja Parida",
     "pid": "PSHq6024398",
     "email": "pujaparida181@gmail.com",
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T00:10:23.166884",
-    "last_activity": "2026-11-02T17:36:34.607686",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=PSHq6024398"
   },
@@ -1133,7 +1124,6 @@
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T00:10:24.293104",
-    "last_activity": "2026-11-02T17:36:51.429383",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=GSH02002136"
   },
@@ -1158,7 +1148,6 @@
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T10:25:15.021936",
-    "last_activity": "2026-11-02T17:37:10.923042",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=VSH05637115"
   },
@@ -1171,7 +1160,6 @@
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T12:00:00.462704",
-    "last_activity": "2026-11-02T17:37:30.913790",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=2SHp8047610"
   },
@@ -1196,7 +1184,6 @@
     "source": "whatsapp_crm_sync",
     "status": "Inbound WhatsApp Lead",
     "sent_at": "2026-11-02T13:22:59.504605",
-    "last_activity": "2026-11-02T13:22:59.504605",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=oSH80773135"
   },
@@ -1204,169 +1191,240 @@
     "phone": "0777888811",
     "full_phone": "+91 0777888811",
     "name": "Lead 0777888811",
-    "pid": "",
+    "pid": "0777888811",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T12:06:34.478Z",
-    "last_activity": "2026-11-02T17:36:34.559678",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=0777888811"
   },
   "9405549669": {
     "phone": "9405549669",
     "full_phone": "+91 9405549669",
     "name": "Lead 9405549669",
-    "pid": "",
+    "pid": "9405549669",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:40.425Z",
-    "last_activity": "2026-11-02T17:36:40.467531",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=9405549669"
   },
   "6978501724": {
     "phone": "6978501724",
     "full_phone": "+91 6978501724",
     "name": "Lead 6978501724",
-    "pid": "",
+    "pid": "6978501724",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:40.437Z",
-    "last_activity": "2026-11-02T17:36:40.482748",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=6978501724"
   },
   "5110377598": {
     "phone": "5110377598",
     "full_phone": "+91 5110377598",
     "name": "Lead 5110377598",
-    "pid": "",
+    "pid": "5110377598",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:40.445Z",
-    "last_activity": "2026-11-02T17:36:40.506508",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=5110377598"
   },
   "8811223136": {
     "phone": "8811223136",
     "full_phone": "+91 8811223136",
     "name": "Lead 8811223136",
-    "pid": "",
+    "pid": "8811223136",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:40.539Z",
-    "last_activity": "2026-11-02T17:36:40.621029",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=8811223136"
   },
   "5436260567": {
     "phone": "5436260567",
     "full_phone": "+91 5436260567",
     "name": "Lead 5436260567",
-    "pid": "",
+    "pid": "5436260567",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:40.593Z",
-    "last_activity": "2026-11-02T17:36:40.666844",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=5436260567"
   },
   "0997639297": {
     "phone": "0997639297",
     "full_phone": "+91 0997639297",
     "name": "Lead 0997639297",
-    "pid": "",
+    "pid": "0997639297",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T17:36:40.594737",
-    "last_activity": "2026-11-02T17:36:40.594737",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=0997639297"
   },
   "8976251021": {
     "phone": "8976251021",
     "full_phone": "+91 8976251021",
     "name": "Lead 8976251021",
-    "pid": "",
+    "pid": "8976251021",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.095Z",
-    "last_activity": "2026-11-02T17:36:48.146464",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=8976251021"
   },
   "9014526092": {
     "phone": "9014526092",
     "full_phone": "+91 9014526092",
     "name": "Lead 9014526092",
-    "pid": "",
+    "pid": "9014526092",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.104Z",
-    "last_activity": "2026-11-02T17:36:48.157286",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=9014526092"
   },
   "9632176377": {
     "phone": "9632176377",
     "full_phone": "+91 9632176377",
     "name": "Lead 9632176377",
-    "pid": "",
+    "pid": "9632176377",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.109Z",
-    "last_activity": "2026-11-02T17:36:48.172474",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=9632176377"
   },
   "5626030141": {
     "phone": "5626030141",
     "full_phone": "+91 5626030141",
     "name": "Lead 5626030141",
-    "pid": "",
+    "pid": "5626030141",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-02T12:06:48.139Z",
-    "last_activity": "2026-11-02T17:36:48.206838",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=5626030141"
   },
   "6505425089": {
     "phone": "6505425089",
     "full_phone": "+91 6505425089",
     "name": "Lead 6505425089",
-    "pid": "",
+    "pid": "6505425089",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T12:06:50.728Z",
-    "last_activity": "2026-11-02T17:36:51.405081",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=6505425089"
   },
   "6978854110": {
     "phone": "6978854110",
     "full_phone": "+91 6978854110",
     "name": "Lead 6978854110",
-    "pid": "",
+    "pid": "6978854110",
     "email": "",
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T12:07:10.156Z",
-    "last_activity": "2026-11-02T17:37:10.913712",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com"
+    "profile_url": "https://my.shaadi.com/profile?profileid=6978854110"
+  },
+  "7989454021": {
+    "phone": "7989454021",
+    "full_phone": "+91 7989454021",
+    "name": "SHc1949949",
+    "pid": "0SHc1949949",
+    "email": "gudhianitha365@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T18:00:11.667146",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=0SHc1949949"
+  },
+  "0325240911": {
+    "phone": "0325240911",
+    "full_phone": "+91 0325240911",
+    "name": "Lead 0325240911",
+    "pid": "0325240911",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-02T12:37:19.649Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=0325240911"
+  },
+  "8073481441": {
+    "phone": "8073481441",
+    "full_phone": "+91 8073481441",
+    "name": "Sushmitha Tg",
+    "pid": "GSHm1520936",
+    "email": "bberrysush@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T19:19:46.974030",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=GSHm1520936"
+  },
+  "8923649137": {
+    "phone": "8923649137",
+    "full_phone": "+91 8923649137",
+    "name": "Lead 8923649137",
+    "pid": "8923649137",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-02T15:08:31.922Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=8923649137"
+  },
+  "6682541105": {
+    "phone": "6682541105",
+    "full_phone": "+91 6682541105",
+    "name": "Lead 6682541105",
+    "pid": "6682541105",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-02T15:17:12.359Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=6682541105"
+  },
+  "6343226521": {
+    "phone": "6343226521",
+    "full_phone": "+91 6343226521",
+    "name": "Lead 6343226521",
+    "pid": "6343226521",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T16:24:40.756Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=6343226521"
+  },
+  "9337654756": {
+    "phone": "9337654756",
+    "full_phone": "+91 9337654756",
+    "name": "Pritinanda Pl",
+    "pid": "5SH74450635",
+    "email": "pritinanda.palai@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T22:03:52.034723",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=5SH74450635"
   }
 }
