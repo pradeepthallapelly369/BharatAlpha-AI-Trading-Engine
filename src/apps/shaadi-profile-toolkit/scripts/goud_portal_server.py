@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Shaadi Suite Centralized Dynamic Backend Server
-- Serves the centralized Shaadi Suite Portal on port 8085
+- Serves the centralized Shaadi Suite Portal on port 8085 & port 8088
 - Multi-threaded via ThreadingHTTPServer for instant response times
 - Direct route mapping: / -> Shaadi_Suite_Portal.html
-- Fallback route: any legacy .html request seamlessly serves Shaadi_Suite_Portal.html
+- Fallback route: any legacy or archived .html request seamlessly served
 - Provides REST API for instant exclusion, restoration, and autonomous dispatch
 - Real-time disk persistence across all workspace directories
 """
@@ -12,11 +12,14 @@ Shaadi Suite Centralized Dynamic Backend Server
 import os
 import sys
 import json
+import threading
 import subprocess
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
-PORT = 8085
+PORT_PRIMARY = 8085
+PORT_SECONDARY = 8088
 DASHBOARD_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard'
+ARCHIVED_DIR = os.path.join(DASHBOARD_DIR, 'archived_portals')
 PORTAL_FILE = os.path.join(DASHBOARD_DIR, 'Shaadi_Suite_Portal.html')
 
 DATA_PATHS = [
@@ -64,13 +67,15 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         clean_path = self.path.split('?')[0].split('#')[0]
 
-        # Directly serve Shaadi_Suite_Portal.html for root and all legacy paths
+        # Directly serve Shaadi_Suite_Portal.html for root and default portal routes
         if clean_path in ['/', '', '/index.html', '/dashboard.html', '/goud_matrimony_portal.html',
-                          '/Shaadi_Live_Dashboard.html', '/before_batch.html', '/beacon.html',
-                          '/Shaadi_Before_Batch_Dashboard.html', '/Shaadi_Visitor_Beacon_Tracker.html',
-                          '/Shaadi_Visual_Curation_Deck.html', '/Shaadi_Next_200_Queue.html']:
+                          '/Shaadi_Live_Dashboard.html', '/Shaadi_Suite_Portal.html', '/before_batch.html',
+                          '/beacon.html', '/Shaadi_Before_Batch_Dashboard.html',
+                          '/Shaadi_Visitor_Beacon_Tracker.html', '/Shaadi_Visual_Curation_Deck.html',
+                          '/Shaadi_Next_200_Queue.html']:
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
             try:
                 with open(PORTAL_FILE, 'rb') as f:
                     content = f.read()
@@ -81,6 +86,40 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
             except Exception as e:
                 pass
 
+        # Handle archived or specific cohort reviews
+        if clean_path.endswith('.html'):
+            filename = os.path.basename(clean_path)
+            target = os.path.join(DASHBOARD_DIR, filename)
+            if not os.path.exists(target):
+                target = os.path.join(ARCHIVED_DIR, filename)
+            if os.path.exists(target):
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+                try:
+                    with open(target, 'rb') as f:
+                        content = f.read()
+                    self.send_header('Content-Length', str(len(content)))
+                    self.end_headers()
+                    self.wfile.write(content)
+                    return
+                except Exception:
+                    pass
+            else:
+                # Seamless fallback to master portal rather than a 404
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                try:
+                    with open(PORTAL_FILE, 'rb') as f:
+                        content = f.read()
+                    self.send_header('Content-Length', str(len(content)))
+                    self.end_headers()
+                    self.wfile.write(content)
+                    return
+                except Exception:
+                    pass
+
+        # Handle icons
         if clean_path in ['/favicon.ico', '/favicon.png']:
             fav_path = os.path.join(DASHBOARD_DIR, 'favicon.png')
             if not os.path.exists(fav_path):
@@ -95,6 +134,7 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 self.wfile.write(content)
                 return
 
+        # REST APIs
         if clean_path == '/api/exclusions':
             ex = get_excluded_set()
             self.send_response(200)
@@ -191,7 +231,15 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
         self.send_response(404)
         self.end_headers()
 
-if __name__ == '__main__':
-    server = ThreadingHTTPServer(('0.0.0.0', PORT), ShaadiPortalHandler)
-    print(f'Shaadi Suite Dynamic Server running on http://0.0.0.0:{PORT}')
+def run_server(port):
+    server = ThreadingHTTPServer(('0.0.0.0', port), ShaadiPortalHandler)
+    print(f'Shaadi Suite Server running on http://0.0.0.0:{port}')
     server.serve_forever()
+
+if __name__ == '__main__':
+    # Start secondary server on port 8088 in a background daemon thread
+    t8088 = threading.Thread(target=run_server, args=(PORT_SECONDARY,), daemon=True)
+    t8088.start()
+    
+    # Run primary server on port 8085
+    run_server(PORT_PRIMARY)
