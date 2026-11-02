@@ -301,29 +301,40 @@ def is_quota_exceeded(code, res):
     return False
 
 def seconds_until_midnight_renewal():
-    """Calculates seconds until 12:01:00 AM IST renewal window."""
+    """Calculates seconds until the next 12:01:00 AM IST renewal window."""
     now = datetime.now()
-    # Target 12:01:00 AM tomorrow
+    today_target = datetime(now.year, now.month, now.day, 0, 1, 0)
+    if now < today_target:
+        return (today_target - now).total_seconds()
     tomorrow = now.date() + timedelta(days=1)
     target = datetime(tomorrow.year, tomorrow.month, tomorrow.day, 0, 1, 0)
     delta = (target - now).total_seconds()
     return max(delta, 0.0)
 
 def sleep_until_midnight_renewal():
-    sec = seconds_until_midnight_renewal()
-    target_dt = datetime.now() + timedelta(seconds=sec)
+    now = datetime.now()
+    today_target = datetime(now.year, now.month, now.day, 0, 1, 0)
+    if now < today_target:
+        target_dt = today_target
+    else:
+        tomorrow = now.date() + timedelta(days=1)
+        target_dt = datetime(tomorrow.year, tomorrow.month, tomorrow.day, 0, 1, 0)
+
+    sec = max((target_dt - now).total_seconds(), 0.0)
     log("===========================================================================")
     log("🌙 [QUOTA LIMIT REACHED] Daily invitation limit exceeded.")
-    log(f"⏰ Entering standby until 12:01:00 AM IST renewal window.")
+    log("⏰ Entering standby until 12:01:00 AM IST renewal window.")
     log(f"⏳ Wake-up time: {target_dt.strftime('%Y-%m-%d %H:%M:%S IST')} ({sec/3600:.2f} hours / {sec:.0f} seconds)")
     log("===========================================================================")
 
     while True:
-        remaining = seconds_until_midnight_renewal()
-        if remaining <= 10:
-            time.sleep(remaining)
+        curr = datetime.now()
+        remaining = (target_dt - curr).total_seconds()
+        if remaining <= 5:
+            if remaining > 0:
+                time.sleep(remaining)
             break
-        step = min(remaining - 5, 600)  # log countdown every 10 min
+        step = min(remaining - 2, 600)  # log countdown every 10 min
         log(f"⏳ [STANDBY COUNTDOWN] {remaining/3600:.2f}h remaining until 12:01 AM IST midnight renewal...")
         time.sleep(step)
 
@@ -384,6 +395,8 @@ def main():
         caste = c.get('Caste', '')
         sub_caste = c.get('Sub_Caste', '')
         note = c.get('Default_Message') or c.get('High_EQ_Message_Family') or ''
+        # Strict User Rule: Never use Namaste/Namasthe under any circumstances
+        note = re.sub(r'\b(namasthe|namaste)\b', 'Hello', note, flags=re.IGNORECASE)
         gunas = c.get('Kundali_Gunas')
 
         # Safety Check: SC/ST policy
