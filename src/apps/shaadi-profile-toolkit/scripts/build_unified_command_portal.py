@@ -85,6 +85,7 @@ def main():
     telugu_elite = load_json('telugu_elite_78_curated.json', [])
     telugu_10_15 = load_json('telugu_10L_15L_curated.json', [])
     tall_elite_355 = load_json('tall_elite_355_curated.json', [])
+    medium_elite_537 = load_json('elite_5_3_to_5_6_curated.json', [])
     tall_elite_pids = get_pid_set(tall_elite_355)
     upcoming_data = load_json('shaadi_upcoming_queue.json', {})
     phone_dir = load_json('shaadi_phone_directory.json', {})
@@ -130,8 +131,9 @@ def main():
         pid = pinfo.get('pid', '')
         if clean_p and clean_p in seen_wa_phones:
             continue
-        if pid and any(x['pid'] == pid for x in wa_leads if x.get('pid') and not x['pid'].startswith('inbound_')):
-            continue
+        if pid and pid not in ['extracted_from_log', 'unknown', 'none', ''] and not str(pid).startswith('inbound_'):
+            if any(x['pid'] == pid for x in wa_leads if x.get('pid') and x['pid'] == pid):
+                continue
 
         prof = by_pid.get(pid, {}) or by_phone.get(clean_p, {})
         if not pid and prof.get('Profile_ID'):
@@ -286,6 +288,48 @@ def main():
                 'is_excluded': upid in excluded_pids
             })
 
+    # Also append Medium Elite 537 candidates
+    for me in medium_elite_537:
+        me_pid = me.get('Profile_ID')
+        if me_pid and me_pid not in seen_all_pids:
+            seen_all_pids.add(me_pid)
+            c_tags = ['ALL', 'MEDIUM_ELITE']
+            g_score = me.get('Kundali_Gunas')
+            if g_score and g_score >= 28.0:
+                c_tags.append('ELITE33')
+            
+            candidates_list.append({
+                'pid': me_pid,
+                'name': me.get('Full_Name') or me_pid,
+                'age': me.get('Age', 28),
+                'height': me.get('Height', "5ft 4in"),
+                'caste': me.get('Caste', 'Caste No Bar'),
+                'gotra': me.get('Sub_Caste', '-'),
+                'religion': me.get('Religion', 'Hindu'),
+                'mother_tongue': me.get('Mother_Tongue', 'Telugu'),
+                'city': me.get('City', 'India'),
+                'state': me.get('State', ''),
+                'education': me.get('Education', '-'),
+                'occupation': me.get('Occupation', '-'),
+                'employer': me.get('Employer', '-'),
+                'salary': me.get('Annual_Salary', 'Not Specified'),
+                'kundali_score': f"{me.get('Kundali_Gunas')}/36" if me.get('Kundali_Gunas') is not None else '-',
+                'phone': '',
+                'clean_phone': '',
+                'email': '',
+                'status': 'Pending Validation',
+                'photo': me.get('Photo_Thumbnail', ''),
+                'photo_list': me.get('Photo_List', []),
+                'about': me.get('About_Me', ''),
+                'profile_url': me.get('Shaadi_URL', f'https://my.shaadi.com/profile?profileid={me_pid}'),
+                'wa_link': '',
+                'cohorts': c_tags,
+                'is_excluded': me_pid in excluded_pids,
+                'high_eq_family': me.get('High_EQ_Message_Family', ''),
+                'high_eq_self': me.get('High_EQ_Message_Self', ''),
+                'source': me.get('Source', 'Medium Elite')
+            })
+
     # Also append Tall Elite 355 candidates
     for te in tall_elite_355:
         te_pid = te.get('Profile_ID')
@@ -339,6 +383,7 @@ def main():
     elite_count = sum(1 for c in candidates_list if 'ELITE33' in c['cohorts'])
     super_elite_count = sum(1 for c in candidates_list if 'SUPER_ELITE' in c['cohorts'])
     tall_elite_count = sum(1 for c in candidates_list if 'TALL_ELITE' in c['cohorts'])
+    medium_elite_count = sum(1 for c in candidates_list if 'MEDIUM_ELITE' in c['cohorts'])
     beacons_count = len(beacons)
 
     # Convert data to compact JSON strings
@@ -619,7 +664,11 @@ def main():
             <span>🌐 All Pipeline</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 font-mono">{total_profiles}</span>
           </button>
-          <button onclick="selectCohort('TALL_ELITE')" id="chip-TALL_ELITE" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 hover:text-white border border-amber-500/40 transition flex items-center gap-1.5 shadow-sm">
+          <button onclick="selectCohort('MEDIUM_ELITE')" id="chip-MEDIUM_ELITE" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-500/20 to-teal-500/20 text-emerald-300 hover:text-white border border-emerald-500/40 transition flex items-center gap-1.5 shadow-sm">
+            <span>👑 Medium Elite 5'3"-5'6"</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-500/30 text-emerald-200 font-mono font-bold">{medium_elite_count}</span>
+          </button>
+          <button onclick="selectCohort('TALL_ELITE') id="chip-TALL_ELITE" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 hover:text-white border border-amber-500/40 transition flex items-center gap-1.5 shadow-sm">
             <span>👑 Tall Elite 352+3 (Validation Batch)</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/30 text-amber-200 font-mono font-bold">{tall_elite_count}</span>
           </button>

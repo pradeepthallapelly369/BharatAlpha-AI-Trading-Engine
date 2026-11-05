@@ -243,6 +243,21 @@ def sync_all_whatsapp_sources(rebuild=True):
     for ph, v in sr_phones.items():
         ingest_entry(ph, v.get('profile_id'), v.get('name'), '', 'WhatsApp Dispatched', v.get('last_sent_at'), 'whatsapp_sent_registry')
 
+    # 3.5. Ingest whatsapp_bridge.log
+    for sd in SERVICE_DIRS:
+        blog = os.path.join(sd, 'whatsapp_bridge.log')
+        if os.path.exists(blog):
+            try:
+                with open(blog, 'r', encoding='utf-8', errors='ignore') as f:
+                    txt = f.read()
+                matches = re.findall(r'\[(.*?)\]\s+\[Daemon\]\s+Resolving recipient ID for ([^(]+)\s*\(\+?(\d+)\)', txt)
+                for ts, name, raw_p in matches:
+                    name = name.strip()
+                    if name and name not in ['Lead', 'Contact']:
+                        ingest_entry(raw_p, None, name, '', 'WhatsApp Dispatched', ts, 'whatsapp_bridge_log')
+            except Exception:
+                pass
+
     # 4. Ingest active queue
     if isinstance(queue, list):
         for q in queue:
