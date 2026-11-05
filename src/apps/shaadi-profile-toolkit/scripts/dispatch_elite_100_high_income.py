@@ -183,8 +183,22 @@ def main():
     with open(CURATED_FILES[0]) as f:
         candidates = json.load(f)
 
-    pending_delivery = [c for c in candidates if c.get('Delivery_Status') != 'Delivered']
-    log(f"Loaded {len(candidates)} total profiles ({len(pending_delivery)} pending delivery).")
+    approved_pids_file = os.path.join(PRIMARY_DATA_DIR, 'user_approved_pids.json')
+    approved_set = set()
+    if os.path.exists(approved_pids_file):
+        try:
+            with open(approved_pids_file) as af:
+                approved_set = set(json.load(af))
+        except Exception:
+            pass
+
+    # Strictly filter for approved cohort only (ignoring 'Not Selected' profiles)
+    pending_delivery = [
+        c for c in candidates 
+        if (c.get('Delivery_Status') == 'Approved for Dispatch' or c.get('Profile_ID') in approved_set)
+        and c.get('Delivery_Status') != 'Delivered'
+    ]
+    log(f"Loaded {len(candidates)} total profiles. Filtered to {len(pending_delivery)} APPROVED candidates for dispatch (ignoring Not Selected profiles).")
 
     sent_count = 0
     for idx, c in enumerate(pending_delivery[:args.count], 1):
@@ -201,14 +215,15 @@ def main():
         if success:
             ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S IST")
             log(f"  ✅ SUCCESS -> Delivered to {name} ({pid})")
-            update_curated_status(pid, 'Delivered', ts)
-            append_to_master(c, ts, note)
-            sent_count += 1
-
             if not args.dry_run:
+                update_curated_status(pid, 'Delivered', ts)
+                append_to_master(c, ts, note)
+                sent_count += 1
                 jitter = random.uniform(14.0, 22.0)
                 log(f"  ⏳ Human pacing jitter: waiting {jitter:.1f}s before next invitation...")
                 time.sleep(jitter)
+            else:
+                sent_count += 1
         else:
             if "QUOTA_LIMIT_REACHED" in reason:
                 log(f"  ⚠️ Daily quota limit reached on profile {pid}. Pausing dispatch.")
