@@ -87,11 +87,12 @@
         <div class="px-3 py-1.5 rounded-xl bg-surface-900 border border-white/10 flex items-center gap-3 text-xs">
           <div><span class="text-slate-400">Total:</span> <span id="statTotal" class="font-bold text-white">355</span></div>
           <div class="w-px h-3 bg-white/10"></div>
-          <div><span class="text-emerald-400">Approved:</span> <span id="statApproved" class="font-bold text-emerald-400">355</span></div>
+          <div><span class="text-emerald-400">Approved:</span> <span id="statApproved" class="font-bold text-emerald-400">346 Sent</span></div>
           <div class="w-px h-3 bg-white/10"></div>
-          <div><span class="text-rose-400">Excluded:</span> <span id="statExcluded" class="font-bold text-rose-400">0</span></div>
+          <div><span class="text-rose-400">Excluded:</span> <span id="statExcluded" class="font-bold text-rose-400">6</span></div>
         </div>
 
+        <a href="/Shaadi_Elite_5_3_to_5_6_Validation.html" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-surface-800 hover:bg-surface-700 text-amber-300 border border-amber-500/30 transition">Medium Elite (537) ➔</a>
         <a href="/Shaadi_Suite_Portal.html" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 hover:bg-surface-700 text-slate-200 border border-white/10 transition flex items-center gap-1.5">
           <span>Shaadi Suite Portal ➔</span>
         </a>
@@ -102,7 +103,7 @@
   <!-- VALIDATION NOTICE BAR -->
   <div class="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2.5 text-center text-xs text-amber-200 flex items-center justify-center gap-2">
     <span>🛡️</span>
-    <span class="font-medium"><strong>Validation Mode Active:</strong> All 355 candidates (352 search results + 3 target IDs) are loaded below with verified horoscopes and personalized High-EQ notes. Click "❌ Exclude" on any profile to remove them. Dispatch remains locked until you approve.</span>
+    <span class="font-medium"><strong>🎉 Autonomous Dispatch Complete:</strong> <strong>346 invitations successfully delivered</strong> to candidates with personalized High-EQ notes (Session 1 + 12:01 AM Midnight Resumption). <strong>6 profiles excluded</strong> by you, <strong>3 profiles hidden</strong> on Shaadi.</span>
   </div>
 
   <!-- MAIN CONTAINER -->
@@ -377,6 +378,11 @@
     function renderCard(c) {
       const isEx = excludedSet.has(c.Profile_ID);
       const isTarget = ['9SH57843518', 'MSHb5522466', '2SHm5249135'].includes(c.Profile_ID);
+      const deliveryBadge = c.Delivery_Status === 'Delivered' ?
+        '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono flex items-center gap-1"><span>✅</span>SENT</span>' :
+        (c.Delivery_Status === 'Excluded' ?
+          '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono">🚫 EXCLUDED</span>' :
+          '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono">⚠️ HIDDEN</span>');
       const gunasBadge = c.Kundali_Gunas !== null ? 
         (c.Kundali_Gunas >= 28 ? 
           `<span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">${c.Kundali_Gunas}/36 Gunas</span>` : 

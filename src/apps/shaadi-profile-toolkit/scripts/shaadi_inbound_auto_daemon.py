@@ -434,7 +434,7 @@ def run_inbound_cycle():
                     "Warm regards,\nPradeep Thallapelly"
                 )
 
-            chat_msg = chat_msg.replace('Namaskaram', 'Hello').replace('namaskaram', 'hello')
+            chat_msg = re.sub(r'\b(namasthe|namaste|namaskaram)\b', 'Hello', chat_msg, flags=re.IGNORECASE)
             success, msg_id = send_shaadi_chat_reply(member_id, target_pid, chat_msg, token, app_key)
             if success:
                 shaadi_replies[target_pid] = {
@@ -506,7 +506,7 @@ def run_inbound_cycle():
                 'Warm regards,\nPradeep Thallapelly'
             )
 
-        wa_template = wa_template.replace('Namaskaram', 'Hello').replace('namaskaram', 'hello')
+        wa_template = re.sub(r'\b(namasthe|namaste|namaskaram)\b', 'Hello', wa_template, flags=re.IGNORECASE)
 
         queued_ok = queue_whatsapp_message(mobile, name, target_pid, wa_template)
         if queued_ok:
