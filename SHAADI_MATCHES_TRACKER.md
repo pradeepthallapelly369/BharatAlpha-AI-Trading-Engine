@@ -1,8 +1,8 @@
-# 💍 Shaadi.com Master Matches & Outreach Tracker (1894 Profiles)
+# 💍 Shaadi.com Master Matches & Outreach Tracker (1916 Profiles)
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-11-06 02:01:59 IST
+**Last Refresh:** 2026-11-06 03:02:15 IST
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Metric | Value | Category |
 | :--- | :---: | :--- |
-| **Total Profiles In Pool** | **1894** | Sourcing |
-| **Total Invitations Delivered** | **1134** | Delivery (100% 200 OK) |
-| **Telugu / Hyderabad Priority Matches** | **514** | Community Focus |
-| **"Uttama" (Top 0.1% Compatibility) Profiles** | **330** | High-Astro (>= 28 Gunas) |
+| **Total Profiles In Pool** | **1916** | Sourcing |
+| **Total Invitations Delivered** | **1152** | Delivery (100% 200 OK) |
+| **Telugu / Hyderabad Priority Matches** | **516** | Community Focus |
+| **"Uttama" (Top 0.1% Compatibility) Profiles** | **352** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
-| **Average Kundali Score** | **26.5 / 36** | Quality |
+| **Average Kundali Score** | **26.6 / 36** | Quality |
 | **Account Safety Status** | **100% Clean** | 12s Rate Pacing (Zero Flagging) |
 
 ---
@@ -1918,3 +1918,25 @@
 | 1892 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH99952281) |
 | 1893 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=jSH91219815) |
 | 1894 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=8SH43334374) |
+| 1895 | **tall_elite_355** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSHe4758566) |
+| 1896 | **tall_elite_355** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH28259971) |
+| 1897 | **tall_elite_355** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH78368836) |
+| 1898 | **tall_elite_355** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH31744522) |
+| 1899 | **telugu_super_elite_30L_1Cr** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH98230662) |
+| 1900 | **telugu_super_elite_30L_1Cr** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHx4935644) |
+| 1901 | **elite_5_3_to_5_6** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH05204379) |
+| 1902 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH03410920) |
+| 1903 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH16771701) |
+| 1904 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSHu1185919) |
+| 1905 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHz5131203) |
+| 1906 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH25965111) |
+| 1907 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSHe4666334) |
+| 1908 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH49683551) |
+| 1909 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHy2990179) |
+| 1910 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH06166135) |
+| 1911 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSHb8118862) |
+| 1912 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH63898305) |
+| 1913 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH54832771) |
+| 1914 | **elite_5_3_to_5_6** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH69709467) |
+| 1915 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH45547256) |
+| 1916 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH17196379) |
