@@ -1578,8 +1578,9 @@
     "pid": "6845661310",
     "email": "",
     "source": "whatsapp_crm_sync",
-    "status": "Replied",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-03T06:59:18.424Z",
+    "last_activity": "2026-11-06T03:14:26.400435",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=6845661310"
   },
