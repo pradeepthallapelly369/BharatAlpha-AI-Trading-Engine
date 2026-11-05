@@ -2210,8 +2210,8 @@
       "profile_id": "unknown",
       "name": "Lead 6845661310",
       "first_sent_at": "2026-11-03T12:29:18.495715",
-      "last_sent_at": "2026-11-06T03:14:26.400435",
-      "send_count": 11,
+      "last_sent_at": "2026-11-06T00:26:36.302326",
+      "send_count": 9,
       "message_id": "sent_ok"
     },
     "916845661310": {
@@ -2220,8 +2220,8 @@
       "profile_id": "unknown",
       "name": "Lead 6845661310",
       "first_sent_at": "2026-11-03T12:29:18.495715",
-      "last_sent_at": "2026-11-06T03:14:26.400435",
-      "send_count": 11,
+      "last_sent_at": "2026-11-06T00:26:36.302326",
+      "send_count": 9,
       "message_id": "sent_ok"
     },
     "7849092247": {
@@ -2945,5 +2945,5 @@
     "ISH46883326": "8764205830",
     "QSH65666696": "8609435956"
   },
-  "updated_at": "2026-11-05T21:44:26.081Z"
+  "updated_at": "2026-11-05T16:46:17.629Z"
 }
