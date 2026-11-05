@@ -11,19 +11,19 @@
   },
   "kpis": {
     "total_profiles_viewed": 5007,
-    "total_invitations_sent": 1453,
-    "total_accepted": 95,
-    "total_rejected": 498,
-    "total_pending": 860,
-    "acceptance_rate_pct": 16.02,
-    "acceptance_of_sent_pct": 6.54,
-    "rejection_rate_pct": 34.27,
-    "pending_rate_pct": 59.19,
+    "total_invitations_sent": 1894,
+    "total_accepted": 121,
+    "total_rejected": 513,
+    "total_pending": 1260,
+    "acceptance_rate_pct": 19.09,
+    "acceptance_of_sent_pct": 6.39,
+    "rejection_rate_pct": 27.09,
+    "pending_rate_pct": 66.53,
     "total_mutual_matches": 6,
     "total_conversations": 77,
     "active_conversations": 30,
     "meaningful_conversations": 14,
-    "response_rate_pct": 40.81,
+    "response_rate_pct": 33.47,
     "avg_response_time_days": 2.4,
     "overall_conversion_rate_pct": 0.12,
     "sent_to_mutual_conversion_pct": 0.47
@@ -533,7 +533,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=2SHu0834820",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9258866844",
+      "clean_phone": "9258866844"
     },
     {
       "profile_id": "hSHr9118869",
@@ -1274,7 +1276,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SHp9722806",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 6377582208",
+      "clean_phone": "6377582208"
     },
     {
       "profile_id": "tSHg9893267",
@@ -1391,7 +1395,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=4SHa4346201",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7849042076",
+      "clean_phone": "7849042076"
     },
     {
       "profile_id": "iSH66784516",
@@ -2405,7 +2411,9 @@
       "photo_status": "photo_request",
       "batch": "Batch 2",
       "profile_url": "https://my.shaadi.com/profile?profileid=1SH26784601",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9848005295",
+      "clean_phone": "9848005295"
     },
     {
       "profile_id": "3SHd2237177",
@@ -2717,7 +2725,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 2",
       "profile_url": "https://my.shaadi.com/profile?profileid=KSHd7623843",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9892594913",
+      "clean_phone": "9892594913"
     },
     {
       "profile_id": "4SH21084288",
@@ -3068,7 +3078,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 2",
       "profile_url": "https://my.shaadi.com/profile?profileid=jSHp1288282",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9581618124",
+      "clean_phone": "9581618124"
     },
     {
       "profile_id": "JSH48489910",
@@ -3575,7 +3587,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 2",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SHq8324963",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9703559596",
+      "clean_phone": "9703559596"
     },
     {
       "profile_id": "2SH26058328",
@@ -4121,7 +4135,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 3",
       "profile_url": "https://my.shaadi.com/profile?profileid=mSH00069197",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9866199824",
+      "clean_phone": "9866199824"
     },
     {
       "profile_id": "SSH72867212",
@@ -8021,7 +8037,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 5 (Special Affluent)",
       "profile_url": "https://my.shaadi.com/profile?profileid=OSH51849538",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7774073606",
+      "clean_phone": "7774073606"
     },
     {
       "profile_id": "fSH46506496",
@@ -8060,7 +8078,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 5 (Special Affluent)",
       "profile_url": "https://my.shaadi.com/profile?profileid=fSH46506496",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8179928258",
+      "clean_phone": "8179928258"
     },
     {
       "profile_id": "USH93358610",
@@ -8489,7 +8509,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=1SHp1480576",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9495257128",
+      "clean_phone": "9495257128"
     },
     {
       "profile_id": "fSH96865566",
@@ -8996,7 +9018,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=kSH63760192",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7387086166",
+      "clean_phone": "7387086166"
     },
     {
       "profile_id": "ySH06978043",
@@ -9386,7 +9410,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=2SHp8047610",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9400715990",
+      "clean_phone": "9400715990"
     },
     {
       "profile_id": "rSH58943596",
@@ -9698,7 +9724,9 @@
       "photo_status": "photo_request",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=oSH56590911",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9343648087",
+      "clean_phone": "9343648087"
     },
     {
       "profile_id": "dSH65016481",
@@ -10634,7 +10662,9 @@
       "photo_status": "photo_request",
       "batch": "Batch 2",
       "profile_url": "https://my.shaadi.com/profile?profileid=XSHa9381897",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 6307434552",
+      "clean_phone": "6307434552"
     },
     {
       "profile_id": "7SH27284509",
@@ -10751,7 +10781,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 2",
       "profile_url": "https://my.shaadi.com/profile?profileid=6SH32770667",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9074355145",
+      "clean_phone": "9074355145"
     },
     {
       "profile_id": "1SHu7441100",
@@ -11245,13 +11277,13 @@
       "sent_timestamp": "2026-10-27 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
-      "is_accepted": false,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
       "is_declined": false,
-      "is_pending": true,
+      "is_pending": false,
       "pending_days": 6,
       "pending_bucket": "1–7 Days (Fresh Active)",
-      "conversation_stage": "Stage 2: Invited",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 0,
       "last_online": "19h ago",
       "managed_by": "Self",
@@ -11336,7 +11368,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 2",
       "profile_url": "https://my.shaadi.com/profile?profileid=LSHb7685007",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9326246824",
+      "clean_phone": "9326246824"
     },
     {
       "profile_id": "0SH00465564",
@@ -11570,7 +11604,9 @@
       "photo_status": "show_photo",
       "batch": "Direct Outreach (WhatsApp)",
       "profile_url": "https://my.shaadi.com/profile?profileid=nSH20397393",
-      "high_eq_snippet": "Hi Chandrasekhar garu & Aunty,\n\nI came across Pratyusha’s profile on Shaadi.com and was deeply impressed by her gro"
+      "high_eq_snippet": "Hi Chandrasekhar garu & Aunty,\n\nI came across Pratyusha’s profile on Shaadi.com and was deeply impressed by her gro",
+      "phone": "+91 9440118468",
+      "clean_phone": "9440118468"
     },
     {
       "profile_id": "dSHq3569474",
@@ -12038,7 +12074,9 @@
       "photo_status": "show_photo",
       "batch": "Exact 31 Tall Telugu Batch",
       "profile_url": "https://my.shaadi.com/profile?profileid=USH43030303",
-      "high_eq_snippet": "Hello Uncle & Aunty,\n\nI came across Bhavana S’s profile on Shaadi.com and was very impressed reading about her career "
+      "high_eq_snippet": "Hello Uncle & Aunty,\n\nI came across Bhavana S’s profile on Shaadi.com and was very impressed reading about her career ",
+      "phone": "+91 8217416700",
+      "clean_phone": "8217416700"
     },
     {
       "profile_id": "rSHv2564345",
@@ -15509,7 +15547,9 @@
       "photo_status": "show_photo",
       "batch": "33_Gunas_Elite_Full_Quota",
       "profile_url": "https://my.shaadi.com/profile?profileid=6SH11687758",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7218826156",
+      "clean_phone": "7218826156"
     },
     {
       "profile_id": "0SH53173165",
@@ -16276,7 +16316,7 @@
       "sent_timestamp": "2026-10-29 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
+      "invitation_status": "WhatsApp Active",
       "is_accepted": false,
       "is_declined": false,
       "is_pending": true,
@@ -16289,7 +16329,9 @@
       "photo_status": "show_photo",
       "batch": "33_Gunas_Elite_Full_Quota",
       "profile_url": "https://my.shaadi.com/profile?profileid=TSH58654142",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9328432128",
+      "clean_phone": "9328432128"
     },
     {
       "profile_id": "3SH04839527",
@@ -17459,7 +17501,9 @@
       "photo_status": "show_photo",
       "batch": "33_Gunas_Elite_Full_Quota",
       "profile_url": "https://my.shaadi.com/profile?profileid=RSHe0519243",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9339429132",
+      "clean_phone": "9339429132"
     },
     {
       "profile_id": "JSH48597956",
@@ -18122,7 +18166,9 @@
       "photo_status": "show_photo",
       "batch": "33_Gunas_Elite_Full_Quota",
       "profile_url": "https://my.shaadi.com/profile?profileid=GSH02002136",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9645462574",
+      "clean_phone": "9645462574"
     },
     {
       "profile_id": "7SH43536416",
@@ -18161,7 +18207,9 @@
       "photo_status": "show_photo",
       "batch": "33_Gunas_Elite_Full_Quota",
       "profile_url": "https://my.shaadi.com/profile?profileid=7SH43536416",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8428301577",
+      "clean_phone": "8428301577"
     },
     {
       "profile_id": "5SHj5571892",
@@ -18746,7 +18794,9 @@
       "photo_status": "show_photo",
       "batch": "Telugu_Elite_15L_30L",
       "profile_url": "https://my.shaadi.com/profile?profileid=rSHk6937303",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9553711007",
+      "clean_phone": "9553711007"
     },
     {
       "profile_id": "mSHm0610635",
@@ -19682,7 +19732,9 @@
       "photo_status": "photo_request",
       "batch": "Telugu_Elite_15L_30L",
       "profile_url": "https://my.shaadi.com/profile?profileid=0SHc1949949",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7989454021",
+      "clean_phone": "7989454021"
     },
     {
       "profile_id": "pSHt2035932",
@@ -20033,7 +20085,9 @@
       "photo_status": "show_photo",
       "batch": "Telugu_Elite_15L_30L",
       "profile_url": "https://my.shaadi.com/profile?profileid=rSH34366187",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7569897963",
+      "clean_phone": "7569897963"
     },
     {
       "profile_id": "1SHn8842887",
@@ -20930,7 +20984,9 @@
       "photo_status": "show_photo",
       "batch": "Telugu_Elite_15L_30L",
       "profile_url": "https://my.shaadi.com/profile?profileid=8SHz0915489",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9246333107",
+      "clean_phone": "9246333107"
     },
     {
       "profile_id": "uSH28829243",
@@ -22490,7 +22546,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=USH74355841",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8108570049",
+      "clean_phone": "8108570049"
     },
     {
       "profile_id": "5SHi5890365",
@@ -23153,7 +23211,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=jSH42036088",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8637272120",
+      "clean_phone": "8637272120"
     },
     {
       "profile_id": "oSHq5170922",
@@ -23309,7 +23369,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=ASH80924422",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9700106416",
+      "clean_phone": "9700106416"
     },
     {
       "profile_id": "ISHd1281703",
@@ -23536,7 +23598,7 @@
       "is_pending": false,
       "pending_days": null,
       "pending_bucket": "Responded",
-      "conversation_stage": "Stage 5: Meaningful Dialogue & Biodatas",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 8,
       "last_online": "36m ago",
       "managed_by": "Self",
@@ -25220,7 +25282,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=LSH99091111",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9743396701",
+      "clean_phone": "9743396701"
     },
     {
       "profile_id": "ZSHw7410610",
@@ -25493,7 +25557,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=9SH75320774",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9441285296",
+      "clean_phone": "9441285296"
     },
     {
       "profile_id": "nSH02734151",
@@ -26858,7 +26924,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SHy8340114",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 6302040568",
+      "clean_phone": "6302040568"
     },
     {
       "profile_id": "bSHc8221015",
@@ -26884,13 +26952,13 @@
       "sent_timestamp": "2026-10-31 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
-      "is_accepted": false,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
       "is_declined": false,
-      "is_pending": true,
+      "is_pending": false,
       "pending_days": 2,
       "pending_bucket": "1–7 Days (Fresh Active)",
-      "conversation_stage": "Stage 2: Invited",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 0,
       "last_online": "2d ago",
       "managed_by": "Self",
@@ -27092,7 +27160,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=mSH80191243",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7036110612",
+      "clean_phone": "7036110612"
     },
     {
       "profile_id": "MSHy1203897",
@@ -27352,20 +27422,22 @@
       "sent_timestamp": "2026-10-31 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
-      "is_accepted": false,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
       "is_declined": false,
-      "is_pending": true,
+      "is_pending": false,
       "pending_days": 2,
       "pending_bucket": "1–7 Days (Fresh Active)",
-      "conversation_stage": "Stage 2: Invited",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 0,
       "last_online": "4h ago",
       "managed_by": "Self",
       "photo_status": "blurred",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=ZSHa9160501",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9441404228",
+      "clean_phone": "9441404228"
     },
     {
       "profile_id": "bSH30254070",
@@ -27911,7 +27983,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SH33432868",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9640794856",
+      "clean_phone": "9640794856"
     },
     {
       "profile_id": "OSHt0864375",
@@ -28418,7 +28492,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=VSH05637115",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7077128956",
+      "clean_phone": "7077128956"
     },
     {
       "profile_id": "ZSHd9526214",
@@ -28964,7 +29040,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=oSH80773135",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7330901399",
+      "clean_phone": "7330901399"
     },
     {
       "profile_id": "XSHu4123916",
@@ -29315,7 +29393,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=zSH61298762",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9966842628",
+      "clean_phone": "9966842628"
     },
     {
       "profile_id": "9SH34019403",
@@ -29861,7 +29941,9 @@
       "photo_status": "show_photo",
       "batch": "Accepted_Inbound_Goud",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SH18749420",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 6268194604",
+      "clean_phone": "6268194604"
     },
     {
       "profile_id": "ZSHd9572045",
@@ -32162,7 +32244,9 @@
       "photo_status": "photo_request",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=CSHz2099764",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7972108789",
+      "clean_phone": "7972108789"
     },
     {
       "profile_id": "uSH19410650",
@@ -32318,7 +32402,9 @@
       "photo_status": "photo_request",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=9SHk1303825",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9848618001",
+      "clean_phone": "9848618001"
     },
     {
       "profile_id": "XSH27937295",
@@ -32669,7 +32755,9 @@
       "photo_status": "photo_request",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=xSH02850886",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8208094249",
+      "clean_phone": "8208094249"
     },
     {
       "profile_id": "cSHo9457245",
@@ -32708,7 +32796,9 @@
       "photo_status": "photo_request",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=cSHo9457245",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8790366050",
+      "clean_phone": "8790366050"
     },
     {
       "profile_id": "WSH26072427",
@@ -34034,7 +34124,9 @@
       "photo_status": "photo_request",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=lSHt9876674",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9009279118",
+      "clean_phone": "9009279118"
     },
     {
       "profile_id": "VSHj4992115",
@@ -34736,7 +34828,9 @@
       "photo_status": "photo_request",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=sSH25064696",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8688849855",
+      "clean_phone": "8688849855"
     },
     {
       "profile_id": "gSHk9884460",
@@ -36244,20 +36338,22 @@
       "sent_timestamp": "2026-11-01 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
-      "is_accepted": false,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
       "is_declined": false,
-      "is_pending": true,
+      "is_pending": false,
       "pending_days": 1,
       "pending_bucket": "1–7 Days (Fresh Active)",
-      "conversation_stage": "Stage 2: Invited",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 0,
       "last_online": "32m ago",
       "managed_by": "Parent / Guardian",
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=9SH67006324",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8099912349",
+      "clean_phone": "8099912349"
     },
     {
       "profile_id": "4SHd9208160",
@@ -36335,7 +36431,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=0SH94847311",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7721848069",
+      "clean_phone": "7721848069"
     },
     {
       "profile_id": "uSHd1037854",
@@ -36842,7 +36940,9 @@
       "photo_status": "photo_request",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=CSHn3835884",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 6305064177",
+      "clean_phone": "6305064177"
     },
     {
       "profile_id": "LSHk4705192",
@@ -37154,7 +37254,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=7SHn2945278",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7007304668",
+      "clean_phone": "7007304668"
     },
     {
       "profile_id": "PSHq6024398",
@@ -37193,7 +37295,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=PSHq6024398",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9348004983",
+      "clean_phone": "9348004983"
     },
     {
       "profile_id": "0SHd4892305",
@@ -37219,13 +37323,13 @@
       "sent_timestamp": "2026-11-01 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
-      "is_accepted": false,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
       "is_declined": false,
-      "is_pending": true,
+      "is_pending": false,
       "pending_days": 1,
       "pending_bucket": "1–7 Days (Fresh Active)",
-      "conversation_stage": "Stage 2: Invited",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 0,
       "last_online": "22h ago",
       "managed_by": "Self",
@@ -37271,7 +37375,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SH14425945",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8080065166",
+      "clean_phone": "8080065166"
     },
     {
       "profile_id": "5SHg3301844",
@@ -37466,7 +37572,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=4SHv3437160",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9392720264",
+      "clean_phone": "9392720264"
     },
     {
       "profile_id": "3SH03757073",
@@ -37856,7 +37964,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=cSHv4533501",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 7989110923",
+      "clean_phone": "7989110923"
     },
     {
       "profile_id": "wSHo7556992",
@@ -37934,7 +38044,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=5SH74450635",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9337654756",
+      "clean_phone": "9337654756"
     },
     {
       "profile_id": "QSH32913544",
@@ -38090,7 +38202,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=OSH35198848",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 9553776685",
+      "clean_phone": "9553776685"
     },
     {
       "profile_id": "GSH48262131",
@@ -38441,7 +38555,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=vSHo6238676",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8523062663",
+      "clean_phone": "8523062663"
     },
     {
       "profile_id": "ISH50281053",
@@ -42172,13 +42288,13 @@
       "sent_timestamp": "2026-11-02 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
-      "is_accepted": false,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
       "is_declined": false,
-      "is_pending": true,
+      "is_pending": false,
       "pending_days": 1,
       "pending_bucket": "1–7 Days (Fresh Active)",
-      "conversation_stage": "Stage 2: Invited",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 0,
       "last_online": "1w ago",
       "managed_by": "Self",
@@ -42575,7 +42691,9 @@
       "photo_status": "show_photo",
       "batch": "Special Outreach",
       "profile_url": "https://my.shaadi.com/profile?profileid=GSHm1520936",
-      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect."
+      "high_eq_snippet": "Tailored personal note expressing shared values, family grounding, and genuine mutual respect.",
+      "phone": "+91 8073481441",
+      "clean_phone": "8073481441"
     },
     {
       "profile_id": "4SH09304842",
@@ -45565,13 +45683,13 @@
       "sent_timestamp": "2026-11-02 00:00 IST",
       "response_date": null,
       "response_time_days": null,
-      "invitation_status": "Pending",
-      "is_accepted": false,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
       "is_declined": false,
-      "is_pending": true,
+      "is_pending": false,
       "pending_days": 1,
       "pending_bucket": "1–7 Days (Fresh Active)",
-      "conversation_stage": "Stage 2: Invited",
+      "conversation_stage": "Stage 4: Active Dialogue",
       "messages_exchanged": 0,
       "last_online": "Active Today",
       "managed_by": "Parent",
@@ -49681,7 +49799,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=YSHp3594455",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 0109634703",
+      "clean_phone": "0109634703"
     },
     {
       "profile_id": "2SH58360459",
@@ -49724,7 +49844,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=2SH58360459",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 8589807588",
+      "clean_phone": "8589807588"
     },
     {
       "profile_id": "9SH46173278",
@@ -49767,7 +49889,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=9SH46173278",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7276578986",
+      "clean_phone": "7276578986"
     },
     {
       "profile_id": "OSHt7949338",
@@ -49810,7 +49934,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=OSHt7949338",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9381279193",
+      "clean_phone": "9381279193"
     },
     {
       "profile_id": "BSH78800381",
@@ -49853,7 +49979,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=BSH78800381",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9848151924",
+      "clean_phone": "9848151924"
     },
     {
       "profile_id": "TSHt1643529",
@@ -49896,7 +50024,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=TSHt1643529",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 8017171878",
+      "clean_phone": "8017171878"
     },
     {
       "profile_id": "SSH85500095",
@@ -49939,7 +50069,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=SSH85500095",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 8871507012",
+      "clean_phone": "8871507012"
     },
     {
       "profile_id": "eSHx4324620",
@@ -50025,7 +50157,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=nSH07510819",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7416195147",
+      "clean_phone": "7416195147"
     },
     {
       "profile_id": "wSH73281934",
@@ -50068,7 +50202,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=wSH73281934",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9963128065",
+      "clean_phone": "9963128065"
     },
     {
       "profile_id": "2SH13505580",
@@ -50111,7 +50247,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=2SH13505580",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 6309128846",
+      "clean_phone": "6309128846"
     },
     {
       "profile_id": "wSHk4987398",
@@ -50197,7 +50335,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=WSH07157665",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 8610228284",
+      "clean_phone": "8610228284"
     },
     {
       "profile_id": "FSH31941855",
@@ -50240,7 +50380,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=FSH31941855",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 8757597217",
+      "clean_phone": "8757597217"
     },
     {
       "profile_id": "3SH03836756",
@@ -50283,7 +50425,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SH03836756",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9553002964",
+      "clean_phone": "9553002964"
     },
     {
       "profile_id": "iSHk2781955",
@@ -50326,7 +50470,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=iSHk2781955",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 6379905469",
+      "clean_phone": "6379905469"
     },
     {
       "profile_id": "fSH09627831",
@@ -50412,7 +50558,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=4SHk4333978",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9704429369",
+      "clean_phone": "9704429369"
     },
     {
       "profile_id": "6SH69367030",
@@ -50455,7 +50603,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=6SH69367030",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9246560450",
+      "clean_phone": "9246560450"
     },
     {
       "profile_id": "fSH02572425",
@@ -50498,7 +50648,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=fSH02572425",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 6304973943",
+      "clean_phone": "6304973943"
     },
     {
       "profile_id": "tSH63411409",
@@ -50541,7 +50693,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=tSH63411409",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9100214568",
+      "clean_phone": "9100214568"
     },
     {
       "profile_id": "5SHq1641206",
@@ -50584,7 +50738,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=5SHq1641206",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7406225661",
+      "clean_phone": "7406225661"
     },
     {
       "profile_id": "3SHv3829694",
@@ -50627,7 +50783,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SHv3829694",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9437296017",
+      "clean_phone": "9437296017"
     },
     {
       "profile_id": "8SHt7042178",
@@ -50670,7 +50828,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=8SHt7042178",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7090742564",
+      "clean_phone": "7090742564"
     },
     {
       "profile_id": "3SHc8223702",
@@ -50713,7 +50873,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=3SHc8223702",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7702671218",
+      "clean_phone": "7702671218"
     },
     {
       "profile_id": "KSHf2635754",
@@ -50756,7 +50918,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=KSHf2635754",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7758835677",
+      "clean_phone": "7758835677"
     },
     {
       "profile_id": "4SHw2642745",
@@ -50799,7 +50963,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=4SHw2642745",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 6206252066",
+      "clean_phone": "6206252066"
     },
     {
       "profile_id": "NSHb6420565",
@@ -50885,7 +51051,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=hSH60574343",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7382328566",
+      "clean_phone": "7382328566"
     },
     {
       "profile_id": "VSH42581639",
@@ -50928,7 +51096,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=VSH42581639",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 8088144698",
+      "clean_phone": "8088144698"
     },
     {
       "profile_id": "oSHd6918311",
@@ -50971,7 +51141,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=oSHd6918311",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9490335158",
+      "clean_phone": "9490335158"
     },
     {
       "profile_id": "qSH86106829",
@@ -51014,7 +51186,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=qSH86106829",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 8106008896",
+      "clean_phone": "8106008896"
     },
     {
       "profile_id": "pSHr0261806",
@@ -51057,7 +51231,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=pSHr0261806",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9483112504",
+      "clean_phone": "9483112504"
     },
     {
       "profile_id": "ISH36097151",
@@ -51100,7 +51276,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=ISH36097151",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9154528884",
+      "clean_phone": "9154528884"
     },
     {
       "profile_id": "pSH43044498",
@@ -51143,7 +51321,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=pSH43044498",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9885622977",
+      "clean_phone": "9885622977"
     },
     {
       "profile_id": "TSH43949528",
@@ -51186,7 +51366,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=TSH43949528",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 7417774383",
+      "clean_phone": "7417774383"
     },
     {
       "profile_id": "qSHt8160299",
@@ -51229,7 +51411,9 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=qSHt8160299",
-      "high_eq_snippet": ""
+      "high_eq_snippet": "",
+      "phone": "+91 9347422553",
+      "clean_phone": "9347422553"
     },
     {
       "profile_id": "VSHy2053742",
@@ -51272,6 +51456,747 @@
       "photo_status": "show_photo",
       "batch": "Batch 1",
       "profile_url": "https://my.shaadi.com/profile?profileid=VSHy2053742",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "HSH52669144",
+      "full_name": "Pooja Jantinakatti",
+      "age": 30,
+      "age_group": "30–32",
+      "caste": "Bhovi",
+      "mother_tongue": "Telugu",
+      "city": "Belagaum",
+      "state": "Karnataka",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Private Firm",
+      "occupation_category": "Other Corporate Roles",
+      "education": "B.Com",
+      "education_category": "Commerce / Finance",
+      "annual_salary": "Not applicable",
+      "income_tier": "Entry Level",
+      "height": 66,
+      "kundali_score": 18.0,
+      "kundali_tier": "Adhama",
+      "sent_date": "2026-11-04",
+      "sent_timestamp": "20261104122502",
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 1,
+      "last_online": "Active today",
+      "managed_by": "Parent",
+      "photo_status": "show_photo",
+      "batch": "Medium Elite Batch 2",
+      "profile_url": "https://my.shaadi.com/profile?profileid=HSH52669144",
+      "high_eq_snippet": "Outreach dispatched on WhatsApp",
+      "phone": "+91 9113991960",
+      "clean_phone": "9113991960"
+    },
+    {
+      "profile_id": "QSH65666696",
+      "full_name": "Monisha Pal",
+      "age": "26",
+      "age_group": "27–29",
+      "caste": "Tili",
+      "mother_tongue": "Bengali",
+      "city": "Asansol",
+      "state": "West Bengal",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "Master",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "64",
+      "kundali_score": 23.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261105073118",
+      "sent_timestamp": "20261105073118",
+      "response_date": "20261105203341",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=QSH65666696",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "xSH58576508",
+      "full_name": "Yogya Kalra",
+      "age": "25",
+      "age_group": "27–29",
+      "caste": "Khatri",
+      "mother_tongue": "Hindi",
+      "city": "Gurugram",
+      "state": "Delhi-NCR",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Software Professional (Others)",
+      "occupation_category": "Software & Technology",
+      "education": "Master",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "INR 20 Lakh to 30 Lakh",
+      "income_tier": "₹15–20 LPA",
+      "height": "63",
+      "kundali_score": 25.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261105080921",
+      "sent_timestamp": "20261105080921",
+      "response_date": "20261105160721",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=xSH58576508",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "0SH89168533",
+      "full_name": "Priyanka Dhangar",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Kuruba",
+      "mother_tongue": "Kannada",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Software Developer / Programmer",
+      "occupation_category": "Software & Technology",
+      "education": "MCA",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "INR 15 Lakh to 20 Lakh",
+      "income_tier": "₹15–20 LPA",
+      "height": "64",
+      "kundali_score": 26.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261105072400",
+      "sent_timestamp": "20261105072400",
+      "response_date": "20261105144641",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=0SH89168533",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "hSH13065867",
+      "full_name": "Rohitha Challa",
+      "age": "28",
+      "age_group": "27–29",
+      "caste": "Vaddera",
+      "mother_tongue": "Telugu",
+      "city": "Ongole",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "B.E / B.Tech",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "64",
+      "kundali_score": 19.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261105074047",
+      "sent_timestamp": "20261105074047",
+      "response_date": "20261105124028",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=hSH13065867",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "ESH34480725",
+      "full_name": "Manjusha Nair",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Nair",
+      "mother_tongue": "Malayalam",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "B.Sc",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "64",
+      "kundali_score": 18.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261105074127",
+      "sent_timestamp": "20261105074127",
+      "response_date": "20261105100658",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=ESH34480725",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "wSH18329896",
+      "full_name": "Ashwini Borkar",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Kunbi",
+      "mother_tongue": "Marathi",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "High school",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "64",
+      "kundali_score": 19.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261105073947",
+      "sent_timestamp": "20261105073947",
+      "response_date": "20261105080045",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=wSH18329896",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "2SHr0720562",
+      "full_name": "Shiwali Kusum",
+      "age": "28",
+      "age_group": "27–29",
+      "caste": "Barnwal",
+      "mother_tongue": "Hindi",
+      "city": "Other",
+      "state": "Karnataka",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Software Professional (Others)",
+      "occupation_category": "Software & Technology",
+      "education": "B.E / B.Tech",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "INR 20 Lakh to 30 Lakh",
+      "income_tier": "₹15–20 LPA",
+      "height": "65",
+      "kundali_score": 26.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261104122907",
+      "sent_timestamp": "20261104122907",
+      "response_date": "20261104220855",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=2SHr0720562",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "3SHf6148415",
+      "full_name": "Sweta Raj",
+      "age": "29",
+      "age_group": "27–29",
+      "caste": "Paswan",
+      "mother_tongue": "Hindi",
+      "city": "Gaya",
+      "state": "Bihar",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "M.A",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Dont want to specify",
+      "income_tier": "₹15–20 LPA",
+      "height": "65",
+      "kundali_score": 28.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261104072045",
+      "sent_timestamp": "20261104072045",
+      "response_date": "20261104183752",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=3SHf6148415",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "qSHe0534765",
+      "full_name": "Madhurta Yadav",
+      "age": "29",
+      "age_group": "27–29",
+      "caste": "Yadav",
+      "mother_tongue": "Hindi",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "High school",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "65",
+      "kundali_score": 20.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261104124155",
+      "sent_timestamp": "20261104124155",
+      "response_date": "20261104174646",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=qSHe0534765",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "RSH94181344",
+      "full_name": "Shubhiksha Thamodharan",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Naidu",
+      "mother_tongue": "Tamil",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Product Manager",
+      "occupation_category": "Other Corporate Roles",
+      "education": "MBA",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "INR 30 Lakh to 50 Lakh",
+      "income_tier": "₹15–20 LPA",
+      "height": "66",
+      "kundali_score": 26.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261104120103",
+      "sent_timestamp": "20261104120103",
+      "response_date": "20261104165545",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=RSH94181344",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "uSH12231636",
+      "full_name": "Sawalkar Janvhi",
+      "age": "29",
+      "age_group": "27–29",
+      "caste": "Kunbi",
+      "mother_tongue": "Marathi",
+      "city": "Navi Mumbai",
+      "state": "Maharashtra",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "Less than high school",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "65",
+      "kundali_score": 23.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261104123442",
+      "sent_timestamp": "20261104123442",
+      "response_date": "20261104145744",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=uSH12231636",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "qSHy4820399",
+      "full_name": "SHy4820399",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Kurmi",
+      "mother_tongue": "Hindi",
+      "city": "Noida",
+      "state": "Uttar Pradesh",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "M.D",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "66",
+      "kundali_score": 33.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261103133726",
+      "sent_timestamp": "20261103133726",
+      "response_date": "20261103210821",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=qSHy4820399",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "BSH94025133",
+      "full_name": "Dishani Biswas",
+      "age": "25",
+      "age_group": "27–29",
+      "caste": "Other",
+      "mother_tongue": "Bengali",
+      "city": "Damoh",
+      "state": "Madhya Pradesh",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "B.Sc",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Dont want to specify",
+      "income_tier": "₹15–20 LPA",
+      "height": "66",
+      "kundali_score": 33.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261103133827",
+      "sent_timestamp": "20261103133827",
+      "response_date": "20261103202947",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=BSH94025133",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "jSH91219815",
+      "full_name": "Vanmathi Ramu",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Mudaliar - Senguntha",
+      "mother_tongue": "Tamil",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Customer Support / BPO / KPO Professional",
+      "occupation_category": "Other Corporate Roles",
+      "education": "M.Sc",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "INR 7 Lakh to 10 Lakh",
+      "income_tier": "₹15–20 LPA",
+      "height": "65",
+      "kundali_score": 26.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261028005357",
+      "sent_timestamp": "20261028005357",
+      "response_date": "20261103180247",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=jSH91219815",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "dSH05683282",
+      "full_name": "Barsha Nag",
+      "age": "28",
+      "age_group": "27–29",
+      "caste": "Modak",
+      "mother_tongue": "Bengali",
+      "city": "Other",
+      "state": "West Bengal",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Not working",
+      "occupation_category": "Other Corporate Roles",
+      "education": "M.E / M.Tech",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Not applicable",
+      "income_tier": "₹15–20 LPA",
+      "height": "67",
+      "kundali_score": 18.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261103003720",
+      "sent_timestamp": "20261103003720",
+      "response_date": "20261103144730",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=dSH05683282",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "8SH43334374",
+      "full_name": "Riya Naidu",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Naidu",
+      "mother_tongue": "Tamil",
+      "city": "Other",
+      "state": "Chhattisgarh",
+      "country": "India",
+      "region": "South India",
+      "occupation": "",
+      "occupation_category": "Other Corporate Roles",
+      "education": "Master",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "INR 1 Lakh to 2 Lakh",
+      "income_tier": "₹15–20 LPA",
+      "height": "70",
+      "kundali_score": 26.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261024024014",
+      "sent_timestamp": "20261024024014",
+      "response_date": "20261024192244",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=8SH43334374",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "6SHa1143112",
+      "full_name": "Pooja Nishad",
+      "age": "27",
+      "age_group": "27–29",
+      "caste": "Mallah",
+      "mother_tongue": "Hindi",
+      "city": "Surat",
+      "state": "Gujarat",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Journalist",
+      "occupation_category": "Other Corporate Roles",
+      "education": "B.A",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "INR 15 Lakh to 20 Lakh",
+      "income_tier": "₹15–20 LPA",
+      "height": "71",
+      "kundali_score": 18.0,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261103004153",
+      "sent_timestamp": "20261103004153",
+      "response_date": "20261103102607",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=6SHa1143112",
+      "high_eq_snippet": ""
+    },
+    {
+      "profile_id": "FSH16299935",
+      "full_name": "Kriti Deb",
+      "age": "30",
+      "age_group": "27–29",
+      "caste": "Kayastha",
+      "mother_tongue": "Bengali",
+      "city": "Guwahati",
+      "state": "Assam",
+      "country": "India",
+      "region": "South India",
+      "occupation": "Accounting Professional (Others)",
+      "occupation_category": "Other Corporate Roles",
+      "education": "B.Com",
+      "education_category": "B.E / B.Tech (Engineering)",
+      "annual_salary": "Dont want to specify",
+      "income_tier": "₹15–20 LPA",
+      "height": "67",
+      "kundali_score": 15.5,
+      "kundali_tier": "Madhyama",
+      "sent_date": "20261103005359",
+      "sent_timestamp": "20261103005359",
+      "response_date": "20261103085409",
+      "response_time_days": 1.5,
+      "invitation_status": "Accepted",
+      "is_accepted": true,
+      "is_declined": false,
+      "is_pending": false,
+      "pending_days": 0,
+      "pending_bucket": "0-3 Days",
+      "conversation_stage": "Stage 4: Active Dialogue",
+      "messages_exchanged": 4,
+      "last_online": "Active recently",
+      "managed_by": "Self",
+      "photo_status": "show_photo",
+      "batch": "Batch 1",
+      "profile_url": "https://my.shaadi.com/profile?profileid=FSH16299935",
       "high_eq_snippet": ""
     }
   ]
