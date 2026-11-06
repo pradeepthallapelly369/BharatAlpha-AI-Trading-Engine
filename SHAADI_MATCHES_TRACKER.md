@@ -1,8 +1,8 @@
-# 💍 Shaadi.com Master Matches & Outreach Tracker (1916 Profiles)
+# 💍 Shaadi.com Master Matches & Outreach Tracker (2028 Profiles)
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-11-06 03:02:15 IST
+**Last Refresh:** 2026-11-06 16:02:39 IST
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Metric | Value | Category |
 | :--- | :---: | :--- |
-| **Total Profiles In Pool** | **1916** | Sourcing |
-| **Total Invitations Delivered** | **1152** | Delivery (100% 200 OK) |
-| **Telugu / Hyderabad Priority Matches** | **516** | Community Focus |
+| **Total Profiles In Pool** | **2028** | Sourcing |
+| **Total Invitations Delivered** | **1222** | Delivery (100% 200 OK) |
+| **Telugu / Hyderabad Priority Matches** | **532** | Community Focus |
 | **"Uttama" (Top 0.1% Compatibility) Profiles** | **352** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
 | **Average Kundali Score** | **26.6 / 36** | Quality |
@@ -737,7 +737,7 @@
 | 711 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySHm8641496) |
 | 712 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHy3498612) |
 | 713 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH44701994) |
-| 714 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SH33432868) |
+| 714 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH33432868) |
 | 715 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSHt0864375) |
 | 716 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSHv7067654) |
 | 717 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHn9651240) |
@@ -1009,7 +1009,7 @@
 | 983 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH87518108) |
 | 984 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=vSHo6238676) |
 | 985 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH50281053) |
-| 986 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHd0629521) |
+| 986 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=dSHd0629521) |
 | 987 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH08997802) |
 | 988 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH47029928) |
 | 989 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSHr3973482) |
@@ -1028,7 +1028,7 @@
 | 1002 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH85719214) |
 | 1003 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH43532483) |
 | 1004 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=xSH92713117) |
-| 1005 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH51977233) |
+| 1005 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=VSH51977233) |
 | 1006 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSH66412696) |
 | 1007 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH36889131) |
 | 1008 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHd4205168) |
@@ -1341,7 +1341,7 @@
 | 1315 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH72045133) |
 | 1316 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH86438918) |
 | 1317 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSHe6871671) |
-| 1318 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH25301917) |
+| 1318 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSH25301917) |
 | 1319 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH51618848) |
 | 1320 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH84766056) |
 | 1321 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH43688212) |
@@ -1383,7 +1383,7 @@
 | 1357 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH41373853) |
 | 1358 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISH26170477) |
 | 1359 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SHc1277277) |
-| 1360 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESH49425913) |
+| 1360 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH49425913) |
 | 1361 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH29643210) |
 | 1362 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHx5391257) |
 | 1363 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSH93865904) |
@@ -1505,12 +1505,12 @@
 | 1479 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH07549773) |
 | 1480 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH58467588) |
 | 1481 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH85853269) |
-| 1482 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHp9079587) |
+| 1482 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=YSHp9079587) |
 | 1483 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSHv4673591) |
 | 1484 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSHu5756249) |
 | 1485 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH95066890) |
 | 1486 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH65674035) |
-| 1487 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHu8570089) |
+| 1487 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSHu8570089) |
 | 1488 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHf3700688) |
 | 1489 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH44273121) |
 | 1490 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSHb9024290) |
@@ -1527,14 +1527,14 @@
 | 1501 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH28414002) |
 | 1502 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHv8999427) |
 | 1503 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=CSH12830905) |
-| 1504 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH98102006) |
+| 1504 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=jSH98102006) |
 | 1505 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH47915800) |
 | 1506 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=3SHf6148415) |
 | 1507 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSHr0128190) |
 | 1508 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH92471004) |
 | 1509 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH04753814) |
 | 1510 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=xSHa5617191) |
-| 1511 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH86144122) |
+| 1511 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH86144122) |
 | 1512 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH43241281) |
 | 1513 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH02509693) |
 | 1514 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH14909265) |
@@ -1542,7 +1542,7 @@
 | 1516 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SH72816429) |
 | 1517 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH16334871) |
 | 1518 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=nSH93207633) |
-| 1519 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH76547206) |
+| 1519 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSH76547206) |
 | 1520 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH53392418) |
 | 1521 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSH14840264) |
 | 1522 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USH22404884) |
@@ -1647,7 +1647,7 @@
 | 1621 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH68801982) |
 | 1622 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH46544541) |
 | 1623 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH19285744) |
-| 1624 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH09536876) |
+| 1624 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH09536876) |
 | 1625 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH25064773) |
 | 1626 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH79550625) |
 | 1627 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHa4432203) |
@@ -1736,7 +1736,7 @@
 | 1710 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH40373147) |
 | 1711 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=bSHa4790883) |
 | 1712 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSH25665269) |
-| 1713 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHe6232050) |
+| 1713 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SHe6232050) |
 | 1714 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH96445177) |
 | 1715 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySH00165671) |
 | 1716 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=zSHn2730242) |
@@ -1750,7 +1750,7 @@
 | 1724 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=jSHf9233121) |
 | 1725 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSH09568606) |
 | 1726 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH04510619) |
-| 1727 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHz3717322) |
+| 1727 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSHz3717322) |
 | 1728 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH63006909) |
 | 1729 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSHw5805670) |
 | 1730 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSHt0214569) |
@@ -1762,7 +1762,7 @@
 | 1736 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH53444319) |
 | 1737 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH24661702) |
 | 1738 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH55433698) |
-| 1739 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSHp9918373) |
+| 1739 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSHp9918373) |
 | 1740 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USHf3772959) |
 | 1741 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=tSH32580409) |
 | 1742 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH60245487) |
@@ -1771,7 +1771,7 @@
 | 1745 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySH30102424) |
 | 1746 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH93703870) |
 | 1747 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHr2253157) |
-| 1748 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH72017323) |
+| 1748 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=NSH72017323) |
 | 1749 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH23726439) |
 | 1750 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH18237825) |
 | 1751 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH22177062) |
@@ -1788,7 +1788,7 @@
 | 1762 | **Batch 1** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=ESH34480725) |
 | 1763 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH96820813) |
 | 1764 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH15980751) |
-| 1765 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH11478576) |
+| 1765 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=jSH11478576) |
 | 1766 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH15916298) |
 | 1767 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH07182261) |
 | 1768 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=hSH45461757) |
@@ -1840,7 +1840,7 @@
 | 1814 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH12191892) |
 | 1815 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH08449951) |
 | 1816 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=lSHn9012515) |
-| 1817 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHa8065710) |
+| 1817 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SHa8065710) |
 | 1818 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH60517207) |
 | 1819 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHn9315617) |
 | 1820 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHt4391939) |
@@ -1906,7 +1906,7 @@
 | 1880 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH57098669) |
 | 1881 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISH46883326) |
 | 1882 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHd2243552) |
-| 1883 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSHx0744485) |
+| 1883 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSHx0744485) |
 | 1884 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSHa6326755) |
 | 1885 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=iSHu5468382) |
 | 1886 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH79449790) |
@@ -1939,4 +1939,116 @@
 | 1913 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH54832771) |
 | 1914 | **elite_5_3_to_5_6** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH69709467) |
 | 1915 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH45547256) |
-| 1916 | **elite_5_3_to_5_6** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH17196379) |
+| 1916 | **elite_5_3_to_5_6** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH17196379) |
+| 1917 | **User Requested (Nov 6)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSHa9104086) |
+| 1918 | **User Requested (Nov 6)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSH40803673) |
+| 1919 | **User Requested (Nov 6)** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH27943393) |
+| 1920 | **User Requested (Nov 6)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH68317556) |
+| 1921 | **User Requested (Nov 6)** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSHo1681465) |
+| 1922 | **Top 10 Bullseye Cohort** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH38933004) |
+| 1923 | **Top 10 Bullseye Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH10722440) |
+| 1924 | **Top 10 Bullseye Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHb9556946) |
+| 1925 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSH01961881) |
+| 1926 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHw7726889) |
+| 1927 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=WSHo6391178) |
+| 1928 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSHc6700795) |
+| 1929 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=bSH59420208) |
+| 1930 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH00770512) |
+| 1931 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH33035307) |
+| 1932 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH97890660) |
+| 1933 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH70353972) |
+| 1934 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH08167423) |
+| 1935 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH15680248) |
+| 1936 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH63692885) |
+| 1937 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USH54505652) |
+| 1938 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SHm5307553) |
+| 1939 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH77201722) |
+| 1940 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESH00242923) |
+| 1941 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHp8622087) |
+| 1942 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSHq0950322) |
+| 1943 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH19410796) |
+| 1944 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH20054049) |
+| 1945 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=HSHi1562660) |
+| 1946 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH11037167) |
+| 1947 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH99595426) |
+| 1948 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSH69590605) |
+| 1949 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSHr9881689) |
+| 1950 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH76185507) |
+| 1951 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSH10054137) |
+| 1952 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH45520244) |
+| 1953 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHo5412795) |
+| 1954 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH06406867) |
+| 1955 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSHw7866758) |
+| 1956 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSHw2559375) |
+| 1957 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSHx9176086) |
+| 1958 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESHq7990517) |
+| 1959 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=TSHd3177362) |
+| 1960 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHo9907347) |
+| 1961 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH40965088) |
+| 1962 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH52260853) |
+| 1963 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH91653053) |
+| 1964 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHb5307524) |
+| 1965 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESH50799726) |
+| 1966 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH92253100) |
+| 1967 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSHc9826124) |
+| 1968 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH00151838) |
+| 1969 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH92390279) |
+| 1970 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH12892281) |
+| 1971 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH56800946) |
+| 1972 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH13247023) |
+| 1973 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH22389818) |
+| 1974 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH66859561) |
+| 1975 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHx2694130) |
+| 1976 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHq1828961) |
+| 1977 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH36315999) |
+| 1978 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSHz1330117) |
+| 1979 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH70751533) |
+| 1980 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH20974577) |
+| 1981 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySH71202966) |
+| 1982 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=WSH21337693) |
+| 1983 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH62065052) |
+| 1984 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH43560242) |
+| 1985 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH02317589) |
+| 1986 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=PSH28625672) |
+| 1987 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=FSH95710175) |
+| 1988 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSHr6632165) |
+| 1989 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH32425043) |
+| 1990 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH95462218) |
+| 1991 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=uSH89411133) |
+| 1992 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH85776185) |
+| 1993 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH22823563) |
+| 1994 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=cSH56276998) |
+| 1995 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH70667492) |
+| 1996 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSHk6722525) |
+| 1997 | **Wave 2 High-Income Fair Cohort** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=mSH22930902) |
+| 1998 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH98174894) |
+| 1999 | **Wave 2 High-Income Fair Cohort** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=fSH71603870) |
+| 2000 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHi3498116) |
+| 2001 | **Wave 2 High-Income Fair Cohort** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSHr7774902) |
+| 2002 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH32810083) |
+| 2003 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESH46021132) |
+| 2004 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH47845079) |
+| 2005 | **Wave 2 High-Income Fair Cohort** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=0SH89094480) |
+| 2006 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH04654860) |
+| 2007 | **Wave 2 High-Income Fair Cohort** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHa3061093) |
+| 2008 | **Wave 2 High-Income Fair Cohort** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSHu9091304) |
+| 2009 | **User Selected Roster Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSHp3608271) |
+| 2010 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ESHn1781225) |
+| 2011 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH08162933) |
+| 2012 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH66019648) |
+| 2013 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH06956351) |
+| 2014 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHw8636844) |
+| 2015 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SHf6812220) |
+| 2016 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSHt1782869) |
+| 2017 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH05059518) |
+| 2018 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH24322329) |
+| 2019 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH25321379) |
+| 2020 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHe0869369) |
+| 2021 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH42622989) |
+| 2022 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=rSHn2894810) |
+| 2023 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH59238160) |
+| 2024 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSHc0318512) |
+| 2025 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHt8904379) |
+| 2026 | **User Selected Roster Batch** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=kSHk8831457) |
+| 2027 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSH20901997) |
+| 2028 | **User Selected Roster Batch** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSHk8207403) |

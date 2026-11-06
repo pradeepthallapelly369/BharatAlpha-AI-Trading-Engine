@@ -55,3 +55,17 @@ When working alongside Google Antigravity:
 1. Preserve Git state and existing branches.
 2. Changes made by Claude CLI are immediately tracked by Antigravity's filesystem watcher.
 3. Test commands before modifying existing services.
+
+## Claude Code & Antigravity Pair-Programming Directives
+- **Operational Protocol**:
+  1. Inspect active code, imports, and types before proposing changes.
+  2. Implement surgical diffs rather than full-file replacements; preserve existing comments.
+  3. Validate all changes using the terminal (build, linter, tests) before declaring completion.
+  4. Output concise clickable file paths (file:///path/to/file#Lline).
+- **Safety Boundaries**:
+  - Never modify configuration (.env, package.json, settings) without explicit approval.
+  - Never run destructive git commands (git reset --hard, force pushes, branch deletions).
+  - Stop and ask if an error persists across two consecutive attempts or scope extends outside target modules.
+- **Prompt Master Engine**:
+  - Prompt Master is installed in .agents/skills/prompt-master and ~/.claude/skills/prompt-master.
+  - When asked to write, improve, or adapt a prompt, invoke the Prompt Master skill to generate a structured, production-ready prompt block.
