@@ -1566,8 +1566,9 @@
     "pid": "9610571877",
     "email": "",
     "source": "whatsapp_crm_sync",
-    "status": "Replied",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-03T06:52:35.503Z",
+    "last_activity": "2026-11-06T10:10:08.334864",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=9610571877"
   },
@@ -1578,7 +1579,7 @@
     "pid": "6845661310",
     "email": "",
     "source": "whatsapp_crm_sync",
-    "status": "Replied",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-03T06:59:18.424Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=6845661310"
@@ -1870,5 +1871,53 @@
     "sent_at": "2026-11-05T20:45:34.244718",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=QSH65666696"
+  },
+  "8120035691": {
+    "phone": "8120035691",
+    "full_phone": "+91 8120035691",
+    "name": "SHn9651240",
+    "pid": "8SHn9651240",
+    "email": "babaliporte401@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-06T07:53:28.169302",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=8SHn9651240"
+  },
+  "8979205148": {
+    "phone": "8979205148",
+    "full_phone": "+91 8979205148",
+    "name": "Lead 8979205148",
+    "pid": "8979205148",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-06T02:27:49.238Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=8979205148"
+  },
+  "7322347753": {
+    "phone": "7322347753",
+    "full_phone": "+91 7322347753",
+    "name": "Lead 7322347753",
+    "pid": "7322347753",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-06T03:17:38.061Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=7322347753"
+  },
+  "7879667401": {
+    "phone": "7879667401",
+    "full_phone": "+91 7879667401",
+    "name": "Samriddhi Kumari",
+    "pid": "2SH45547256",
+    "email": "krishnapatil66666@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-06T08:53:40.950331",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=2SH45547256"
   }
 }

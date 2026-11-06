@@ -2,16 +2,15 @@ name: Shaadi 24/7 Autonomous Cloud Outreach Engine
 
 on:
   schedule:
-    # 5 Daily Batches in UTC (IST = UTC + 5:30)
-    # Batch 1: 18:30 UTC = 00:00 IST (12:00 AM Midnight)
-    - cron: '30 18 * * *'
-    # Batch 2: 02:00 UTC = 07:30 AM IST (Morning)
+    # 00:30 UTC = 06:00 AM IST (Daily Smart Discovery for New Profiles)
+    - cron: '30 0 * * *'
+    # 02:00 UTC = 07:30 AM IST (Morning Batch)
     - cron: '0 2 * * *'
-    # Batch 3: 06:00 UTC = 11:30 AM IST (Mid-day)
+    # 06:00 UTC = 11:30 AM IST (Mid-day Batch)
     - cron: '0 6 * * *'
-    # Batch 4: 10:00 UTC = 15:30 IST (3:30 PM Afternoon)
+    # 10:00 UTC = 15:30 IST (3:30 PM Afternoon)
     - cron: '0 10 * * *'
-    # Batch 5: 14:00 UTC = 19:30 IST (7:30 PM Evening)
+    # 14:00 UTC = 19:30 IST (7:30 PM Evening)
     - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
@@ -19,6 +18,10 @@ on:
         description: 'Number of candidate profiles to dispatch'
         required: true
         default: '40'
+      engine_type:
+        description: 'Engine type: discovery (6AM new profiles) or outreach (batch)'
+        required: false
+        default: 'discovery'
 
 permissions:
   contents: write
@@ -47,23 +50,24 @@ jobs:
 
       - name: Execute Autonomous Outreach Batch
         env:
-          SHAADI_ACCESS_TOKEN: ${{ secrets.SHAADI_ACCESS_TOKEN || 'B05321922CB69E43B512759339BC70571792940750|MSHj5543545|' }}
+          SHAADI_ACCESS_TOKEN: ${{ secrets.SHAADI_ACCESS_TOKEN || 'C1AB213EC5577362B1D3E746CA5676051793449185|MSHj5543545|' }}
           SHAADI_APP_KEY: ${{ secrets.SHAADI_APP_KEY || '69c3f1c1ea31d60aa5516a439bb65949cf3f8a1330679fa7ff91fc9a5681b564' }}
           SHAADI_MEMBER_ID: 'MSHj5543545'
         run: |
           LIMIT="${{ github.event.inputs.batch_limit || '40' }}"
-          echo "Running autonomous scouting and outreach for limit: $LIMIT..."
-          CURRENT_HOUR=$(date -u +%H)
-          MODE="balanced"
-          if [ "$CURRENT_HOUR" = "10" ]; then MODE="special_affluent"; fi
-          echo "Executing mode: $MODE (Limit: $LIMIT)..."
-          python shaadi_daily_smart_outreach.py --limit "$LIMIT" --mode "$MODE"
+          ENGINE="${{ github.event.inputs.engine_type || 'discovery' }}"
+          echo "Executing engine: $ENGINE (Limit: $LIMIT)..."
+          if [ "$ENGINE" = "discovery" ]; then
+            python src/apps/shaadi-profile-toolkit/scripts/daily_smart_discovery_6am.py --limit "$LIMIT"
+          else
+            python src/apps/shaadi-profile-toolkit/scripts/shaadi_daily_smart_outreach.py --limit "$LIMIT"
+          fi
 
       - name: Commit and Push Updated Records
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/apps/shaadi-profile-toolkit/data/ SHAADI_MATCHES_TRACKER.md refresh_shaadi_pipeline.py shaadi_daily_smart_outreach.py || true
+          git add src/apps/shaadi-profile-toolkit/data/ || true
           
           if git diff --staged --quiet; then
             echo "No changes detected, skipping commit."
@@ -71,13 +75,3 @@ jobs:
             git commit -m "chore(cloud): autonomous shaadi outreach sync [skip ci]"
             git push origin main
           fi
-
-      - name: Upload Excel & Dashboard Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: shaadi-outreach-artifacts
-          path: |
-            ~/Documents/Shaadi_Outreach_Master_Tracker.xlsx
-            ~/Documents/Shaadi_Live_Dashboard.html
-          retention-days: 14
-          if-no-files-found: ignore
