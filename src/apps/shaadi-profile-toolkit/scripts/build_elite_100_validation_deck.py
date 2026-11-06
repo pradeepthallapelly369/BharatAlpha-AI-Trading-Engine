@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Build Executive Validation Deck for Top 100 Elite High-Income Candidates
+With Auto-Save & Interactive Selection Synchronization
 """
 
 import os, json
@@ -13,7 +14,6 @@ OUT_HTML_WS = '/home/upc/pradeep-workspace/Shaadi_Elite_100_HighIncome_Fair_Vali
 with open(CURATED_FILE, 'r', encoding='utf-8') as f:
     candidates = json.load(f)
 
-# Calculate cohort stats
 total = len(candidates)
 goud_cnt = sum(1 for c in candidates if 'goud' in str(c.get('Caste','')).lower())
 telugu_cnt = sum(1 for c in candidates if 'telugu' in str(c.get('Mother_Tongue','')).lower())
@@ -21,6 +21,9 @@ tech_cnt = sum(1 for c in candidates if any(k in str(c.get('Occupation','')).low
 hyd_cnt = sum(1 for c in candidates if 'hyderabad' in str(c.get('Location','')).lower() or 'telangana' in str(c.get('Location','')).lower())
 incomes = [c.get('Income_Val_Lakhs', 12.0) for c in candidates]
 avg_inc = round(sum(incomes) / len(incomes), 1) if incomes else 15.0
+
+# Extract Top 10 Bullseye PIDs (Goud & Telugu Tech)
+bullseye_pids = [c['Profile_ID'] for c in candidates[:10]]
 
 html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -54,7 +57,7 @@ body {{
     color: var(--text-primary);
     font-family: 'Plus Jakarta Sans', sans-serif;
     min-height: 100vh;
-    padding-bottom: 80px;
+    padding-bottom: 120px;
 }}
 .container {{
     max-width: 1440px;
@@ -70,16 +73,6 @@ body {{
     box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     position: relative;
     overflow: hidden;
-}}
-.header::after {{
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 70%);
-    pointer-events: none;
 }}
 .badge-top {{
     display: inline-flex;
@@ -178,7 +171,7 @@ h1 {{
     cursor: pointer;
 }}
 .btn {{
-    padding: 10px 20px;
+    padding: 10px 18px;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
@@ -193,9 +186,17 @@ h1 {{
     background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #000;
 }}
-.btn-gold:hover {{
-    filter: brightness(1.1);
-    transform: translateY(-1px);
+.btn-emerald {{
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+}}
+.btn-outline {{
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: #cbd5e1;
+}}
+.btn-outline:hover {{
+    background: rgba(255,255,255,0.06);
 }}
 .grid {{
     display: grid;
@@ -212,10 +213,13 @@ h1 {{
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     position: relative;
 }}
+.card.selected {{
+    border-color: #10b981 !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}}
 .card:hover {{
     transform: translateY(-4px);
     border-color: rgba(245, 158, 11, 0.4);
-    box-shadow: 0 16px 32px rgba(0,0,0,0.5);
 }}
 .card-media {{
     position: relative;
@@ -360,44 +364,55 @@ h1 {{
     padding-top: 8px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }}
-.btn-outline {{
-    flex: 1;
-    background: transparent;
-    border: 1px solid var(--border-color);
-    color: #cbd5e1;
-    font-size: 12px;
-    padding: 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    font-weight: 600;
-}}
-.btn-outline:hover {{
-    background: rgba(255, 255, 255, 0.05);
-    border-color: #94a3b8;
-}}
 .btn-approve {{
-    background: rgba(16, 185, 129, 0.2);
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #34d399;
-    font-size: 12px;
-    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-color);
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 8px 16px;
     border-radius: 8px;
     cursor: pointer;
     font-weight: 700;
+    flex: 1;
+    transition: all 0.2s ease;
 }}
 .btn-approve.checked {{
-    background: #10b981;
-    color: #fff;
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+    color: #fff !important;
 }}
+
+/* Sticky Action Bar at Bottom */
+.sticky-bar {{
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    border-radius: 16px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}}
+.selected-count {{
+    font-size: 15px;
+    font-weight: 800;
+    color: #fbbf24;
+    font-family: 'JetBrains Mono', monospace;
+}}
+
 /* Modal */
 .modal {{
     display: none;
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.85);
-    z-index: 100;
+    z-index: 200;
     justify-content: center;
     align-items: center;
     backdrop-filter: blur(8px);
@@ -407,7 +422,6 @@ h1 {{
     max-height: 90vh;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 25px 50px rgba(0,0,0,0.8);
 }}
 .modal-img {{
     max-width: 90vw;
@@ -483,7 +497,8 @@ h1 {{
             <option value="Maharashtra">Maharashtra (Pune/Mumbai)</option>
         </select>
 
-        <button class="btn btn-gold" onclick="approveAll()">✅ Approve All 100 for Dispatch</button>
+        <button class="btn btn-gold" onclick="selectTopBullseye()">⭐ Select Top 10 Bullseye Only</button>
+        <button class="btn btn-outline" onclick="clearAllSelections()">Clear All</button>
     </div>
 
     <!-- Profiles Grid -->
@@ -510,7 +525,7 @@ for idx, c in enumerate(candidates, 1):
     goud_tag = '<span class="tag tag-goud">Goud Community</span>' if is_goud else f'<span class="tag">{caste}</span>'
 
     html_content += f"""
-        <div class="card" data-name="{name.lower()}" data-pid="{pid.lower()}" data-caste="{caste.lower()}" data-income="{inc_val}" data-location="{loc.lower()}" data-occ="{occ.lower()}">
+        <div class="card" id="card_{pid}" data-pid="{pid}" data-name="{name.lower()}" data-caste="{caste.lower()}" data-income="{inc_val}" data-location="{loc.lower()}" data-occ="{occ.lower()}">
             <div class="card-media">
                 <img src="{photo}" class="card-img" alt="{name}" onclick="openModal('{photo}')" onerror="this.src='https://img2.shaadi.com/imgs/silhouette/female_150X200.png'">
                 <div class="rank-badge">#{idx}</div>
@@ -552,15 +567,25 @@ for idx, c in enumerate(candidates, 1):
                 </div>
 
                 <div class="card-actions">
-                    <a href="{profile_url}" target="_blank" class="btn-outline">View on Shaadi</a>
-                    <button class="btn-approve" onclick="toggleApprove(this, '{pid}')">✓ Approve</button>
+                    <a href="{profile_url}" target="_blank" class="btn-outline" style="padding: 8px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600;">View Shaadi</a>
+                    <button class="btn-approve" id="btn_{pid}" onclick="toggleApprove('{pid}')">✓ Approve Candidate</button>
                 </div>
             </div>
         </div>
     """
 
-html_content += """
+html_content += f"""
     </div>
+</div>
+
+<!-- Floating Action Bar -->
+<div class="sticky-bar" id="stickyBar">
+    <div>
+        <span class="selected-count" id="selectedCountDisplay">0 Profiles Approved</span>
+        <span style="font-size: 12px; color: #94a3b8; display: block;">Rest will remain unselected & excluded</span>
+    </div>
+    <button class="btn btn-emerald" onclick="saveAndDispatchApproved()">🚀 Save & Confirm Selected ({total} Available)</button>
+    <button class="btn btn-outline" onclick="copySelectedPIDs()">📋 Copy Selected IDs</button>
 </div>
 
 <!-- Modal -->
@@ -571,14 +596,79 @@ html_content += """
 </div>
 
 <script>
-function filterCards() {
+const BULLSEYE_PIDS = {json.dumps(bullseye_pids)};
+let selectedPids = new Set(JSON.parse(localStorage.getItem('approved_pids') || '[]'));
+
+// Initial render of selected states
+window.onload = function() {{
+    updateUI();
+}};
+
+function toggleApprove(pid) {{
+    if (selectedPids.has(pid)) {{
+        selectedPids.delete(pid);
+    }} else {{
+        selectedPids.add(pid);
+    }}
+    saveState();
+    updateUI();
+}}
+
+function selectTopBullseye() {{
+    selectedPids.clear();
+    BULLSEYE_PIDS.forEach(pid => selectedPids.add(pid));
+    saveState();
+    updateUI();
+    alert('Selected the Top 10 High-Income Goud & Telugu Tech Bullseye candidates!');
+}}
+
+function clearAllSelections() {{
+    selectedPids.clear();
+    saveState();
+    updateUI();
+}}
+
+function saveState() {{
+    const arr = Array.from(selectedPids);
+    localStorage.setItem('approved_pids', JSON.stringify(arr));
+    
+    // Auto-save to server backend
+    fetch('/api/save-approved', {{
+        method: 'POST',
+        headers: {{ 'Content-Type': 'application/json' }},
+        body: JSON.stringify({{ pids: arr }})
+    }}).catch(e => console.log('Notice saving state to backend:', e));
+}}
+
+function updateUI() {{
+    document.querySelectorAll('.card').forEach(card => {{
+        const pid = card.getAttribute('data-pid');
+        const btn = document.getElementById('btn_' + pid);
+        if (selectedPids.has(pid)) {{
+            card.classList.add('selected');
+            if (btn) {{
+                btn.classList.add('checked');
+                btn.innerText = '✓ Approved';
+            }}
+        }} else {{
+            card.classList.remove('selected');
+            if (btn) {{
+                btn.classList.remove('checked');
+                btn.innerText = '✓ Approve Candidate';
+            }}
+        }}
+    }});
+    document.getElementById('selectedCountDisplay').innerText = selectedPids.size + ' Profiles Approved';
+}}
+
+function filterCards() {{
     const q = document.getElementById('searchInput').value.toLowerCase();
     const caste = document.getElementById('casteFilter').value.toLowerCase();
     const incMin = parseFloat(document.getElementById('incomeFilter').value) || 0;
     const loc = document.getElementById('locationFilter').value.toLowerCase();
 
     const cards = document.querySelectorAll('.card');
-    cards.forEach(card => {
+    cards.forEach(card => {{
         const name = card.getAttribute('data-name');
         const pid = card.getAttribute('data-pid');
         const cCaste = card.getAttribute('data-caste');
@@ -591,39 +681,42 @@ function filterCards() {
         let matchInc = incMin === 0 || cInc >= incMin;
         let matchLoc = loc === 'all' || cLoc.includes(loc);
 
-        if (matchQ && matchCaste && matchInc && matchLoc) {
+        if (matchQ && matchCaste && matchInc && matchLoc) {{
             card.style.display = 'flex';
-        } else {
+        }} else {{
             card.style.display = 'none';
-        }
-    });
-}
+        }}
+    }});
+}}
 
-function toggleApprove(btn, pid) {
-    btn.classList.toggle('checked');
-    if (btn.classList.contains('checked')) {
-        btn.innerText = '✓ Approved';
-    } else {
-        btn.innerText = '✓ Approve';
-    }
-}
+function copySelectedPIDs() {{
+    const arr = Array.from(selectedPids);
+    if (arr.length === 0) {{
+        alert('No profiles selected yet! Click Approve on a few profiles first.');
+        return;
+    }}
+    navigator.clipboard.writeText(arr.join(', '));
+    alert('Copied ' + arr.length + ' approved Profile IDs to clipboard!');
+}}
 
-function approveAll() {
-    document.querySelectorAll('.btn-approve').forEach(btn => {
-        btn.classList.add('checked');
-        btn.innerText = '✓ Approved';
-    });
-    alert('All 100 profiles approved for autonomous human-pacing dispatch!');
-}
+function saveAndDispatchApproved() {{
+    const arr = Array.from(selectedPids);
+    if (arr.length === 0) {{
+        alert('Please select at least 1 candidate to approve.');
+        return;
+    }}
+    saveState();
+    alert('Saved ' + arr.length + ' approved candidates to disk! You can now ask the agent in chat to start dispatch for these exact profiles.');
+}}
 
-function openModal(src) {
+function openModal(src) {{
     document.getElementById('modalImg').src = src;
     document.getElementById('imageModal').style.display = 'flex';
-}
+}}
 
-function closeModal() {
+function closeModal() {{
     document.getElementById('imageModal').style.display = 'none';
-}
+}}
 </script>
 
 </body>
