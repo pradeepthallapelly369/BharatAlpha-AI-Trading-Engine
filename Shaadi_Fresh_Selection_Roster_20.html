@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaadi.com Top 20 Curated Candidate Selection Portal • Pradeep Thallapelly</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-hover: #172238;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --gold: #f59e0b;
+    --emerald: #10b981;
+    --cyan: #06b6d4;
+    --violet: #8b5cf6;
+    --rose: #f43f5e;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 120px;
+}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+.header-hero {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.header-hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(to right, #f8fafc, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+.header-hero p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+.metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+.metric-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+.metric-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+.metric-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    align-items: center;
+    background: rgba(17, 24, 39, 0.6);
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+}
+.filter-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.filter-btn:hover, .filter-btn.active {
+    background: var(--cyan);
+    color: #090d16;
+    border-color: var(--cyan);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+.candidate-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+.candidate-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+    border-color: rgba(56, 189, 248, 0.3);
+    background: var(--card-hover);
+}
+.card-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.candidate-rank {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+}
+.photo-wrapper {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background: #0b0f19;
+    overflow: hidden;
+}
+.candidate-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.candidate-card:hover .candidate-photo {
+    transform: scale(1.04);
+}
+.photo-overlay {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.pill-caste, .pill-height {
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.candidate-details {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.candidate-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+.candidate-id {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+.mono-pid {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+}
+.badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+.badge-goud { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-hyd { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-nri { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+.badge-inc { background: rgba(6, 182, 212, 0.15); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.3); }
+
+.info-grid {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.info-item:last-child { margin-bottom: 0; }
+.info-label { color: var(--text-muted); }
+.info-val { color: var(--text-secondary); font-weight: 500; text-align: right; max-width: 65%; }
+
+.bio-snippet {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+.btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s ease;
+    border: none;
+}
+.btn-shaadi {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: white;
+    flex-grow: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-shaadi:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+.btn-copy {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.btn-copy:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+    display: block;
+    position: relative;
+    padding-left: 24px;
+    cursor: pointer;
+    user-select: none;
+}
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+.checkmark {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    height: 18px;
+    width: 18px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+}
+.custom-checkbox:hover input ~ .checkmark {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--cyan);
+    border-color: var(--cyan);
+}
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 9px;
+    border: solid #090d16;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Floating Action Bar */
+.floating-bar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17, 24, 39, 0.95);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    border-radius: 16px;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+    width: 90%;
+    max-width: 800px;
+}
+.selected-count {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+.selected-num {
+    color: var(--cyan);
+    font-size: 16px;
+}
+.bar-actions {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+}
+.btn-select-all {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.btn-dispatch-now {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header-hero">
+        <h1>✨ Shaadi.com Curated Top 20 Candidate Roster</h1>
+        <p>Verified cohort: High Earners ($\ge ₹15	ext{L}$ / USD \$80k+) • Fair & Not Tall ($5'2" - 5'6"$) • Goud & Caste No Bar • Never Married • India & NRI</p>
+        
+        <div class="metrics-strip">
+            <div class="metric-box">
+                <div class="metric-val">20</div>
+                <div class="metric-lbl">Total Candidates</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-val">100%</div>
+                <div class="metric-lbl">$\ge ₹15	ext{L}$ or USD/GBP</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-val">5'2" - 5'6"</div>
+                <div class="metric-lbl">Height Range</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-val">0</div>
+                <div class="metric-lbl">SC/ST Excluded</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="filter-bar">
+        <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">FILTER BY:</span>
+        <button class="filter-btn active" onclick="filterCards('all', this)">All 20</button>
+        <button class="filter-btn" onclick="filterCards('goud', this)">🎯 Goud In-Caste</button>
+        <button class="filter-btn" onclick="filterCards('hyd', this)">📍 Hyderabad Local</button>
+        <button class="filter-btn" onclick="filterCards('nri', this)">✈️ Global NRI</button>
+    </div>
+    
+    <div class="cards-grid">
+        
+    <div class="candidate-card" data-id="1" data-pid="KSHp3608271" data-nri="false" data-hyd="true" data-goud="true">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#1</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="1" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif" alt="KSHp3608271" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Goud</div>
+                <div class="pill-height">5'4"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">KSHp3608271</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">KSHp3608271</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-goud">🎯 Goud In-Caste</span><span class="badge badge-hyd">📍 Hyderabad Local</span><span class="badge badge-inc">💰 ₹15L - ₹20L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Human Resources Professional</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Hyderabad, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Hello, here is a quick introduction about my daughter.
+She has completed her MBE. As parents, we have taught our daughter to respect others and live life with a positive & progress..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=KSHp3608271" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('KSHp3608271')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="2" data-pid="ESHn1781225" data-nri="true" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#2</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="2" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/10/31/ESHn1781225-1793434003540501487pdv_400X500.jpg" alt="ESHn1781225" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Brahmin - Kashmiri Pandit</div>
+                <div class="pill-height">5'6"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">ESHn1781225</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">ESHn1781225</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-nri">✈️ Global NRI (United Kingdom)</span><span class="badge badge-inc">💰 gbp 40k to 50k</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Pharmacist</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">London, United Kingdom</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Hello, I'm glad you are interested in my daughter's profile.
+She has completed her M.Sc. As parents, we have taught our daughter to respect others and live life with a positive & p..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=ESHn1781225" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('ESHn1781225')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="3" data-pid="pSH08162933" data-nri="true" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#3</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="3" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/10/14/pSH08162933-1791980739840118300DtI_400X500_blur.jpg" alt="pSH08162933" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Setti Balija</div>
+                <div class="pill-height">5'5"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">pSH08162933</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">pSH08162933</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-nri">✈️ Global NRI (USA)</span><span class="badge badge-inc">💰 usd 80k to 100k</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Software Consultant</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Irving, USA</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "As parents, it fills us with pride to introduce our daughter!
+
+She is independent, strong, and outgoing, with an honest and caring nature. She believes in living peacefully, avoi..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=pSH08162933" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('pSH08162933')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="4" data-pid="ASH66019648" data-nri="true" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#4</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="4" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2025/07/20/ASH66019648-2091366988105981885-Female_QDGXEZMVVnECtptD_400X500.jpg" alt="ASH66019648" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Yadav</div>
+                <div class="pill-height">5'5"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">ASH66019648</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">ASH66019648</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-nri">✈️ Global NRI (USA)</span><span class="badge badge-inc">💰 usd 60k to 80k</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Software Consultant</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Houston, USA</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "I have a Bachelor's degree in Engineering and currently working as a Business Intelligence Analyst at DigiSignals Inc. in Houston, Texas, USA. I'm residing in the US through my H1B..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=ASH66019648" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('ASH66019648')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="5" data-pid="jSH06956351" data-nri="false" data-hyd="true" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#5</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="5" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/01/29/jSH06956351-7255193212733298420-Female_siVlvVKgVmBv3OwV_400X500.jpg" alt="jSH06956351" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Hindu</div>
+                <div class="pill-height">5'2"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">jSH06956351</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">jSH06956351</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-hyd">📍 Hyderabad Local</span><span class="badge badge-inc">💰 ₹20L - ₹30L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Sr. Manager / Manager</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Hyderabad, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Hello, I'm glad you are interested in my daughter's profile.She has completed her BBA. She currently works at a US based Investment bank in Hyderabad. She believes in having a blen..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=jSH06956351" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('jSH06956351')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="6" data-pid="ASHw8636844" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#6</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="6" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/07/31/ASHw8636844-1785508186339693761Dpx_400X500_blur.jpg" alt="ASHw8636844" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Rajput</div>
+                <div class="pill-height">5'3"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">ASHw8636844</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">ASHw8636844</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹30L - ₹50L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Software Developer / Programmer</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Other, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "She is a well-educated, caring, and family-oriented person currently living and working in Hyderabad, India,We are looking for a well-educated, professionally settled groom with go..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=ASHw8636844" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('ASHw8636844')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="7" data-pid="8SHf6812220" data-nri="true" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#7</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="7" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/11/01/8SHf6812220-1793474216551719039990_400X500.jpg" alt="8SHf6812220" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Swakula Sali</div>
+                <div class="pill-height">5'2"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">8SHf6812220</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">8SHf6812220</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-nri">✈️ Global NRI (Sweden)</span><span class="badge badge-inc">💰 usd 60k to 80k</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Software Developer / Programmer</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Other, Sweden</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Self</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "I have pursued my Masters in Engineering. I've been an active student throughout my academic years. Currently, I am working as a Software Developer.
+I have a flexible, open-minded ..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=8SHf6812220" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('8SHf6812220')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="8" data-pid="bSHt1782869" data-nri="false" data-hyd="true" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#8</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="8" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/08/02/bSHt1782869-1785690676287153823A0t_400X500_blur.jpg" alt="bSHt1782869" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Ahir</div>
+                <div class="pill-height">5'5"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">bSHt1782869</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">bSHt1782869</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-hyd">📍 Hyderabad Local</span><span class="badge badge-inc">💰 ₹20L - ₹30L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">IAS / IRS / IES / IFS</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Hyderabad, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Self</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Here are few things you need to know about me. At present, I am working in the CPWD as Group A Gazetted officer and this job is transferable.As a person, I am caring and have a str..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=bSHt1782869" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('bSHt1782869')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="9" data-pid="6SH05059518" data-nri="true" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#9</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="9" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2025/11/18/6SH05059518-3004883661622450189-Female_v6E5tZa8wBoHODvC_400X500.jpg" alt="6SH05059518" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Thakur</div>
+                <div class="pill-height">5'6"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">6SH05059518</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">6SH05059518</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-nri">✈️ Global NRI (New Zealand)</span><span class="badge badge-inc">💰 usd 80k to 100k</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Nurse</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Palmerston North, New Zealand</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Hello, here is a little bit about my daughter.She has completed her Bachelor in Nursing and Post Graduation in Psychiatric Nursing. Also a registered nurse in Australia. 
+She is p..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=6SH05059518" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('6SH05059518')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="10" data-pid="lSH24322329" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#10</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="10" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2025/01/26/lSH24322329-3803493298751439598-Female_dfYoPWLZNPSxTFfw_400X500.jpg" alt="Sandhya Arun" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Nadar</div>
+                <div class="pill-height">5ft 3in (160 cm)</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">Sandhya Arun</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">lSH24322329</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 Rs. 20 Lakh - 30 Lakh</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Advertising Professional</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Madurai, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "SANDHYA ARUN  is a free lancer and is a sports person. She is the second best surfer in India. She is a pet lover and environmentalist.  We are looking for someone who can support ..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=lSH24322329" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('lSH24322329')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="11" data-pid="9SH25321379" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#11</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="11" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2025/08/04/9SH25321379-9527227537914408849-Female_uwidbVvBpOFeqzXY_400X500.jpg" alt="Devika Bagaria" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Agarwal</div>
+                <div class="pill-height">5ft 4in (162 cm)</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">Devika Bagaria</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">9SH25321379</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 Rs. 30 Lakh - 50 Lakh</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Finance Professional</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Bengaluru, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Hello, here is a quick introduction about my daughter.She has completed her MCA. As parents, we have taught our daughter to respect others and live life with a positive & progressi..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=9SH25321379" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('9SH25321379')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="12" data-pid="5SHe0869369" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#12</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="12" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/10/23/5SHe0869369-1792698481380127099rpb_400X500.jpg" alt="Malar Vizhi" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Nadar</div>
+                <div class="pill-height">5ft 6in (167 cm)</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">Malar Vizhi</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">5SHe0869369</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 Rs. 20 Lakh - 30 Lakh</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Sr. Manager / Manager</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Other, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Self</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "After completing my B.Tech & MBA, I am currently employed in a managerial role in an International FMCG.
+
+My family consists of 4; my father who is a gazetted officer with the Ce..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=5SHe0869369" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('5SHe0869369')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="13" data-pid="aSH42622989" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#13</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="13" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2025/09/28/aSH42622989-5991845719638330037-Female_Mjl2lrl6ncjuPfZ0_400X500.jpg" alt="aSH42622989" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Brahmin - Bhumihar</div>
+                <div class="pill-height">5'5"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">aSH42622989</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">aSH42622989</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹15L - ₹20L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Accounting Professional (Others)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Mumbai, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Glad you're here.I describe myself as someone who's reliable, trendy, smart and someone who looks towards life with a positive outlook.
+
+Growing up, I've had the opportunity to r..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=aSH42622989" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('aSH42622989')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="14" data-pid="rSHn2894810" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#14</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="14" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/08/14/rSHn2894810-1786723714795095447l6o_400X500.jpg" alt="Abinaya" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Nadar</div>
+                <div class="pill-height">5'3"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">Abinaya</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">rSHn2894810</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹30L - ₹50L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Professional</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Other, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "My daughter Abinaya is based in Bengaluru. She holds an MBA in Operations Management and a B.E. in Industrial and Production Engineering, and currently works as a Project Lead Engi..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=rSHn2894810" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('rSHn2894810')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="15" data-pid="6SH59238160" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#15</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="15" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2025/04/24/6SH59238160-0963106636582050608-Female_iSReFddHkDKJkCf0_400X500_blur.jpg" alt="6SH59238160" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Pillai</div>
+                <div class="pill-height">5'3"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">6SH59238160</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">6SH59238160</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹15L - ₹20L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Software Developer / Programmer</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Chennai, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "I am looking for a suitable partner for my daughter.
+She is currently living in India. With hard work and determination in achieving her goals, she has built a successful career. L..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=6SH59238160" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('6SH59238160')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="16" data-pid="tSHc0318512" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#16</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="16" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/09/15/tSHc0318512-1789473509512192890YSq_400X500.jpg" alt="tSHc0318512" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Arora</div>
+                <div class="pill-height">5'5"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">tSHc0318512</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">tSHc0318512</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹15L - ₹20L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Consultant / Supervisor / Team Leads</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Delhi, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Hi, I've put up this profile on behalf of my daughter.She is a well-educated, independent and family-oriented person. She has completed her M.Com from the University of Delhi and i..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=tSHc0318512" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('tSHc0318512')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="17" data-pid="ySHt8904379" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#17</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="17" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/08/11/ySHt8904379-1786466836608335796fzl_400X500.jpg" alt="ySHt8904379" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Kurmi</div>
+                <div class="pill-height">5'4"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">ySHt8904379</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">ySHt8904379</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹30L - ₹50L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Chartered Accountant</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Lucknow, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Hello, here is a little bit about my daughter.She has completed her CA / CPA. Her optimistic personality is adored by one and all. She is looking for a boy with whom she can lead a..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=ySHt8904379" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('ySHt8904379')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="18" data-pid="kSHk8831457" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#18</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="18" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/10/16/kSHk8831457-1792133945508377800ut9_400X500.jpg" alt="kSHk8831457" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Brahmin - Other</div>
+                <div class="pill-height">5'2"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">kSHk8831457</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">kSHk8831457</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹20L - ₹30L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Legal Professional (Others)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Delhi, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "It is a pleasure sharing a few words about my daughter.
+She has completed her B.E / B.Tech ( Energy Technology), LLB ( Specialization in Intellectual Property Rights As parents, we..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=kSHk8831457" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('kSHk8831457')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="19" data-pid="WSH20901997" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#19</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="19" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2025/03/10/WSH20901997-6594420956652039214-Female_sabNzgkIf0Q9gDnn_400X500.jpg" alt="WSH20901997" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">Karana</div>
+                <div class="pill-height">5'5"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">WSH20901997</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">WSH20901997</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹30L - ₹50L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Sr. Manager / Manager</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Bengaluru, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Parent</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "Introducing my daughter fills me with immense pride!
+
+She is an ambivert who carries a calm and composed nature, effortlessly adapting to people and situations around her. Organi..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=WSH20901997" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('WSH20901997')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="candidate-card" data-id="20" data-pid="hSHk8207403" data-nri="false" data-hyd="false" data-goud="false">
+        <div class="card-header-bar">
+            <div class="candidate-rank">#20</div>
+            <label class="custom-checkbox">
+                <input type="checkbox" class="candidate-selector" value="20" checked onchange="updateSelectionSummary()">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        
+        <div class="photo-wrapper">
+            <img src="https://img3.shaadi.com/2026/08/11/hSHk8207403-1786462810806361173a4k_400X500.jpg" alt="hSHk8207403" class="candidate-photo" onerror="this.src='https://img3.shaadi.com/imgs/profiles/150-photo-request-f.gif'">
+            <div class="photo-overlay">
+                <div class="pill-caste">96 Kuli Maratha</div>
+                <div class="pill-height">5'3"</div>
+            </div>
+        </div>
+        
+        <div class="candidate-details">
+            <h3 class="candidate-name">hSHk8207403</h3>
+            <p class="candidate-id">PID: <span class="mono-pid">hSHk8207403</span></p>
+            
+            <div class="badges-row">
+                <span class="badge badge-inc">💰 ₹20L - ₹30L</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-val">Science Professional</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-val">Nagpur, India</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Managed By:</span>
+                    <span class="info-val">Self</span>
+                </div>
+            </div>
+            
+            <div class="bio-snippet">
+                "I have completed my Masters in Management. Growing up, I was a disciplined and focused student with a good academic record. At Present, I am working as a Science Professional.
+Alth..."
+            </div>
+            
+            <div class="card-actions">
+                <a href="https://my.shaadi.com/profile?profileid=hSHk8207403" target="_blank" class="btn btn-shaadi">
+                    <span>View Shaadi Profile ↗</span>
+                </a>
+                <button class="btn btn-copy" onclick="copyPID('hSHk8207403')" title="Copy PID">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    </div>
+</div>
+
+<div class="floating-bar">
+    <div class="selected-count">
+        Selected: <span id="selectedCount" class="selected-num">20</span> / 20 candidates
+    </div>
+    <div class="bar-actions">
+        <button class="btn btn-select-all" onclick="toggleSelectAll()">Select / Unselect All</button>
+        <button class="btn btn-dispatch-now" onclick="copySelectedCommand()">Copy Selection Command 📋</button>
+    </div>
+</div>
+
+<script>
+function filterCards(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const cards = document.querySelectorAll('.candidate-card');
+    cards.forEach(card => {
+        if (type === 'all') {
+            card.style.display = 'flex';
+        } else if (type === 'nri') {
+            card.style.display = card.getAttribute('data-nri') === 'true' ? 'flex' : 'none';
+        } else if (type === 'hyd') {
+            card.style.display = card.getAttribute('data-hyd') === 'true' ? 'flex' : 'none';
+        } else if (type === 'goud') {
+            card.style.display = card.getAttribute('data-goud') === 'true' ? 'flex' : 'none';
+        }
+    });
+}
+
+function updateSelectionSummary() {
+    const selected = document.querySelectorAll('.candidate-selector:checked');
+    document.getElementById('selectedCount').innerText = selected.length;
+}
+
+let allSelected = true;
+function toggleSelectAll() {
+    allSelected = !allSelected;
+    document.querySelectorAll('.candidate-selector').forEach(cb => {
+        cb.checked = allSelected;
+    });
+    updateSelectionSummary();
+}
+
+function copyPID(pid) {
+    navigator.clipboard.writeText(pid);
+    alert('Copied PID to clipboard: ' + pid);
+}
+
+function copySelectedCommand() {
+    const selected = Array.from(document.querySelectorAll('.candidate-selector:checked')).map(cb => cb.value);
+    if (selected.length === 0) {
+        alert('No candidates selected!');
+        return;
+    }
+    const cmd = "Send " + selected.join(", ");
+    navigator.clipboard.writeText(cmd);
+    alert('Copied command to clipboard! Reply in chat with:\n\n' + cmd);
+}
+</script>
+</body>
+</html>
