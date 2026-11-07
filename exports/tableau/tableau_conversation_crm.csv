@@ -1,5 +1,6 @@
 CRM_ID,Profile_ID,Candidate_Name,Phone_Number,Channel,Status,First_Contact_Timestamp,Last_Activity_Timestamp,Message_Count,Engagement_Depth,Profile_URL
 CRM_1153795147,1153795147,Lead 1153795147,+91 1153795147,WhatsApp Bridge,Replied,2026-11-04T09:22:47.994Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=1153795147
+CRM_1377755302,1377755302,Lead 1377755302,+91 1377755302,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T03:58:33.270Z,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=1377755302
 CRM_1486083263,1486083263,Lead 1486083263,+91 1486083263,WhatsApp Bridge,Replied,2026-11-02T12:06:48.133Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=1486083263
 CRM_1545367603,1545367603,Lead 1545367603,+91 1545367603,WhatsApp Bridge,Replied,2026-11-05T05:14:11.074Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=1545367603
 CRM_1592579198,1592579198,Lead 1592579198,+91 1592579198,WhatsApp Bridge,WhatsApp Dispatched,2026-11-02T12:07:30.214Z,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=1592579198
@@ -126,11 +127,11 @@ CRM_9337654756,5SH74450635,Pritinanda Pl,+91 9337654756,WhatsApp Bridge,WhatsApp
 CRM_8638165650,FSH16299935,Kriti Deb,+91 8638165650,WhatsApp Bridge,WhatsApp Dispatched,2026-11-03T09:07:10.197407,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=FSH16299935
 CRM_8099912349,9SH67006324,Likitha Jagithyala,+91 8099912349,WhatsApp Bridge,WhatsApp Dispatched,2026-11-03T09:47:17.169905,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=9SH67006324
 CRM_4352447611,4352447611,Lead 4352447611,+91 4352447611,WhatsApp Bridge,Replied,2026-11-03T04:51:59.068Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=4352447611
-CRM_9518080129,9518080129,Lead 9518080129,+91 9518080129,WhatsApp Bridge,WhatsApp Dispatched,2026-11-03T06:52:15.610Z,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=9518080129
+CRM_9518080129,9518080129,Lead 9518080129,+91 9518080129,WhatsApp Bridge,Replied,2026-11-03T06:52:15.610Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=9518080129
 CRM_9100214568,tSH63411409,Namratha Kola,+91 9100214568,WhatsApp Bridge,WhatsApp Dispatched,2026-11-03T06:52:16.861Z,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=tSH63411409
 CRM_7382328566,hSH60574343,Susmitha Devanaga,+91 7382328566,WhatsApp Bridge,WhatsApp Dispatched,2026-11-03T12:22:17.099520,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=hSH60574343
 CRM_9610571877,9610571877,Lead 9610571877,+91 9610571877,WhatsApp Bridge,Replied,2026-11-03T06:52:35.503Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=9610571877
-CRM_6845661310,6845661310,Lead 6845661310,+91 6845661310,WhatsApp Bridge,WhatsApp Dispatched,2026-11-03T06:59:18.424Z,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=6845661310
+CRM_6845661310,6845661310,Lead 6845661310,+91 6845661310,WhatsApp Bridge,Replied,2026-11-03T06:59:18.424Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=6845661310
 CRM_7849092247,7849092247,Lead 7849092247,+91 7849092247,WhatsApp Bridge,Replied,2026-11-03T07:05:01.087Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=7849092247
 CRM_9691991302,8SH43334374,Riya Naidu,+91 9691991302,WhatsApp Bridge,WhatsApp Dispatched,2026-11-03T13:49:56.431245,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=8SH43334374
 CRM_0922382394,0922382394,Lead 0922382394,+91 0922382394,WhatsApp Bridge,Replied,2026-11-03T08:39:50.208Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=0922382394
@@ -164,3 +165,17 @@ CRM_9969200651,lSH86250662,SH86250662,+91 9969200651,WhatsApp Bridge,WhatsApp Di
 CRM_8250555637,8250555637,Lead 8250555637,+91 8250555637,WhatsApp Bridge,Replied,2026-11-06T06:33:01.985Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=8250555637
 CRM_9966709334,KSHp3608271,Harsha Sri,+91 9966709334,WhatsApp Bridge,WhatsApp Dispatched,2026-11-06T14:26:59.033788,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=KSHp3608271
 CRM_7976108089,7976108089,Lead 7976108089,+91 7976108089,WhatsApp Bridge,Replied,2026-11-06T10:16:24.279Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=7976108089
+CRM_6281720131,sSHd3138634,sSHd3138634,+91 6281720131,WhatsApp Bridge,WhatsApp Dispatched,2026-11-06T19:31:17.385458,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=sSHd3138634
+CRM_0382400739,0382400739,Lead 0382400739,+91 0382400739,WhatsApp Bridge,Replied,2026-11-06T14:07:41.283Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=0382400739
+CRM_7350984288,8SHc3269104,Shivani Pandilwar,+91 7350984288,WhatsApp Bridge,WhatsApp Dispatched,2026-11-06T20:32:05.285457,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=8SHc3269104
+CRM_9740733152,WSHi9100271,Akanksha Raam,+91 9740733152,WhatsApp Bridge,WhatsApp Dispatched,2026-11-06T22:32:48.601197,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=WSHi9100271
+CRM_9948648105,4SHp8622087,Sudipta Rani,+91 9948648105,WhatsApp Bridge,WhatsApp Dispatched,2026-11-06T22:44:56.895857,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=4SHp8622087
+CRM_7708291663,KSH36315999,Muthukarthika Mariappan,+91 7708291663,WhatsApp Bridge,WhatsApp Dispatched,2026-11-06T23:44:18.222063,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=KSH36315999
+CRM_8838008238,4SH70353972,Kaviya Govindarajan,+91 8838008238,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T01:09:54.193086,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=4SH70353972
+CRM_9059085904,OSH24435168,Nalisrujana Sharon,+91 9059085904,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T06:59:40.092261,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=OSH24435168
+CRM_0067083447,0067083447,Lead 0067083447,+91 0067083447,WhatsApp Bridge,Replied,2026-11-07T08:37:11.242Z,,4,Meaningful Conversation,https://my.shaadi.com/profile?profileid=0067083447
+CRM_9905721244,USHr3219408,Nistha Bajpayi,+91 9905721244,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T14:16:54.379205,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=USHr3219408
+CRM_9818043476,pSHu2217615,Divya Garg,+91 9818043476,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T15:26:52.225134,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=pSHu2217615
+CRM_7675945079,ZSH32278266,Sitamahalakshmi Kagitala,+91 7675945079,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T18:27:36.725055,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=ZSH32278266
+CRM_9840238687,zSH88793811,Kousalya Ramu,+91 9840238687,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T20:49:18.824555,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=zSH88793811
+CRM_9926084800,3SHj8015955,Mahak Porwal,+91 9926084800,WhatsApp Bridge,WhatsApp Dispatched,2026-11-07T22:10:46.701336,,1,Initial Outreach Dispatched,https://my.shaadi.com/profile?profileid=3SHj8015955
