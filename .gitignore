@@ -124,3 +124,9 @@ shaadi_beacon_queue_*.json
 !/scripts/cloud/
 !/scripts/export_tableau_data.py
 !/scripts/generate_pdf_report.py
+
+# Ephemeral artifacts & local symlinks
+*.zip
+linkedin_outreach_bot
+*outlook_cookies*.json
+.agents/linkedin/*.md

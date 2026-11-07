@@ -50,11 +50,13 @@ from engine.application_tracker import init_db
 from jobspy import scrape_jobs
 
 CONTRACT_SEARCH_QUERIES = [
+    {"query": "Qlik Power BI migration", "location": "Worldwide"},
+    {"query": "Databricks dbt Data Engineer", "location": "United States"},
+    {"query": "Google BigQuery Data Engineer", "location": "United States"},
+    {"query": "Informatica IICS Data Engineer", "location": "Worldwide"},
     {"query": "Qlik Sense contract", "location": "Worldwide"},
+    {"query": "Power BI migration contract", "location": "United States"},
     {"query": "Databricks contract", "location": "Worldwide"},
-    {"query": "dbt freelance", "location": "Worldwide"},
-    {"query": "Power BI migration contract", "location": "Worldwide"},
-    {"query": "Data Engineer contract", "location": "Worldwide"},
     {"query": "BI Consultant freelance", "location": "Worldwide"},
 ]
 
@@ -81,7 +83,12 @@ SKILL_EXPERIENCE_MAP = {
     "fabric": "2",
     "azure": "3",
     "aws": "3",
-    "snowflake": "3"
+    "snowflake": "3",
+    "bigquery": "4",
+    "gcp": "4",
+    "google cloud": "4",
+    "iics": "4",
+    "informatica": "4"
 }
 
 def human_delay(min_sec=2.0, max_sec=4.0):
