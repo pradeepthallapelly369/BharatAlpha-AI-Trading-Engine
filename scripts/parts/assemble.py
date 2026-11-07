@@ -83,29 +83,25 @@ def main():
     
     full_html = "\n".join(html_parts)
     
-    # Write to target locations
-    target_1 = os.path.join(WORKSPACE_DIR, "partner_search_executive_dashboard.html")
-    target_2 = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html")
-    
-    print(f"Writing to {target_1} ({len(full_html)} bytes)...")
-    with open(target_1, "w") as f:
+    # Write strictly to canonical dashboard directory (never pollute root)
+    dash_dir = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard")
+    os.makedirs(dash_dir, exist_ok=True)
+    target_exec = os.path.join(dash_dir, "partner_search_executive_dashboard.html")
+    target_dash = os.path.join(dash_dir, "dashboard.html")
+    target_idx = os.path.join(dash_dir, "index.html")
+
+    print(f"Writing to {target_exec} ({len(full_html)} bytes)...")
+    with open(target_exec, "w") as f:
         f.write(full_html)
 
-    print(f"Writing to {target_2}...")
-    with open(target_2, "w") as f:
-        f.write(full_html)
-
-    # Update dashboard.html and index.html at root to serve this executive analytics dashboard
-    target_dash = os.path.join(WORKSPACE_DIR, "dashboard.html")
-    target_idx = os.path.join(WORKSPACE_DIR, "index.html")
     with open(target_dash, "w") as f:
         f.write(full_html)
+
     with open(target_idx, "w") as f:
         f.write(full_html)
 
     print("Successfully deployed Partner Search Executive Analytics Dashboard to:")
-    print(f"  • {target_1}")
-    print(f"  • {target_2}")
+    print(f"  • {target_exec}")
     print(f"  • {target_dash}")
     print(f"  • {target_idx}")
 

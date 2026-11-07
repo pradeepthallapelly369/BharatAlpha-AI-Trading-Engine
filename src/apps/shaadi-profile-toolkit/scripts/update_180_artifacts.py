@@ -735,11 +735,8 @@ try:
 except Exception as e:
     print('Docs save error:', e)
 
-# Also copy to pradeep-workspace if different
-PRADEEP_WORKSPACE = '/home/upc/pradeep-workspace'
-if os.path.exists(PRADEEP_WORKSPACE) and os.path.realpath(PRADEEP_WORKSPACE) != os.path.realpath(BASE_DIR):
-    shutil.copy2(out_180_html, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_180_Elite_33_Gunas_Review.html'))
-    shutil.copy2(out_150_html, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_150_Elite_33_Gunas_Review.html'))
+# Preserved in canonical dashboard and docs directories without root copying
+PRADEEP_WORKSPACE = '/home/upc/pradeep-workspace' 
 
 # 2. Generate Professional Excel Workbook (180 Candidates)
 wb = openpyxl.Workbook()
@@ -845,9 +842,8 @@ wb.save(out_150_xlsx)
 try:
     shutil.copy2(out_180_xlsx, os.path.join(DOCS_DIR, 'Shaadi_180_Elite_33_Gunas_Curation.xlsx'))
     shutil.copy2(out_150_xlsx, os.path.join(DOCS_DIR, 'Shaadi_150_Elite_33_Gunas_Curation.xlsx'))
-    if os.path.exists(PRADEEP_WORKSPACE) and os.path.realpath(PRADEEP_WORKSPACE) != os.path.realpath(BASE_DIR):
-        shutil.copy2(out_180_xlsx, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_180_Elite_33_Gunas_Curation.xlsx'))
-        shutil.copy2(out_150_xlsx, os.path.join(PRADEEP_WORKSPACE, 'Shaadi_150_Elite_33_Gunas_Curation.xlsx'))
+    # Canonical excel files preserved in exports/ and docs/ without root copying
+    pass
 except Exception as e:
     print('Docs save error:', e)
 

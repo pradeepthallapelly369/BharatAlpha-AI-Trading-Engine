@@ -804,16 +804,11 @@ final_html = template.replace('__CARDS_HTML__', cards_html) \
                      .replace('__COUNT_FOREIGN__', str(count_foreign)) \
                      .replace('__COUNT_LOCAL__', str(count_local))
 
-# Deploy across all paths
+# Deploy strictly to canonical dashboard directory (never pollute root)
+dash_dir = os.path.join(REPO_ROOT if 'REPO_ROOT' in locals() else '.', 'src/apps/shaadi-profile-toolkit/dashboard')
 output_paths = [
-    "verify.html",
-    "Shaadi_Verification_Portal.html",
-    "src/apps/shaadi-profile-toolkit/verify.html",
-    "src/apps/shaadi-profile-toolkit/Shaadi_Verification_Portal.html",
-    "src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Verification_Portal.html",
-    "/home/upc/pradeep-workspace/verify.html",
-    "/home/upc/pradeep-workspace/Shaadi_Verification_Portal.html",
-    "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/verify.html"
+    os.path.join(dash_dir, "verify.html"),
+    os.path.join(dash_dir, "Shaadi_Verification_Portal.html")
 ]
 
 for p in output_paths:
