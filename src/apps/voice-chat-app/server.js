@@ -10,6 +10,7 @@ require('dotenv').config();
 
 const UsageDB = require('./usage.db');
 const AntigravityTracker = require('./antigravity.tracker');
+const { getFastVoiceResponse, getLiveSystemContext } = require('./live_status');
 
 const app = express();
 const PORT = process.env.PORT || 3030;
@@ -29,33 +30,8 @@ function getValidServerKey() {
   return trimmed;
 }
 
-// Live system telemetry helper
-function getLiveSystemContext(userMsg) {
-  const lower = userMsg.toLowerCase();
-  if (lower.includes('health') || lower.includes('disk') || lower.includes('ram') || lower.includes('memory') || lower.includes('uptime') || lower.includes('load') || lower.includes('status')) {
-    try {
-      const out = execSync(
-        '/home/upc/every_thing_claude/local_telegram_agent/venv/bin/python -c "import sys; sys.path.insert(0, \'/home/upc/every_thing_claude/master_agent\'); from tools import get_system_health; print(get_system_health())"',
-        { timeout: 4000, encoding: 'utf-8' }
-      );
-      return '\n[LIVE SYSTEM TELEMETRY]:\n' + out;
-    } catch (e) {
-      return '';
-    }
-  }
-  if (lower.includes('service') || lower.includes('daemon') || lower.includes('running')) {
-    try {
-      const out = execSync(
-        '/home/upc/every_thing_claude/local_telegram_agent/venv/bin/python -c "import sys; sys.path.insert(0, \'/home/upc/every_thing_claude/master_agent\'); from tools import list_running_services; print(list_running_services())"',
-        { timeout: 4000, encoding: 'utf-8' }
-      );
-      return '\n[ACTIVE SERVICES]:\n' + out;
-    } catch (e) {
-      return '';
-    }
-  }
-  return '';
-}
+// Live system telemetry helper is provided by ./live_status
+
 
 // Check available local Ollama models
 async function getOllamaModels() {
@@ -189,6 +165,17 @@ app.post('/api/chat', async (req, res) => {
 
     if (!message || typeof message !== 'string' || message.trim().length === 0) {
       return res.status(400).json({ error: 'Message cannot be empty.' });
+    }
+
+    // Fast-path: Instant sub-5ms spoken response for direct live status queries
+    const fastReply = getFastVoiceResponse(message);
+    if (fastReply) {
+      return res.json({
+        success: true,
+        reply: fastReply,
+        model: 'instant-telemetry',
+        provider: 'fast-path'
+      });
     }
 
     const clientKey = clientApiKey && typeof clientApiKey === 'string' ? clientApiKey.trim() : null;

@@ -14,3 +14,11 @@
   - For Siblings: Always use `"Hello, I came across your sister [First_Name]'s profile..."`
   - For WhatsApp: Always use `"Hello!"` or `"Hello Uncle & Aunty!"`
 - **STRICT SC/ST EXCLUSION GATE**: Any candidate matching SC/ST keywords must be automatically excluded, except for explicitly whitelisted IDs (e.g. Akshara Sarapu `DSHr9888940`).
+
+## Antigravity & Gemini Autonomous Agent Directives
+- **Outcome-Driven Execution**: Deliver verified end states rather than narrating steps.
+- **Artifact-First for Complex Tasks**: Generate or update an Implementation Plan artifact before modifying multiple files or undertaking structural refactoring.
+- **Precision File Tooling**: Base all edits on inspected files; strictly prefer surgical replacements over broad overwrites.
+- **Verification Gates**: Always verify terminal execution and browser UI responsiveness before declaring tasks complete.
+- **Autonomy & Safety Gates**: Autonomously read files, make scoped edits, and run non-destructive tests. STOP and request confirmation before running destructive terminal commands (rm, dropping databases, git reset --hard, force pushes) or adding major external dependencies.
+- **Prompt Master Engine**: Use skill prompt-master (.agents/skills/prompt-master) to refine user requests into zero-token-waste, production-ready prompts whenever asked.

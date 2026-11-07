@@ -1,17 +1,19 @@
 name: Shaadi 24/7 Autonomous Cloud Outreach Engine
 
+# on:
+#   schedule:
+#     # [PAUSED BY USER]
+#     # 00:30 UTC = 06:00 AM IST (Daily Smart Discovery for New Profiles)
+#     - cron: '30 0 * * *'
+#     # 02:00 UTC = 07:30 AM IST (Morning Batch)
+#     - cron: '0 2 * * *'
+#     # 06:00 UTC = 11:30 AM IST (Mid-day Batch)
+#     - cron: '0 6 * * *'
+#     # 10:00 UTC = 15:30 IST (3:30 PM Afternoon)
+#     - cron: '0 10 * * *'
+#     # 14:00 UTC = 19:30 IST (7:30 PM Evening)
+#     - cron: '0 14 * * *'
 on:
-  schedule:
-    # 00:30 UTC = 06:00 AM IST (Daily Smart Discovery for New Profiles)
-    - cron: '30 0 * * *'
-    # 02:00 UTC = 07:30 AM IST (Morning Batch)
-    - cron: '0 2 * * *'
-    # 06:00 UTC = 11:30 AM IST (Mid-day Batch)
-    - cron: '0 6 * * *'
-    # 10:00 UTC = 15:30 IST (3:30 PM Afternoon)
-    - cron: '0 10 * * *'
-    # 14:00 UTC = 19:30 IST (7:30 PM Evening)
-    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       batch_limit:
