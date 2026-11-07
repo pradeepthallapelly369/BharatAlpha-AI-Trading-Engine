@@ -229,13 +229,7 @@ df_pending.to_csv('exports/tableau/tableau_pending_aging.csv', index=False)
 df_matrix.to_csv('exports/tableau/tableau_acceptance_matrix_summary.csv', index=False)
 df_funnel.to_csv('exports/tableau/tableau_funnel_stages.csv', index=False)
 
-# Also copy to root for instant access
-df_pm.to_csv('tableau_profile_master.csv', index=False)
-df_tx.to_csv('tableau_invitation_transactions.csv', index=False)
-df_crm.to_csv('tableau_conversation_crm.csv', index=False)
-df_pending.to_csv('tableau_pending_aging.csv', index=False)
-df_matrix.to_csv('tableau_acceptance_matrix_summary.csv', index=False)
-df_funnel.to_csv('tableau_funnel_stages.csv', index=False)
+# Root copy removed to preserve clean workspace architecture
 
 # Write Master Excel Workbook
 excel_path = 'exports/tableau/Shaadi_Tableau_Analytics_Master.xlsx'
@@ -247,9 +241,7 @@ with pd.ExcelWriter(excel_path, engine='openpyxl') as writer:
     df_matrix.to_excel(writer, sheet_name='Acceptance_Matrix', index=False)
     df_funnel.to_excel(writer, sheet_name='Conversion_Funnel', index=False)
 
-# Copy to root
-import shutil
-shutil.copyfile(excel_path, 'Shaadi_Tableau_Analytics_Master.xlsx')
+# Master copy preserved in exports/tableau/Shaadi_Tableau_Analytics_Master.xlsx
 
 print(f"✅ Generated all Tableau CSVs and Excel Master: {excel_path}")
 print(f"  • Profile Master: {len(df_pm)} rows")

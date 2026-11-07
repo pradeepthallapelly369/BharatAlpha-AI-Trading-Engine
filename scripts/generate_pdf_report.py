@@ -596,8 +596,9 @@ with open("docs/executive_report.html", "w") as f:
 
 print("Created docs/executive_report.html")
 
-# Generate PDF using Chrome Headless
-pdf_path = "Partner_Search_Executive_Intelligence_Report.pdf"
+# Generate PDF directly into docs/ and exports/
+os.makedirs("docs", exist_ok=True)
+pdf_path = "docs/Partner_Search_Executive_Intelligence_Report.pdf"
 cmd = [
     "google-chrome",
     "--headless=new",
@@ -607,11 +608,12 @@ cmd = [
     "docs/executive_report.html"
 ]
 
-print("Compiling PDF report with headless Chrome...")
+print("Compiling PDF report with headless Chrome into docs/...")
 subprocess.run(cmd, check=True)
 
-# Copy to docs/ as well
+# Also preserve in exports/reports/
+os.makedirs("exports/reports", exist_ok=True)
 import shutil
-shutil.copy2(pdf_path, "docs/Partner_Search_Executive_Intelligence_Report.pdf")
+shutil.copy2(pdf_path, "exports/reports/Partner_Search_Executive_Intelligence_Report.pdf")
 
 print(f"✅ Generated PDF report successfully: {pdf_path} ({os.path.getsize(pdf_path)} bytes)")

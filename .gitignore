@@ -130,3 +130,25 @@ shaadi_beacon_queue_*.json
 linkedin_outreach_bot
 *outlook_cookies*.json
 .agents/linkedin/*.md
+
+# ─── PERMANENT GUARD: Prevent Repository Root Clutter ─────────────────────
+# Strictly forbid loose files generated, downloaded, or copied into root
+/*.html
+/*.csv
+/*.xlsx
+/*.pdf
+/*.zip
+/*.png
+/*.svg
+/*.sh
+/*.parquet
+/*.log
+
+# Whitelist standard root markdown, git, and config files ONLY
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/.gitignore
+!/.gitmodules
+!/.env
+!/.env.example
