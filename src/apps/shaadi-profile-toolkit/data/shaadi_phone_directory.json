@@ -1590,7 +1590,7 @@
     "pid": "9610571877",
     "email": "",
     "source": "whatsapp_crm_sync",
-    "status": "Replied",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-03T06:52:35.503Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=9610571877"
@@ -2252,8 +2252,31 @@
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-08T20:29:20.393806",
-    "last_activity": "2026-11-08T20:29:20.393806",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=6SH57589383"
+  },
+  "7569681558": {
+    "phone": "7569681558",
+    "full_phone": "+91 7569681558",
+    "name": "Vaishnavi Medidhi",
+    "pid": "rSH16263953",
+    "email": "sirimedidha94@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T20:52:15.489682",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=rSH16263953"
+  },
+  "8084857352": {
+    "phone": "8084857352",
+    "full_phone": "+91 8084857352",
+    "name": "Juli Dangi",
+    "pid": "ySHd9139892",
+    "email": "julidangi7033@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T23:34:23.056977",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=ySHd9139892"
   }
 }
