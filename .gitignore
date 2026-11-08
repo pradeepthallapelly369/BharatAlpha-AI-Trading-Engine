@@ -150,5 +150,4 @@ linkedin_outreach_bot
 !/CLAUDE.md
 !/.gitignore
 !/.gitmodules
-!/.env
 !/.env.example

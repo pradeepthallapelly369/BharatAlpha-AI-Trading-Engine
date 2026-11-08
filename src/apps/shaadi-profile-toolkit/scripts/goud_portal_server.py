@@ -134,6 +134,33 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 self.wfile.write(content)
                 return
 
+        if clean_path == '/api/photo':
+            from urllib.parse import urlparse, parse_qs
+            query = parse_qs(urlparse(self.path).query)
+            target_url = query.get('url', [None])[0]
+            if target_url and target_url.startswith('https://') and 'shaadi.com' in target_url:
+                try:
+                    import urllib.request
+                    req = urllib.request.Request(target_url, headers={
+                        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36',
+                        'Referer': 'https://my.shaadi.com/'
+                    })
+                    with urllib.request.urlopen(req, timeout=8) as r:
+                        img_data = r.read()
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'image/jpeg')
+                    self.send_header('Cache-Control', 'public, max-age=604800, immutable')
+                    self.send_header('Access-Control-Allow-Origin', '*')
+                    self.send_header('Content-Length', str(len(img_data)))
+                    self.end_headers()
+                    self.wfile.write(img_data)
+                    return
+                except Exception as e:
+                    pass
+            self.send_response(404)
+            self.end_headers()
+            return
+
         # REST APIs
         if clean_path == '/api/exclusions':
             ex = get_excluded_set()
@@ -146,23 +173,39 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
         elif clean_path == '/api/dispatch-status':
             status = 'idle'
             last_lines = []
-            if os.path.exists(LOG_PATH):
+            log_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/logs/dispatch_33_gunas_293.log'
+            if not os.path.exists(log_path):
+                log_path = LOG_PATH
+            if os.path.exists(log_path):
                 try:
-                    with open(LOG_PATH) as f:
-                        last_lines = [l.strip() for l in f.readlines()[-15:]]
+                    with open(log_path) as f:
+                        last_lines = [l.strip() for l in f.readlines()[-20:]]
+                except Exception:
+                    pass
+            state = {}
+            state_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/dispatch_293_session_state.json'
+            if os.path.exists(state_path):
+                try:
+                    with open(state_path) as f:
+                        state = json.load(f)
                 except Exception:
                     pass
             try:
-                ps = subprocess.check_output(['pgrep', '-f', 'dispatch_goud_remaining.py']).decode().strip()
+                ps = subprocess.check_output(['pgrep', '-f', 'dispatch_33_gunas_293_two_phase.py']).decode().strip()
                 if ps:
-                    status = 'running'
+                    status = state.get('phase', 'running')
             except Exception:
-                status = 'idle'
+                try:
+                    ps2 = subprocess.check_output(['pgrep', '-f', 'dispatch_goud_remaining.py']).decode().strip()
+                    if ps2:
+                        status = 'running'
+                except Exception:
+                    status = state.get('phase', 'idle')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
-            self.wfile.write(json.dumps({'status': status, 'logs': last_lines}).encode('utf-8'))
+            self.wfile.write(json.dumps({'status': status, 'state': state, 'logs': last_lines}).encode('utf-8'))
             return
 
         return super().do_GET()
@@ -200,6 +243,24 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(json.dumps({'success': True, 'pid': pid, 'total_excluded': len(ex)}).encode('utf-8'))
                 return
+        elif self.path == '/api/approve':
+            pids = data.get('pids', [])
+            if pids:
+                try:
+                    for d_path in ['/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data', '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data']:
+                        os.makedirs(d_path, exist_ok=True)
+                        with open(os.path.join(d_path, 'today_approved_33_gunas.json'), 'w', encoding='utf-8') as f:
+                            json.dump({'timestamp': '2026-11-08T15:43:00', 'approved_count': len(pids), 'approved_pids': pids}, f, indent=2)
+                        with open(os.path.join(d_path, 'user_approved_pids.json'), 'w', encoding='utf-8') as f:
+                            json.dump(pids, f, indent=2)
+                except Exception as e:
+                    print(f'Error saving approved pids: {e}')
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': True, 'approved_count': len(pids), 'message': f'Successfully approved {len(pids)} profiles for 33/36 Gunas outreach!'}).encode('utf-8'))
+            return
         elif self.path == '/api/dispatch-remaining':
             browser_ex = data.get('excluded_pids', [])
             if browser_ex:
