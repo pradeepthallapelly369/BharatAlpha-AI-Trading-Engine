@@ -111,6 +111,12 @@ shaadi_beacon_queue_2000.json
 # Root clone of God's Eye (canonical in src/apps/gods-eye and github:pradeepthallapelly369/gods-eye)
 /gods-eye
 /gods-eye/
+/deepseek-harness-repo/
+/ecc-repo/
+/mattpocock-skills/
+/rea/
+/superpowers-repo/
+/claude_fastapi_gateway.py
 
 # WhatsApp QR Code ephemeral authentication tokens
 whatsapp_qr.*
