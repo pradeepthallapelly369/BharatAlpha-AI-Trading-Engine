@@ -2242,5 +2242,18 @@
     "sent_at": "2026-11-08T14:50:27.135365",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=YSH77725737"
+  },
+  "9800972561": {
+    "phone": "9800972561",
+    "full_phone": "+91 9800972561",
+    "name": "Poulomi Ghosh",
+    "pid": "6SH57589383",
+    "email": "pradipghosh7691@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T20:29:20.393806",
+    "last_activity": "2026-11-08T20:29:20.393806",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=6SH57589383"
   }
 }
