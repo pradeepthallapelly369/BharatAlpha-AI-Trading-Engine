@@ -95,6 +95,18 @@
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com"
   },
+  "1971231852": {
+    "phone": "1971231852",
+    "full_phone": "+91 1971231852",
+    "name": "Lead 1971231852",
+    "pid": "1971231852",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T09:21:06.079Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=1971231852"
+  },
   "2191686718": {
     "phone": "2191686718",
     "full_phone": "+91 2191686718",
@@ -1578,7 +1590,7 @@
     "pid": "9610571877",
     "email": "",
     "source": "whatsapp_crm_sync",
-    "status": "Replied",
+    "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-03T06:52:35.503Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=9610571877"
@@ -2158,5 +2170,77 @@
     "sent_at": "2026-11-07T22:10:46.701336",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=3SHj8015955"
+  },
+  "9787344232": {
+    "phone": "9787344232",
+    "full_phone": "+91 9787344232",
+    "name": "Lalitha Murugan",
+    "pid": "BSH25424273",
+    "email": "murushanmugam80@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T05:17:19.326558",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=BSH25424273"
+  },
+  "5744438451": {
+    "phone": "5744438451",
+    "full_phone": "+91 5744438451",
+    "name": "Lead 5744438451",
+    "pid": "5744438451",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-08T03:57:05.010Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=5744438451"
+  },
+  "9987485991": {
+    "phone": "9987485991",
+    "full_phone": "+91 9987485991",
+    "name": "Sonali Sah",
+    "pid": "DSH69217707",
+    "email": "name2sah@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T14:22:46.235547",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=DSH69217707"
+  },
+  "8639854341": {
+    "phone": "8639854341",
+    "full_phone": "+91 8639854341",
+    "name": "Madugula Sowmya",
+    "pid": "tSH17084462",
+    "email": "madugulasowmya1996@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T14:30:28.642677",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=tSH17084462"
+  },
+  "9902201175": {
+    "phone": "9902201175",
+    "full_phone": "+91 9902201175",
+    "name": "Vidya Chandrashekarappa",
+    "pid": "eSH45155423",
+    "email": "vidyacnaidu@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T14:33:05.964854",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=eSH45155423"
+  },
+  "7415548667": {
+    "phone": "7415548667",
+    "full_phone": "+91 7415548667",
+    "name": "SH77725737",
+    "pid": "YSH77725737",
+    "email": "Joesbhatia1998@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-08T14:50:27.135365",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=YSH77725737"
   }
 }
