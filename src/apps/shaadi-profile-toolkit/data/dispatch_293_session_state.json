@@ -1,6 +1,6 @@
 {
   "initialized_at": "2026-11-08 17:22:18 IST",
-  "phase": "phase_1_today",
+  "phase": "completed",
   "total_finalized": 293,
   "delivered_today": [
     "9SH35542410",
@@ -117,7 +117,83 @@
     "aSH58458749",
     "3SHd7380615",
     "6SH58212874",
-    "wSHa7201581"
+    "wSHa7201581",
+    "VSHq2671355",
+    "GSH60695799",
+    "qSHm7366353",
+    "8SH31282974",
+    "4SHj4891616",
+    "3SH26633399",
+    "zSH88295585",
+    "jSH39075647",
+    "JSH18883569",
+    "oSHo1591696",
+    "aSHw3470147",
+    "KSH36698545",
+    "fSH89184439",
+    "8SHc6341789",
+    "iSH45714406",
+    "sSH12019664",
+    "bSHe4351473",
+    "ISH38782387",
+    "lSH21423645",
+    "9SHi9653266",
+    "PSHi1105355",
+    "5SHr1801603",
+    "RSH27970129",
+    "NSH32889107",
+    "6SHj9688078",
+    "iSH47338327",
+    "7SH14412714",
+    "NSHx1435232",
+    "SSH75738369",
+    "gSHn8136048",
+    "4SHr8973661",
+    "rSH57840213",
+    "MSH00138485",
+    "NSHk5897628",
+    "qSH00424214",
+    "iSHf2931716",
+    "mSH82650817",
+    "9SH71327436",
+    "WSHx9851746",
+    "1SH08175394",
+    "1SHq6941963",
+    "zSH01753972",
+    "GSH54657495",
+    "7SH59369154",
+    "XSH41312951",
+    "jSH42144837",
+    "7SHc0416644",
+    "NSHw9990868",
+    "nSH00935761",
+    "6SH41036160",
+    "aSHe7510942",
+    "cSH31556385",
+    "gSHj9886669",
+    "FSH35539419",
+    "zSH21084015",
+    "7SHa7488990",
+    "dSHi6042338",
+    "GSHj5175573",
+    "bSH70771335",
+    "ESH08268495",
+    "GSH21727099",
+    "xSHp1236590",
+    "lSH33722776",
+    "7SH25680149",
+    "2SH21145687",
+    "qSH46419880",
+    "wSH16564028",
+    "CSHi6089293",
+    "LSH47569027",
+    "1SHo1518968",
+    "rSH74545010",
+    "4SH75249466",
+    "DSHp2555709",
+    "NSH59923353",
+    "oSHa7404663",
+    "gSHp5975229"
   ],
   "delivered_midnight": [],
   "already_contacted": [
@@ -163,13 +239,478 @@
       "pid": "iSH24890939",
       "reason": "declined",
       "timestamp": "2026-11-08T18:04:00.812965"
+    },
+    {
+      "pid": "9SHa2366696",
+      "reason": "api_error_400: member_contacted",
+      "timestamp": "2026-11-08T18:14:23.886769"
+    },
+    {
+      "pid": "2SH15170858",
+      "reason": "declined",
+      "timestamp": "2026-11-08T18:18:24.521360"
+    },
+    {
+      "pid": "4SH87594256",
+      "reason": "api_error_400: member_filtered_contacted",
+      "timestamp": "2026-11-08T18:18:46.735154"
+    },
+    {
+      "pid": "hSH27218542",
+      "reason": "declined",
+      "timestamp": "2026-11-08T18:19:08.790860"
+    },
+    {
+      "pid": "0SHg3576477",
+      "reason": "declined",
+      "timestamp": "2026-11-08T18:19:32.937086"
+    },
+    {
+      "pid": "sSH34135487",
+      "reason": "api_error_400: member_filtered_contacted",
+      "timestamp": "2026-11-08T18:19:52.275901"
+    },
+    {
+      "pid": "FSH13030326",
+      "reason": "declined",
+      "timestamp": "2026-11-08T18:20:09.553563"
+    },
+    {
+      "pid": "ISH03348796",
+      "reason": "api_error_400: profile_hidden",
+      "timestamp": "2026-11-08T18:20:33.586964"
+    },
+    {
+      "pid": "6SH94892045",
+      "reason": "declined",
+      "timestamp": "2026-11-08T18:20:57.055372"
+    },
+    {
+      "pid": "HSH01625889",
+      "reason": "api_error_400: member_filtered_contacted",
+      "timestamp": "2026-11-08T18:21:17.403369"
+    },
+    {
+      "pid": "9SH21389230",
+      "reason": "api_error_400: member_contacted",
+      "timestamp": "2026-11-08T18:21:37.862449"
+    },
+    {
+      "pid": "iSH07614659",
+      "reason": "api_error_400: member_contacted",
+      "timestamp": "2026-11-08T18:21:57.030762"
+    },
+    {
+      "pid": "9SH96757212",
+      "reason": "api_error_400: profile_hidden",
+      "timestamp": "2026-11-08T18:23:22.872758"
+    },
+    {
+      "pid": "1SHp6267738",
+      "reason": "api_error_400: profile_hidden",
+      "timestamp": "2026-11-08T18:33:37.165820"
+    },
+    {
+      "pid": "fSH69811685",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:36:04.234012"
+    },
+    {
+      "pid": "CSH55829125",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:36:27.448381"
+    },
+    {
+      "pid": "8SHr8977593",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:36:45.936141"
+    },
+    {
+      "pid": "9SH58925295",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:37:07.030599"
+    },
+    {
+      "pid": "1SH48718576",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:37:27.416345"
+    },
+    {
+      "pid": "rSH26620989",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:37:45.754859"
+    },
+    {
+      "pid": "3SHb3898258",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:38:04.125394"
+    },
+    {
+      "pid": "0SH67111254",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:38:21.029786"
+    },
+    {
+      "pid": "5SH55042562",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:38:44.384157"
+    },
+    {
+      "pid": "bSHu6807527",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:39:09.194591"
+    },
+    {
+      "pid": "PSHi0072076",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:39:31.244828"
+    },
+    {
+      "pid": "NSH77921918",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:39:48.051235"
+    },
+    {
+      "pid": "2SH19801017",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:40:06.483813"
+    },
+    {
+      "pid": "ZSHk8974249",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:40:30.319285"
+    },
+    {
+      "pid": "zSHo8329308",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:40:50.992990"
+    },
+    {
+      "pid": "OSHt3377836",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:41:10.098150"
+    },
+    {
+      "pid": "0SHg2871674",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:41:29.452812"
+    },
+    {
+      "pid": "zSHm4556304",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:41:50.385832"
+    },
+    {
+      "pid": "1SHy9598726",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:42:09.633411"
+    },
+    {
+      "pid": "cSH41803526",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:42:33.171754"
+    },
+    {
+      "pid": "uSH37248537",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:42:57.390034"
+    },
+    {
+      "pid": "5SH34010000",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:43:14.256668"
+    },
+    {
+      "pid": "kSH02706557",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:43:32.679756"
+    },
+    {
+      "pid": "CSHa7521901",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:43:53.729618"
+    },
+    {
+      "pid": "4SHt2015409",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:44:13.539325"
+    },
+    {
+      "pid": "9SHp1483703",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:44:36.527870"
+    },
+    {
+      "pid": "VSH66981989",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:44:54.585650"
+    },
+    {
+      "pid": "NSH88619470",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:45:11.870226"
+    },
+    {
+      "pid": "bSH90552891",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:45:29.489565"
+    },
+    {
+      "pid": "PSHw4111136",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:45:46.593010"
+    },
+    {
+      "pid": "uSH40011623",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:46:05.804274"
+    },
+    {
+      "pid": "7SHb6138722",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:46:24.888463"
+    },
+    {
+      "pid": "FSHy1900590",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:46:44.649690"
+    },
+    {
+      "pid": "gSH86051778",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:47:04.802068"
+    },
+    {
+      "pid": "aSH80367211",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:47:26.585517"
+    },
+    {
+      "pid": "GSHm0882891",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:47:49.130172"
+    },
+    {
+      "pid": "NSH81092196",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:48:07.692734"
+    },
+    {
+      "pid": "wSH79946565",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:48:26.709165"
+    },
+    {
+      "pid": "4SH52687681",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:48:50.138347"
+    },
+    {
+      "pid": "4SHa3731863",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:49:10.640279"
+    },
+    {
+      "pid": "nSH74762826",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:49:32.527763"
+    },
+    {
+      "pid": "KSH80746307",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:49:55.696285"
+    },
+    {
+      "pid": "USH55628106",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:50:17.531408"
+    },
+    {
+      "pid": "2SHv1697308",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:50:41.251739"
+    },
+    {
+      "pid": "JSHc6227299",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:51:02.592930"
+    },
+    {
+      "pid": "CSHv0116224",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:51:24.749177"
+    },
+    {
+      "pid": "USHr7244100",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:51:42.808167"
+    },
+    {
+      "pid": "vSHy6093169",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:52:02.787648"
+    },
+    {
+      "pid": "0SHz5582043",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:52:26.256901"
+    },
+    {
+      "pid": "ESHy5531959",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:52:49.470543"
+    },
+    {
+      "pid": "GSHy4741356",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:53:06.776014"
+    },
+    {
+      "pid": "KSH62443279",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:53:24.798864"
+    },
+    {
+      "pid": "5SHw6315830",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:53:46.204205"
+    },
+    {
+      "pid": "DSHn2517644",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:54:06.237203"
+    },
+    {
+      "pid": "KSHr9341017",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:54:23.007556"
+    },
+    {
+      "pid": "4SHx7178757",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:54:42.571274"
+    },
+    {
+      "pid": "xSH05437019",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:55:05.973595"
+    },
+    {
+      "pid": "USH75652392",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:55:25.088362"
+    },
+    {
+      "pid": "8SHf9941904",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:55:44.474478"
+    },
+    {
+      "pid": "8SHm2935359",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:56:03.109999"
+    },
+    {
+      "pid": "1SH25896195",
+      "reason": "declined",
+      "timestamp": "2026-11-08T18:56:24.261610"
+    },
+    {
+      "pid": "XSH19528526",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:56:47.073255"
+    },
+    {
+      "pid": "5SH36982848",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:57:09.670388"
+    },
+    {
+      "pid": "tSH92803002",
+      "reason": "api_error_400: member_filtered_contacted",
+      "timestamp": "2026-11-08T18:57:31.752677"
+    },
+    {
+      "pid": "uSH35384914",
+      "reason": "api_error_400: profile_hidden",
+      "timestamp": "2026-11-08T18:57:53.703131"
+    },
+    {
+      "pid": "3SH37739335",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:58:18.086152"
+    },
+    {
+      "pid": "ISH51140899",
+      "reason": "api_error_400: profile_hidden",
+      "timestamp": "2026-11-08T18:58:42.309122"
+    },
+    {
+      "pid": "1SHn3238682",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:59:03.955301"
+    },
+    {
+      "pid": "0SH79346126",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:59:27.808688"
+    },
+    {
+      "pid": "6SH32550392",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T18:59:49.797541"
+    },
+    {
+      "pid": "9SHp7666717",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:00:12.242125"
+    },
+    {
+      "pid": "OSH17246246",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:00:32.447010"
+    },
+    {
+      "pid": "BSHg5085063",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:00:56.797289"
+    },
+    {
+      "pid": "DSHa3095058",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:01:16.315950"
+    },
+    {
+      "pid": "1SHu6017897",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:01:34.972335"
+    },
+    {
+      "pid": "4SHg1993180",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:01:52.122980"
+    },
+    {
+      "pid": "5SH87936519",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:02:15.063213"
+    },
+    {
+      "pid": "tSHm3757326",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:02:37.401733"
+    },
+    {
+      "pid": "FSHj4750677",
+      "reason": "api_error_400: limit_exceeded",
+      "timestamp": "2026-11-08T19:02:59.171458"
     }
   ],
   "stats": {
-    "success": 115,
+    "success": 191,
     "already_contacted": 1,
     "daily_quota_hit": false,
-    "failed": 8
+    "failed": 101
   },
-  "last_updated": "2026-11-08 18:04:46 IST"
+  "last_updated": "2026-11-08 19:03:20 IST"
 }
