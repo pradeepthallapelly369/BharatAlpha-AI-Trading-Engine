@@ -102,7 +102,22 @@
     "5SH72641087",
     "GSH27750115",
     "BSHq8198400",
-    "cSH35905080"
+    "cSH35905080",
+    "1SHr7734710",
+    "JSH56372090",
+    "aSH43876372",
+    "9SH83747174",
+    "YSH21348913",
+    "1SH95606731",
+    "WSH91274291",
+    "ZSHd2060421",
+    "ISH61901030",
+    "OSH56716775",
+    "HSH67732357",
+    "aSH58458749",
+    "3SHd7380615",
+    "6SH58212874",
+    "wSHa7201581"
   ],
   "delivered_midnight": [],
   "already_contacted": [
@@ -138,13 +153,23 @@
       "pid": "TSHu2090413",
       "reason": "declined",
       "timestamp": "2026-11-08T17:55:55.971359"
+    },
+    {
+      "pid": "GSH99272198",
+      "reason": "declined",
+      "timestamp": "2026-11-08T17:59:49.470381"
+    },
+    {
+      "pid": "iSH24890939",
+      "reason": "declined",
+      "timestamp": "2026-11-08T18:04:00.812965"
     }
   ],
   "stats": {
-    "success": 100,
+    "success": 115,
     "already_contacted": 1,
     "daily_quota_hit": false,
-    "failed": 6
+    "failed": 8
   },
-  "last_updated": "2026-11-08 17:58:47 IST"
+  "last_updated": "2026-11-08 18:04:46 IST"
 }
