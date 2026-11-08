@@ -117,9 +117,7 @@
     "aSH58458749",
     "3SHd7380615",
     "6SH58212874",
-    "wSHa7201581",
-    "VSHq2671355",
-    "GSH60695799"
+    "wSHa7201581"
   ],
   "delivered_midnight": [],
   "already_contacted": [
@@ -168,10 +166,10 @@
     }
   ],
   "stats": {
-    "success": 117,
+    "success": 115,
     "already_contacted": 1,
     "daily_quota_hit": false,
     "failed": 8
   },
-  "last_updated": "2026-11-08 18:05:27 IST"
+  "last_updated": "2026-11-08 18:04:46 IST"
 }
