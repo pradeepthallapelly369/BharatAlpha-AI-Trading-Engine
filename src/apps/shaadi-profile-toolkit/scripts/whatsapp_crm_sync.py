@@ -54,13 +54,36 @@ def save_json_multi(filename, data, is_service=False):
         except Exception as e:
             pass
 
+_LID_MAP = None
+
+def get_lid_mapping():
+    global _LID_MAP
+    if _LID_MAP is None:
+        _LID_MAP = load_json_multi("whatsapp_lid_mapping.json", default={})
+    return _LID_MAP
+
 def clean_phone_number(raw):
     if not raw:
-        return ''
-    digits = re.sub(r'\D', '', str(raw))
+        return ""
+    s = str(raw).replace("@c.us", "").replace("@lid", "").strip()
+    digits = "".join(c for c in s if c.isdigit())
+    if not digits:
+        return ""
+    
+    mapping = get_lid_mapping()
+    if s in mapping:
+        return mapping[s].get("phone10", "")
+    if digits in mapping:
+        return mapping[digits].get("phone10", "")
+    if len(digits) >= 10 and digits[-10:] in mapping:
+        return mapping[digits[-10:]].get("phone10", "")
+        
     if len(digits) >= 10:
-        return digits[-10:]
-    return ''
+        p10 = digits[-10:]
+        if p10[0] in "6789":
+            return p10
+        return ""
+    return "" 
 
 def sync_contact_to_crm(phone, pid=None, name=None, email=None, status='WhatsApp Dispatched', sent_at=None, message_id='sent_ok', rebuild=True):
     phone10 = clean_phone_number(phone)
@@ -195,7 +218,11 @@ def sync_all_whatsapp_sources(rebuild=True):
         resolved_pid = pid or prof.get('Profile_ID', '')
 
         clean_name = name or prof.get('Full_Name') or ''
-        if not clean_name or clean_name.startswith(('Lead', 'SH', '0SH', '1SH', '2SH', '3SH', '4SH', '5SH', '6SH', '7SH', '8SH', '9SH', 'PSH', 'VSH', 'GSH', 'nSH')):
+        lid_map = get_lid_mapping()
+        lid_info = lid_map.get(str(raw_phone)) or lid_map.get(phone10)
+        if lid_info and lid_info.get('name') and (not clean_name or clean_name.startswith('Lead')):
+            clean_name = f"{lid_info['name']} ({phone10})"
+        elif not clean_name or clean_name.startswith(('Lead', 'SH', '0SH', '1SH', '2SH', '3SH', '4SH', '5SH', '6SH', '7SH', '8SH', '9SH', 'PSH', 'VSH', 'GSH', 'nSH')):
             if prof.get('Full_Name'):
                 clean_name = prof.get('Full_Name')
             elif not clean_name:

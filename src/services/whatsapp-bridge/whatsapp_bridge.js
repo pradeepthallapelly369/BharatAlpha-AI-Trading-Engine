@@ -287,14 +287,60 @@ client.on("qr", async (qr) => {
 });
 
 
+async function resolvePhoneFromMsg(targetJid, msg) {
+    if (!targetJid) return null;
+    if (targetJid.endsWith("@c.us")) {
+        const raw = targetJid.replace("@c.us", "").replace(/\D/g, "");
+        const p10 = raw.slice(-10);
+        if (p10.length === 10) return p10;
+    }
+    try {
+        const contact = await msg.getContact();
+        if (contact && contact.number) {
+            const raw = contact.number.replace(/\D/g, "");
+            const p10 = raw.slice(-10);
+            if (p10.length === 10) return p10;
+        }
+    } catch (e) {}
+
+    try {
+        if (client && client.pupPage) {
+            const lidFull = targetJid.includes("@lid") ? targetJid : (targetJid + "@lid");
+            const pn = await client.pupPage.evaluate(async (targetLid) => {
+                return new Promise((resolve) => {
+                    const req = indexedDB.open("model-storage");
+                    req.onsuccess = (e) => {
+                        const db = e.target.result;
+                        const tx = db.transaction("contact", "readonly");
+                        const store = tx.objectStore("contact");
+                        const getReq = store.get(targetLid);
+                        getReq.onsuccess = () => {
+                            const res = getReq.result;
+                            if (res && res.phoneNumber) {
+                                resolve(res.phoneNumber.replace("@c.us", "").replace(/\D/g, "").slice(-10));
+                            } else {
+                                resolve(null);
+                            }
+                        };
+                        getReq.onerror = () => resolve(null);
+                    };
+                    req.onerror = () => resolve(null);
+                });
+            }, lidFull);
+            if (pn && pn.length === 10) return pn;
+        }
+    } catch (e) {}
+
+    return null;
+}
+
 client.on("message_create", async (msg) => {
     try {
         if (!msg.fromMe) return;
         if (!msg.to || msg.to.endsWith("@g.us") || msg.to.endsWith("@newsletter") || msg.to.includes("status@broadcast")) return;
         
-        const raw = msg.to.replace("@c.us", "").replace(/\D/g, "");
-        const phone10 = raw.slice(-10);
-        if (phone10.length === 10) {
+        const phone10 = await resolvePhoneFromMsg(msg.to, msg);
+        if (phone10 && phone10.length === 10) {
             log("[Auto CRM] Outbound WhatsApp message detected to +91 " + phone10 + ". Auto-registering in WhatsApp CRM...");
             recordSent(phone10, null, null, msg.id ? msg.id._serialized : "manual_send");
         }
@@ -308,9 +354,8 @@ client.on("message", async (msg) => {
         if (msg.fromMe) return;
         if (!msg.from || msg.from.endsWith("@g.us") || msg.from.endsWith("@newsletter")) return;
         
-        const raw = msg.from.replace("@c.us", "").replace(/\D/g, "");
-        const phone10 = raw.slice(-10);
-        if (phone10.length === 10) {
+        const phone10 = await resolvePhoneFromMsg(msg.from, msg);
+        if (phone10 && phone10.length === 10) {
             log("[Auto CRM] Inbound WhatsApp reply from +91 " + phone10 + ". Updating CRM status to 'Replied'...");
             syncToWhatsAppCRM(phone10, null, null, msg.id ? msg.id._serialized : "reply", "Replied");
         }

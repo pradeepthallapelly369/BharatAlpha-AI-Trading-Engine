@@ -67,19 +67,58 @@ def run_scan():
     added = add_jobs_batch(matched_jobs)
     logger.info(f"   {added} new jobs saved")
 
-    # 4. Generate cold email drafts
-    logger.info("\n📧 Phase 4: Generating cold email drafts & Auto-Tailoring...")
-    cold_emails = batch_generate_cold_emails(matched_jobs, max_emails=10)
+    # 4. Generate cold email drafts & Auto-Tailoring for UNIQUE UNPROCESSED jobs
+    logger.info("\n📧 Phase 4: Selecting unacted jobs & Auto-Tailoring...")
+    from engine.application_tracker import get_acted_job_identifiers, get_unacted_high_score_jobs
     
-    # Auto-tailor and send drafts to user for top jobs (>80 score)
+    acted_ids, acted_urls = get_acted_job_identifiers()
+    
+    def is_already_acted(j):
+        jid = str(j.get("id", "")).strip()
+        jurl = str(j.get("url", "")).split("?")[0].rstrip("/").lower()
+        return (jid in acted_ids) or (jurl and jurl in acted_urls)
+
+    # Prioritize fresh unacted jobs from the current scan
+    fresh_matched = [j for j in matched_jobs if not is_already_acted(j) and j.get("match_score", 0) >= 50]
+    logger.info(f"   Found {len(fresh_matched)} fresh unacted jobs in current scan ({len(matched_jobs) - len(fresh_matched)} were previously acted on)")
+
+    # Backfill up to 10 from unacted database backlog if current scan didn't yield 10 new roles
+    jobs_to_process = list(fresh_matched[:10])
+    if len(jobs_to_process) < 10:
+        needed = 10 - len(jobs_to_process)
+        seen_batch_ids = {j.get("id") for j in jobs_to_process}
+        seen_batch_urls = {str(j.get("url", "")).split("?")[0].rstrip("/").lower() for j in jobs_to_process}
+        
+        backlog_candidates = get_unacted_high_score_jobs(min_score=50, limit=needed * 3)
+        backfilled = 0
+        for bj in backlog_candidates:
+            bj_url = str(bj.get("url", "")).split("?")[0].rstrip("/").lower()
+            if bj.get("id") not in seen_batch_ids and bj_url not in seen_batch_urls and not is_already_acted(bj):
+                jobs_to_process.append(bj)
+                seen_batch_ids.add(bj.get("id"))
+                if bj_url:
+                    seen_batch_urls.add(bj_url)
+                backfilled += 1
+                if len(jobs_to_process) >= 10:
+                    break
+        if backfilled > 0:
+            logger.info(f"   Backfilled {backfilled} fresh unacted high-scoring jobs from pipeline backlog")
+
+    if not jobs_to_process:
+        logger.info("   ℹ️ No unacted jobs to process in this run. (All matches previously tailored/emailed).")
+    else:
+        logger.info(f"   🎯 Processing {len(jobs_to_process)} unique, unacted jobs for auto-apply...")
+
+    cold_emails = batch_generate_cold_emails(jobs_to_process, max_emails=len(jobs_to_process)) if jobs_to_process else []
+    
     tailored_count = 0
     applied_jobs_summary = []
     
-    for job, email_data in zip(matched_jobs, cold_emails):
+    for job, email_data in zip(jobs_to_process, cold_emails):
         if job.get("match_score", 0) >= 50:
             tailored = None
             if optimize_resume_for_jd:
-                logger.info(f"   Auto-tailoring assets for: {job.get('title')}...")
+                logger.info(f"   Auto-tailoring assets for: {job.get('title')} ({job.get('company')})...")
                 try:
                     tailored = optimize_resume_for_jd(
                         job_title=job.get("title", ""),
@@ -87,28 +126,47 @@ def run_scan():
                         jd_text=job.get("description", "")[:2000],
                         country=job.get("region", "Global")
                     )
-                    update_status(job.get("id", ""), "Auto-Tailored", "Resume & Cover Letter generated")
                     tailored_count += 1
                 except Exception as e:
                     logger.debug(f"Tailoring failed: {e}")
             
-            # Send the drafted cold email to the USER so they can easily forward it to recruiters
-            from config.settings import TARGET_EMAIL
-            email_data["subject"] = "[DRAFT] " + email_data["subject"]
-            email_data["body"] = (
-                f"Your tailored resume and cover letter for {job.get('company')} have been generated and saved locally.\n\n"
-                f"Job URL: {job.get('url')}\n\n"
-                f"--- Suggested Recruiter Pitch ---\n\n"
-                f"{email_data['body']}\n\n"
-                f"--- Tailored Cover Letter ---\n\n"
-                f"{tailored.get('cover_letter_markdown', '')}\n\n"
-                f"--- Tailored Resume ---\n\n"
-                f"{tailored.get('tailored_resume_markdown', '')}"
-            ) if tailored else email_data["body"]
+            # Send application DIRECTLY to company hiring team / recruiter email
+            from config.settings import TARGET_EMAIL, CANDIDATE
+            from engine.cold_emailer import infer_company_talent_email
             
-            success = send_cold_email(email_data, to_address=TARGET_EMAIL)
-            if success:
-                applied_jobs_summary.append({"title": job.get("title", ""), "company": job.get("company", ""), "url": job.get("url", "N/A")})
+            company_email = email_data.get("to") or infer_company_talent_email(job.get("company", ""))
+            
+            if company_email:
+                clean_subject = email_data.get("subject", "").replace("[DRAFT] ", "").strip()
+                email_data["subject"] = clean_subject
+                email_data["to"] = company_email
+                
+                # Compose professional direct application pitch
+                base_body = email_data.get("body", "")
+                if tailored and tailored.get("cover_letter_markdown"):
+                    email_data["body"] = (
+                        f"{base_body}\n\n"
+                        f"--- Tailored Application & Cover Note ---\n\n"
+                        f"{tailored.get('cover_letter_markdown', '')}"
+                    )
+                
+                logger.info(f"   🚀 Dispatching direct application to {company_email} for {job.get('company')}...")
+                success = send_cold_email(email_data, to_address=company_email, cc=[TARGET_EMAIL])
+                
+                if success:
+                    update_status(job.get("id", ""), "Applied", f"Direct application dispatched to {company_email}")
+                    applied_jobs_summary.append({
+                        "title": job.get("title", ""),
+                        "company": job.get("company", ""),
+                        "to": company_email,
+                        "url": job.get("url", "N/A")
+                    })
+                else:
+                    logger.warning(f"   ⚠️ Direct send failed to {company_email}")
+                    update_status(job.get("id", ""), "Auto-Tailored", "Direct email dispatch failed")
+            else:
+                logger.info(f"   ℹ️ No company email could be resolved for {job.get('company')}; queued for portal apply.")
+                update_status(job.get("id", ""), "Queued_Manual", "No company email resolved; queued for portal apply")
 
     logger.info(f"   {len(cold_emails)} cold emails generated, {tailored_count} resumes tailored")
     
@@ -126,6 +184,8 @@ def run_scan():
         logger.info(f"📧 Sending summary report to {TARGET_EMAIL}...")
         send_cold_email(summary_email_data, to_address=TARGET_EMAIL)
         logger.info("✅ Summary report sent!")
+    else:
+        logger.info("ℹ️ No new unacted jobs drafted this run (all matches previously processed).")
 
     # 5. Send digest email
     logger.info("\n📨 Phase 5: Sending digest email...")

@@ -18,6 +18,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 PORT_PRIMARY = 8085
 PORT_SECONDARY = 8088
+PORT_TERTIARY = 8090
 DASHBOARD_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard'
 ARCHIVED_DIR = os.path.join(DASHBOARD_DIR, 'archived_portals')
 PORTAL_FILE = os.path.join(DASHBOARD_DIR, 'Shaadi_Suite_Portal.html')
@@ -61,11 +62,34 @@ def save_excluded_set(s):
             pass
 
 class ShaadiPortalHandler(SimpleHTTPRequestHandler):
+    def do_HEAD(self):
+        return self.do_GET()
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=DASHBOARD_DIR, **kwargs)
 
     def do_GET(self):
         clean_path = self.path.split('?')[0].split('#')[0]
+
+        # Directly serve Executive Analytics Dashboard routes
+        if clean_path in ['/analytics', '/analytics.html', '/executive', '/executive.html',
+                          '/partner_search_executive_dashboard.html']:
+            exec_file = os.path.join(DASHBOARD_DIR, 'partner_search_executive_dashboard.html')
+            if not os.path.exists(exec_file):
+                exec_file = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html'
+            if os.path.exists(exec_file):
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+                try:
+                    with open(exec_file, 'rb') as f:
+                        content = f.read()
+                    self.send_header('Content-Length', str(len(content)))
+                    self.end_headers()
+                    self.wfile.write(content)
+                    return
+                except Exception:
+                    pass
 
         # Directly serve Shaadi_Suite_Portal.html for root and default portal routes
         if clean_path in ['/', '', '/index.html', '/dashboard.html', '/goud_matrimony_portal.html',
@@ -301,6 +325,13 @@ if __name__ == '__main__':
     # Start secondary server on port 8088 in a background daemon thread
     t8088 = threading.Thread(target=run_server, args=(PORT_SECONDARY,), daemon=True)
     t8088.start()
+    
+    # Start tertiary server on port 8090 in a background daemon thread
+    try:
+        t8090 = threading.Thread(target=run_server, args=(PORT_TERTIARY,), daemon=True)
+        t8090.start()
+    except Exception as e:
+        print(f'Port 8090 notice: {e}')
     
     # Run primary server on port 8085
     run_server(PORT_PRIMARY)

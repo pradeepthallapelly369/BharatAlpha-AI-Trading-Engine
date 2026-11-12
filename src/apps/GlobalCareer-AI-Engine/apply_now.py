@@ -75,31 +75,33 @@ def apply_to_top_jobs():
                 
             print(f"   ✅ Saved tailored assets to: applications/{safe_company}_{job_id[:8]}/")
             
-            # Prepare email pitch
+            # Prepare direct application to company hiring team
+            from engine.cold_emailer import infer_company_talent_email
             email_data = generate_cold_email({"title": title, "company": company, "location": job.get("location")})
-            email_data["subject"] = f"[READY TO APPLY] {company} - {title}"
-            email_data["body"] = (
-                f"Your tailored resume and cover letter for {company} have been generated and saved locally.\n\n"
-                f"Job URL: {job.get('url')}\n\n"
-                f"--- Suggested Recruiter Pitch ---\n\n"
-                f"{email_data['body']}\n\n"
-                f"--- Tailored Cover Letter ---\n\n"
-                f"{tailored.get('cover_letter_markdown', '')}\n\n"
-                f"--- Tailored Resume ---\n\n"
-                f"{tailored.get('tailored_resume_markdown', '')}"
-            )
+            company_email = email_data.get("to") or infer_company_talent_email(company)
             
-            print(f"   📧 Sending drafted application package to {TARGET_EMAIL}...")
-            success = send_cold_email(email_data, to_address=TARGET_EMAIL)
-            
-            if success:
-                # Mark as applied in DB
-                update_status(job_id, "Applied", "Auto-tailored and drafted")
-                print("   ✅ Status updated to 'Applied'\n")
+            if company_email:
+                email_data["to"] = company_email
+                email_data["subject"] = f"Application: {title} — Pradeep Thallapelly (Senior BI Developer & Data Engineer, 6+ YoE)"
+                base_body = email_data.get("body", "")
+                if tailored and tailored.get("cover_letter_markdown"):
+                    email_data["body"] = (
+                        f"{base_body}\n\n"
+                        f"--- Tailored Application & Cover Note ---\n\n"
+                        f"{tailored.get('cover_letter_markdown', '')}"
+                    )
+                print(f"   🚀 Dispatching direct application to {company_email} for {company}...")
+                success = send_cold_email(email_data, to_address=company_email, cc=[TARGET_EMAIL])
                 
-                applied_jobs.append({"title": title, "company": company, "url": job.get("url", "N/A")})
+                if success:
+                    update_status(job_id, "Applied", f"Direct application dispatched to {company_email}")
+                    print(f"   ✅ Dispatched to {company_email} & status updated to 'Applied'\n")
+                    applied_jobs.append({"title": title, "company": company, "to": company_email, "url": job.get("url", "N/A")})
+                else:
+                    print(f"   ❌ Failed to send email to {company_email}. Status not updated.\n")
             else:
-                print("   ❌ Failed to send email. Status not updated.\n")
+                print(f"   ℹ️ No company email found for {company}. Saving tailored assets locally.\n")
+                update_status(job_id, "Queued_Manual", "No company email resolved; queued for portal apply")
             
         except Exception as e:
             print(f"   ❌ Failed to process application: {e}\n")

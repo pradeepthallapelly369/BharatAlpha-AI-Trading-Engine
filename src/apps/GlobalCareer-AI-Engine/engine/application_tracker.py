@@ -124,13 +124,88 @@ def add_jobs_batch(jobs_list):
                 str(job.get("tags", [])),
                 datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             ))
-            added += 1
+            if cursor.rowcount > 0:
+                added += 1
         except Exception:
             pass
     conn.commit()
     conn.close()
-    logger.info(f"💾 Saved {added} jobs to database")
+    logger.info(f"💾 Saved {added} new jobs to database")
     return added
+
+def get_acted_job_identifiers():
+    """
+    Returns (acted_ids, acted_urls) for any role already acted upon:
+    - Status is Auto-Tailored, Applied, Emailed, Shortlisted, Rejected, Queued_Manual
+    - cold_email_sent == 1
+    - job_id exists in cold_emails table
+    """
+    init_db()
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    
+    acted_ids = set()
+    acted_urls = set()
+    
+    cursor.execute("""
+        SELECT id, url FROM applications
+        WHERE status IN ('Auto-Tailored', 'Applied', 'Emailed', 'Shortlisted', 'Rejected', 'Queued_Manual')
+           OR cold_email_sent = 1
+    """)
+    for row in cursor.fetchall():
+        if row[0]:
+            acted_ids.add(str(row[0]).strip())
+        if row[1]:
+            clean_url = str(row[1]).split("?")[0].rstrip("/").lower()
+            acted_urls.add(clean_url)
+            
+    cursor.execute("SELECT DISTINCT job_id FROM cold_emails WHERE job_id IS NOT NULL AND job_id != ''")
+    for row in cursor.fetchall():
+        if row[0]:
+            acted_ids.add(str(row[0]).strip())
+            
+    conn.close()
+    return acted_ids, acted_urls
+
+def get_unacted_high_score_jobs(min_score=65, limit=10):
+    """
+    Retrieves fresh, unacted jobs from the applications database with match score >= min_score.
+    Excludes any job already applied, tailored, or emailed by ID or URL.
+    """
+    acted_ids, acted_urls = get_acted_job_identifiers()
+    
+    init_db()
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+        SELECT * FROM applications
+        WHERE (status IS NULL OR status = 'Discovered')
+          AND (cold_email_sent IS NULL OR cold_email_sent = 0)
+          AND match_score >= ?
+        ORDER BY match_score DESC, created_at DESC
+        LIMIT ?
+    """, (min_score, max(limit * 5, 50)))
+    
+    rows = cursor.fetchall()
+    conn.close()
+    
+    valid_jobs = []
+    seen_urls = set()
+    for r in rows:
+        d = dict(r)
+        jid = str(d.get("id", "")).strip()
+        jurl = str(d.get("url", "")).split("?")[0].rstrip("/").lower()
+        if jid in acted_ids or (jurl and jurl in acted_urls) or (jurl and jurl in seen_urls):
+            continue
+        valid_jobs.append(d)
+        if jurl:
+            seen_urls.add(jurl)
+        if len(valid_jobs) >= limit:
+            break
+            
+    return valid_jobs
 
 def record_scan(total_scanned, total_matched, portals_active, portal_stats, duration):
     init_db()

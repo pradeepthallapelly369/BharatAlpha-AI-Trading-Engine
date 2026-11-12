@@ -25,6 +25,7 @@ from backend.engine.options_strategies import (
     STRATEGY_CATALOG, analyze_strategy, build_strategy_legs, calculate_payoff_at_expiry
 )
 from backend.engine.agent_hub import TradeAgentEngine
+from backend.engine.orderblock_screener import orderblock_screener
 
 app = FastAPI(title="BharatAlpha Trade ⚡ — Options & Futures Terminal", version="2.0.0")
 
@@ -259,3 +260,70 @@ def trade_agent_chat(req: AgentChatReq):
 def trade_agent_execute(req: AgentExecReq):
     """Execute trade directly triggered by AI Agent."""
     return sanitize(trade_agent.execute_trade(req.dict()))
+
+
+# ─── OrderBlock & Intraday Breadth Screener Endpoints ────────
+class OrderBlockExecReq(BaseModel):
+    symbol: str
+    action: str = "SELL"
+    order_type: str = "OPTIONS"  # OPTIONS or FUTURES
+    mode: str = "paper"  # paper or live
+    broker: str = "fyers"
+    target: Optional[float] = None
+    stop_loss: Optional[float] = None
+    qty: Optional[int] = None
+    strike: Optional[int] = None
+    opt_type: Optional[str] = None  # PE or CE
+    entry_price: Optional[float] = None
+
+@app.get("/api/orderblock/scan")
+def get_orderblock_scan(refresh: bool = False):
+    """Scan all 213 NSE F&O stocks with Order Block levels, Breadth, and Top-3 Rule Picks."""
+    return sanitize(orderblock_screener.scan_full_universe(force_refresh=refresh))
+
+@app.get("/api/orderblock/breadth")
+def get_orderblock_breadth():
+    """Get market breadth (Bullish vs Bearish count) and sector rankings."""
+    scan = orderblock_screener.scan_full_universe()
+    return sanitize({
+        "breadth": scan["breadth"],
+        "sectors": scan["sectors"],
+        "timestamp": scan["timestamp"]
+    })
+
+@app.get("/api/orderblock/stock/{symbol}")
+def get_orderblock_stock(symbol: str):
+    """Get detailed technicals, Order Block range, VWAP, S1/S2, R1/R4, and 5-min candles."""
+    detail = orderblock_screener.get_stock_detail(symbol)
+    if not detail:
+        raise HTTPException(status_code=404, detail=f"Stock {symbol} not found in F&O universe")
+    return sanitize(detail)
+
+@app.post("/api/orderblock/execute")
+def execute_orderblock_trade(req: OrderBlockExecReq):
+    """1-Click order execution for top Order Block setups."""
+    detail = orderblock_screener.get_stock_detail(req.symbol)
+    plan = detail["trade_plan"] if detail else {}
+    lot = req.qty or plan.get("lot_size", 500)
+    price = req.entry_price or (detail["stock"]["price"] if detail else 1000.0)
+
+    exec_payload = {
+        "symbol": req.symbol,
+        "action": req.action.upper(),
+        "mode": req.mode,
+        "broker": req.broker,
+        "strategy": f"ORDERBLOCK_{req.order_type}",
+        "qty": lot,
+        "strike": req.strike or int(round(price / 10) * 10),
+        "type": req.opt_type or ("PE" if req.action.upper() == "SELL" else "CE"),
+        "entry_price": price,
+        "target": req.target or plan.get("target_1"),
+        "stop_loss": req.stop_loss or plan.get("stop_loss"),
+    }
+    res = trade_agent.execute_trade(exec_payload)
+    return sanitize({
+        "status": "success",
+        "message": f"OrderBlock setup filled for {req.symbol} ({req.action.upper()} {exec_payload['type']})",
+        "trade": exec_payload,
+        "execution_result": res
+    })

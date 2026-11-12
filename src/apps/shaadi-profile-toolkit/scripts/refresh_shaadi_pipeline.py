@@ -65,7 +65,7 @@ def log(msg):
 log("=== STARTING HOURLY SHAADI OUTREACH & LAKEHOUSE REFRESH ===")
 
 # 1. Fetch updated status from Shaadi API
-token = '5FD46A8A2E3355BD0F1E80459D5993AD1793169508|MSHj5543545|'
+token = 'C1AB213EC5577362B1D3E746CA5676051793449185|MSHj5543545|'
 session_file = os.path.join(DATA_DIR, 'shaadi_session.json')
 if os.path.exists(session_file):
     try:
@@ -154,7 +154,15 @@ for r in master_records:
         r['Photo_Count'] = ph_info['Photo_Count']
         r['Photo_Status'] = ph_info['Photo_Status']
         
-    if conn:
+    if pid in live_accepted_map:
+        old_resp = r.get('Response_Status', 'Delivered')
+        r['Response_Status'] = 'Accepted'
+        r['Delivery_Status'] = 'Accepted'
+        r['Viewed_Status'] = 'Viewed'
+        if old_resp != 'Accepted':
+            log(f"Status changed for {r.get('Full_Name', pid)} ({pid}): {old_resp} -> Accepted (Live Inbox)")
+            updated_count += 1
+    elif conn:
         old_resp = r.get('Response_Status', 'Delivered')
         if conn.get('accepted_date'):
             r['Response_Status'] = 'Accepted'

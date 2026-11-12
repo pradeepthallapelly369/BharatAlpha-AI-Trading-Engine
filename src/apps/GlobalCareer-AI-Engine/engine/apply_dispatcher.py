@@ -137,6 +137,11 @@ def dispatch_applications(live=False, max_limit=MAX_PER_DAY):
             if emails_in_notes:
                 target_email = emails_in_notes[0]
 
+        # Infer company talent email if not directly found
+        if not target_email:
+            from engine.cold_emailer import infer_company_talent_email
+            target_email = infer_company_talent_email(company)
+
         # Locate tailored resume PDF
         pdf_path = None
         for f in os.listdir(OUTBOX_DIR):
