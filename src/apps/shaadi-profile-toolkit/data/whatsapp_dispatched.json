@@ -688,7 +688,7 @@
     "phone": "916305064177",
     "email": "dhivydhivs@gmail.com",
     "profile_id": "CSHn3835884",
-    "queued_at": "2026-11-20T17:37:52.345953",
+    "queued_at": "2026-11-20T22:49:14.956933",
     "status": "already_sent_in_history"
   },
   "3SH14425945": {
@@ -1984,7 +1984,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-11T21:40:40.754159",
-    "sent_at": "2026-11-20T14:38:27.021701",
+    "sent_at": "2026-11-20T22:46:33.585283",
     "status": "WhatsApp Dispatched",
     "message_id": "sent_ok"
   },
@@ -2334,7 +2334,7 @@
     "queued_at": "2026-11-19T23:28:07.344353",
     "status": "WhatsApp Dispatched",
     "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
-    "sent_at": "2026-11-19T23:32:18.577443"
+    "sent_at": "2026-11-20T18:03:26.230780"
   },
   "VSHm7440133": {
     "name": "Sejal Sd",
@@ -2361,6 +2361,15 @@
     "email": "yashikaseshaa@gmail.com",
     "profile_id": "xSH40862244",
     "queued_at": "2026-11-20T14:49:59.319224",
+    "status": "queued",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly"
+  },
+  "VSH82625512": {
+    "name": "Vijetha Kaja",
+    "phone": "918522054555",
+    "email": "gangabhavani131268@gmail.com",
+    "profile_id": "VSH82625512",
+    "queued_at": "2026-11-20T17:42:23.261257",
     "status": "queued",
     "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly"
   }
