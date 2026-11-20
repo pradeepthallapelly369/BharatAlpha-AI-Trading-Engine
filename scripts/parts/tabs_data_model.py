@@ -19,7 +19,7 @@ def get_tab_data_model():
 
         <div class="text-right text-xs font-mono">
           <div class="text-emerald-400 font-bold">Data Quality Index: 99.4%</div>
-          <div class="text-slate-400">1,270 Unique Profile IDs</div>
+          <div class="text-slate-400">2,470 Unique Profile IDs</div>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ def get_tab_data_model():
       <div class="my-4 p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-emerald-950/40 border-2 border-emerald-500/40 max-w-2xl mx-auto shadow-xl text-center">
         <div class="font-mono font-bold text-sm text-emerald-400 flex items-center justify-center gap-2 mb-2">
           <span>⚡ FACT_OUTREACH (Central Transaction Grain)</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-emerald-500/20 text-emerald-300">1,270 Rows</span>
+          <span class="px-2 py-0.5 text-[10px] rounded bg-emerald-500/20 text-emerald-300">2,470 Rows</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] font-mono text-slate-300 text-left pt-2 border-t border-slate-800">
           <div>• <span class="text-emerald-400 font-bold">Invitation_ID (PK)</span></div>

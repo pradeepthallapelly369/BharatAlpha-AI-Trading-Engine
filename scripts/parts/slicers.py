@@ -129,8 +129,8 @@ def get_slicers():
 
         <div class="flex items-center gap-2 font-mono text-[11px]">
           <span class="text-slate-400">Filtered Records:</span>
-          <span id="filteredRecordCount" class="text-emerald-400 font-bold text-xs">1,270</span>
-          <span class="text-slate-400">/ 1,270 Total</span>
+          <span id="filteredRecordCount" class="text-emerald-400 font-bold text-xs">2,470</span>
+          <span class="text-slate-400">/ 2,470 Total</span>
         </div>
       </div>
 

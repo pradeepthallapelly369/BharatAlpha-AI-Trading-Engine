@@ -16,7 +16,7 @@ def get_tab_overview():
             Matrimonial Decision Intelligence & Partner Search Scorecard
           </h2>
           <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
-            Real-time analytics analyzing 1,270 delivered invitations across 5,007 scanned partner profiles. 
+            Real-time analytics analyzing 2,470 delivered invitations across 5,007 scanned partner profiles. 
             Highlighting highest-converting demographics, response latency, and mutual family alignment to maximize search ROI.
           </p>
         </div>
@@ -75,7 +75,7 @@ def get_tab_overview():
             <span class="font-medium truncate">2. Invitations Sent</span>
             <span class="text-blue-400 text-sm">📤</span>
           </div>
-          <div class="text-xl font-mono font-bold text-white group-hover:text-blue-400 transition-colors" id="kpiTotalSent">1,270</div>
+          <div class="text-xl font-mono font-bold text-white group-hover:text-blue-400 transition-colors" id="kpiTotalSent">2,470</div>
           <div class="flex items-center gap-1.5 text-[10px] text-emerald-400 font-mono mt-1">
             <span>↑ +8.2%</span>
             <span class="text-slate-400 font-sans">vs prev wk</span>
@@ -91,7 +91,7 @@ def get_tab_overview():
             <span class="font-medium truncate text-emerald-400">3. Total Accepted</span>
             <span class="text-emerald-400 text-sm">✨</span>
           </div>
-          <div class="text-xl font-mono font-bold text-emerald-400 group-hover:text-emerald-300 transition-colors" id="kpiTotalAccepted">30</div>
+          <div class="text-xl font-mono font-bold text-emerald-400 group-hover:text-emerald-300 transition-colors" id="kpiTotalAccepted">160</div>
           <div class="flex items-center gap-1.5 text-[10px] text-emerald-400 font-mono mt-1">
             <span>↑ +20.0%</span>
             <span class="text-slate-400 font-sans">acceptance</span>
@@ -107,7 +107,7 @@ def get_tab_overview():
             <span class="font-medium truncate text-rose-400">4. Total Rejected</span>
             <span class="text-rose-400 text-sm">✕</span>
           </div>
-          <div class="text-xl font-mono font-bold text-rose-400 group-hover:text-rose-300 transition-colors" id="kpiTotalDeclined">348</div>
+          <div class="text-xl font-mono font-bold text-rose-400 group-hover:text-rose-300 transition-colors" id="kpiTotalDeclined">1,050</div>
           <div class="flex items-center gap-1.5 text-[10px] text-rose-400 font-mono mt-1">
             <span>↓ -2.1%</span>
             <span class="text-slate-400 font-sans">rejections</span>
@@ -123,7 +123,7 @@ def get_tab_overview():
             <span class="font-medium truncate text-amber-400">5. Total Pending</span>
             <span class="text-amber-400 text-sm">⏳</span>
           </div>
-          <div class="text-xl font-mono font-bold text-amber-400 group-hover:text-amber-300 transition-colors" id="kpiTotalPending">892</div>
+          <div class="text-xl font-mono font-bold text-amber-400 group-hover:text-amber-300 transition-colors" id="kpiTotalPending">1,260</div>
           <div class="flex items-center gap-1.5 text-[10px] text-amber-400 font-mono mt-1">
             <span>70.2%</span>
             <span class="text-slate-400 font-sans">of sent</span>
@@ -139,9 +139,9 @@ def get_tab_overview():
             <span class="font-medium truncate">6. Acceptance Rate</span>
             <span class="text-emerald-400 text-sm">📈</span>
           </div>
-          <div class="text-xl font-mono font-bold text-emerald-400" id="kpiAcceptanceRate">7.94%</div>
+          <div class="text-xl font-mono font-bold text-emerald-400" id="kpiAcceptanceRate">13.22%</div>
           <div class="text-[10px] text-slate-400 font-mono mt-1">
-            <span class="text-white font-semibold" id="kpiAcceptOfSent">2.36%</span> of sent
+            <span class="text-white font-semibold" id="kpiAcceptOfSent">6.48%</span> of sent
           </div>
           <div class="tooltip-box absolute z-50 bottom-full left-0 mb-2 w-52 p-2 bg-slate-950 text-slate-300 text-[11px] rounded-lg shadow-xl border border-slate-700 pointer-events-none">
             Primary: Accepted / (Accepted + Rejected). Secondary: Accepted / Total Sent.
@@ -154,9 +154,9 @@ def get_tab_overview():
             <span class="font-medium truncate">7. Rejection Rate</span>
             <span class="text-rose-400 text-sm">📉</span>
           </div>
-          <div class="text-xl font-mono font-bold text-rose-400" id="kpiRejectionRate">27.40%</div>
+          <div class="text-xl font-mono font-bold text-rose-400" id="kpiRejectionRate">86.78%</div>
           <div class="text-[10px] text-slate-400 font-mono mt-1">
-            92.06% of decided
+            <span class="text-white font-semibold" id="kpiRejectOfSent">42.51%</span> of sent
           </div>
           <div class="tooltip-box absolute z-50 bottom-full left-0 mb-2 w-52 p-2 bg-slate-950 text-slate-300 text-[11px] rounded-lg shadow-xl border border-slate-700 pointer-events-none">
             Percentage of total sent invitations that resulted in explicit decline.
@@ -169,7 +169,7 @@ def get_tab_overview():
             <span class="font-medium truncate">8. Pending Rate</span>
             <span class="text-amber-400 text-sm">⏱️</span>
           </div>
-          <div class="text-xl font-mono font-bold text-amber-400" id="kpiPendingRate">70.24%</div>
+          <div class="text-xl font-mono font-bold text-amber-400" id="kpiPendingRate">51.01%</div>
           <div class="text-[10px] text-slate-400 font-mono mt-1">
             Awaiting response
           </div>
@@ -184,7 +184,7 @@ def get_tab_overview():
             <span class="font-medium truncate text-indigo-400">9. Mutual Matches</span>
             <span class="text-indigo-400 text-sm">💍</span>
           </div>
-          <div class="text-xl font-mono font-bold text-indigo-400 group-hover:text-indigo-300 transition-colors" id="kpiTotalMutual">6</div>
+          <div class="text-xl font-mono font-bold text-indigo-400 group-hover:text-indigo-300 transition-colors" id="kpiTotalMutual">14</div>
           <div class="text-[10px] text-slate-400 font-mono mt-1">
             Family connects active
           </div>
@@ -199,7 +199,7 @@ def get_tab_overview():
             <span class="font-medium truncate">10. Conversations</span>
             <span class="text-cyan-400 text-sm">💬</span>
           </div>
-          <div class="text-xl font-mono font-bold text-white group-hover:text-cyan-400 transition-colors" id="kpiTotalConversations">77</div>
+          <div class="text-xl font-mono font-bold text-white group-hover:text-cyan-400 transition-colors" id="kpiTotalConversations">211</div>
           <div class="text-[10px] text-slate-400 font-mono mt-1">
             Portal + WhatsApp
           </div>
@@ -214,7 +214,7 @@ def get_tab_overview():
             <span class="font-medium truncate">11. Active Chats</span>
             <span class="text-emerald-400 text-sm">🔥</span>
           </div>
-          <div class="text-xl font-mono font-bold text-emerald-400 group-hover:text-emerald-300 transition-colors" id="kpiActiveConversations">30</div>
+          <div class="text-xl font-mono font-bold text-emerald-400 group-hover:text-emerald-300 transition-colors" id="kpiActiveConversations">140</div>
           <div class="text-[10px] text-slate-400 font-mono mt-1">
             Ongoing 2-way dialogue
           </div>
@@ -229,7 +229,7 @@ def get_tab_overview():
             <span class="font-medium truncate">12. Response Rate</span>
             <span class="text-purple-400 text-sm">⚡</span>
           </div>
-          <div class="text-xl font-mono font-bold text-purple-400" id="kpiResponseRate">29.76%</div>
+          <div class="text-xl font-mono font-bold text-purple-400" id="kpiResponseRate">48.99%</div>
           <div class="text-[10px] text-slate-400 font-mono mt-1">
             Decided volume
           </div>
@@ -264,7 +264,7 @@ def get_tab_overview():
             Viewed to Match
           </div>
           <div class="tooltip-box absolute z-50 bottom-full left-0 mb-2 w-52 p-2 bg-slate-950 text-slate-300 text-[11px] rounded-lg shadow-xl border border-slate-700 pointer-events-none">
-            Overall full-funnel conversion: Total Mutual Matches (6) / Total Profiles Viewed (5,007).
+            Overall full-funnel conversion: Total Mutual Matches (14) / Total Profiles Viewed (5,007).
           </div>
         </div>
 
@@ -307,7 +307,7 @@ def get_tab_overview():
           <div class="h-48 relative flex items-center justify-center">
             <canvas id="overviewStatusChart"></canvas>
             <div class="absolute text-center pointer-events-none">
-              <div class="text-2xl font-mono font-bold text-white" id="donutCenterCount">1,270</div>
+              <div class="text-2xl font-mono font-bold text-white" id="donutCenterCount">2,470</div>
               <div class="text-[10px] uppercase font-mono text-slate-400">Total Sent</div>
             </div>
           </div>
@@ -315,15 +315,15 @@ def get_tab_overview():
 
         <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-center text-xs mt-2">
           <div>
-            <div class="text-emerald-400 font-mono font-bold" id="donutAccepted">30</div>
+            <div class="text-emerald-400 font-mono font-bold" id="donutAccepted">160</div>
             <div class="text-[10px] text-slate-400">Accepted</div>
           </div>
           <div>
-            <div class="text-rose-400 font-mono font-bold" id="donutDeclined">348</div>
+            <div class="text-rose-400 font-mono font-bold" id="donutDeclined">1,050</div>
             <div class="text-[10px] text-slate-400">Declined</div>
           </div>
           <div>
-            <div class="text-amber-400 font-mono font-bold" id="donutPending">892</div>
+            <div class="text-amber-400 font-mono font-bold" id="donutPending">1,260</div>
             <div class="text-[10px] text-slate-400">Pending</div>
           </div>
         </div>

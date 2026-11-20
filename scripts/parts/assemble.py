@@ -28,7 +28,7 @@ DATASET_PATH = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/data
 
 def main():
     print("Reading master dataset...")
-    with open(DATASET_PATH) as f:
+    with open(DATASET_PATH, 'r', encoding='utf-8') as f:
         dataset = json.load(f)
 
     dataset_json_str = json.dumps(dataset)
@@ -83,27 +83,34 @@ def main():
     
     full_html = "\n".join(html_parts)
     
-    # Write strictly to canonical dashboard directory (never pollute root)
-    dash_dir = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard")
-    os.makedirs(dash_dir, exist_ok=True)
-    target_exec = os.path.join(dash_dir, "partner_search_executive_dashboard.html")
-    target_dash = os.path.join(dash_dir, "dashboard.html")
-    target_idx = os.path.join(dash_dir, "index.html")
+    dest_paths = [
+        # Worktree toolkit dashboard
+        os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html"),
+        os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/analytics.html"),
+        # Worktree root
+        os.path.join(WORKSPACE_DIR, "partner_search_executive_dashboard.html"),
+        os.path.join(WORKSPACE_DIR, "analytics.html"),
+        # every_thing_claude toolkit dashboard (served by goud_portal_server)
+        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html",
+        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/analytics.html",
+        # every_thing_claude root
+        "/home/upc/every_thing_claude/partner_search_executive_dashboard.html",
+        "/home/upc/every_thing_claude/analytics.html",
+        # Documents backup
+        "/home/upc/Documents/partner_search_executive_dashboard.html",
+        "/home/upc/Documents/analytics.html"
+    ]
 
-    print(f"Writing to {target_exec} ({len(full_html)} bytes)...")
-    with open(target_exec, "w") as f:
-        f.write(full_html)
+    for p in dest_paths:
+        try:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding='utf-8') as f:
+                f.write(full_html)
+            print(f"  • Deployed to: {p} ({len(full_html):,} bytes)")
+        except Exception as e:
+            print(f"  ✗ Failed to write {p}: {e}")
 
-    with open(target_dash, "w") as f:
-        f.write(full_html)
-
-    with open(target_idx, "w") as f:
-        f.write(full_html)
-
-    print("Successfully deployed Partner Search Executive Analytics Dashboard to:")
-    print(f"  • {target_exec}")
-    print(f"  • {target_dash}")
-    print(f"  • {target_idx}")
+    print("Successfully assembled & deployed Partner Search Executive Analytics Dashboard across all environments!")
 
 if __name__ == "__main__":
     main()

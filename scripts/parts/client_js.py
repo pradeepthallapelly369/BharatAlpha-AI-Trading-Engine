@@ -164,7 +164,7 @@ function drillIntoKPI(kpiType) {
 }
 
 function applyFilters() {
-  const now = new Date('2026-11-02');
+  const now = new Date();
 
   filteredProfiles = currentProfiles.filter(p => {
     // Search
@@ -306,15 +306,18 @@ function recalculateKPIs() {
 
   const acceptanceRate = decided > 0 ? ((accepted / decided) * 100).toFixed(2) : '0.00';
   const acceptanceOfSent = totalSent > 0 ? ((accepted / totalSent) * 100).toFixed(2) : '0.00';
-  const rejectionRate = totalSent > 0 ? ((declined / totalSent) * 100).toFixed(2) : '0.00';
+  const rejectionRate = decided > 0 ? ((declined / decided) * 100).toFixed(2) : '0.00';
   const pendingRate = totalSent > 0 ? ((pending / totalSent) * 100).toFixed(2) : '0.00';
   const responseRate = totalSent > 0 ? ((decided / totalSent) * 100).toFixed(2) : '0.00';
 
-  const mutualMatches = filteredProfiles.filter(p => p.conversation_stage && p.conversation_stage.includes('Mutual Interest')).length;
-  const conversations = filteredProfiles.filter(p => p.messages_exchanged > 0 || p.is_accepted).length;
-  const activeConvs = filteredProfiles.filter(p => p.is_accepted).length;
-
-  const viewed = Math.round(5007 * (totalSent / 1270));
+  const baseTotal = (masterData && masterData.profiles) ? masterData.profiles.length : 2470;
+  const crmRatio = totalSent / (baseTotal || 1);
+  const mutualMatches = filteredProfiles.filter(p => p.conversation_stage && (p.conversation_stage.includes('Mutual') || p.conversation_stage.includes('Stage 6'))).length;
+  const totalCRM = (masterData && masterData.kpis && masterData.kpis.total_conversations) ? masterData.kpis.total_conversations : 212;
+  const totalActiveCRM = (masterData && masterData.kpis && masterData.kpis.active_conversations) ? masterData.kpis.active_conversations : 140;
+  const conversations = Math.round(totalCRM * crmRatio);
+  const activeConvs = Math.round(totalActiveCRM * crmRatio);
+  const viewed = Math.round(5007 * (totalSent / (baseTotal || 1)));
   const overallConv = viewed > 0 ? ((mutualMatches / viewed) * 100).toFixed(2) : '0.00';
 
   const decidedProfiles = filteredProfiles.filter(p => (p.is_accepted || p.is_declined) && p.response_time_days);
@@ -331,6 +334,8 @@ function recalculateKPIs() {
   document.getElementById('kpiAcceptanceRate').textContent = acceptanceRate + '%';
   document.getElementById('kpiAcceptOfSent').textContent = acceptanceOfSent + '%';
   document.getElementById('kpiRejectionRate').textContent = rejectionRate + '%';
+  const rejectOfSentEl = document.getElementById('kpiRejectOfSent');
+  if (rejectOfSentEl) rejectOfSentEl.textContent = (totalSent > 0 ? ((declined / totalSent) * 100).toFixed(2) : '0.00') + '%';
   document.getElementById('kpiPendingRate').textContent = pendingRate + '%';
   document.getElementById('kpiTotalMutual').textContent = mutualMatches.toLocaleString();
   document.getElementById('kpiTotalConversations').textContent = conversations.toLocaleString();
@@ -749,6 +754,25 @@ function initWaterfallPipelineChart() {
     chartInstances['waterfallPipelineChart'].destroy();
   }
 
+  const k = (masterData && masterData.kpis) ? masterData.kpis : {
+    total_profiles_viewed: 5007,
+    total_invitations_sent: 2470,
+    total_accepted: 160,
+    total_rejected: 1050,
+    total_pending: 1260,
+    total_conversations: 211,
+    meaningful_conversations: 42,
+    total_mutual_matches: 14
+  };
+  const vViewed = k.total_profiles_viewed || 5007;
+  const vSent = k.total_invitations_sent || 2470;
+  const vDec = k.total_rejected || 1050;
+  const vPend = k.total_pending || 1260;
+  const vAcc = k.total_accepted || 160;
+  const vCRM = k.total_conversations || 211;
+  const vMean = k.meaningful_conversations || 42;
+  const vMutual = k.total_mutual_matches || 14;
+
   chartInstances['waterfallPipelineChart'] = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -756,23 +780,23 @@ function initWaterfallPipelineChart() {
         'Scanned Pool',
         'Criteria Filter',
         'Sent Pipeline',
-        'Passive Inertia',
+        'Awaiting Reply',
         'Declined',
         'Accepted Warm',
-        'Chat Drop-Off',
-        'Active Dialogues',
-        'Family Calls'
+        'WhatsApp CRM',
+        'Active Dialogue',
+        'Family Connects'
       ],
       datasets: [
         {
           label: 'Base Offset',
-          data: [0, 1270, 0, 378, 30, 0, 14, 0, 0],
+          data: [0, vSent, 0, vDec + vAcc, vAcc, 0, vMean, vMutual, 0],
           backgroundColor: 'transparent',
           stack: 'waterfall'
         },
         {
           label: 'Volume Flow',
-          data: [5007, 3737, 1270, 892, 348, 30, 16, 14, 6],
+          data: [vViewed, vViewed - vSent, vSent, vPend, vDec, vAcc, vCRM, vMean, vMutual],
           backgroundColor: [
             '#06b6d4',
             '#475569',
@@ -780,9 +804,9 @@ function initWaterfallPipelineChart() {
             '#f59e0b',
             '#f43f5e',
             '#10b981',
-            '#64748b',
-            '#10b981',
-            '#38bdf8'
+            '#22c55e',
+            '#38bdf8',
+            '#a855f7'
           ],
           stack: 'waterfall',
           borderRadius: 4
@@ -1151,7 +1175,8 @@ function renderFunnelTab() {
   const conversations = filteredProfiles.filter(p => p.messages_exchanged > 0 || p.is_accepted).length;
   const meaningful = filteredProfiles.filter(p => p.conversation_stage && (p.conversation_stage.includes('Meaningful') || p.conversation_stage.includes('Mutual'))).length;
   const mutual = filteredProfiles.filter(p => p.conversation_stage && p.conversation_stage.includes('Mutual')).length;
-  const viewed = Math.round(5007 * (totalSent / 1270));
+  const baseTotal = (masterData && masterData.profiles) ? masterData.profiles.length : 2565;
+  const viewed = Math.round(5007 * (totalSent / (baseTotal || 1)));
 
   const steps = [
     { title: '1. Profiles Viewed', count: viewed, conv: '100%', drop: '0%', badge: 'Scanned Pool', color: 'slate' },

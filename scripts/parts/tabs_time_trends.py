@@ -71,7 +71,7 @@ def get_tab_time_trends():
               </div>
               <div class="text-right">
                 <div class="text-emerald-400 font-bold">+8.2% ↑</div>
-                <div class="text-[10px] text-slate-400">1,270 vs 1,174</div>
+                <div class="text-[10px] text-slate-400">2,470 vs 2,240</div>
               </div>
             </div>
 

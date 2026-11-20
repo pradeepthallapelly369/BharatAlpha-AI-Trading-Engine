@@ -197,7 +197,9 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
         elif clean_path == '/api/dispatch-status':
             status = 'idle'
             last_lines = []
-            log_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/logs/dispatch_33_gunas_293.log'
+            log_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/logs/dispatch_finalized_15lpa.log'
+            if not os.path.exists(log_path):
+                log_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/logs/dispatch_33_gunas_293.log'
             if not os.path.exists(log_path):
                 log_path = LOG_PATH
             if os.path.exists(log_path):
@@ -207,7 +209,9 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
             state = {}
-            state_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/dispatch_293_session_state.json'
+            state_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/dispatch_15lpa_session_state.json'
+            if not os.path.exists(state_path):
+                state_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/dispatch_293_session_state.json'
             if os.path.exists(state_path):
                 try:
                     with open(state_path) as f:
@@ -215,7 +219,12 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
             try:
-                ps = subprocess.check_output(['pgrep', '-f', 'dispatch_33_gunas_293_two_phase.py']).decode().strip()
+                ps = subprocess.check_output(['pgrep', '-f', 'dispatch_finalized_15lpa.py']).decode().strip()
+                if ps:
+                    status = state.get('phase', 'running')
+            except Exception:
+                try:
+                    ps = subprocess.check_output(['pgrep', '-f', 'dispatch_33_gunas_293_two_phase.py']).decode().strip()
                 if ps:
                     status = state.get('phase', 'running')
             except Exception:
@@ -290,6 +299,8 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                                 existing = []
                         merged = list(dict.fromkeys(existing + pids))
                         with open(u_file, 'w', encoding='utf-8') as f:
+                            json.dump(merged, f, indent=2)
+                        with open(os.path.join(d_path, 'approved_15lpa_pids.json'), 'w', encoding='utf-8') as f:
                             json.dump(merged, f, indent=2)
                 except Exception as e:
                     print(f'Error saving approved pids: {e}')

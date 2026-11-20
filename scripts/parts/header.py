@@ -24,6 +24,11 @@ def get_header():
 
       <!-- Candidate Baseline & Quick Controls -->
       <div class="flex flex-wrap items-center gap-2 lg:gap-3">
+        <!-- Switch to Shaadi Suite Portal Button -->
+        <a href="/Shaadi_Suite_Portal.html" class="px-3 py-1.5 rounded-lg bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/30 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm" title="Switch to Shaadi Suite Operational Candidate Hub & WhatsApp CRM">
+          <span>💍 Shaadi Suite Portal</span>
+        </a>
+
         <!-- Candidate Profile Badge -->
         <div class="hidden xl:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
           <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
@@ -36,7 +41,7 @@ def get_header():
         <!-- Data Source Mode Selector -->
         <div class="relative">
           <select id="dataSourceSelect" onchange="handleDataSourceChange(this.value)" class="bg-slate-900 border border-slate-700 hover:border-slate-600 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 font-medium focus:ring-1 focus:ring-emerald-500 outline-none cursor-pointer">
-            <option value="live">● Live Master Data (1,270 Profiles)</option>
+            <option value="live">● Live Master Data (2,565 Profiles)</option>
             <option value="demo">★ Benchmark Demo Scenario</option>
             <option value="custom">📁 Upload Custom File (CSV/Excel)</option>
           </select>
