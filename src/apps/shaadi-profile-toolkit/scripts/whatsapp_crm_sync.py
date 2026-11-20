@@ -54,13 +54,36 @@ def save_json_multi(filename, data, is_service=False):
         except Exception as e:
             pass
 
+_LID_MAP = None
+
+def get_lid_mapping():
+    global _LID_MAP
+    if _LID_MAP is None:
+        _LID_MAP = load_json_multi("whatsapp_lid_mapping.json", default={})
+    return _LID_MAP
+
 def clean_phone_number(raw):
     if not raw:
-        return ''
-    digits = re.sub(r'\D', '', str(raw))
+        return ""
+    s = str(raw).replace("@c.us", "").replace("@lid", "").strip()
+    digits = "".join(c for c in s if c.isdigit())
+    if not digits:
+        return ""
+    
+    mapping = get_lid_mapping()
+    if s in mapping:
+        return mapping[s].get("phone10", "")
+    if digits in mapping:
+        return mapping[digits].get("phone10", "")
+    if len(digits) >= 10 and digits[-10:] in mapping:
+        return mapping[digits[-10:]].get("phone10", "")
+        
     if len(digits) >= 10:
-        return digits[-10:]
-    return ''
+        p10 = digits[-10:]
+        if p10[0] in "6789":
+            return p10
+        return ""
+    return "" 
 
 def sync_contact_to_crm(phone, pid=None, name=None, email=None, status='WhatsApp Dispatched', sent_at=None, message_id='sent_ok', rebuild=True):
     phone10 = clean_phone_number(phone)
@@ -127,29 +150,30 @@ def sync_contact_to_crm(phone, pid=None, name=None, email=None, status='WhatsApp
             wd[d_key]['profile_id'] = resolved_pid
     save_json_multi('whatsapp_dispatched.json', wd)
 
-    # 3. Update sent_registry.json
-    sr = load_json_multi('whatsapp_sent_registry.json', default={'phones': {}, 'profile_ids': {}, 'updated_at': now_iso})
-    if 'phones' not in sr: sr['phones'] = {}
-    if 'profile_ids' not in sr: sr['profile_ids'] = {}
+    # 3. Update sent_registry.json ONLY if actually Dispatched or Sent or Replied
+    if status in ['WhatsApp Dispatched', 'Sent', 'Replied']:
+        sr = load_json_multi('whatsapp_sent_registry.json', default={'phones': {}, 'profile_ids': {}, 'updated_at': now_iso})
+        if 'phones' not in sr: sr['phones'] = {}
+        if 'profile_ids' not in sr: sr['profile_ids'] = {}
 
-    sr_entry = sr['phones'].get(phone10, {})
-    sr_entry.update({
-        'phone10': phone10,
-        'full_phone': phone12,
-        'profile_id': resolved_pid or sr_entry.get('profile_id', 'unknown'),
-        'name': clean_name or sr_entry.get('name', 'Unknown'),
-        'first_sent_at': sr_entry.get('first_sent_at', now_iso),
-        'last_sent_at': now_iso,
-        'send_count': (sr_entry.get('send_count', 0) + 1),
-        'message_id': message_id
-    })
-    sr['phones'][phone10] = sr_entry
-    sr['phones'][phone12] = sr_entry
-    if resolved_pid:
-        sr['profile_ids'][str(resolved_pid)] = phone10
+        sr_entry = sr['phones'].get(phone10, {})
+        sr_entry.update({
+            'phone10': phone10,
+            'full_phone': phone12,
+            'profile_id': resolved_pid or sr_entry.get('profile_id', 'unknown'),
+            'name': clean_name or sr_entry.get('name', 'Unknown'),
+            'first_sent_at': sr_entry.get('first_sent_at', now_iso),
+            'last_sent_at': now_iso,
+            'send_count': (sr_entry.get('send_count', 0) + 1),
+            'message_id': message_id
+        })
+        sr['phones'][phone10] = sr_entry
+        sr['phones'][phone12] = sr_entry
+        if resolved_pid:
+            sr['profile_ids'][str(resolved_pid)] = phone10
 
-    save_json_multi('whatsapp_sent_registry.json', sr, is_service=True)
-    save_json_multi('whatsapp_sent_registry.json', sr, is_service=False)
+        save_json_multi('whatsapp_sent_registry.json', sr, is_service=True)
+        save_json_multi('whatsapp_sent_registry.json', sr, is_service=False)
 
     # 4. Update shaadi_outreach_master.json if match
     if prof:
@@ -195,7 +219,11 @@ def sync_all_whatsapp_sources(rebuild=True):
         resolved_pid = pid or prof.get('Profile_ID', '')
 
         clean_name = name or prof.get('Full_Name') or ''
-        if not clean_name or clean_name.startswith(('Lead', 'SH', '0SH', '1SH', '2SH', '3SH', '4SH', '5SH', '6SH', '7SH', '8SH', '9SH', 'PSH', 'VSH', 'GSH', 'nSH')):
+        lid_map = get_lid_mapping()
+        lid_info = lid_map.get(str(raw_phone)) or lid_map.get(phone10)
+        if lid_info and lid_info.get('name') and (not clean_name or clean_name.startswith('Lead')):
+            clean_name = f"{lid_info['name']} ({phone10})"
+        elif not clean_name or clean_name.startswith(('Lead', 'SH', '0SH', '1SH', '2SH', '3SH', '4SH', '5SH', '6SH', '7SH', '8SH', '9SH', 'PSH', 'VSH', 'GSH', 'nSH')):
             if prof.get('Full_Name'):
                 clean_name = prof.get('Full_Name')
             elif not clean_name:

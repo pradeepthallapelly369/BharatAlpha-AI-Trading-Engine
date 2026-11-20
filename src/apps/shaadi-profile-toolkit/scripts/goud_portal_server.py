@@ -18,6 +18,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 PORT_PRIMARY = 8085
 PORT_SECONDARY = 8088
+PORT_TERTIARY = 8090
 DASHBOARD_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard'
 ARCHIVED_DIR = os.path.join(DASHBOARD_DIR, 'archived_portals')
 PORTAL_FILE = os.path.join(DASHBOARD_DIR, 'Shaadi_Suite_Portal.html')
@@ -61,11 +62,34 @@ def save_excluded_set(s):
             pass
 
 class ShaadiPortalHandler(SimpleHTTPRequestHandler):
+    def do_HEAD(self):
+        return self.do_GET()
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=DASHBOARD_DIR, **kwargs)
 
     def do_GET(self):
         clean_path = self.path.split('?')[0].split('#')[0]
+
+        # Directly serve Executive Analytics Dashboard routes
+        if clean_path in ['/analytics', '/analytics.html', '/executive', '/executive.html',
+                          '/partner_search_executive_dashboard.html']:
+            exec_file = os.path.join(DASHBOARD_DIR, 'partner_search_executive_dashboard.html')
+            if not os.path.exists(exec_file):
+                exec_file = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html'
+            if os.path.exists(exec_file):
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+                try:
+                    with open(exec_file, 'rb') as f:
+                        content = f.read()
+                    self.send_header('Content-Length', str(len(content)))
+                    self.end_headers()
+                    self.wfile.write(content)
+                    return
+                except Exception:
+                    pass
 
         # Directly serve Shaadi_Suite_Portal.html for root and default portal routes
         if clean_path in ['/', '', '/index.html', '/dashboard.html', '/goud_matrimony_portal.html',
@@ -173,7 +197,9 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
         elif clean_path == '/api/dispatch-status':
             status = 'idle'
             last_lines = []
-            log_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/logs/dispatch_33_gunas_293.log'
+            log_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/logs/dispatch_finalized_15lpa.log'
+            if not os.path.exists(log_path):
+                log_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/logs/dispatch_33_gunas_293.log'
             if not os.path.exists(log_path):
                 log_path = LOG_PATH
             if os.path.exists(log_path):
@@ -183,7 +209,9 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
             state = {}
-            state_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/dispatch_293_session_state.json'
+            state_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/dispatch_15lpa_session_state.json'
+            if not os.path.exists(state_path):
+                state_path = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/dispatch_293_session_state.json'
             if os.path.exists(state_path):
                 try:
                     with open(state_path) as f:
@@ -191,7 +219,12 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
             try:
-                ps = subprocess.check_output(['pgrep', '-f', 'dispatch_33_gunas_293_two_phase.py']).decode().strip()
+                ps = subprocess.check_output(['pgrep', '-f', 'dispatch_finalized_15lpa.py']).decode().strip()
+                if ps:
+                    status = state.get('phase', 'running')
+            except Exception:
+                try:
+                    ps = subprocess.check_output(['pgrep', '-f', 'dispatch_33_gunas_293_two_phase.py']).decode().strip()
                 if ps:
                     status = state.get('phase', 'running')
             except Exception:
@@ -245,21 +278,38 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 return
         elif self.path == '/api/approve':
             pids = data.get('pids', [])
+            batch_id = data.get('batch_id')
             if pids:
                 try:
                     for d_path in ['/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data', '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data']:
                         os.makedirs(d_path, exist_ok=True)
+                        if batch_id:
+                            with open(os.path.join(d_path, f'approved_batch{batch_id}_pids.json'), 'w', encoding='utf-8') as f:
+                                json.dump(pids, f, indent=2)
                         with open(os.path.join(d_path, 'today_approved_33_gunas.json'), 'w', encoding='utf-8') as f:
                             json.dump({'timestamp': '2026-11-08T15:43:00', 'approved_count': len(pids), 'approved_pids': pids}, f, indent=2)
-                        with open(os.path.join(d_path, 'user_approved_pids.json'), 'w', encoding='utf-8') as f:
-                            json.dump(pids, f, indent=2)
+                        
+                        u_file = os.path.join(d_path, 'user_approved_pids.json')
+                        existing = []
+                        if os.path.exists(u_file):
+                            try:
+                                with open(u_file, 'r', encoding='utf-8') as f:
+                                    existing = json.load(f)
+                            except Exception:
+                                existing = []
+                        merged = list(dict.fromkeys(existing + pids))
+                        with open(u_file, 'w', encoding='utf-8') as f:
+                            json.dump(merged, f, indent=2)
+                        with open(os.path.join(d_path, 'approved_15lpa_pids.json'), 'w', encoding='utf-8') as f:
+                            json.dump(merged, f, indent=2)
                 except Exception as e:
                     print(f'Error saving approved pids: {e}')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
-            self.wfile.write(json.dumps({'success': True, 'approved_count': len(pids), 'message': f'Successfully approved {len(pids)} profiles for 33/36 Gunas outreach!'}).encode('utf-8'))
+            batch_msg = f' (Batch {batch_id})' if batch_id else ''
+            self.wfile.write(json.dumps({'success': True, 'approved_count': len(pids), 'batch_id': batch_id, 'message': f'Successfully approved {len(pids)} profiles{batch_msg}!'}).encode('utf-8'))
             return
         elif self.path == '/api/dispatch-remaining':
             browser_ex = data.get('excluded_pids', [])
@@ -301,6 +351,13 @@ if __name__ == '__main__':
     # Start secondary server on port 8088 in a background daemon thread
     t8088 = threading.Thread(target=run_server, args=(PORT_SECONDARY,), daemon=True)
     t8088.start()
+    
+    # Start tertiary server on port 8090 in a background daemon thread
+    try:
+        t8090 = threading.Thread(target=run_server, args=(PORT_TERTIARY,), daemon=True)
+        t8090.start()
+    except Exception as e:
+        print(f'Port 8090 notice: {e}')
     
     # Run primary server on port 8085
     run_server(PORT_PRIMARY)

@@ -11,7 +11,7 @@ def get_tab_profile_explorer():
         <div>
           <h3 class="text-base font-display font-bold text-white flex items-center gap-2">
             <span>Profile-Level Intelligence Explorer</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30" id="gridTotalBadge">1,270 Records</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30" id="gridTotalBadge">2,470 Records</span>
           </h3>
           <p class="text-xs text-slate-400">Search, filter, sort, and inspect granular candidate attributes and historical outreach logs.</p>
         </div>
@@ -53,7 +53,7 @@ def get_tab_profile_explorer():
             <option value="50">50</option>
             <option value="100">100</option>
           </select>
-          <span id="gridPaginationInfo">Showing 1–25 of 1,270</span>
+          <span id="gridPaginationInfo">Showing 1–25 of 2,470</span>
         </div>
       </div>
 
@@ -86,7 +86,7 @@ def get_tab_profile_explorer():
       <!-- Bottom Pagination Bar -->
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800/80 text-xs">
         <div class="text-slate-400 font-mono text-[11px]" id="paginationSummary">
-          Page 1 of 51 • 1,270 Total Records
+          Page 1 of 99 • 2,470 Total Records
         </div>
 
         <div class="flex items-center gap-1 font-mono text-xs">

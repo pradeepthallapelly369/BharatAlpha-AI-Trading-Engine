@@ -378,12 +378,15 @@ def main():
     total_profiles = len(candidates_list)
     wa_leads_count = len(wa_leads)
     accepted_count = sum(1 for c in candidates_list if 'ACCEPTED' in c['cohorts'])
-    delivered_count = sum(1 for c in candidates_list if 'Delivered' in str(c['status']))
+    delivered_count = sum(1 for c in candidates_list if any(s in str(c['status']) for s in ['Delivered', 'Accepted', 'Declined', 'Awaiting Reply', 'Invited', 'Already_contacted', 'WhatsApp Contacted']))
     goud_count = sum(1 for c in candidates_list if 'GOUD' in c['cohorts'])
     elite_count = sum(1 for c in candidates_list if 'ELITE33' in c['cohorts'])
     super_elite_count = sum(1 for c in candidates_list if 'SUPER_ELITE' in c['cohorts'])
     tall_elite_count = sum(1 for c in candidates_list if 'TALL_ELITE' in c['cohorts'])
     medium_elite_count = sum(1 for c in candidates_list if 'MEDIUM_ELITE' in c['cohorts'])
+    telugu_elite_count = sum(1 for c in candidates_list if 'TELUGU_ELITE' in c['cohorts'])
+    telugu_10_15_count = sum(1 for c in candidates_list if 'TELUGU_10_15' in c['cohorts'])
+    standby_count = sum(1 for c in candidates_list if 'STANDBY' in c['cohorts'])
     beacons_count = len(beacons)
 
     # Convert data to compact JSON strings
@@ -529,6 +532,9 @@ def main():
 
     <!-- RIGHT ACTION PILLS -->
     <div class="flex items-center gap-3">
+      <a href="/partner_search_executive_dashboard.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Open Executive Decision Intelligence & BI Cockpit">
+        <span>📊 Executive Analytics</span>
+      </a>
       <div id="metaCooldownPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 font-mono">
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
         <span id="cooldownTimerText">Meta Lock: Checking...</span>
@@ -601,7 +607,7 @@ def main():
         <!-- Left: Leads Grid -->
         <div class="lg:col-span-7 space-y-3">
           <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-            <span>Showing <strong id="waLeadsCountText" class="text-white">131</strong> Contacts</span>
+            <span>Showing <strong id="waLeadsCountText" class="text-white">{wa_leads_count}</strong> Contacts</span>
             <div class="flex items-center gap-2">
               <button onclick="filterWaStatus('ALL')" class="wa-status-btn font-semibold text-emerald-400">All</button>
               <span>&bull;</span>
@@ -668,7 +674,7 @@ def main():
             <span>👑 Medium Elite 5'3"-5'6"</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-500/30 text-emerald-200 font-mono font-bold">{medium_elite_count}</span>
           </button>
-          <button onclick="selectCohort('TALL_ELITE') id="chip-TALL_ELITE" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 hover:text-white border border-amber-500/40 transition flex items-center gap-1.5 shadow-sm">
+          <button onclick="selectCohort('TALL_ELITE')" id="chip-TALL_ELITE" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 hover:text-white border border-amber-500/40 transition flex items-center gap-1.5 shadow-sm">
             <span>👑 Tall Elite 352+3 (Validation Batch)</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/30 text-amber-200 font-mono font-bold">{tall_elite_count}</span>
           </button>
@@ -686,11 +692,11 @@ def main():
           </button>
           <button onclick="selectCohort('TELUGU_ELITE')" id="chip-TELUGU_ELITE" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-slate-300 hover:text-white border border-white/10 transition flex items-center gap-1.5">
             <span>⚡ Telugu Elite 78</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-500/20 text-indigo-300 font-mono">69</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-500/20 text-indigo-300 font-mono">{telugu_elite_count}</span>
           </button>
           <button onclick="selectCohort('TELUGU_10_15')" id="chip-TELUGU_10_15" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-slate-300 hover:text-white border border-white/10 transition flex items-center gap-1.5">
             <span>🎯 Telugu 10L-15L</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-blue-500/20 text-blue-300 font-mono">115</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-blue-500/20 text-blue-300 font-mono">{telugu_10_15_count}</span>
           </button>
           <button onclick="selectCohort('ACCEPTED')" id="chip-ACCEPTED" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-slate-300 hover:text-white border border-white/10 transition flex items-center gap-1.5">
             <span>✅ Accepted Connections</span>
@@ -698,7 +704,7 @@ def main():
           </button>
           <button onclick="selectCohort('STANDBY')" id="chip-STANDBY" class="cohort-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-800 text-slate-300 hover:text-white border border-white/10 transition flex items-center gap-1.5">
             <span>⏳ Standby Queue</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-500/20 text-slate-300 font-mono">200</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-500/20 text-slate-300 font-mono">{standby_count}</span>
           </button>
         </div>
 
@@ -792,19 +798,19 @@ def main():
     <section id="tab-analytics" class="hidden p-6 max-w-7xl mx-auto space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="glass-card rounded-2xl p-5 border-white/10">
-          <span class="text-xs text-slate-400 font-mono">Total Contacted</span>
+          <span class="text-xs text-slate-400 font-mono">Total Curated Pool</span>
           <div class="text-3xl font-extrabold font-display text-white mt-1">{total_profiles}</div>
-          <span class="text-[11px] text-emerald-400 mt-1 block">↑ 100% Lakehouse Verified</span>
+          <span class="text-[11px] text-slate-400 mt-1 block">Delivered: <strong class="text-emerald-400 font-mono">{delivered_count}</strong></span>
         </div>
         <div class="glass-card rounded-2xl p-5 border-white/10">
-          <span class="text-xs text-slate-400 font-mono">Verified WhatsApp Leads</span>
+          <span class="text-xs text-slate-400 font-mono">Verified WhatsApp CRM</span>
           <div class="text-3xl font-extrabold font-display text-emerald-400 mt-1">{wa_leads_count}</div>
-          <span class="text-[11px] text-emerald-300 mt-1 block">Active Contact Records</span>
+          <span class="text-[11px] text-emerald-300 mt-1 block">Active Phone Records</span>
         </div>
         <div class="glass-card rounded-2xl p-5 border-white/10">
           <span class="text-xs text-slate-400 font-mono">Accepted Connections</span>
           <div class="text-3xl font-extrabold font-display text-amber-300 mt-1">{accepted_count}</div>
-          <span class="text-[11px] text-amber-400 mt-1 block">Reciprocal Approvals</span>
+          <span class="text-[11px] text-amber-400 mt-1 block">Platform Reciprocated</span>
         </div>
         <div class="glass-card rounded-2xl p-5 border-white/10">
           <span class="text-xs text-slate-400 font-mono">Celestial 33 Gunas Pool</span>

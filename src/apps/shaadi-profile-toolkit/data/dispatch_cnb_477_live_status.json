@@ -1,0 +1,9 @@
+{
+  "status": "sleeping_until_midnight",
+  "total_approved": 438,
+  "dispatched_today": 199,
+  "quota_exhausted": true,
+  "resume_at": "12:01:04 AM IST",
+  "phase": 2,
+  "last_updated": "2026-11-18 02:14:53 IST"
+}

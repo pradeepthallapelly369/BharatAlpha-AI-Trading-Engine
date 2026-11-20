@@ -14,8 +14,8 @@ def get_tab_funnel():
         </div>
         <div class="flex items-center gap-2 text-xs font-mono text-slate-300 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
           <span>Overall End-to-End Conversion:</span>
-          <span class="font-bold text-emerald-400">0.12%</span>
-          <span class="text-slate-400">(1 in 835 viewed)</span>
+          <span class="font-bold text-emerald-400">0.28%</span>
+          <span class="text-slate-400">(1 in 358 viewed)</span>
         </div>
       </div>
 
@@ -47,12 +47,12 @@ def get_tab_funnel():
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
               <strong class="text-white font-semibold">Stage 2 → Stage 3 (Invitation to Acceptance):</strong> 
-              97.64% drop-off rate. Out of 1,270 delivered invitations, only 30 transitioned into positive acceptances. 
+              93.52% drop-off rate. Out of 2,470 delivered invitations, 160 transitioned into positive acceptances. 
             </p>
             <div class="mt-3 pt-2 border-t border-rose-500/20 text-[11px] text-slate-300 space-y-1 font-mono">
               <div>• Decision Latency: 2.4 Days average</div>
-              <div>• Unanswered / Pending Rate: 70.24%</div>
-              <div>• Decline Rate: 27.40%</div>
+              <div>• Unanswered / Pending Rate: 51.01%</div>
+              <div>• Decline Rate: 42.51% (86.78% of decided)</div>
             </div>
           </div>
 

@@ -19,6 +19,7 @@ build/
 /ceo_monitor
 *.cert
 chrome_data/
+.claude/
 .claude/worktrees/
 clock-app/
 /colibri-studio
