@@ -2241,7 +2241,7 @@
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-11T16:10:40.546Z",
-    "last_activity": "2026-11-20T22:46:33.585283",
+    "last_activity": "2026-11-20T22:55:52.991463",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=8886551138"
   },
@@ -2302,6 +2302,7 @@
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-12T10:49:38.195Z",
+    "last_activity": "2026-11-20T22:54:49.108678",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=9439389878"
   },
@@ -2818,7 +2819,33 @@
     "source": "whatsapp_bridge",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-20T17:01:23.927Z",
-    "last_activity": "2026-11-20T17:16:33.303Z",
+    "last_activity": "2026-11-20T17:25:52.671Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com"
+  },
+  "9652194849": {
+    "phone": "9652194849",
+    "full_phone": "+91 9652194849",
+    "name": "Anandeshi Supriya",
+    "pid": "bSH26432234",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-20T22:53:43.786015",
+    "last_activity": "2026-11-20T22:53:48.554735",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=bSH26432234"
+  },
+  "8001718486": {
+    "phone": "8001718486",
+    "full_phone": "+91 8001718486",
+    "name": "Lead 8001718486",
+    "pid": "",
+    "email": "",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-20T17:23:46.827Z",
+    "last_activity": "2026-11-20T22:53:47.165577",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com"
   }

@@ -118385,7 +118385,10 @@
     "Delivery_Status": "Delivered",
     "Viewed_Status": "Viewed",
     "Last_Sync": "2026-11-20 22:03:34 IST",
-    "Viewed_Date": "20261119071103"
+    "Viewed_Date": "20261119071103",
+    "Phone": "+91 9652194849",
+    "Clean_Phone": "9652194849",
+    "WhatsApp_Sent": true
   },
   {
     "PID": "5SH13313521",
