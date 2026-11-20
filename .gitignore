@@ -160,3 +160,6 @@ linkedin_outreach_bot
 !/.gitignore
 !/.gitmodules
 !/.env.example
+
+# Claude IDE settings
+.claude/

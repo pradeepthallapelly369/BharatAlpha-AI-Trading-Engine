@@ -150,9 +150,14 @@ def dispatch_applications(live=False, max_limit=MAX_PER_DAY):
                 break
         if not pdf_path:
             # Fallback to general master ATS resume if exists
-            fallback = "/home/upc/Downloads/Pradeep_Thallapelly_ATS_Resume.pdf"
-            if os.path.exists(fallback):
-                pdf_path = fallback
+            for candidate_fb in [
+                "/home/upc/Downloads/Pradeep_Thallapelly_Resume_Senior_DE.pdf",
+                "/home/upc/Downloads/Pradeep_Thallapelly_ATS_Resume.pdf",
+                os.path.join(PROJECT_ROOT, "profile", "Pradeep_Thallapelly_Resume.pdf"),
+            ]:
+                if os.path.exists(candidate_fb):
+                    pdf_path = candidate_fb
+                    break
 
         if target_email:
             # Email outreach path
