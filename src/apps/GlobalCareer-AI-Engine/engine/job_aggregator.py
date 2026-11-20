@@ -338,12 +338,13 @@ def scrape_jobspy_portal(portal, queries=None):
 
     for query in queries:
         try:
+            jobspy_hours = int(os.environ.get("JOBSPY_HOURS_OLD", "168"))  # 7 days for fresh postings
             kwargs = {
                 "site_name": [site],
                 "search_term": query,
                 "location": "Remote",
                 "results_wanted": JOBSPY_RESULTS_PER_QUERY,
-                "hours_old": HOURS_OLD_THRESHOLD,
+                "hours_old": jobspy_hours,
             }
             if site == "linkedin":
                 kwargs["country_linkedin"] = country
@@ -465,12 +466,28 @@ def aggregate_all_jobs(max_workers=10):
         "Kuwait", "Japan", "South Korea", "Hong Kong", "Taiwan",
         "South Africa", "Israel", "New Zealand"
     ]]
-    logger.info(f"  🔍 Scraping {len(priority_jobspy)} priority JobSpy portals...")
     jobspy_max = int(os.environ.get("JOBSPY_MAX_PORTALS", "5"))
-    queries_count = int(os.environ.get("JOBSPY_QUERIES_COUNT", "1"))
-    for portal in priority_jobspy[:jobspy_max]:
+    
+    # Dynamic Query Rotation across niches (Data Engineering, BI/Qlik, Migration/Modern Stack)
+    current_hour_idx = int(time.time() // 3600)
+    q_len = len(COMPACT_QUERIES)
+    q_offset = (current_hour_idx * 2) % q_len
+    # Select 2 distinct queries rotating across scan cycles
+    active_queries = [
+        COMPACT_QUERIES[q_offset % q_len],
+        COMPACT_QUERIES[(q_offset + 3) % q_len],
+    ]
+    logger.info(f"  🔄 Dynamic search query rotation: {active_queries}")
+
+    # Dynamic Portal Rotation across priority countries & regions
+    p_len = len(priority_jobspy)
+    p_offset = (current_hour_idx * 3) % p_len if p_len > 0 else 0
+    rotated_portals = (priority_jobspy[p_offset:] + priority_jobspy[:p_offset])[:jobspy_max] if p_len > 0 else priority_jobspy[:jobspy_max]
+    logger.info(f"  🌍 Scraping {len(rotated_portals)} rotated JobSpy portals: {[p['name'] for p in rotated_portals]}")
+
+    for portal in rotated_portals:
         try:
-            jobs = scrape_jobspy_portal(portal, COMPACT_QUERIES[:queries_count])
+            jobs = scrape_jobspy_portal(portal, active_queries)
             count = 0
             for job in jobs:
                 h = _job_hash(job.get("title", ""), job.get("company", ""), job.get("url", ""))

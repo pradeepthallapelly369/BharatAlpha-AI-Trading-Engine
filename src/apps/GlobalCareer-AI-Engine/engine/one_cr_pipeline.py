@@ -78,29 +78,47 @@ def score_value(row) -> int:
 
 
 def select_targets(limit: int, min_match: int, include_sent: bool):
+    from engine.application_tracker import get_acted_job_identifiers
+    acted_ids, acted_urls = get_acted_job_identifiers()
+
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
-    excluded = ("Applied", "Emailed", "Rejected")
+    excluded = ("Applied", "Emailed", "Rejected", "Auto-Tailored")
     placeholders = ",".join("?" * len(excluded))
     sql = f"""
         SELECT * FROM applications
-        WHERE match_score >= ? AND status NOT IN ({placeholders})
+        WHERE match_score >= ? 
+          AND status NOT IN ({placeholders})
+          AND (cold_email_sent IS NULL OR cold_email_sent = 0)
         ORDER BY match_score DESC, created_at DESC
     """
     params = [min_match] + list(excluded)
-    rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
+    raw_rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
     conn.close()
 
     if include_sent:
         conn = sqlite3.connect(DB_PATH)
         conn.row_factory = sqlite3.Row
-        rows = [dict(r) for r in conn.execute(
+        raw_rows = [dict(r) for r in conn.execute(
             "SELECT * FROM applications WHERE match_score >= ? ORDER BY match_score DESC", (min_match,)
         ).fetchall()]
         conn.close()
 
-    rows.sort(key=lambda r: (score_value(r), r.get("match_score") or 0), reverse=True)
-    return rows[:limit]
+    filtered_rows = []
+    seen_urls = set()
+    for r in raw_rows:
+        jid = str(r.get("id", "")).strip()
+        jurl = str(r.get("url", "")).split("?")[0].rstrip("/").lower()
+        if not include_sent and (jid in acted_ids or (jurl and jurl in acted_urls)):
+            continue
+        if jurl and jurl in seen_urls:
+            continue
+        if jurl:
+            seen_urls.add(jurl)
+        filtered_rows.append(r)
+
+    filtered_rows.sort(key=lambda r: (score_value(r), r.get("match_score") or 0), reverse=True)
+    return filtered_rows[:limit]
 
 
 def safe_dirname(text: str) -> str:
