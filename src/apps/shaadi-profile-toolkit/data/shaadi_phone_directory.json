@@ -1052,6 +1052,7 @@
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-02T00:10:27.351057",
+    "last_activity": "2026-11-20T22:52:16.669189",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=0SH94847311"
   },
