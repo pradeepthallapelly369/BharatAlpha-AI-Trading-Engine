@@ -1,0 +1,27 @@
+30% faster dashboard queries across 100+ migrated models.
+
+That was the scorecard when we moved a Tier-1 UK bank off legacy Qlik and onto Databricks SQL with dbt without missing a single financial reporting deadline.
+
+I didn't expect it to go that smoothly.
+
+Most engineering leaders assume BI warehouse migrations stall because front-end charts don't look identical to business users, but the real nightmare is always unvalidated business logic quietly rotting inside legacy load scripts.
+
+Over five years, that bank had accumulated synthetic table joins that doubled row counts, undocumented chart variables overriding data models, and obscure set analysis expressions nobody understood.
+
+If your analysts try to catch that drift by manually eyeballing numbers in Excel, you've already lost the battle.
+
+We didn't let them.
+
+Instead, we split the legacy transformations into clean dbt staging, intermediate, and reporting layers, while replacing brute-force full table scans with date partitioning and incremental models in Delta Lake.
+
+Then we put automated grain-level reconciliation tests directly into our CI/CD pipeline.
+
+Every pull request tested legacy extracts against Databricks tables row by row. If row 14,000 diverged by even 0.1%, our build broke immediately and we didn't push.
+
+The payoff was huge: our month-end financial reporting queries dropped from 45 minutes down to 3 minutes, and we didn't break a single SLA.
+
+A dashboard migration isn't a cosmetic UI redesign. It's an engineering contract.
+
+How does your team verify data parity before pulling the plug on legacy BI?
+
+#DataEngineering #Databricks #dbt

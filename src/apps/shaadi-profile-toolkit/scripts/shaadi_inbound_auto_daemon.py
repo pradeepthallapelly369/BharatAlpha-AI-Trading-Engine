@@ -81,13 +81,13 @@ def is_already_sent_history(phone=None, pid=None):
     if pid:
         pid_clean = str(pid).strip()
         pid_digits = ''.join(c for c in pid_clean if c.isdigit())
-        if pid_clean in wa_dispatched:
-            return True, f"PID {pid_clean} in whatsapp_dispatched.json"
+        if pid_clean in wa_dispatched and wa_dispatched[pid_clean].get('status') in ['WhatsApp Dispatched', 'Replied']:
+            return True, f"PID {pid_clean} dispatched in whatsapp_dispatched.json"
         if pid_clean in reg.get('profile_ids', {}):
             return True, f"PID {pid_clean} in sent_registry"
         if pid_digits and len(pid_digits) >= 6:
-            if any(pid_digits in k for k in wa_dispatched.keys()):
-                return True, f"PID digits {pid_digits} in whatsapp_dispatched.json"
+            if any(pid_digits in k and wa_dispatched[k].get('status') in ['WhatsApp Dispatched', 'Replied'] for k in wa_dispatched.keys()):
+                return True, f"PID digits {pid_digits} dispatched in whatsapp_dispatched.json"
             if pid_digits in reg.get('profile_ids', {}):
                 return True, f"PID digits {pid_digits} in sent_registry"
         for q_item in queue:
@@ -102,10 +102,11 @@ def is_already_sent_history(phone=None, pid=None):
         if phone10 in reg.get('phones', {}) or phone12 in reg.get('phones', {}):
             return True, f"Phone +{phone12} in sent_registry"
         for dpid, dinfo in wa_dispatched.items():
-            dp = str(dinfo.get('phone', ''))
-            dp_digits = ''.join(c for c in dp if c.isdigit())
-            if dp_digits[-10:] == phone10:
-                return True, f"Phone +{phone12} in whatsapp_dispatched under {dpid}"
+            if dinfo.get('status') in ['WhatsApp Dispatched', 'Replied']:
+                dp = str(dinfo.get('phone', ''))
+                dp_digits = ''.join(c for c in dp if c.isdigit())
+                if dp_digits[-10:] == phone10:
+                    return True, f"Phone +{phone12} in whatsapp_dispatched under {dpid}"
         for q_item in queue:
             qp = str(q_item.get('phone', ''))
             qp_digits = ''.join(c for c in qp if c.isdigit())
@@ -528,7 +529,7 @@ def run_inbound_cycle():
             log(f'Successfully queued WhatsApp message for {name} ({target_pid}) at +{clean_phone}.')
             if sync_contact_to_crm:
                 try:
-                    sync_contact_to_crm(mobile, pid=target_pid, name=name, email=email, status='WhatsApp Dispatched', rebuild=True)
+                    sync_contact_to_crm(mobile, pid=target_pid, name=name, email=email, status='Queued', rebuild=True)
                     log(f'✓ Auto-synced {name} (+{clean_phone}) into WhatsApp CRM & rebuilt dashboards!')
                 except Exception as e_sync:
                     log(f'Notice: Error syncing to WhatsApp CRM: {e_sync}')

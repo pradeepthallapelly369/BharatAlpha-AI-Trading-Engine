@@ -19,6 +19,7 @@ build/
 /ceo_monitor
 *.cert
 chrome_data/
+.claude/
 .claude/worktrees/
 clock-app/
 /colibri-studio
@@ -116,6 +117,8 @@ shaadi_beacon_queue_2000.json
 /mattpocock-skills/
 /rea/
 /superpowers-repo/
+community-plugins/
+/community-plugins/
 /claude_fastapi_gateway.py
 
 # WhatsApp QR Code ephemeral authentication tokens

@@ -1,0 +1,116 @@
+{
+  "run": "2026-11-15_0700",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 8,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "Senior Data Engineer (Azure Databricks + dbt) | EU Remote Only \ud83c\uddea\ud83c\uddfa",
+      "company": "Valletta.Software | AI-Care",
+      "url": "https://www.linkedin.com/jobs/view/4487460846",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/VallettaSoftware__AI-Care_Senior_Data_Engineer_Azure_Databricks__dbt__EU_Remote_Only_li_485"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4486034233",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_-55"
+    },
+    {
+      "title": "Senior Qlik Sense Developer",
+      "company": "IT Alliance Australia",
+      "url": "https://www.linkedin.com/jobs/view/4490099237",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/IT_Alliance_Australia_Senior_Qlik_Sense_Developer_li_-55"
+    },
+    {
+      "title": "Azure Databricks Administrator - Remote (EST) // W2 // GC or USC",
+      "company": "SIDRAM TECHNOLOGIES",
+      "url": "https://www.linkedin.com/jobs/view/4490368304",
+      "match_score": 85,
+      "location": "Atlanta, GA",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/SIDRAM_TECHNOLOGIES_Azure_Databricks_Administrator_-_Remote_EST__W2__GC_or_USC_li_-44"
+    },
+    {
+      "title": "Senior Databricks Engineer",
+      "company": "MACHINE LEARNING TECHNOLOGIES LLC",
+      "url": "https://www.linkedin.com/jobs/view/4489261899",
+      "match_score": 85,
+      "location": "Austin, TX",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/MACHINE_LEARNING_TECHNOLOGIES_LLC_Senior_Databricks_Engineer_li_447"
+    },
+    {
+      "title": "Senior Data Analyst \u2013 SQL, Python, Power BI & Snowflake | Freelance",
+      "company": "TINES DIGITAL",
+      "url": "https://www.linkedin.com/jobs/view/4488881491",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/TINES_DIGITAL_Senior_Data_Analyst__SQL_Python_Power_BI__Snowflake__Freelan_li_-19"
+    },
+    {
+      "title": "On-Premise Business Intelligence Developer / Microsoft Power BI Developer - REMOTE",
+      "company": "Chandra Technologies, Inc",
+      "url": "https://www.linkedin.com/jobs/view/4486623942",
+      "match_score": 85,
+      "location": "Washington, DC",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/Chandra_Technologies_Inc_On-Premise_Business_Intelligence_Developer__Microsoft_Power__li_393"
+    },
+    {
+      "title": "Senior Microsoft Power BI Developer",
+      "company": "HonorVet Technologies",
+      "url": "https://www.linkedin.com/jobs/view/4488199511",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-15_0700/HonorVet_Technologies_Senior_Microsoft_Power_BI_Developer_li_539"
+    }
+  ]
+}

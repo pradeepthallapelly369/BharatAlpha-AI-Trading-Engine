@@ -437,8 +437,13 @@ client.on("ready", async () => {
 
         try {
             const numberDetails = await client.getNumberId(cleanPhone);
-            const targetId = cleanPhone + "@c.us"; // ALWAYS send to phone@c.us, NEVER @lid
-            
+            if (!numberDetails) {
+                log("Failed: +" + cleanPhone + " is not registered on WhatsApp.");
+                console.log(JSON.stringify({ success: false, not_on_whatsapp: true, phone: cleanPhone }));
+                await client.destroy();
+                process.exit(1);
+            }
+            const targetId = numberDetails._serialized;
             log("Sending autonomous message to +" + cleanPhone + " (target ID: " + targetId + ")...");
             const sendResult = await client.sendMessage(targetId, targetMessage);
             const msgId = sendResult && sendResult.id ? sendResult.id._serialized : "sent_ok";
@@ -505,7 +510,13 @@ function startQueuePoller() {
                 log("[Daemon] Resolving recipient ID for " + (name || candidate_id) + " (+" + cleanPhone + ")...");
                 try {
                     const numberDetails = await client.getNumberId(cleanPhone);
-                    const targetId = cleanPhone + "@c.us"; // ALWAYS send to phone@c.us, NEVER @lid
+                    if (!numberDetails) {
+                        log("[Daemon] Notice: +" + cleanPhone + " is NOT registered on WhatsApp. Skipping send.");
+                        recordSent(cleanPhone, candidate_id, name, "not_on_whatsapp");
+                        isProcessing = false;
+                        return;
+                    }
+                    const targetId = numberDetails._serialized;
                     log("[Daemon] Dispatched to +" + cleanPhone + " (target: " + targetId + ")...");
                     const sendResult = await client.sendMessage(targetId, message);
                     const msgId = sendResult && sendResult.id ? sendResult.id._serialized : "sent_ok";

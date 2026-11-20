@@ -1,0 +1,9 @@
+{
+  "status": "sleeping_until_midnight",
+  "batch": "Batch 1",
+  "total_approved": 500,
+  "dispatched_today": 200,
+  "remaining": 61,
+  "wake_up_seconds": 80977,
+  "last_updated": "2026-11-20 01:31:27 IST"
+}

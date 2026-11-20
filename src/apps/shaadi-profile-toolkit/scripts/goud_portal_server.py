@@ -269,21 +269,36 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 return
         elif self.path == '/api/approve':
             pids = data.get('pids', [])
+            batch_id = data.get('batch_id')
             if pids:
                 try:
                     for d_path in ['/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data', '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data']:
                         os.makedirs(d_path, exist_ok=True)
+                        if batch_id:
+                            with open(os.path.join(d_path, f'approved_batch{batch_id}_pids.json'), 'w', encoding='utf-8') as f:
+                                json.dump(pids, f, indent=2)
                         with open(os.path.join(d_path, 'today_approved_33_gunas.json'), 'w', encoding='utf-8') as f:
                             json.dump({'timestamp': '2026-11-08T15:43:00', 'approved_count': len(pids), 'approved_pids': pids}, f, indent=2)
-                        with open(os.path.join(d_path, 'user_approved_pids.json'), 'w', encoding='utf-8') as f:
-                            json.dump(pids, f, indent=2)
+                        
+                        u_file = os.path.join(d_path, 'user_approved_pids.json')
+                        existing = []
+                        if os.path.exists(u_file):
+                            try:
+                                with open(u_file, 'r', encoding='utf-8') as f:
+                                    existing = json.load(f)
+                            except Exception:
+                                existing = []
+                        merged = list(dict.fromkeys(existing + pids))
+                        with open(u_file, 'w', encoding='utf-8') as f:
+                            json.dump(merged, f, indent=2)
                 except Exception as e:
                     print(f'Error saving approved pids: {e}')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
-            self.wfile.write(json.dumps({'success': True, 'approved_count': len(pids), 'message': f'Successfully approved {len(pids)} profiles for 33/36 Gunas outreach!'}).encode('utf-8'))
+            batch_msg = f' (Batch {batch_id})' if batch_id else ''
+            self.wfile.write(json.dumps({'success': True, 'approved_count': len(pids), 'batch_id': batch_id, 'message': f'Successfully approved {len(pids)} profiles{batch_msg}!'}).encode('utf-8'))
             return
         elif self.path == '/api/dispatch-remaining':
             browser_ex = data.get('excluded_pids', [])

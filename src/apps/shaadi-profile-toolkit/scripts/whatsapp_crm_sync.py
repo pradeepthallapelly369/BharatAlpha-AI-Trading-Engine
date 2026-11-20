@@ -150,29 +150,30 @@ def sync_contact_to_crm(phone, pid=None, name=None, email=None, status='WhatsApp
             wd[d_key]['profile_id'] = resolved_pid
     save_json_multi('whatsapp_dispatched.json', wd)
 
-    # 3. Update sent_registry.json
-    sr = load_json_multi('whatsapp_sent_registry.json', default={'phones': {}, 'profile_ids': {}, 'updated_at': now_iso})
-    if 'phones' not in sr: sr['phones'] = {}
-    if 'profile_ids' not in sr: sr['profile_ids'] = {}
+    # 3. Update sent_registry.json ONLY if actually Dispatched or Sent or Replied
+    if status in ['WhatsApp Dispatched', 'Sent', 'Replied']:
+        sr = load_json_multi('whatsapp_sent_registry.json', default={'phones': {}, 'profile_ids': {}, 'updated_at': now_iso})
+        if 'phones' not in sr: sr['phones'] = {}
+        if 'profile_ids' not in sr: sr['profile_ids'] = {}
 
-    sr_entry = sr['phones'].get(phone10, {})
-    sr_entry.update({
-        'phone10': phone10,
-        'full_phone': phone12,
-        'profile_id': resolved_pid or sr_entry.get('profile_id', 'unknown'),
-        'name': clean_name or sr_entry.get('name', 'Unknown'),
-        'first_sent_at': sr_entry.get('first_sent_at', now_iso),
-        'last_sent_at': now_iso,
-        'send_count': (sr_entry.get('send_count', 0) + 1),
-        'message_id': message_id
-    })
-    sr['phones'][phone10] = sr_entry
-    sr['phones'][phone12] = sr_entry
-    if resolved_pid:
-        sr['profile_ids'][str(resolved_pid)] = phone10
+        sr_entry = sr['phones'].get(phone10, {})
+        sr_entry.update({
+            'phone10': phone10,
+            'full_phone': phone12,
+            'profile_id': resolved_pid or sr_entry.get('profile_id', 'unknown'),
+            'name': clean_name or sr_entry.get('name', 'Unknown'),
+            'first_sent_at': sr_entry.get('first_sent_at', now_iso),
+            'last_sent_at': now_iso,
+            'send_count': (sr_entry.get('send_count', 0) + 1),
+            'message_id': message_id
+        })
+        sr['phones'][phone10] = sr_entry
+        sr['phones'][phone12] = sr_entry
+        if resolved_pid:
+            sr['profile_ids'][str(resolved_pid)] = phone10
 
-    save_json_multi('whatsapp_sent_registry.json', sr, is_service=True)
-    save_json_multi('whatsapp_sent_registry.json', sr, is_service=False)
+        save_json_multi('whatsapp_sent_registry.json', sr, is_service=True)
+        save_json_multi('whatsapp_sent_registry.json', sr, is_service=False)
 
     # 4. Update shaadi_outreach_master.json if match
     if prof:
