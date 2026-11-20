@@ -1,4 +1,16 @@
 {
+  "3163008046": {
+    "phone": "3163008046",
+    "full_phone": "+91 3163008046",
+    "name": "Aadya (3163008046)",
+    "pid": "unknown",
+    "email": "",
+    "source": "whatsapp_sent_registry",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-02T17:36:40.482748",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=unknown"
+  },
   "9900086587": {
     "phone": "9900086587",
     "full_phone": "+91 9900086587",
@@ -2228,6 +2240,7 @@
     "source": "whatsapp_crm_sync",
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-11-11T16:10:40.546Z",
+    "last_activity": "2026-11-20T22:46:33.585283",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=8886551138"
   },
@@ -2759,15 +2772,27 @@
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=8568194231"
   },
-  "3163008046": {
-    "phone": "3163008046",
-    "full_phone": "+91 3163008046",
-    "name": "Aadya (3163008046)",
+  "8522054555": {
+    "phone": "8522054555",
+    "full_phone": "+91 8522054555",
+    "name": "Vijetha Kaja",
+    "pid": "VSH82625512",
+    "email": "gangabhavani131268@gmail.com",
+    "source": "whatsapp_crm_sync",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-20T17:42:23.289145",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com/profile?profileid=VSH82625512"
+  },
+  "9953315858": {
+    "phone": "9953315858",
+    "full_phone": "+91 9953315858",
+    "name": "Lead 9953315858",
     "pid": "unknown",
     "email": "",
-    "source": "whatsapp_sent_registry",
-    "status": "WhatsApp Dispatched",
-    "sent_at": "2026-11-02T17:36:40.482748",
+    "source": "whatsapp_crm_sync",
+    "status": "Replied",
+    "sent_at": "2026-11-20T12:12:26.171Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=unknown"
   },
@@ -2782,5 +2807,18 @@
     "sent_at": "2026-11-11T21:26:57.925599",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=unknown"
+  },
+  "0468131929": {
+    "phone": "0468131929",
+    "full_phone": "+91 0468131929",
+    "name": "Lead 0468131929",
+    "pid": "",
+    "email": "",
+    "source": "whatsapp_bridge",
+    "status": "WhatsApp Dispatched",
+    "sent_at": "2026-11-20T17:01:23.927Z",
+    "last_activity": "2026-11-20T17:16:33.303Z",
+    "message_id": "sent_ok",
+    "profile_url": "https://my.shaadi.com"
   }
 }

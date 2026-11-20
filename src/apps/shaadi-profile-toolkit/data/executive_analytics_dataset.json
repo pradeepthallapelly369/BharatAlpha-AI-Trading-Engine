@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Shaadi.com Partner Search Intelligence & Executive Analytics",
-    "generated_at": "2026-11-20 17:05:45 IST",
+    "generated_at": "2026-11-20 22:05:09 IST",
     "candidate_name": "Pradeep Thallapelly",
     "candidate_role": "Senior Data Engineer (Remote)",
     "candidate_location": "Hyderabad, Telangana (Native: Warangal)",
@@ -20,7 +20,7 @@
     "rejection_rate_pct": 88.25,
     "pending_rate_pct": 48.05,
     "total_mutual_matches": 14,
-    "total_conversations": 232,
+    "total_conversations": 234,
     "active_conversations": 139,
     "meaningful_conversations": 42,
     "response_rate_pct": 51.95,
@@ -49,15 +49,15 @@
     },
     {
       "stage_name": "4. Active Conversations",
-      "volume": 232,
-      "conversion_pct": 128.89,
+      "volume": 234,
+      "conversion_pct": 130.0,
       "dropoff_pct": 0.0
     },
     {
       "stage_name": "5. Meaningful Dialogue",
       "volume": 42,
-      "conversion_pct": 18.1,
-      "dropoff_pct": 81.9
+      "conversion_pct": 17.95,
+      "dropoff_pct": 82.05
     },
     {
       "stage_name": "6. Mutual Family Connect",
