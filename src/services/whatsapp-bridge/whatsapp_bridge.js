@@ -414,8 +414,9 @@ client.on("ready", async () => {
             process.exit(1);
         }
 
-        let cleanPhone = targetPhone;
-        if (cleanPhone.length === 10) {
+        const rawPhone = String(targetPhone || "").trim();
+        let cleanPhone = rawPhone.replace(/[^0-9]/g, "");
+        if (cleanPhone.length === 10 && !rawPhone.startsWith("+") && !cleanPhone.startsWith("65")) {
             cleanPhone = "91" + cleanPhone;
         }
 
@@ -491,8 +492,11 @@ function startQueuePoller() {
                 fs.writeFileSync(queueFile, JSON.stringify(queue, null, 2));
 
                 const { phone, message, candidate_id, name } = item;
-                let cleanPhone = (phone || "").replace(/[^0-9]/g, "");
-                if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+                const rawPhone = String(phone || "").trim();
+                let cleanPhone = rawPhone.replace(/[^0-9]/g, "");
+                if (cleanPhone.length === 10 && !rawPhone.startsWith("+") && !cleanPhone.startsWith("65")) {
+                    cleanPhone = "91" + cleanPhone;
+                }
 
                 if (!cleanPhone || cleanPhone.length < 10 || !message) {
                     log("[Daemon] Skipping invalid queue item: " + JSON.stringify(item));

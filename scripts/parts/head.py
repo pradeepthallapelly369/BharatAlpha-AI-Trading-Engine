@@ -4,7 +4,7 @@ def get_head():
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Executive Partner Search Intelligence & Analytics • Shaadi.com Enterprise</title>
+  <title>Analysis Portal • Shaadi.com Partner Search Intelligence & Analytics</title>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

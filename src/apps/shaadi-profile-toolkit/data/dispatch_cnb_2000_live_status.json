@@ -1,9 +1,15 @@
 {
-  "status": "sleeping_until_midnight",
-  "batch": "Batch 1",
-  "total_approved": 500,
-  "dispatched_today": 200,
-  "remaining": 61,
-  "wake_up_seconds": 80977,
-  "last_updated": "2026-11-20 01:31:27 IST"
+  "status": "sending",
+  "batch": "Batch 2",
+  "total_approved": 476,
+  "dispatched_today": 40,
+  "daily_limit": 200,
+  "remaining": 255,
+  "current_candidate": {
+    "pid": "DSH67922148",
+    "name": "Ashna Suri",
+    "income": "INR INR 15 Lakh to 20 Lakh",
+    "city": "Bengaluru"
+  },
+  "last_updated": "2026-11-22 00:17:12 IST"
 }

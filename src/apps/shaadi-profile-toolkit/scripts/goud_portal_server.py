@@ -71,9 +71,10 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         clean_path = self.path.split('?')[0].split('#')[0]
 
-        # Directly serve Executive Analytics Dashboard routes
+        # Directly serve Analysis Portal (Executive Analytics Dashboard) routes
         if clean_path in ['/analytics', '/analytics.html', '/executive', '/executive.html',
-                          '/partner_search_executive_dashboard.html']:
+                          '/analysis', '/analysis.html', '/analysis-portal', '/analysis_portal',
+                          '/analysis_portal.html', '/partner_search_executive_dashboard.html']:
             exec_file = os.path.join(DASHBOARD_DIR, 'partner_search_executive_dashboard.html')
             if not os.path.exists(exec_file):
                 exec_file = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html'
@@ -91,10 +92,12 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
 
-        # Directly serve Shaadi_Suite_Portal.html for root and default portal routes
+        # Directly serve Shaadi Portal for root and default portal routes
         if clean_path in ['/', '', '/index.html', '/dashboard.html', '/goud_matrimony_portal.html',
-                          '/Shaadi_Live_Dashboard.html', '/Shaadi_Suite_Portal.html', '/before_batch.html',
-                          '/beacon.html', '/Shaadi_Before_Batch_Dashboard.html',
+                          '/Shaadi_Live_Dashboard.html', '/Shaadi_Suite_Portal.html', '/shaadi_portal.html',
+                          '/shaadi_portal', '/shaadi-portal', '/shaadi-portal.html', '/shaadi',
+                          '/portal', '/before_batch.html', '/beacon.html',
+                          '/Shaadi_Before_Batch_Dashboard.html',
                           '/Shaadi_Visitor_Beacon_Tracker.html', '/Shaadi_Visual_Curation_Deck.html',
                           '/Shaadi_Next_200_Queue.html']:
             self.send_response(200)
@@ -225,15 +228,15 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
             except Exception:
                 try:
                     ps = subprocess.check_output(['pgrep', '-f', 'dispatch_33_gunas_293_two_phase.py']).decode().strip()
-                if ps:
-                    status = state.get('phase', 'running')
-            except Exception:
-                try:
-                    ps2 = subprocess.check_output(['pgrep', '-f', 'dispatch_goud_remaining.py']).decode().strip()
-                    if ps2:
-                        status = 'running'
+                    if ps:
+                        status = state.get('phase', 'running')
                 except Exception:
-                    status = state.get('phase', 'idle')
+                    try:
+                        ps2 = subprocess.check_output(['pgrep', '-f', 'dispatch_goud_remaining.py']).decode().strip()
+                        if ps2:
+                            status = 'running'
+                    except Exception:
+                        status = state.get('phase', 'idle')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
