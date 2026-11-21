@@ -14,7 +14,7 @@ def get_header():
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-display font-bold text-lg md:text-xl text-white tracking-tight flex items-center gap-2">
-              Shaadi.com <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Partner Search Intelligence</span>
+              Analysis Portal <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">• Partner Search Intelligence</span>
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full uppercase tracking-wider">Executive Edition</span>
           </div>
@@ -24,9 +24,9 @@ def get_header():
 
       <!-- Candidate Baseline & Quick Controls -->
       <div class="flex flex-wrap items-center gap-2 lg:gap-3">
-        <!-- Switch to Shaadi Suite Portal Button -->
-        <a href="/Shaadi_Suite_Portal.html" class="px-3 py-1.5 rounded-lg bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/30 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm" title="Switch to Shaadi Suite Operational Candidate Hub & WhatsApp CRM">
-          <span>💍 Shaadi Suite Portal</span>
+        <!-- Switch to Shaadi Portal Button -->
+        <a href="/shaadi_portal.html" class="px-3 py-1.5 rounded-lg bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/30 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm" title="Switch to Shaadi Portal Operational Candidate Hub & WhatsApp CRM">
+          <span>💍 Shaadi Portal</span>
         </a>
 
         <!-- Candidate Profile Badge -->

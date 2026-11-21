@@ -1,9 +1,15 @@
 {
-  "status": "sleeping_until_midnight",
-  "batch": "Batch 1",
-  "total_approved": 500,
-  "dispatched_today": 200,
-  "remaining": 61,
-  "wake_up_seconds": 80977,
-  "last_updated": "2026-11-20 01:31:27 IST"
+  "status": "sending",
+  "batch": "Batch 2",
+  "total_approved": 476,
+  "dispatched_today": 37,
+  "daily_limit": 200,
+  "remaining": 258,
+  "current_candidate": {
+    "pid": "1SH88485244",
+    "name": "Kanika Kohli",
+    "income": "USD Dont want to specify",
+    "city": "Calgary"
+  },
+  "last_updated": "2026-11-22 00:16:01 IST"
 }

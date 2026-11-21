@@ -28,17 +28,22 @@ CLAUDE_DATA_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/
 
 OUT_PORTAL_PATHS = [
     os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html'),
+    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/shaadi_portal.html'),
     os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/index.html'),
     os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/dashboard.html'),
     '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html',
+    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/shaadi_portal.html',
     '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/index.html',
     '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/dashboard.html',
     '/home/upc/Documents/Shaadi_Suite_Portal.html',
+    '/home/upc/Documents/shaadi_portal.html',
     '/home/upc/Documents/dashboard.html',
     os.path.join(WORKSPACE_ROOT, 'Shaadi_Suite_Portal.html'),
+    os.path.join(WORKSPACE_ROOT, 'shaadi_portal.html'),
     os.path.join(WORKSPACE_ROOT, 'dashboard.html'),
     os.path.join(WORKSPACE_ROOT, 'index.html'),
     '/home/upc/every_thing_claude/Shaadi_Suite_Portal.html',
+    '/home/upc/every_thing_claude/shaadi_portal.html',
     '/home/upc/every_thing_claude/dashboard.html',
     '/home/upc/every_thing_claude/index.html'
 ]
@@ -402,7 +407,7 @@ def main():
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>💍 Shaadi Elite AI • Centralized Command & Matchmaking App</title>
+  <title>💍 Shaadi Portal • Centralized Command & Matchmaking App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -489,7 +494,7 @@ def main():
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-base font-bold font-display tracking-tight text-white">Shaadi Elite AI</h1>
+          <h1 class="text-base font-bold font-display tracking-tight text-white">Shaadi Portal</h1>
           <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase tracking-wider">Central v4.0</span>
           <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ALL PIPELINES LIVE
@@ -532,8 +537,8 @@ def main():
 
     <!-- RIGHT ACTION PILLS -->
     <div class="flex items-center gap-3">
-      <a href="/partner_search_executive_dashboard.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Open Executive Decision Intelligence & BI Cockpit">
-        <span>📊 Executive Analytics</span>
+      <a href="/analysis_portal.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Open Analysis Portal (Executive Decision Intelligence & BI Cockpit)">
+        <span>📊 Analysis Portal</span>
       </a>
       <div id="metaCooldownPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 font-mono">
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>

@@ -309,8 +309,12 @@ def daemonize():
         f.write(str(os.getpid()))
 
 def run_dispatch_loop(args):
+    batch_num = getattr(args, 'batch', 2)
+    batch_data_file = os.path.join(PRIMARY_DATA_DIR, f'cnb_batch{batch_num}_500.json')
+    batch_approved_file = os.path.join(PRIMARY_DATA_DIR, f'approved_batch{batch_num}_pids.json')
+
     log("=" * 70)
-    log("🚀 STARTING AUTONOMOUS 200/DAY DISPATCH DAEMON (BATCH 1: 500 CANDIDATES)")
+    log(f"🚀 STARTING AUTONOMOUS 200/DAY DISPATCH DAEMON (BATCH {batch_num}: 500 CANDIDATES)")
     log("=" * 70)
 
     state = load_session_state()
@@ -322,9 +326,14 @@ def run_dispatch_loop(args):
 
     # 1. Load candidate dictionary
     all_candidates = []
-    if os.path.exists(BATCH1_DATA_FILE):
-        with open(BATCH1_DATA_FILE, 'r', encoding='utf-8') as f:
+    if os.path.exists(batch_data_file):
+        with open(batch_data_file, 'r', encoding='utf-8') as f:
             all_candidates.extend(json.load(f))
+    for b in range(1, 5):
+        obf = os.path.join(PRIMARY_DATA_DIR, f'cnb_batch{b}_500.json')
+        if obf != batch_data_file and os.path.exists(obf):
+            with open(obf, 'r', encoding='utf-8') as f:
+                all_candidates.extend(json.load(f))
     if os.path.exists(CURATED_2000_FILE):
         with open(CURATED_2000_FILE, 'r', encoding='utf-8') as f:
             all_candidates.extend(json.load(f))
@@ -333,19 +342,19 @@ def run_dispatch_loop(args):
 
     # 2. Determine target PIDs
     target_pids = []
-    if os.path.exists(BATCH1_APPROVED_FILE):
+    if os.path.exists(batch_approved_file):
         try:
-            with open(BATCH1_APPROVED_FILE, 'r', encoding='utf-8') as f:
+            with open(batch_approved_file, 'r', encoding='utf-8') as f:
                 target_pids = json.load(f)
-            log(f"📋 Loaded {len(target_pids)} approved profiles from Batch 1 approved file")
-        except Exception:
-            pass
+            log(f"📋 Loaded {len(target_pids)} approved profiles from Batch {batch_num} approved file")
+        except Exception as e:
+            log(f"⚠️ Error loading {batch_approved_file}: {e}")
 
-    if not target_pids and os.path.exists(BATCH1_DATA_FILE):
-        with open(BATCH1_DATA_FILE, 'r', encoding='utf-8') as f:
-            b1 = json.load(f)
-        target_pids = [c['PID'] for c in b1 if 'PID' in c]
-        log(f"📋 Loaded {len(target_pids)} profiles directly from {BATCH1_DATA_FILE}")
+    if not target_pids and os.path.exists(batch_data_file):
+        with open(batch_data_file, 'r', encoding='utf-8') as f:
+            b_data = json.load(f)
+        target_pids = [c['PID'] for c in b_data if 'PID' in c]
+        log(f"📋 Loaded {len(target_pids)} profiles directly from {batch_data_file}")
 
     # Deduplicate against outreach master
     master_contacted = get_master_contacted_pids()
@@ -356,7 +365,7 @@ def run_dispatch_loop(args):
 
     remaining_pids = [p for p in target_pids if p not in already_done]
 
-    log(f"📊 Batch 1 Target Candidates: {len(target_pids)}")
+    log(f"📊 Batch {batch_num} Target Candidates: {len(target_pids)}")
     log(f"✅ Filtered Out Already Contacted: {len(target_pids) - len(remaining_pids)}")
     log(f"🎯 Fresh Uncontacted Candidates Ready: {len(remaining_pids)}")
     log(f"⚡ Daily Target Rate: {args.daily_limit}/day | Sent Today: {state.get('day_sent', 0)}")
@@ -386,7 +395,7 @@ def run_dispatch_loop(args):
             log(f"🌙 Entering Standby: Sleeping {sleep_secs}s ({hours}h {mins}m {secs}s) until 12:01:05 AM IST midnight renewal...")
             write_live_status({
                 'status': 'sleeping_until_midnight',
-                'batch': 'Batch 1',
+                'batch': f'Batch {batch_num}',
                 'total_approved': len(target_pids),
                 'dispatched_today': state['day_sent'],
                 'remaining': len(remaining_pids),
@@ -435,7 +444,7 @@ def run_dispatch_loop(args):
             'Outreach_Outcome': outcome,
             'Outreach_Timestamp': datetime.now().isoformat(),
             'Sent_Timestamp': datetime.now().isoformat(),
-            'Batch': 'CNB_Batch1_500',
+            'Batch': f'CNB_Batch{batch_num}_500',
             'Note_Sent': note
         }
 
@@ -454,7 +463,7 @@ def run_dispatch_loop(args):
             save_session_state(state)
             write_live_status({
                 'status': 'sending',
-                'batch': 'Batch 1',
+                'batch': f'Batch {batch_num}',
                 'total_approved': len(target_pids),
                 'dispatched_today': state['day_sent'],
                 'daily_limit': args.daily_limit,
@@ -491,7 +500,7 @@ def run_dispatch_loop(args):
                 log(f"🌙 Entering Standby: Sleeping {sleep_secs}s ({hours}h {mins}m) until 12:01:05 AM IST midnight renewal...")
                 write_live_status({
                     'status': 'sleeping_until_midnight',
-                    'batch': 'Batch 1',
+                    'batch': f'Batch {batch_num}',
                     'reason': 'shaadi_quota_reached',
                     'dispatched_today': state['day_sent'],
                     'remaining': len(remaining_pids),
@@ -506,11 +515,12 @@ def run_dispatch_loop(args):
                 time.sleep(5.0)
 
     log("\n" + "=" * 70)
-    log(f"🎉 BATCH 1 DISPATCH RUN COMPLETE: All approved invitations delivered.")
+    log(f"🎉 BATCH {batch_num} DISPATCH RUN COMPLETE: All approved invitations delivered.")
     log("=" * 70)
 
 def main():
-    parser = argparse.ArgumentParser(description="Autonomous 200/Day Dispatch Daemon for Batch 1")
+    parser = argparse.ArgumentParser(description="Autonomous 200/Day Dispatch Daemon for Curated Batches")
+    parser.add_argument("--batch", type=int, default=2, choices=[1, 2, 3, 4], help="Batch number to dispatch (1, 2, 3, 4; default: 2)")
     parser.add_argument("--daily-limit", type=int, default=200, help="Max requests to send per day (default: 200)")
     parser.add_argument("--dry-run", action="store_true", help="Simulate dispatches without calling Shaadi API")
     parser.add_argument("--no-wait", action="store_true", help="Do not wait for midnight renewal if limit hit")

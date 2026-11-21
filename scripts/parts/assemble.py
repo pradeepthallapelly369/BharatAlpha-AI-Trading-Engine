@@ -87,18 +87,23 @@ def main():
         # Worktree toolkit dashboard
         os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html"),
         os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/analytics.html"),
+        os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard/analysis_portal.html"),
         # Worktree root
         os.path.join(WORKSPACE_DIR, "partner_search_executive_dashboard.html"),
         os.path.join(WORKSPACE_DIR, "analytics.html"),
+        os.path.join(WORKSPACE_DIR, "analysis_portal.html"),
         # every_thing_claude toolkit dashboard (served by goud_portal_server)
         "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html",
         "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/analytics.html",
+        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/analysis_portal.html",
         # every_thing_claude root
         "/home/upc/every_thing_claude/partner_search_executive_dashboard.html",
         "/home/upc/every_thing_claude/analytics.html",
+        "/home/upc/every_thing_claude/analysis_portal.html",
         # Documents backup
         "/home/upc/Documents/partner_search_executive_dashboard.html",
-        "/home/upc/Documents/analytics.html"
+        "/home/upc/Documents/analytics.html",
+        "/home/upc/Documents/analysis_portal.html"
     ]
 
     for p in dest_paths:
