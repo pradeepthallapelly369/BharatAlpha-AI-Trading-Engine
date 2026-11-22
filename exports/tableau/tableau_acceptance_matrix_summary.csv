@@ -1,7 +1,7 @@
 Dimension,Segment_Value,Total_Sent,Accepted_Count,Declined_Count,Pending_Count,Decided_Count,Decided_Acceptance_Rate_Pct,Total_Acceptance_Rate_Pct,Wilson_95_CI_Lower_Pct,Wilson_95_CI_Upper_Pct
-Age_Group,25–26,799,45,378,376,423,10.64,5.63,8.05,13.94
-Age_Group,27–29,1751,93,776,882,869,10.7,5.31,8.82,12.93
-Age_Group,30–32,694,49,305,340,354,13.84,7.06,10.63,17.83
+Age_Group,25–26,799,45,379,375,424,10.61,5.63,8.03,13.91
+Age_Group,27–29,1751,93,785,873,878,10.59,5.31,8.73,12.8
+Age_Group,30–32,694,49,308,337,357,13.73,7.06,10.54,17.68
 Age_Group,<25,77,3,42,32,45,6.67,3.9,2.29,17.86
 Income_Tier,< ₹4 LPA,166,7,55,104,62,11.29,4.22,5.58,21.52
 Income_Tier,Above ₹50 LPA,59,4,24,31,28,14.29,6.78,5.7,31.49
@@ -9,15 +9,15 @@ Income_Tier,Entry Level,1,1,0,0,1,100.0,100.0,20.65,100.0
 Income_Tier,Other,109,6,50,53,56,10.71,5.5,5.0,21.47
 Income_Tier,Undisclosed,500,31,230,239,261,11.88,6.2,8.49,16.37
 Income_Tier,₹10–15 LPA,94,6,48,40,54,11.11,6.38,5.19,22.19
-Income_Tier,₹15–20 LPA,442,78,162,202,240,32.5,17.65,26.89,38.66
-Income_Tier,₹20–30 LPA,350,11,182,157,193,5.7,3.14,3.21,9.92
-Income_Tier,₹30L+ / Super Elite,628,11,275,342,286,3.85,1.75,2.16,6.75
+Income_Tier,₹15–20 LPA,442,78,166,198,244,31.97,17.65,26.43,38.06
+Income_Tier,₹20–30 LPA,350,11,184,155,195,5.64,3.14,3.18,9.82
+Income_Tier,₹30L+ / Super Elite,628,11,282,335,293,3.75,1.75,2.11,6.6
 Income_Tier,₹4–7 LPA,108,10,44,54,54,18.52,9.26,10.38,30.84
 Income_Tier,₹7–10 LPA,864,25,431,408,456,5.48,2.89,3.74,7.97
-Region_Tier,Bengaluru Metro,365,13,181,171,194,6.7,3.56,3.96,11.13
+Region_Tier,Bengaluru Metro,365,13,182,170,195,6.67,3.56,3.94,11.07
 Region_Tier,Hyderabad Metro,285,42,119,124,161,26.09,14.74,19.92,33.37
 Region_Tier,International,38,6,24,8,30,20.0,15.79,9.5,37.31
-Region_Tier,Tier-2 Domestic,2633,129,1177,1327,1306,9.88,4.9,8.38,11.62
+Region_Tier,Tier-2 Domestic,2633,129,1189,1315,1318,9.79,4.9,8.3,11.51
 Occupation_Category,Business & Entrepreneur,9,0,6,3,6,0.0,0.0,0.0,39.03
 Occupation_Category,Core Engineering,10,0,4,6,4,0.0,0.0,0.0,48.99
 Occupation_Category,Corporate & Management,151,3,82,66,85,3.53,1.99,1.21,9.87
@@ -31,7 +31,7 @@ Occupation_Category,HR & Talent,43,2,26,15,28,7.14,4.65,1.98,22.65
 Occupation_Category,Healthcare & Medicine,160,7,86,67,93,7.53,4.38,3.69,14.73
 Occupation_Category,Management & Consulting,93,6,45,42,51,11.76,6.45,5.5,23.38
 Occupation_Category,Not Working / Homemaker,208,14,91,103,105,13.33,6.73,8.11,21.14
-Occupation_Category,Other,1280,29,535,716,564,5.14,2.27,3.6,7.29
+Occupation_Category,Other,1280,29,548,703,577,5.03,2.27,3.52,7.12
 Occupation_Category,Other Corporate Roles,323,62,108,153,170,36.47,19.2,29.61,43.93
 Occupation_Category,Software & Data Tech,330,12,192,126,204,5.88,3.64,3.4,10.0
 Occupation_Category,Software & Technology,334,38,146,150,184,20.65,11.38,15.43,27.07
@@ -144,7 +144,7 @@ Caste,Gavara,5,0,1,4,1,0.0,0.0,0.0,79.35
 Caste,Goala,7,0,5,2,5,0.0,0.0,0.0,43.45
 Caste,Goan,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Goswami,1,0,0,1,0,0.0,0.0,0.0,0.0
-Caste,Goud,1185,55,350,780,405,13.58,4.64,10.58,17.26
+Caste,Goud,1185,55,363,767,418,13.16,4.64,10.25,16.74
 Caste,Gounder,6,0,4,2,4,0.0,0.0,0.0,48.99
 Caste,Gowda,7,1,4,2,5,20.0,14.29,3.62,62.45
 Caste,Gudia,2,1,1,0,2,50.0,50.0,9.45,90.55
@@ -373,5 +373,5 @@ Education_Category,MS / M.Tech (Domestic & US),164,6,94,64,100,6.0,3.66,2.78,12.
 Education_Category,Master / Postgrad,137,11,58,68,69,15.94,8.03,9.14,26.33
 Education_Category,Medicine (MBBS / MD),53,1,25,27,26,3.85,1.89,0.68,18.89
 Education_Category,Other,1,0,0,1,0,0.0,0.0,0.0,0.0
-Education_Category,Other / Non-Tech Degree,1198,34,487,677,521,6.53,2.84,4.71,8.98
+Education_Category,Other / Non-Tech Degree,1198,34,500,664,534,6.37,2.84,4.59,8.77
 Education_Category,Professional Degree / Other,198,12,76,110,88,13.64,6.06,7.98,22.34
