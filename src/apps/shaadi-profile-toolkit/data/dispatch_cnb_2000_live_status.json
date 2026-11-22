@@ -2,16 +2,16 @@
   "status": "sending",
   "batch": "Batch 3 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
   "total_approved": 2418,
-  "dispatched_today": 345,
+  "dispatched_today": 339,
   "daily_limit": 99999,
-  "remaining": 1192,
+  "remaining": 1198,
   "current_candidate": {
-    "pid": "MSH92473130",
-    "name": "Deepika Chhabadiya",
-    "income": "INR INR 10 Lakh to 15 Lakh",
-    "city": "Other",
+    "pid": "wSH64087284",
+    "name": "Rashmi Kumari",
+    "income": "INR INR 15 Lakh to 20 Lakh",
+    "city": "Bengaluru",
     "batch": 3,
     "delivery_type": "DIRECT CHAT"
   },
-  "last_updated": "2026-11-23 02:50:17 IST"
+  "last_updated": "2026-11-23 02:47:56 IST"
 }
