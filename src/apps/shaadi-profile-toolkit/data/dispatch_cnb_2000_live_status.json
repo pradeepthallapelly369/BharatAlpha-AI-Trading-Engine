@@ -2,16 +2,16 @@
   "status": "sending",
   "batch": "Batch 3 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
   "total_approved": 2418,
-  "dispatched_today": 343,
+  "dispatched_today": 345,
   "daily_limit": 99999,
-  "remaining": 1194,
+  "remaining": 1192,
   "current_candidate": {
-    "pid": "8SHo8812063",
-    "name": "Software Professional (Other)",
-    "income": "USD Upto USD 40K",
+    "pid": "MSH92473130",
+    "name": "Deepika Chhabadiya",
+    "income": "INR INR 10 Lakh to 15 Lakh",
     "city": "Other",
     "batch": 3,
     "delivery_type": "DIRECT CHAT"
   },
-  "last_updated": "2026-11-23 02:49:37 IST"
+  "last_updated": "2026-11-23 02:50:17 IST"
 }
