@@ -12,6 +12,7 @@ import json
 import re
 import argparse
 from datetime import datetime
+import time
 import subprocess
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +33,45 @@ SERVICE_DIRS = [
     '/home/upc/shaadi-worktree/src/services/whatsapp-bridge'
 ]
 
+def atomic_save_json(filepath, data):
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(filepath)), exist_ok=True)
+        tmp_path = f"{filepath}.tmp.{os.getpid()}.{int(time.time()*1000)}"
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, filepath)
+        return True
+    except Exception as e:
+        print(f"Error atomic saving {filepath}: {e}")
+        return False
+
 def load_json_multi(filename, default=None):
+    if filename == 'whatsapp_sent_registry.json':
+        best_data = {'phones': {}, 'profile_ids': {}, 'updated_at': datetime.now().isoformat()}
+        max_count = 0
+        all_dirs = DATA_DIRS + SERVICE_DIRS
+        check_paths = [os.path.join(d, filename) for d in all_dirs]
+        check_paths += [os.path.join(d, 'whatsapp_sent_registry_master_backup.json') for d in all_dirs]
+        for p in list(dict.fromkeys(check_paths)):
+            if os.path.exists(p):
+                try:
+                    with open(p, 'r', encoding='utf-8') as f:
+                        d = json.load(f)
+                        if isinstance(d, dict):
+                            p_cnt = len(d.get('phones', {}))
+                            if p_cnt > max_count:
+                                max_count = p_cnt
+                                best_data = d
+                except Exception:
+                    pass
+        if max_count >= 200:
+            return best_data
+        if default is not None:
+            return default
+        return best_data
+
     for d in DATA_DIRS + SERVICE_DIRS:
         p = os.path.join(d, filename)
         if os.path.exists(p):
@@ -45,14 +84,39 @@ def load_json_multi(filename, default=None):
 
 def save_json_multi(filename, data, is_service=False):
     target_dirs = SERVICE_DIRS if is_service else DATA_DIRS
-    for d in set(target_dirs):
-        try:
-            os.makedirs(d, exist_ok=True)
+
+    if filename == 'whatsapp_sent_registry.json' and isinstance(data, dict):
+        current_reg = load_json_multi('whatsapp_sent_registry.json', default={})
+        curr_phones = current_reg.get('phones', {})
+        curr_pids = current_reg.get('profile_ids', {})
+
+        new_phones = data.setdefault('phones', {})
+        new_pids = data.setdefault('profile_ids', {})
+
+        if len(new_phones) < len(curr_phones):
+            print(f"PROTECTION: Merging {len(curr_phones)} disk phones into {len(new_phones)} incoming phones")
+            for k, v in curr_phones.items():
+                if k not in new_phones:
+                    new_phones[k] = v
+            for k, v in curr_pids.items():
+                if k not in new_pids:
+                    new_pids[k] = v
+            data['phones'] = new_phones
+            data['profile_ids'] = new_pids
+
+        data['updated_at'] = datetime.now().isoformat()
+
+        all_dirs = set(SERVICE_DIRS + DATA_DIRS)
+        for d in all_dirs:
             p = os.path.join(d, filename)
-            with open(p, 'w', encoding='utf-8') as f:
-                json.dump(data, f, indent=2, ensure_ascii=False)
-        except Exception as e:
-            pass
+            backup_p = os.path.join(d, 'whatsapp_sent_registry_master_backup.json')
+            atomic_save_json(p, data)
+            atomic_save_json(backup_p, data)
+        return
+
+    for d in set(target_dirs):
+        p = os.path.join(d, filename)
+        atomic_save_json(p, data)
 
 _LID_MAP = None
 

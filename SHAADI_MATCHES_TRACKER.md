@@ -2,7 +2,7 @@
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-11-22 11:05:22 IST
+**Last Refresh:** 2026-11-22 12:06:40 IST
 
 ---
 
@@ -11,7 +11,7 @@
 | Metric | Value | Category |
 | :--- | :---: | :--- |
 | **Total Profiles In Pool** | **3786** | Sourcing |
-| **Total Invitations Delivered** | **1666** | Delivery (100% 200 OK) |
+| **Total Invitations Delivered** | **1662** | Delivery (100% 200 OK) |
 | **Telugu / Hyderabad Priority Matches** | **538** | Community Focus |
 | **"Uttama" (Top 0.1% Compatibility) Profiles** | **352** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
@@ -3635,7 +3635,7 @@
 | 3609 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH26175649) |
 | 3610 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=cSHq2859917) |
 | 3611 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SHv6164512) |
-| 3612 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH72326691) |
+| 3612 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=hSH72326691) |
 | 3613 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH51393313) |
 | 3614 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH39355909) |
 | 3615 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH18414226) |
@@ -3726,7 +3726,7 @@
 | 3700 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH62702115) |
 | 3701 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH78325728) |
 | 3702 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHb2962900) |
-| 3703 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH73360662) |
+| 3703 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=PSH73360662) |
 | 3704 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHj9839765) |
 | 3705 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH89175836) |
 | 3706 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHc2257598) |
@@ -3741,7 +3741,7 @@
 | 3715 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH03925801) |
 | 3716 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH43128969) |
 | 3717 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH77208394) |
-| 3718 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH62972747) |
+| 3718 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=fSH62972747) |
 | 3719 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH99043765) |
 | 3720 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH03145997) |
 | 3721 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH30911789) |
@@ -3795,7 +3795,7 @@
 | 3769 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH99886435) |
 | 3770 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH74017792) |
 | 3771 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH88231525) |
-| 3772 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHc0201466) |
+| 3772 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSHc0201466) |
 | 3773 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHw9618888) |
 | 3774 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH70479908) |
 | 3775 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHz0941190) |
