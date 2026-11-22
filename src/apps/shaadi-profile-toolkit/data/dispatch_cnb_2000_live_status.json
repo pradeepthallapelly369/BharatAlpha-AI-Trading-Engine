@@ -2,16 +2,16 @@
   "status": "sending",
   "batch": "Batch 3 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
   "total_approved": 2418,
-  "dispatched_today": 549,
+  "dispatched_today": 561,
   "daily_limit": 99999,
-  "remaining": 970,
+  "remaining": 956,
   "current_candidate": {
-    "pid": "3SHb5419295",
-    "name": "Accounting Professional (Others) (Nagpur)",
-    "income": "INR Dont want to specify",
-    "city": "Nagpur",
+    "pid": "1SH40453094",
+    "name": "Krutika Rathod",
+    "income": "GBP Dont want to specify",
+    "city": "Coventry",
     "batch": 3,
     "delivery_type": "DIRECT CHAT"
   },
-  "last_updated": "2026-11-23 04:08:35 IST"
+  "last_updated": "2026-11-23 04:13:11 IST"
 }
