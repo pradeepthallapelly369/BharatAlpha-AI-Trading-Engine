@@ -2,16 +2,16 @@
   "status": "sending",
   "batch": "Batch 3 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
   "total_approved": 2418,
-  "dispatched_today": 339,
+  "dispatched_today": 547,
   "daily_limit": 99999,
-  "remaining": 1198,
+  "remaining": 972,
   "current_candidate": {
-    "pid": "wSH64087284",
-    "name": "Rashmi Kumari",
-    "income": "INR INR 15 Lakh to 20 Lakh",
-    "city": "Bengaluru",
+    "pid": "ASH99328192",
+    "name": "Team Member / Staff (Surat)",
+    "income": "INR INR 2 Lakh to 4 Lakh",
+    "city": "Surat",
     "batch": 3,
     "delivery_type": "DIRECT CHAT"
   },
-  "last_updated": "2026-11-23 02:47:56 IST"
+  "last_updated": "2026-11-23 04:07:50 IST"
 }
