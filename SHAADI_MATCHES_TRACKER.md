@@ -1,8 +1,8 @@
-# 💍 Shaadi.com Master Matches & Outreach Tracker (3609 Profiles)
+# 💍 Shaadi.com Master Matches & Outreach Tracker (3786 Profiles)
 **Candidate:** Pradeep Thallapelly - Senior Data Engineer (Remote, INR 20-30L, Hyderabad)  
 **Astrological Baseline:** Krittika Nakshatra, Vrishabha Rasi (Taurus), Non-Manglik  
 **Universal Astrological Ceiling:** 31.5 / 36 Gunas (Uttama Tier)  
-**Last Refresh:** 2026-11-22 00:05:54 IST
+**Last Refresh:** 2026-11-22 11:05:22 IST
 
 ---
 
@@ -10,8 +10,8 @@
 
 | Metric | Value | Category |
 | :--- | :---: | :--- |
-| **Total Profiles In Pool** | **3609** | Sourcing |
-| **Total Invitations Delivered** | **1537** | Delivery (100% 200 OK) |
+| **Total Profiles In Pool** | **3786** | Sourcing |
+| **Total Invitations Delivered** | **1666** | Delivery (100% 200 OK) |
 | **Telugu / Hyderabad Priority Matches** | **538** | Community Focus |
 | **"Uttama" (Top 0.1% Compatibility) Profiles** | **352** | High-Astro (>= 28 Gunas) |
 | **Peak Kundali Compatibility** | **33.0 / 36** | Mathematical Maximum |
@@ -1727,7 +1727,7 @@
 | 1701 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH28450217) |
 | 1702 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH22746797) |
 | 1703 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH75143336) |
-| 1704 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHn8920432) |
+| 1704 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHn8920432) |
 | 1705 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH71410679) |
 | 1706 | **Batch 1** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=LSHp2394212) |
 | 1707 | **Batch 1** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSH81693049) |
@@ -2995,7 +2995,7 @@
 | 2969 | **Batch 1** | ⏳ sent | [View](https://my.shaadi.com/profile?profileid=) |
 | 2970 | **Batch 1** | ⏳ sent | [View](https://my.shaadi.com/profile?profileid=) |
 | 2971 | **Batch 1** | ⏳ sent | [View](https://my.shaadi.com/profile?profileid=) |
-| 2972 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH08843445) |
+| 2972 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSH08843445) |
 | 2973 | **Batch 1** | ⏳ sent | [View](https://my.shaadi.com/profile?profileid=) |
 | 2974 | **CNB_Batch1_500** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=BSH16482237) |
 | 2975 | **Batch 1** | ⏳ sent | [View](https://my.shaadi.com/profile?profileid=) |
@@ -3061,7 +3061,7 @@
 | 3035 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESHg1537254) |
 | 3036 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH97029778) |
 | 3037 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=PSH59231091) |
-| 3038 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH38521642) |
+| 3038 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=QSH38521642) |
 | 3039 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHf4241002) |
 | 3040 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH70714375) |
 | 3041 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH31377420) |
@@ -3320,11 +3320,11 @@
 | 3294 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SHx5953778) |
 | 3295 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ESH65563983) |
 | 3296 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=BSH58925720) |
-| 3297 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH18905798) |
+| 3297 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=MSH18905798) |
 | 3298 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=hSHz9594240) |
 | 3299 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSHv9316263) |
 | 3300 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SH72053004) |
-| 3301 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH68166055) |
+| 3301 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ISH68166055) |
 | 3302 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH74902508) |
 | 3303 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH79425348) |
 | 3304 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH70722558) |
@@ -3446,7 +3446,7 @@
 | 3420 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=fSH80787925) |
 | 3421 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH02360358) |
 | 3422 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=nSH45782844) |
-| 3423 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH92099009) |
+| 3423 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH92099009) |
 | 3424 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ZSH63888786) |
 | 3425 | **CNB_Batch1_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH06819882) |
 | 3426 | **CNB_Batch1_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=VSH96058067) |
@@ -3509,11 +3509,11 @@
 | 3483 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH28385271) |
 | 3484 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=vSH31761400) |
 | 3485 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH80079018) |
-| 3486 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH56947422) |
+| 3486 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=OSH56947422) |
 | 3487 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH61855795) |
 | 3488 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH88776732) |
 | 3489 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSHv5080772) |
-| 3490 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSH98935701) |
+| 3490 | **CNB_Batch2_500** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=kSH98935701) |
 | 3491 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USHn6455131) |
 | 3492 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH13488782) |
 | 3493 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSHt1968733) |
@@ -3549,10 +3549,10 @@
 | 3523 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=BSH87689424) |
 | 3524 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHi7535267) |
 | 3525 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHj5317031) |
-| 3526 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH91206047) |
+| 3526 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=KSH91206047) |
 | 3527 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSHk7303573) |
 | 3528 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHt3805119) |
-| 3529 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH57446833) |
+| 3529 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH57446833) |
 | 3530 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHz2168571) |
 | 3531 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSH98388983) |
 | 3532 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHu5384489) |
@@ -3571,11 +3571,11 @@
 | 3545 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH85547503) |
 | 3546 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHg4155214) |
 | 3547 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH26543788) |
-| 3548 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SHd5455952) |
+| 3548 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SHd5455952) |
 | 3549 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=HSH23273152) |
 | 3550 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH32884998) |
 | 3551 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=rSH75356119) |
-| 3552 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SHc7516145) |
+| 3552 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SHc7516145) |
 | 3553 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH19868891) |
 | 3554 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH77009014) |
 | 3555 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH32286504) |
@@ -3585,12 +3585,12 @@
 | 3559 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=zSH02821612) |
 | 3560 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=eSH31675610) |
 | 3561 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHb9153522) |
-| 3562 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH77272495) |
-| 3563 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH42489430) |
+| 3562 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH77272495) |
+| 3563 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH42489430) |
 | 3564 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SH24145685) |
 | 3565 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=SSHu7625190) |
 | 3566 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH19711596) |
-| 3567 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASHo2904831) |
+| 3567 | **CNB_Batch2_500** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=ASHo2904831) |
 | 3568 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSHm5784422) |
 | 3569 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH29724030) |
 | 3570 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHz2696785) |
@@ -3604,14 +3604,14 @@
 | 3578 | **CNB_Batch2_500** | ⏳  | [View](https://my.shaadi.com/profile?profileid=fSHo2374618) |
 | 3579 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH15359632) |
 | 3580 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHm6377094) |
-| 3581 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH25219237) |
-| 3582 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH24767929) |
+| 3581 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=7SH25219237) |
+| 3582 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=wSH24767929) |
 | 3583 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH58606280) |
 | 3584 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH28587417) |
 | 3585 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHm1135185) |
 | 3586 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH82935199) |
 | 3587 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH66009751) |
-| 3588 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH75097124) |
+| 3588 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=gSH75097124) |
 | 3589 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH18368491) |
 | 3590 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH03148819) |
 | 3591 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISHa9310218) |
@@ -3620,7 +3620,7 @@
 | 3594 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ySH39089212) |
 | 3595 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=9SH08154469) |
 | 3596 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH01253266) |
-| 3597 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SHo5786797) |
+| 3597 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SHo5786797) |
 | 3598 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHu3934790) |
 | 3599 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSHi8175710) |
 | 3600 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSH02282020) |
@@ -3633,3 +3633,180 @@
 | 3607 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=rSH84937928) |
 | 3608 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH52065825) |
 | 3609 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH26175649) |
+| 3610 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=cSHq2859917) |
+| 3611 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SHv6164512) |
+| 3612 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=hSH72326691) |
+| 3613 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH51393313) |
+| 3614 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH39355909) |
+| 3615 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=KSH18414226) |
+| 3616 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=vSHr9259738) |
+| 3617 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=hSH25491644) |
+| 3618 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=GSH44169044) |
+| 3619 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=nSHi6832716) |
+| 3620 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHu0574841) |
+| 3621 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH05166607) |
+| 3622 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHi5081841) |
+| 3623 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH58574455) |
+| 3624 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSHc0493961) |
+| 3625 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHw5448829) |
+| 3626 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH37509863) |
+| 3627 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH58292872) |
+| 3628 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH50166788) |
+| 3629 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH97713690) |
+| 3630 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH90859699) |
+| 3631 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSH36057934) |
+| 3632 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH73523678) |
+| 3633 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=3SHc0690501) |
+| 3634 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSH62297189) |
+| 3635 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHc6182679) |
+| 3636 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH84074664) |
+| 3637 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSH77693346) |
+| 3638 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=MSH86499997) |
+| 3639 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH78804907) |
+| 3640 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH66066023) |
+| 3641 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=jSH76534566) |
+| 3642 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH40889119) |
+| 3643 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH94044174) |
+| 3644 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHb5570516) |
+| 3645 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=pSH55939641) |
+| 3646 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SH88485244) |
+| 3647 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH66126533) |
+| 3648 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH83384673) |
+| 3649 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH67922148) |
+| 3650 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSHk2451282) |
+| 3651 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSH80329720) |
+| 3652 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH90117343) |
+| 3653 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ASH03536951) |
+| 3654 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH80939590) |
+| 3655 | **CNB_Batch2_500** | ⏳  | [View](https://my.shaadi.com/profile?profileid=VSH69625866) |
+| 3656 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHq3782680) |
+| 3657 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH59174794) |
+| 3658 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH68806773) |
+| 3659 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=6SHx5252259) |
+| 3660 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH08214732) |
+| 3661 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH56323583) |
+| 3662 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSH61613765) |
+| 3663 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH16355297) |
+| 3664 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH21595927) |
+| 3665 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH19605867) |
+| 3666 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHa2156019) |
+| 3667 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH79430440) |
+| 3668 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SHx0242297) |
+| 3669 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH18421622) |
+| 3670 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=XSHr6704052) |
+| 3671 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSH07377173) |
+| 3672 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH16022867) |
+| 3673 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH36028335) |
+| 3674 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH39644056) |
+| 3675 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=9SH60594878) |
+| 3676 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH10298153) |
+| 3677 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHa1200738) |
+| 3678 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHc2721556) |
+| 3679 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISH69270053) |
+| 3680 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH95900878) |
+| 3681 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=WSH52097063) |
+| 3682 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SH23701831) |
+| 3683 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHa8403746) |
+| 3684 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH06522523) |
+| 3685 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=DSHi3476999) |
+| 3686 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH88629609) |
+| 3687 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SHd1815141) |
+| 3688 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SHb4016598) |
+| 3689 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH83167392) |
+| 3690 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=8SH96030470) |
+| 3691 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=bSHz1929093) |
+| 3692 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USH03539719) |
+| 3693 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=lSH29830097) |
+| 3694 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH51396208) |
+| 3695 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH88206879) |
+| 3696 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=OSH20560009) |
+| 3697 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH52919994) |
+| 3698 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=VSH80030590) |
+| 3699 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHf2786297) |
+| 3700 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH62702115) |
+| 3701 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH78325728) |
+| 3702 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHb2962900) |
+| 3703 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=PSH73360662) |
+| 3704 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHj9839765) |
+| 3705 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SH89175836) |
+| 3706 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=kSHc2257598) |
+| 3707 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=eSHr3442358) |
+| 3708 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=uSH73216536) |
+| 3709 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=CSH33327328) |
+| 3710 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH24599762) |
+| 3711 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH68417243) |
+| 3712 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISHm2357097) |
+| 3713 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=YSHv3069053) |
+| 3714 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=xSHb6454055) |
+| 3715 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH03925801) |
+| 3716 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH43128969) |
+| 3717 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH77208394) |
+| 3718 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH62972747) |
+| 3719 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH99043765) |
+| 3720 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=qSH03145997) |
+| 3721 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH30911789) |
+| 3722 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH90099199) |
+| 3723 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=4SHc4981723) |
+| 3724 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH68646673) |
+| 3725 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=wSH36179205) |
+| 3726 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=iSH66203588) |
+| 3727 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSH32543529) |
+| 3728 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SH51828928) |
+| 3729 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=TSH00879232) |
+| 3730 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH47420885) |
+| 3731 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=qSHc7996867) |
+| 3732 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=USHi4356541) |
+| 3733 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH30296650) |
+| 3734 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHm8981494) |
+| 3735 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH13555341) |
+| 3736 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH11545172) |
+| 3737 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSH84515341) |
+| 3738 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=QSH64288528) |
+| 3739 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SH26938471) |
+| 3740 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=1SHn4663603) |
+| 3741 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHi5840626) |
+| 3742 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=JSH13415108) |
+| 3743 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=gSH15920346) |
+| 3744 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=sSH90094443) |
+| 3745 | **CNB_Batch2_500** | ⏳  | [View](https://my.shaadi.com/profile?profileid=mSH56146878) |
+| 3746 | **CNB_Batch2_500** | ⏳  | [View](https://my.shaadi.com/profile?profileid=3SHp1900890) |
+| 3747 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=2SHa0786060) |
+| 3748 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHu6716112) |
+| 3749 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ZSHx5586096) |
+| 3750 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH16886331) |
+| 3751 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=aSH41011357) |
+| 3752 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=oSH00305782) |
+| 3753 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=2SHq9182144) |
+| 3754 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=dSHm6640705) |
+| 3755 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=fSH93823645) |
+| 3756 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=6SH80608783) |
+| 3757 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH35586250) |
+| 3758 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ISHb5846345) |
+| 3759 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=USH66676635) |
+| 3760 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=7SH09049953) |
+| 3761 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHx3941071) |
+| 3762 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SH84203679) |
+| 3763 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=ASH17270239) |
+| 3764 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHi7004313) |
+| 3765 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=jSH04872968) |
+| 3766 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=NSH01404411) |
+| 3767 | **CNB_Batch2_500** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=5SHy6870007) |
+| 3768 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=ySHn3146434) |
+| 3769 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=8SH99886435) |
+| 3770 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH74017792) |
+| 3771 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SH88231525) |
+| 3772 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=LSHc0201466) |
+| 3773 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=RSHw9618888) |
+| 3774 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=3SH70479908) |
+| 3775 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=mSHz0941190) |
+| 3776 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=0SH64273743) |
+| 3777 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=tSH83194625) |
+| 3778 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=pSHj1127373) |
+| 3779 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=HSH64192503) |
+| 3780 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=JSHo2285120) |
+| 3781 | **CNB_Batch2_500** | ⏳  | [View](https://my.shaadi.com/profile?profileid=NSH00398414) |
+| 3782 | **CNB_Batch2_500** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=1SHj0890528) |
+| 3783 | **Daily 6AM Smart Discovery** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=aSHv8175864) |
+| 3784 | **Daily 6AM Smart Discovery** | ❌ **Declined** | [View](https://my.shaadi.com/profile?profileid=4SHp5813858) |
+| 3785 | **Daily 6AM Smart Discovery** | 🎉 **Accepted** | [View](https://my.shaadi.com/profile?profileid=4SHm8753495) |
+| 3786 | **Daily 6AM Smart Discovery** | ✅ **Delivered** | [View](https://my.shaadi.com/profile?profileid=5SHw7222674) |

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Coding & Frontend Engineering Master Suite</title>
+  <meta name="description" content="Production-ready interactive suite featuring Lenis Smooth Scroll, GSAP, React Bits, Three.js PBR Shaders, OriginKit Physics, and the 90-10 Unexpected Accent Color System.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & DaisyUI (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- External Animation & 3D Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* CSS Custom Properties for 90-10 Unexpected Accent Color Rule */
+    :root {
+      /* Default Formula 1: Monochrome + Electric Lime */
+      --color-bg: #090a0f;
+      --color-surface: #12151f;
+      --color-surface-hover: #1c2130;
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-text-main: #f8fafc;
+      --color-text-muted: #94a3b8;
+      --color-accent: #ccff00; /* 10% high-contrast accent */
+      --color-accent-text: #000000;
+      --color-accent-glow: rgba(204, 255, 0, 0.35);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="navy-coral"] {
+      --color-bg: #0b1329;
+      --color-surface: #13203f;
+      --color-surface-hover: #1d2e59;
+      --color-border: rgba(255, 255, 255, 0.1);
+      --color-text-main: #faf7f2;
+      --color-text-muted: #a0aec0;
+      --color-accent: #ff6b6b; /* 10% Coral */
+      --color-accent-text: #ffffff;
+      --color-accent-glow: rgba(255, 107, 107, 0.4);
+    }
+
+    [data-theme="forest-violet"] {
+      --color-bg: #0c1a14;
+      --color-surface: #142a20;
+      --color-surface-hover: #1e3b2e;
+      --color-border: rgba(255, 255, 255, 0.09);
+      --color-text-main: #f5f2eb;
+      --color-text-muted: #9ab4a3;
+      --color-accent: #a855f7; /* 10% Electric Violet */
+      --color-accent-text: #ffffff;
+      --color-accent-glow: rgba(168, 85, 247, 0.4);
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Glassmorphism Styles */
+    .glass-card {
+      background: rgba(18, 21, 31, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--color-border);
+    }
+
+    /* 90-10 CTA Pulse Glow */
+    .btn-unexpected-accent {
+      background-color: var(--color-accent) !important;
+      color: var(--color-accent-text) !important;
+      font-weight: 700;
+      box-shadow: 0 0 25px var(--color-accent-glow);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-unexpected-accent:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 40px var(--color-accent-glow);
+    }
+
+    /* Particle Canvas Background */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Draggable Physics Sticker (OriginKit Inspired) */
+    .draggable-sticker {
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+    }
+    .draggable-sticker:active {
+      cursor: grabbing;
+      transform: scale(1.08) rotate(-4deg);
+      z-index: 100;
+    }
+
+    /* Spotlight Card Effect (React Bits) */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      top: var(--mouse-y, -1000px);
+      left: var(--mouse-x, -1000px);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 50%;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[var(--color-accent)] selection:text-[var(--color-accent-text)]">
+
+  <!-- Background Interactive Particles (Formation Engine) -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sticky Navbar with 90-10 Palette Switcher -->
+  <nav class="fixed top-0 left-0 w-full z-50 glass-card px-6 py-4 flex items-center justify-between border-b border-[var(--color-border)]">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm bg-[var(--color-accent)] text-[var(--color-accent-text)]">
+        VB
+      </div>
+      <span class="font-bold text-lg tracking-tight">VibeStack <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--color-accent)] text-[var(--color-accent)]">2026 Engine</span></span>
+    </div>
+
+    <!-- Live Theme Switcher for the 90-10 Unexpected Accent Rule -->
+    <div class="flex items-center gap-4">
+      <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface)] px-3 py-1.5 rounded-xl border border-[var(--color-border)]">
+        <span>🎨 Palette:</span>
+        <button onclick="setTheme('default')" id="btn-mono" class="px-2 py-1 rounded-lg bg-[var(--color-surface-hover)] border border-[var(--color-accent)] text-[var(--color-accent)]">
+          Mono + Lime
+        </button>
+        <button onclick="setTheme('navy-coral')" id="btn-navy" class="px-2 py-1 rounded-lg hover:bg-[var(--color-surface-hover)]">
+          Navy + Coral
+        </button>
+        <button onclick="setTheme('forest-violet')" id="btn-forest" class="px-2 py-1 rounded-lg hover:bg-[var(--color-surface-hover)]">
+          Forest + Violet
+        </button>
+      </div>
+
+      <a href="#demo-3d" class="btn btn-sm btn-unexpected-accent rounded-xl px-5">
+        Explore 3D Materials
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Smooth Scroll & GSAP Text Reveals -->
+  <main class="relative z-10 pt-32 pb-24 px-6 max-w-7xl mx-auto">
+    
+    <!-- Hero Header -->
+    <div class="text-center max-w-4xl mx-auto space-y-6 pt-12">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-accent)] animate-pulse">
+        <span>⚡ VERIFIED INSTAGRAM TECH STACK</span>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] gsap-reveal">
+        The Complete <br>
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-[var(--color-text-muted)]">
+          Vibe Coder Frontend Suite
+        </span>
+      </h1>
+
+      <p class="text-lg md:text-xl text-[var(--color-text-muted)] max-w-2xl mx-auto leading-relaxed gsap-reveal">
+        Every tool, library, and secret showcased across top viral design reels: <span class="text-white font-medium">Lenis Smooth Scroll</span>, <span class="text-white font-medium">GSAP</span>, <span class="text-white font-medium">React Bits</span>, <span class="text-white font-medium">Three.js PBR Shaders</span>, and the <span class="text-[var(--color-accent)] font-semibold">90-10 Unexpected Accent Rule</span>.
+      </p>
+
+      <!-- Primary Conversion CTA demonstrating the 10% Accent Power -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 gsap-reveal">
+        <button onclick="triggerConfetti()" class="btn btn-lg btn-unexpected-accent rounded-2xl px-8 w-full sm:w-auto shadow-xl">
+          Get Instant Access — It's Free
+        </button>
+        <a href="#tools-grid" class="btn btn-lg btn-ghost rounded-2xl px-6 w-full sm:w-auto text-[var(--color-text-muted)] border border-[var(--color-border)] hover:bg-[var(--color-surface)]">
+          Inspect Architecture ↓
+        </a>
+      </div>
+      <p class="text-xs text-[var(--color-text-muted)] font-mono">
+        💡 Notice: 90% of the canvas stays calm and dark; 10% accent draws 100% of your focus to the CTA.
+      </p>
+    </div>
+
+    <!-- Interactive Draggable Stickers (OriginKit Replica) -->
+    <div class="relative w-full h-28 my-10 hidden md:block">
+      <div id="sticker-1" class="draggable-sticker absolute left-[15%] top-4 glass-card px-4 py-2 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-bold border-l-4 border-l-[var(--color-accent)]">
+        <span>✨ Drag me! (OriginKit Physics)</span>
+      </div>
+      <div id="sticker-2" class="draggable-sticker absolute right-[20%] top-6 glass-card px-4 py-2 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-bold border-l-4 border-l-emerald-400">
+        <span>🚀 60 FPS Lenis Smooth Scroll</span>
+      </div>
+    </div>
+
+    <!-- Section 1: The 3 Premium Frontend Libraries (Item 1: @kevin.snippet) -->
+    <section id="tools-grid" class="mt-20 space-y-8">
+      <div class="flex items-end justify-between border-b border-[var(--color-border)] pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent)]">Reel #1 Stack</span>
+          <h2 class="text-3xl font-bold mt-1">3 Libraries to Make Websites Look Expensive</h2>
+        </div>
+        <span class="text-sm text-[var(--color-text-muted)]">Source: @kevin.snippet</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Lenis -->
+        <div class="spotlight-card glass-card p-6 rounded-3xl space-y-4 hover:border-[var(--color-accent)] transition-colors">
+          <div class="w-12 h-12 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-xl">
+            🌊
+          </div>
+          <h3 class="text-xl font-bold">1. Lenis Smooth Scroll</h3>
+          <p class="text-sm text-[var(--color-text-muted)]">
+            Normalizes browser scroll inertia without hijacking keyboard or accessibility. Gives websites the unmistakable weighted agency feel.
+          </p>
+          <div class="bg-[var(--color-surface)] p-3 rounded-xl border border-[var(--color-border)] font-mono text-xs text-[var(--color-accent)]">
+            npm install lenis<br>
+            new Lenis({ autoRaf: true })
+          </div>
+        </div>
+
+        <!-- Card 2: GSAP -->
+        <div class="spotlight-card glass-card p-6 rounded-3xl space-y-4 hover:border-[var(--color-accent)] transition-colors">
+          <div class="w-12 h-12 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-xl">
+            ⏱️
+          </div>
+          <h3 class="text-xl font-bold">2. GSAP & ScrollTrigger</h3>
+          <p class="text-sm text-[var(--color-text-muted)]">
+            The developer standard for timelines, split-text character reveals, SVG path drawing, and scroll-scrubbed product morphs.
+          </p>
+          <div class="bg-[var(--color-surface)] p-3 rounded-xl border border-[var(--color-border)] font-mono text-xs text-[var(--color-accent)]">
+            gsap.from(".reveal", {<br>
+            &nbsp;&nbsp;scrollTrigger: ".hero", y: 40<br>
+            })
+          </div>
+        </div>
+
+        <!-- Card 3: React Bits -->
+        <div class="spotlight-card glass-card p-6 rounded-3xl space-y-4 hover:border-[var(--color-accent)] transition-colors">
+          <div class="w-12 h-12 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-xl">
+            🧩
+          </div>
+          <h3 class="text-xl font-bold">3. React Bits (reactbits.dev)</h3>
+          <p class="text-sm text-[var(--color-text-muted)]">
+            Massive open-source library of animated React components: magnetic buttons, decrypting text, glowing spotlight cards, and particle blobs.
+          </p>
+          <div class="bg-[var(--color-surface)] p-3 rounded-xl border border-[var(--color-border)] font-mono text-xs text-[var(--color-accent)]">
+            npx reactbits-cli add<br>
+            spotlight-card
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Three.js PBR Shader Material Lab (Item 6: @textura.eu) -->
+    <section id="demo-3d" class="mt-28 space-y-8">
+      <div class="flex items-end justify-between border-b border-[var(--color-border)] pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent)]">Reel #6 Stack</span>
+          <h2 class="text-3xl font-bold mt-1">Interactive 3D Material Studio (Three.js)</h2>
+        </div>
+        <span class="text-sm text-[var(--color-text-muted)]">Source: @textura.eu (getlayers.ai)</span>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <!-- 3D Canvas Viewport -->
+        <div class="lg:col-span-2 h-[420px] rounded-2xl bg-[#05070c] relative overflow-hidden border border-[var(--color-border)]">
+          <div id="three-container" class="w-full h-full"></div>
+          <div class="absolute bottom-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-slate-300">
+            🖱️ Drag to rotate • Scroll to zoom
+          </div>
+        </div>
+
+        <!-- Material Controller -->
+        <div class="space-y-6">
+          <h3 class="text-xl font-bold">Physically Based Materials</h3>
+          <p class="text-sm text-[var(--color-text-muted)]">
+            Default AI renders generic flat plastic. Real luxury web designs calibrate roughness, transmission, and environmental reflection maps.
+          </p>
+
+          <div class="space-y-3">
+            <button onclick="switchMaterial('chrome')" class="w-full text-left p-3.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] transition-all flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm">Liquid Chrome</div>
+                <div class="text-xs text-[var(--color-text-muted)]">Metalness: 1.0 • Roughness: 0.05</div>
+              </div>
+              <span class="text-xs font-mono text-[var(--color-accent)]">Select →</span>
+            </button>
+
+            <button onclick="switchMaterial('glass')" class="w-full text-left p-3.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] transition-all flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm">Frosted Glass</div>
+                <div class="text-xs text-[var(--color-text-muted)]">Transmission: 0.95 • Roughness: 0.25</div>
+              </div>
+              <span class="text-xs font-mono text-[var(--color-accent)]">Select →</span>
+            </button>
+
+            <button onclick="switchMaterial('gold')" class="w-full text-left p-3.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] transition-all flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm">Brushed Titanium / Gold</div>
+                <div class="text-xs text-[var(--color-text-muted)]">Metalness: 0.85 • Roughness: 0.35</div>
+              </div>
+              <span class="text-xs font-mono text-[var(--color-accent)]">Select →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The 90-10 Unexpected Accent Color Lab (Items 7 & 8) -->
+    <section class="mt-28 space-y-8">
+      <div class="flex items-end justify-between border-b border-[var(--color-border)] pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent)]">Reels #7 & #8 Theory</span>
+          <h2 class="text-3xl font-bold mt-1">The 90-10 & Unexpected Accent Color Rule</h2>
+        </div>
+        <span class="text-sm text-[var(--color-text-muted)]">Source: @pierredelcourr & @diego.a.does</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Formula 1 -->
+        <div onclick="setTheme('default')" class="glass-card p-6 rounded-3xl cursor-pointer hover:border-[#ccff00] transition-all space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-[#0a0a0a] border border-white/20"></span>
+            <span class="w-4 h-4 rounded-full bg-[#f5f5f5]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#ccff00] shadow-[0_0_10px_#ccff00]"></span>
+          </div>
+          <h3 class="text-lg font-bold">1. Black & White + Lime</h3>
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+            90% neutral architectural structure. 10% electric lime reserved strictly for the sign-up CTA.
+          </p>
+        </div>
+
+        <!-- Formula 2 -->
+        <div onclick="setTheme('navy-coral')" class="glass-card p-6 rounded-3xl cursor-pointer hover:border-[#ff6b6b] transition-all space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-[#0b1329] border border-white/20"></span>
+            <span class="w-4 h-4 rounded-full bg-[#faf7f2]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#ff6b6b] shadow-[0_0_10px_#ff6b6b]"></span>
+          </div>
+          <h3 class="text-lg font-bold">2. Navy & Cream + Coral</h3>
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+            Classic enterprise trust. Throw in coral on the checkout button to boost click-through by ~34%.
+          </p>
+        </div>
+
+        <!-- Formula 3 -->
+        <div onclick="setTheme('forest-violet')" class="glass-card p-6 rounded-3xl cursor-pointer hover:border-[#a855f7] transition-all space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-[#0c1a14] border border-white/20"></span>
+            <span class="w-4 h-4 rounded-full bg-[#f5f2eb]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#a855f7] shadow-[0_0_10px_#a855f7]"></span>
+          </div>
+          <h3 class="text-lg font-bold">3. Forest Green & Beige + Electric Violet</h3>
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+            Organic, grounded calm with an electric violet jolt that transforms a static layout into a distinctive modern brand.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-32 pt-8 border-t border-[var(--color-border)] text-center text-xs text-[var(--color-text-muted)] font-mono">
+      Crafted with Antigravity • VibeStack Engine 2026 • Verified from Instagram Reel Tech Stacks
+    </footer>
+
+  </main>
+
+  <!-- Interactive JavaScript Implementations -->
+  <script>
+    // 1. Initialize Lenis Smooth Scrolling
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // 2. GSAP Animations & Staggers
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from(".gsap-reveal", {
+      opacity: 0,
+      y: 35,
+      stagger: 0.18,
+      duration: 1.1,
+      ease: "power3.out"
+    });
+
+    // 3. React Bits: Spotlight Card Glow Effect
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', x + 'px');
+        card.style.setProperty('--mouse-y', y + 'px');
+      });
+    });
+
+    // 4. OriginKit: Draggable Physics Stickers
+    function makeDraggable(element) {
+      let isDragging = false;
+      let startX, startY;
+
+      element.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        element.setPointerCapture(e.pointerId);
+      });
+
+      element.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        element.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) rotate(' + (dx * 0.05) + 'deg)';
+      });
+
+      element.addEventListener('pointerup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        element.releasePointerCapture(e.pointerId);
+      });
+    }
+
+    const s1 = document.getElementById('sticker-1');
+    const s2 = document.getElementById('sticker-2');
+    if (s1) makeDraggable(s1);
+    if (s2) makeDraggable(s2);
+
+    // 5. 90-10 Color Theme Switcher
+    function setTheme(theme) {
+      document.body.removeAttribute('data-theme');
+      if (theme !== 'default') {
+        document.body.setAttribute('data-theme', theme);
+      }
+      
+      const btns = {
+        'default': document.getElementById('btn-mono'),
+        'navy-coral': document.getElementById('btn-navy'),
+        'forest-violet': document.getElementById('btn-forest')
+      };
+      for (const [key, btn] of Object.entries(btns)) {
+        if (btn) {
+          if (key === theme) {
+            btn.classList.add('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-accent)]', 'text-[var(--color-accent)]');
+          } else {
+            btn.classList.remove('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-accent)]', 'text-[var(--color-accent)]');
+          }
+        }
+      }
+    }
+
+    // 6. Confetti Burst for CTA
+    function triggerConfetti() {
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ccff00', '#ffffff', '#a855f7', '#ff6b6b']
+      });
+    }
+
+    // 7. Background 3D Particle Swarm (Formation)
+    const pCanvas = document.getElementById('particle-canvas');
+    if (pCanvas) {
+      const pCtx = pCanvas.getContext('2d');
+      let pWidth = (pCanvas.width = window.innerWidth);
+      let pHeight = (pCanvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        pWidth = pCanvas.width = window.innerWidth;
+        pHeight = pCanvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 65 }, () => ({
+        x: Math.random() * pWidth,
+        y: Math.random() * pHeight,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        radius: Math.random() * 2 + 1
+      }));
+
+      function renderParticles() {
+        pCtx.clearRect(0, 0, pWidth, pHeight);
+        pCtx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        pCtx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > pWidth) p.vx *= -1;
+          if (p.y < 0 || p.y > pHeight) p.vy *= -1;
+
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          pCtx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 110) {
+              pCtx.beginPath();
+              pCtx.moveTo(p.x, p.y);
+              pCtx.lineTo(p2.x, p2.y);
+              pCtx.stroke();
+            }
+          }
+        });
+        requestAnimationFrame(renderParticles);
+      }
+      renderParticles();
+    }
+
+    // 8. Three.js PBR Material Scene (@textura.eu)
+    let scene, camera, renderer, mesh, controls;
+    const container = document.getElementById('three-container');
+
+    if (container) {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 4.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      if (THREE.OrbitControls) {
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+      }
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambientLight);
+
+      const pointLight1 = new THREE.PointLight(0xffffff, 1.8, 100);
+      pointLight1.position.set(5, 5, 5);
+      scene.add(pointLight1);
+
+      const pointLight2 = new THREE.PointLight(0x4f46e5, 2.5, 100);
+      pointLight2.position.set(-5, -5, -2);
+      scene.add(pointLight2);
+
+      const geometry = new THREE.TorusKnotGeometry(0.9, 0.32, 128, 32);
+      
+      const materials = {
+        chrome: new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          metalness: 1.0,
+          roughness: 0.05
+        }),
+        glass: new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          transmission: 0.92,
+          opacity: 1,
+          transparent: true,
+          roughness: 0.22,
+          ior: 1.5,
+          reflectivity: 0.5
+        }),
+        gold: new THREE.MeshStandardMaterial({
+          color: 0xd4af37,
+          metalness: 0.88,
+          roughness: 0.35
+        })
+      };
+
+      mesh = new THREE.Mesh(geometry, materials.chrome);
+      scene.add(mesh);
+
+      window.switchMaterial = function(type) {
+        if (mesh && materials[type]) {
+          mesh.material = materials[type];
+        }
+      };
+
+      function animateThree() {
+        requestAnimationFrame(animateThree);
+        if (mesh) {
+          mesh.rotation.x += 0.005;
+          mesh.rotation.y += 0.007;
+        }
+        if (controls) controls.update();
+        renderer.render(scene, camera);
+      }
+      animateThree();
+
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+  </script>
+</body>
+</html>
