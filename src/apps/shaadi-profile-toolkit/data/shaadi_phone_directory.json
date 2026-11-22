@@ -873,7 +873,7 @@
     "source": "whatsapp_crm_sync",
     "status": "Replied",
     "sent_at": "2026-11-01T17:54:06.967112",
-    "last_activity": "2026-11-22T11:44:16.305656",
+    "last_activity": "2026-11-22T11:51:13.008875",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=cSHv4533501"
   },
@@ -2951,7 +2951,7 @@
     "source": "whatsapp_bridge",
     "status": "Replied",
     "sent_at": "2026-11-22T06:14:15.922Z",
-    "last_activity": "2026-11-22T06:14:15.922Z",
+    "last_activity": "2026-11-22T06:21:12.705Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com"
   }
