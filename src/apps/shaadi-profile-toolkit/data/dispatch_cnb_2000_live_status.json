@@ -1,17 +1,17 @@
 {
   "status": "sending",
-  "batch": "Batch 3 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
+  "batch": "Batch 4 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
   "total_approved": 2418,
-  "dispatched_today": 562,
+  "dispatched_today": 574,
   "daily_limit": 99999,
-  "remaining": 954,
+  "remaining": 940,
   "current_candidate": {
-    "pid": "ZSH97539564",
-    "name": "Akanksha Bobde",
-    "income": "INR Dont want to specify",
-    "city": "Chhindwara",
-    "batch": 3,
+    "pid": "aSH91798765",
+    "name": "Ai Engineer (Fort Worth)",
+    "income": "USD Dont want to specify",
+    "city": "Fort Worth",
+    "batch": 4,
     "delivery_type": "DIRECT CHAT"
   },
-  "last_updated": "2026-11-23 04:13:36 IST"
+  "last_updated": "2026-11-23 04:18:13 IST"
 }
