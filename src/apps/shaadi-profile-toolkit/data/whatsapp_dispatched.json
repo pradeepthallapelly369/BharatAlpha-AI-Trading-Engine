@@ -1,4 +1,44 @@
 {
+  "1447428112": {
+    "name": "Unknown",
+    "phone": "911447428112",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T18:49:16.466Z",
+    "sent_at": "2026-11-22T18:49:16.466Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "1475799204": {
+    "name": "Unknown",
+    "phone": "911475799204",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T18:50:16.435Z",
+    "sent_at": "2026-11-22T19:47:21.120Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "2337082584": {
+    "name": "Unknown",
+    "phone": "912337082584",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T07:26:04.773Z",
+    "sent_at": "2026-11-22T18:07:36.021Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "2734104792": {
+    "name": "Unknown",
+    "phone": "912734104792",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T07:05:27.506Z",
+    "sent_at": "2026-11-22T07:05:36.898Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
   "3124993079": {
     "name": "Lead 3124993079",
     "phone": "913124993079",
@@ -1991,7 +2031,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-11T21:40:40.754159",
-    "sent_at": "2026-11-22T10:45:28.480839",
+    "sent_at": "2026-11-23T00:18:55.515999",
     "status": "WhatsApp Dispatched",
     "message_id": "sent_ok"
   },
@@ -2510,6 +2550,146 @@
     "profile_id": "",
     "queued_at": "2026-11-22T10:48:02.531561",
     "sent_at": "2026-11-22T10:58:30.801100",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "0468131929": {
+    "name": "Unknown",
+    "phone": "910468131929",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T07:02:22.528Z",
+    "sent_at": "2026-11-22T18:48:55.067Z",
+    "status": "WhatsApp Dispatched",
+    "message_id": "sent_ok"
+  },
+  "5564718219": {
+    "name": "Unknown",
+    "phone": "915564718219",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T07:16:01.394Z",
+    "sent_at": "2026-11-22T08:10:08.453Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "7826208947": {
+    "name": "Unknown",
+    "phone": "917826208947",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T07:44:01.477Z",
+    "sent_at": "2026-11-22T13:14:01.833234",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "5824505862": {
+    "name": "Unknown",
+    "phone": "915824505862",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T09:03:16.486Z",
+    "sent_at": "2026-11-22T09:08:39.198Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "8031545496": {
+    "name": "Unknown",
+    "phone": "918031545496",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T16:30:26.073Z",
+    "sent_at": "2026-11-22T22:58:38.854421",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "NSH01404411": {
+    "name": "Preeti Mallick",
+    "phone": "919811333176",
+    "email": "dineshmallick@gmail.com",
+    "profile_id": "NSH01404411",
+    "queued_at": "2026-11-23T00:06:43.081311",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T00:18:55.669798"
+  },
+  "fSHd8571016": {
+    "name": "Dolly Singh",
+    "phone": "918266096860",
+    "email": "soniyasingh741750@gmail.com",
+    "profile_id": "fSHd8571016",
+    "queued_at": "2026-11-23T00:06:48.597485",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T00:19:18.402247"
+  },
+  "gSH65270739": {
+    "name": "Neha B",
+    "phone": "917842375575",
+    "email": "umabobde@gmail.com",
+    "profile_id": "gSH65270739",
+    "queued_at": "2026-11-23T00:06:51.225328",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T00:19:42.763168"
+  },
+  "oSH00305782": {
+    "name": "Amrutha Raja",
+    "phone": "919449111128",
+    "email": "latha27.69@gmail.com",
+    "profile_id": "oSH00305782",
+    "queued_at": "2026-11-23T00:06:57.141168",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T00:20:02.352774"
+  },
+  "ZSHx9526547": {
+    "name": "Yam K",
+    "phone": "917397439227",
+    "email": "yaminipradesh97@gmail.com",
+    "profile_id": "ZSHx9526547",
+    "queued_at": "2026-11-23T00:07:03.031080",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T00:20:17.669173"
+  },
+  "5512721541": {
+    "name": "Unknown",
+    "phone": "915512721541",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T18:48:50.315Z",
+    "sent_at": "2026-11-22T18:48:50.315Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "8664631403": {
+    "name": "Unknown",
+    "phone": "918664631403",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T18:49:41.426Z",
+    "sent_at": "2026-11-23T00:19:41.822878",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "USH10377851": {
+    "name": "Shaloo Gupta",
+    "phone": "918210838964",
+    "email": "shaloogupta44@gmail.com",
+    "profile_id": "USH10377851",
+    "queued_at": "2026-11-23T01:10:28.670244",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\nI am a Senior Data Engineer based in Hyderabad (working remotely). Would be delighted to share any additional details you or your family might need, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T01:10:35.824175"
+  },
+  "8960794730": {
+    "name": "Unknown",
+    "phone": "918960794730",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-22T19:40:34.115Z",
+    "sent_at": "2026-11-23T01:10:34.439852",
     "status": "Replied",
     "message_id": "sent_ok"
   }

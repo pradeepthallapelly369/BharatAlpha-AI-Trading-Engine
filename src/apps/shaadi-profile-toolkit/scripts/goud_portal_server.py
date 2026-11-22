@@ -92,8 +92,25 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
 
+        # Dedicated route for Goud Matrimony Selection Portal
+        if clean_path in ['/goud', '/goud.html', '/goud_matrimony_portal.html', '/goud_matrimony_portal', '/goud-portal', '/goud_selection.html']:
+            goud_file = os.path.join(DASHBOARD_DIR, 'goud_matrimony_portal.html')
+            if os.path.exists(goud_file):
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+                try:
+                    with open(goud_file, 'rb') as f:
+                        content = f.read()
+                    self.send_header('Content-Length', str(len(content)))
+                    self.end_headers()
+                    self.wfile.write(content)
+                    return
+                except Exception:
+                    pass
+
         # Directly serve Shaadi Portal for root and default portal routes
-        if clean_path in ['/', '', '/index.html', '/dashboard.html', '/goud_matrimony_portal.html',
+        if clean_path in ['/', '', '/index.html', '/dashboard.html',
                           '/Shaadi_Live_Dashboard.html', '/Shaadi_Suite_Portal.html', '/shaadi_portal.html',
                           '/shaadi_portal', '/shaadi-portal', '/shaadi-portal.html', '/shaadi',
                           '/portal', '/before_batch.html', '/beacon.html',
@@ -305,6 +322,22 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                             json.dump(merged, f, indent=2)
                         with open(os.path.join(d_path, 'approved_15lpa_pids.json'), 'w', encoding='utf-8') as f:
                             json.dump(merged, f, indent=2)
+                        with open(os.path.join(d_path, 'approved_goud_selection.json'), 'w', encoding='utf-8') as f:
+                            json.dump({'timestamp': '2026-11-23T00:00:00', 'approved_count': len(pids), 'approved_pids': pids}, f, indent=2)
+
+                        m_file = os.path.join(d_path, 'goud_matrimony_master.json')
+                        if os.path.exists(m_file):
+                            try:
+                                with open(m_file, 'r', encoding='utf-8') as mf:
+                                    m_data = json.load(mf)
+                                p_set = set(pids)
+                                for cand in m_data:
+                                    if cand.get('Profile_ID') in p_set:
+                                        cand['Selected'] = True
+                                with open(m_file, 'w', encoding='utf-8') as mf:
+                                    json.dump(m_data, mf, indent=2, ensure_ascii=False)
+                            except Exception as m_err:
+                                print(f'Error updating master in approve: {m_err}')
                 except Exception as e:
                     print(f'Error saving approved pids: {e}')
             self.send_response(200)
