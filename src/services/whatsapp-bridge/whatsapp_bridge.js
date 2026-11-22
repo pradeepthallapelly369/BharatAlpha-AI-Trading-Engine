@@ -788,5 +788,14 @@ process.on("SIGTERM", async () => {
     process.exit(0);
 });
 
-log("Starting WhatsApp Web client initialization with Strict Once-Only Firewall...");
-client.initialize();
+module.exports = {
+    isAlreadySent,
+    loadSentRegistry,
+    recordSent,
+    atomicWriteJson
+};
+
+if (require.main === module) {
+    log("Starting WhatsApp Web client initialization with Strict Once-Only Firewall...");
+    client.initialize();
+}
