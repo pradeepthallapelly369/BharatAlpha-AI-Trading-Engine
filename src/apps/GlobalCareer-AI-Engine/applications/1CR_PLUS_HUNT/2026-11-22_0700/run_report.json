@@ -1,0 +1,116 @@
+{
+  "run": "2026-11-22_0700",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 8,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "Senior Data Engineer (Azure Databricks + dbt) | EU Remote Only \ud83c\uddea\ud83c\uddfa",
+      "company": "Valletta.Software | AI-Care",
+      "url": "https://www.linkedin.com/jobs/view/4487460846",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/VallettaSoftware__AI-Care_Senior_Data_Engineer_Azure_Databricks__dbt__EU_Remote_Only_li_485"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4486034233",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_-55"
+    },
+    {
+      "title": "Senior Power BI Developer/Microsoft Fabric Consultant",
+      "company": "Neos Consulting Group",
+      "url": "https://www.linkedin.com/jobs/view/4493209676",
+      "match_score": 85,
+      "location": "Austin, TX",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/Neos_Consulting_Group_Senior_Power_BI_DeveloperMicrosoft_Fabric_Consultant_li_241"
+    },
+    {
+      "title": "SAP BW/4HANA Analytics Senior Consultant | English C1 Required | Remote Spain + Occasional Travel to Luxembourg | Valencia",
+      "company": "Sapindex",
+      "url": "https://www.linkedin.com/jobs/view/4492946865",
+      "match_score": 85,
+      "location": "Ribarroja, Valencian Community, Spain",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/Sapindex_SAP_BW4HANA_Analytics_Senior_Consultant__English_C1_Required_li_843"
+    },
+    {
+      "title": "Data Analyst \u2013 SQL, Power BI & Microsoft Graph (Remote)",
+      "company": "Torentify",
+      "url": "https://www.linkedin.com/jobs/view/4492993702",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/Torentify_Data_Analyst__SQL_Power_BI__Microsoft_Graph_Remote_li_-82"
+    },
+    {
+      "title": "Senior Azure Databricks Engineer (ESS-424)",
+      "company": "Environmental and Safety Solutions, Inc.",
+      "url": "https://www.linkedin.com/jobs/view/4492719638",
+      "match_score": 85,
+      "location": "Glendale, AZ",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/Environmental_and_Safety_Solutions_Inc_Senior_Azure_Databricks_Engineer_ESS-424_li_-23"
+    },
+    {
+      "title": "Azure Data Lakehouse & Power BI Workforce Analytics Lead",
+      "company": "Red Sun Technology",
+      "url": "https://www.linkedin.com/jobs/view/4492496028",
+      "match_score": 85,
+      "location": "St Paul, MN",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/Red_Sun_Technology_Azure_Data_Lakehouse__Power_BI_Workforce_Analytics_Lead_li_503"
+    },
+    {
+      "title": "Senior Qlik Sense Developer -Canberra, Brisbane, Melbourne and Sydney",
+      "company": "IT Alliance Australia",
+      "url": "https://www.linkedin.com/jobs/view/4491132382",
+      "match_score": 85,
+      "location": "Canberra, Australian Capital Territory, Australia",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-22_0700/IT_Alliance_Australia_Senior_Qlik_Sense_Developer_-Canberra_Brisbane_Melbourne_and_li_146"
+    }
+  ]
+}
