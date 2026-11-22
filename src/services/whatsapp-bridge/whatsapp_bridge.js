@@ -137,21 +137,35 @@ function isAlreadySent(phone, candidateId) {
     // Check Layer 2: Sent Registry
     try {
         const registry = loadSentRegistry();
+        const isDeliveredEntry = (e) => {
+            if (!e) return false;
+            const st = String(e.status || "").toLowerCase();
+            if (st === "queued_for_dispatch" || st === "queued") return false;
+            return true;
+        };
+
         if (registry && registry.phones) {
-            if (phone10 && registry.phones[phone10]) {
+            if (phone10 && registry.phones[phone10] && isDeliveredEntry(registry.phones[phone10])) {
                 const sentAt = registry.phones[phone10].first_sent_at || registry.phones[phone10].last_sent_at || "previously";
                 return "Found in sent registry under 10-digit " + phone10 + " (sent at " + sentAt + ")";
             }
-            if (phone12 && registry.phones[phone12]) {
+            if (phone12 && registry.phones[phone12] && isDeliveredEntry(registry.phones[phone12])) {
                 const sentAt = registry.phones[phone12].first_sent_at || registry.phones[phone12].last_sent_at || "previously";
                 return "Found in sent registry under 12-digit " + phone12 + " (sent at " + sentAt + ")";
             }
         }
         if (registry && registry.profile_ids) {
-            if (pidClean && registry.profile_ids[pidClean]) {
+            const checkPid = (p) => {
+                const assocPhone = registry.profile_ids[p];
+                if (!assocPhone) return false;
+                const pe = registry.phones ? (registry.phones[assocPhone] || registry.phones["91" + assocPhone]) : null;
+                return isDeliveredEntry(pe);
+            };
+
+            if (pidClean && registry.profile_ids[pidClean] && checkPid(pidClean)) {
                 return "Found in sent registry under PID " + pidClean;
             }
-            if (pidDigits && pidDigits.length >= 6 && registry.profile_ids[pidDigits]) {
+            if (pidDigits && pidDigits.length >= 6 && registry.profile_ids[pidDigits] && checkPid(pidDigits)) {
                 return "Found in sent registry under PID digits " + pidDigits;
             }
         }
@@ -160,7 +174,7 @@ function isAlreadySent(phone, candidateId) {
         return "Registry load failed: " + e.message;
     }
 
-    // Check Layer 3: whatsapp_dispatched.json (ANY presence means ALREADY PROCESSED)
+    // Check Layer 3: whatsapp_dispatched.json (Ignore entries that are merely queued)
     const wdPaths = [
         path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/whatsapp_dispatched.json"),
         "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_dispatched.json",
@@ -170,13 +184,19 @@ function isAlreadySent(phone, candidateId) {
         if (fs.existsSync(wp)) {
             try {
                 const wd = JSON.parse(fs.readFileSync(wp, "utf-8"));
-                if (pidClean && wd[pidClean]) {
+                const isSentStatus = (st) => {
+                    const s = String(st || "").toLowerCase();
+                    if (!s || s === "queued" || s === "queued_for_dispatch" || s === "pending") return false;
+                    return true;
+                };
+
+                if (pidClean && wd[pidClean] && isSentStatus(wd[pidClean].status)) {
                     const st = wd[pidClean].status || "dispatched";
                     return "Found in whatsapp_dispatched.json (PID " + pidClean + ", status: " + st + ")";
                 }
                 if (pidDigits && pidDigits.length >= 6) {
-                    for (const k of Object.keys(wd)) {
-                        if (k.includes(pidDigits)) {
+                    for (const [k, v] of Object.entries(wd)) {
+                        if (k.includes(pidDigits) && isSentStatus(v.status)) {
                             return "Found in whatsapp_dispatched.json (PID digits " + pidDigits + " under " + k + ")";
                         }
                     }
@@ -184,7 +204,7 @@ function isAlreadySent(phone, candidateId) {
                 if (phone10) {
                     for (const [k, v] of Object.entries(wd)) {
                         const dp = String(v.phone || "").replace(/\D/g, "");
-                        if (dp.slice(-10) === phone10) {
+                        if (dp.slice(-10) === phone10 && isSentStatus(v.status)) {
                             return "Found in whatsapp_dispatched.json (phone " + phone10 + " under " + k + ")";
                         }
                     }
@@ -193,7 +213,7 @@ function isAlreadySent(phone, candidateId) {
         }
     }
 
-    // Check Layer 4: shaadi_phone_directory.json
+    // Check Layer 4: shaadi_phone_directory.json (Ignore entries that are merely queued)
     const pdPaths = [
         path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/shaadi_phone_directory.json"),
         "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/shaadi_phone_directory.json",
@@ -203,9 +223,20 @@ function isAlreadySent(phone, candidateId) {
         if (fs.existsSync(pp)) {
             try {
                 const pd = JSON.parse(fs.readFileSync(pp, "utf-8"));
+                const isDeliveredStatus = (st, p10Key) => {
+                    const s = String(st || "").toLowerCase();
+                    if (!s || s === "queued" || s === "queued_for_dispatch" || s === "pending") return false;
+                    try {
+                        const reg = loadSentRegistry();
+                        const pEntry = reg && reg.phones ? (reg.phones[p10Key] || reg.phones["91" + p10Key]) : null;
+                        if (pEntry && (pEntry.status === "queued_for_dispatch" || pEntry.status === "queued")) return false;
+                    } catch (e) {}
+                    return ["whatsapp dispatched", "replied", "sent", "inbound whatsapp lead"].includes(s);
+                };
+
                 if (phone10 && pd[phone10]) {
                     const st = String(pd[phone10].status || "");
-                    if (["WhatsApp Dispatched", "Replied", "Sent", "queued", "replied", "Inbound WhatsApp Lead"].includes(st)) {
+                    if (isDeliveredStatus(st, phone10)) {
                         return "Found in shaadi_phone_directory.json (phone " + phone10 + ", status: " + st + ")";
                     }
                 }
@@ -213,7 +244,8 @@ function isAlreadySent(phone, candidateId) {
                     for (const [k, v] of Object.entries(pd)) {
                         if (v.pid === pidClean) {
                             const st = String(v.status || "");
-                            if (["WhatsApp Dispatched", "Replied", "Sent", "queued", "replied", "Inbound WhatsApp Lead"].includes(st)) {
+                            const p10Match = String(v.phone || k).slice(-10);
+                            if (isDeliveredStatus(st, p10Match)) {
                                 return "Found in shaadi_phone_directory.json (PID " + pidClean + ", status: " + st + ")";
                             }
                         }
@@ -555,6 +587,13 @@ client.on("message", async (msg) => {
     }
 });
 
+client.on("loading_screen", (percent, message) => {
+    log("[WhatsApp Loading] " + percent + "% - " + message);
+});
+
+client.on("change_state", (state) => {
+    log("[WhatsApp State Change] State: " + state);
+});
 client.on("authenticated", () => {
     log("WhatsApp authentication successful!");
 });

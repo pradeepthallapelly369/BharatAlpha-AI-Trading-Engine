@@ -309,12 +309,19 @@ def daemonize():
         f.write(str(os.getpid()))
 
 def run_dispatch_loop(args):
-    batch_num = getattr(args, 'batch', 2)
-    batch_data_file = os.path.join(PRIMARY_DATA_DIR, f'cnb_batch{batch_num}_500.json')
-    batch_approved_file = os.path.join(PRIMARY_DATA_DIR, f'approved_batch{batch_num}_pids.json')
+    batch_nums = []
+    if getattr(args, 'batches', None):
+        batch_nums = args.batches
+    elif isinstance(getattr(args, 'batch', None), list) and args.batch:
+        batch_nums = args.batch
+    elif isinstance(getattr(args, 'batch', None), int):
+        batch_nums = [args.batch]
+    else:
+        batch_nums = [1, 2, 3, 4, 5]
 
+    batch_str = ', '.join(f'Batch {b}' for b in batch_nums)
     log("=" * 70)
-    log(f"🚀 STARTING AUTONOMOUS 200/DAY DISPATCH DAEMON (BATCH {batch_num}: 500 CANDIDATES)")
+    log(f"🚀 STARTING FULL UNRESTRICTED DISPATCH ENGINE ({batch_str.upper()}: DUAL-CHANNEL DELIVERY)")
     log("=" * 70)
 
     state = load_session_state()
@@ -324,14 +331,11 @@ def run_dispatch_loop(args):
         state['day_sent'] = 0
         save_session_state(state)
 
-    # 1. Load candidate dictionary
+    # 1. Load candidate dictionary from all batches and curated files
     all_candidates = []
-    if os.path.exists(batch_data_file):
-        with open(batch_data_file, 'r', encoding='utf-8') as f:
-            all_candidates.extend(json.load(f))
-    for b in range(1, 5):
+    for b in range(1, 6):
         obf = os.path.join(PRIMARY_DATA_DIR, f'cnb_batch{b}_500.json')
-        if obf != batch_data_file and os.path.exists(obf):
+        if os.path.exists(obf):
             with open(obf, 'r', encoding='utf-8') as f:
                 all_candidates.extend(json.load(f))
     if os.path.exists(CURATED_2000_FILE):
@@ -340,21 +344,31 @@ def run_dispatch_loop(args):
             
     candidate_map = {c['PID']: c for c in all_candidates if 'PID' in c}
 
-    # 2. Determine target PIDs
+    # 2. Determine target PIDs across the requested batches
     target_pids = []
-    if os.path.exists(batch_approved_file):
-        try:
-            with open(batch_approved_file, 'r', encoding='utf-8') as f:
-                target_pids = json.load(f)
-            log(f"📋 Loaded {len(target_pids)} approved profiles from Batch {batch_num} approved file")
-        except Exception as e:
-            log(f"⚠️ Error loading {batch_approved_file}: {e}")
+    pid_batch_map = {}
+    for b_num in batch_nums:
+        batch_approved_file = os.path.join(PRIMARY_DATA_DIR, f'approved_batch{b_num}_pids.json')
+        batch_data_file = os.path.join(PRIMARY_DATA_DIR, f'cnb_batch{b_num}_500.json')
+        b_pids = []
+        if os.path.exists(batch_approved_file):
+            try:
+                with open(batch_approved_file, 'r', encoding='utf-8') as f:
+                    b_pids = json.load(f)
+                log(f"📋 Loaded {len(b_pids)} approved profiles from Batch {b_num} approved file")
+            except Exception as e:
+                log(f"⚠️ Error loading {batch_approved_file}: {e}")
 
-    if not target_pids and os.path.exists(batch_data_file):
-        with open(batch_data_file, 'r', encoding='utf-8') as f:
-            b_data = json.load(f)
-        target_pids = [c['PID'] for c in b_data if 'PID' in c]
-        log(f"📋 Loaded {len(target_pids)} profiles directly from {batch_data_file}")
+        if not b_pids and os.path.exists(batch_data_file):
+            with open(batch_data_file, 'r', encoding='utf-8') as f:
+                b_data = json.load(f)
+            b_pids = [c['PID'] for c in b_data if 'PID' in c and not is_sc_st(c.get('Caste'), c.get('Subcaste'), c.get('PID'))]
+            log(f"📋 Loaded {len(b_pids)} non-SC/ST profiles directly from {batch_data_file}")
+
+        for p in b_pids:
+            if p not in pid_batch_map:
+                pid_batch_map[p] = b_num
+                target_pids.append(p)
 
     # Deduplicate against outreach master
     master_contacted = get_master_contacted_pids()
@@ -365,47 +379,27 @@ def run_dispatch_loop(args):
 
     remaining_pids = [p for p in target_pids if p not in already_done]
 
-    log(f"📊 Batch {batch_num} Target Candidates: {len(target_pids)}")
+    daily_limit = 99999 if getattr(args, 'no_limit', False) else getattr(args, 'daily_limit', 99999)
+
+    log(f"📊 Multi-Batch ({batch_str}) Total Target Candidates: {len(target_pids)}")
     log(f"✅ Filtered Out Already Contacted: {len(target_pids) - len(remaining_pids)}")
     log(f"🎯 Fresh Uncontacted Candidates Ready: {len(remaining_pids)}")
-    log(f"⚡ Daily Target Rate: {args.daily_limit}/day | Sent Today: {state.get('day_sent', 0)}")
-
-    consecutive_quota_errors = 0
+    log(f"⚡ Target Dispatch Limit: {daily_limit} | Sent Today: {state.get('day_sent', 0)}")
 
     while remaining_pids:
         today_str = datetime.now().strftime("%Y-%m-%d")
         if state.get('current_day') != today_str:
             state['current_day'] = today_str
             state['day_sent'] = 0
-            consecutive_quota_errors = 0
             save_session_state(state)
-            log(f"🌅 New Day ({today_str}) detected! Daily counter reset to 0/{args.daily_limit}.")
+            log(f"🌅 New Day ({today_str}) detected!")
 
-        # Check daily limit
-        if state['day_sent'] >= args.daily_limit:
-            log(f"🛑 Daily quota of {args.daily_limit} invitations REACHED for today ({today_str}).")
-            if args.no_wait:
-                log("Flag --no-wait set. Exiting dispatch engine.")
-                break
-            
-            sleep_secs = seconds_until_midnight_renewal()
-            hours = sleep_secs // 3600
-            mins = (sleep_secs % 3600) // 60
-            secs = sleep_secs % 60
-            log(f"🌙 Entering Standby: Sleeping {sleep_secs}s ({hours}h {mins}m {secs}s) until 12:01:05 AM IST midnight renewal...")
-            write_live_status({
-                'status': 'sleeping_until_midnight',
-                'batch': f'Batch {batch_num}',
-                'total_approved': len(target_pids),
-                'dispatched_today': state['day_sent'],
-                'remaining': len(remaining_pids),
-                'wake_up_seconds': sleep_secs
-            })
-            time.sleep(sleep_secs)
-            log("☀️ WAKING UP FOR NEW CALENDAR DAY! Resuming outreach loop...")
-            continue
+        if state['day_sent'] >= daily_limit:
+            log(f"🛑 Target limit of {daily_limit} reached.")
+            break
 
         pid = remaining_pids.pop(0)
+        curr_batch = pid_batch_map.get(pid, batch_nums[0])
         c = candidate_map.get(pid, {})
         name = c.get('Name') or 'Candidate'
         income = c.get('Income') or 'N/A'
@@ -413,7 +407,7 @@ def run_dispatch_loop(args):
         age = c.get('Age') or 'N/A'
         height = c.get('Height') or 'N/A'
 
-        # SC/ST Check
+        # Strict SC/ST Check
         if is_sc_st(c.get('Caste'), c.get('Subcaste'), pid):
             log(f"⚠️ Skipping {pid} ({name}) - SC/ST exclusion gate matched.")
             already_done.add(pid)
@@ -421,10 +415,18 @@ def run_dispatch_loop(args):
             save_session_state(state)
             continue
 
-        log(f"\n[{state['day_sent'] + 1}/{args.daily_limit}] Sending to {pid} ({name}) | {age}y | {height} | {income} | {city}")
+        log(f"[{state['day_sent'] + 1}/{len(remaining_pids) + state['day_sent'] + 1}] Sending to {pid} ({name}) [Batch {curr_batch}] | {age}y | {height} | {income} | {city}")
 
         note = build_high_eq_note(c)
-        success, outcome, _ = send_invitation(pid, note, dry_run=args.dry_run)
+        
+        # 1. Attempt Connect Request
+        conn_success, conn_outcome, _ = send_invitation(pid, note, dry_run=args.dry_run)
+        
+        # 2. ALWAYS dispatch Direct High-EQ Chat Message
+        chat_success, chat_res = send_chat_message(pid, note, dry_run=args.dry_run)
+
+        overall_success = conn_success or chat_success
+        delivery_type = "DUAL (Connect + Chat)" if (conn_success and chat_success) else ("DIRECT CHAT" if chat_success else "CONNECT ONLY")
 
         record = {
             'PID': pid,
@@ -439,91 +441,64 @@ def run_dispatch_loop(args):
             'City': city,
             'Location': city,
             'Managed_By': c.get('Managed_By') or c.get('managed_by') or 'Self',
-            'Outreach_Status': 'SENT' if success else 'FAILED',
-            'Response_Status': 'Delivered' if success else 'Failed',
-            'Outreach_Outcome': outcome,
+            'Outreach_Status': 'SENT' if overall_success else 'FAILED',
+            'Response_Status': 'Delivered' if overall_success else 'Failed',
+            'Outreach_Outcome': f"{delivery_type}: {conn_outcome}",
+            'Delivery_Type': delivery_type,
+            'Chat_Msg_ID': chat_res if chat_success else None,
+            'Connect_Outcome': conn_outcome,
             'Outreach_Timestamp': datetime.now().isoformat(),
             'Sent_Timestamp': datetime.now().isoformat(),
-            'Batch': f'CNB_Batch{batch_num}_500',
+            'Batch': f'CNB_Batch{curr_batch}_500',
             'Note_Sent': note
         }
 
         for mf in MASTER_FILES:
             update_master_file(mf, record)
 
-        if success:
-            consecutive_quota_errors = 0
-            chat_ok, chat_res = send_chat_message(pid, note, dry_run=args.dry_run)
-            if chat_ok:
+        if overall_success:
+            if chat_success:
                 log(f"  💌 CHAT DELIVERED: Direct message sent to {name} ({pid}) [MsgID: {chat_res}]")
-                record['Chat_Msg_ID'] = chat_res
-            log(f"  ✅ SUCCESS: Request sent to {name} ({pid}) [{outcome}]. Sent today: {state['day_sent'] + 1}/{args.daily_limit}")
+            if conn_success:
+                log(f"  🤝 CONNECT SENT: Official invitation sent to {name} ({pid})")
+            elif 'quota' in conn_outcome.lower() or 'limit' in conn_outcome.lower():
+                log(f"  ℹ️ Connect rate-limited on platform; High-EQ Direct Chat delivered successfully!")
+                
+            log(f"  ✅ SUCCESS: {name} ({pid}) [{delivery_type}]. Progress: {state['day_sent'] + 1}")
             state['dispatched_pids'].append(pid)
             state['day_sent'] += 1
             save_session_state(state)
             write_live_status({
                 'status': 'sending',
-                'batch': f'Batch {batch_num}',
+                'batch': f'Batch {curr_batch} (of {batch_str})',
                 'total_approved': len(target_pids),
                 'dispatched_today': state['day_sent'],
-                'daily_limit': args.daily_limit,
+                'daily_limit': daily_limit,
                 'remaining': len(remaining_pids),
-                'current_candidate': {'pid': pid, 'name': name, 'income': income, 'city': city}
+                'current_candidate': {'pid': pid, 'name': name, 'income': income, 'city': city, 'batch': curr_batch, 'delivery_type': delivery_type}
             })
 
-            # Human anti-bot pacing
+            # Natural Human anti-bot pacing (14 - 22s delay)
             delay = round(random.uniform(14.0, 22.0), 1)
             log(f"  ⏱️ Human pacing pause: sleeping {delay}s...")
             time.sleep(delay)
         else:
-            if "quota_exceeded" in outcome:
-                consecutive_quota_errors += 1
-                remaining_pids.insert(0, pid)  # Put candidate back at front
-                log(f"🛑 Shaadi API returned: {outcome}")
+            log(f"  ❌ ERROR sending to {pid}: {conn_outcome} | Chat: {chat_res}")
+            state['failed_pids'].append(pid)
+            save_session_state(state)
+            time.sleep(5.0)
 
-                # If early in day (sent < 50), might be temporary midnight sync delay; back off and retry
-                if state['day_sent'] < 50 and consecutive_quota_errors <= 3:
-                    backoff = consecutive_quota_errors * 180 # 3m, 6m, 9m
-                    log(f"⏳ Early-day quota delay detected (attempt {consecutive_quota_errors}/3). Waiting {backoff}s before retrying...")
-                    time.sleep(backoff)
-                    continue
-
-                # Genuine daily quota reached
-                log("🛑 Confirmed daily quota limit reached on Shaadi platform.")
-                state['day_sent'] = args.daily_limit
-                save_session_state(state)
-                if args.no_wait:
-                    break
-                sleep_secs = seconds_until_midnight_renewal()
-                hours = sleep_secs // 3600
-                mins = (sleep_secs % 3600) // 60
-                log(f"🌙 Entering Standby: Sleeping {sleep_secs}s ({hours}h {mins}m) until 12:01:05 AM IST midnight renewal...")
-                write_live_status({
-                    'status': 'sleeping_until_midnight',
-                    'batch': f'Batch {batch_num}',
-                    'reason': 'shaadi_quota_reached',
-                    'dispatched_today': state['day_sent'],
-                    'remaining': len(remaining_pids),
-                    'wake_up_seconds': sleep_secs
-                })
-                time.sleep(sleep_secs)
-                log("☀️ WAKING UP FOR NEW CALENDAR DAY! Resuming outreach loop...")
-            else:
-                log(f"  ❌ ERROR sending to {pid}: {outcome}")
-                state['failed_pids'].append(pid)
-                save_session_state(state)
-                time.sleep(5.0)
-
-    log("\n" + "=" * 70)
-    log(f"🎉 BATCH {batch_num} DISPATCH RUN COMPLETE: All approved invitations delivered.")
+    log("=" * 70)
+    log(f"🎉 BATCHES {batch_str.upper()} DISPATCH RUN COMPLETE: All approved candidates delivered.")
     log("=" * 70)
 
 def main():
-    parser = argparse.ArgumentParser(description="Autonomous 200/Day Dispatch Daemon for Curated Batches")
-    parser.add_argument("--batch", type=int, default=2, choices=[1, 2, 3, 4], help="Batch number to dispatch (1, 2, 3, 4; default: 2)")
-    parser.add_argument("--daily-limit", type=int, default=200, help="Max requests to send per day (default: 200)")
+    parser = argparse.ArgumentParser(description="Autonomous Unrestricted Dispatch Daemon for Curated Batches")
+    parser.add_argument("--batch", type=int, nargs='*', default=None, help="Batch number(s) to dispatch (e.g. 1 2 3 4 5)")
+    parser.add_argument("--batches", type=int, nargs='+', default=None, help="Batch number(s) to dispatch (e.g. 1 2 3 4 5)")
+    parser.add_argument("--daily-limit", type=int, default=99999, help="Max requests to send (default: 99999)")
+    parser.add_argument("--no-limit", action="store_true", default=True, help="Do not enforce daily limits")
     parser.add_argument("--dry-run", action="store_true", help="Simulate dispatches without calling Shaadi API")
-    parser.add_argument("--no-wait", action="store_true", help="Do not wait for midnight renewal if limit hit")
     parser.add_argument("--daemon", action="store_true", help="Run as detached background daemon")
     args = parser.parse_args()
 
