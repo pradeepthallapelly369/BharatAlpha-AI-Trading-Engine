@@ -1,23 +1,23 @@
 Dimension,Segment_Value,Total_Sent,Accepted_Count,Declined_Count,Pending_Count,Decided_Count,Decided_Acceptance_Rate_Pct,Total_Acceptance_Rate_Pct,Wilson_95_CI_Lower_Pct,Wilson_95_CI_Upper_Pct
-Age_Group,25–26,830,45,388,397,433,10.39,5.42,7.86,13.62
-Age_Group,27–29,1861,95,821,945,916,10.37,5.1,8.56,12.51
-Age_Group,30–32,760,50,324,386,374,13.37,6.58,10.29,17.19
-Age_Group,<25,81,3,43,35,46,6.52,3.7,2.24,17.5
+Age_Group,25–26,868,45,388,435,433,10.39,5.18,7.86,13.62
+Age_Group,27–29,2028,95,821,1112,916,10.37,4.68,8.56,12.51
+Age_Group,30–32,864,50,324,490,374,13.37,5.79,10.29,17.19
+Age_Group,<25,85,3,43,39,46,6.52,3.53,2.24,17.5
 Income_Tier,< ₹4 LPA,166,7,55,104,62,11.29,4.22,5.58,21.52
 Income_Tier,Above ₹50 LPA,59,4,24,31,28,14.29,6.78,5.7,31.49
 Income_Tier,Entry Level,1,1,0,0,1,100.0,100.0,20.65,100.0
 Income_Tier,Other,109,6,50,53,56,10.71,5.5,5.0,21.47
 Income_Tier,Undisclosed,500,32,230,238,262,12.21,6.4,8.79,16.73
-Income_Tier,₹10–15 LPA,94,6,48,40,54,11.11,6.38,5.19,22.19
-Income_Tier,₹15–20 LPA,502,78,184,240,262,29.77,15.54,24.56,35.57
-Income_Tier,₹20–30 LPA,383,10,191,182,201,4.98,2.61,2.72,8.91
-Income_Tier,₹30L+ / Super Elite,705,12,302,391,314,3.82,1.7,2.2,6.56
+Income_Tier,₹10–15 LPA,112,6,48,58,54,11.11,5.36,5.19,22.19
+Income_Tier,₹15–20 LPA,553,78,184,291,262,29.77,14.1,24.56,35.57
+Income_Tier,₹20–30 LPA,414,10,191,213,201,4.98,2.42,2.72,8.91
+Income_Tier,₹30L+ / Super Elite,798,12,302,484,314,3.82,1.5,2.2,6.56
 Income_Tier,₹4–7 LPA,108,10,44,54,54,18.52,9.26,10.38,30.84
-Income_Tier,₹7–10 LPA,905,27,448,430,475,5.68,2.98,3.94,8.14
-Region_Tier,Bengaluru Metro,385,15,190,180,205,7.32,3.9,4.48,11.72
-Region_Tier,Hyderabad Metro,287,42,121,124,163,25.77,14.63,19.67,32.98
+Income_Tier,₹7–10 LPA,1025,27,448,550,475,5.68,2.63,3.94,8.14
+Region_Tier,Bengaluru Metro,411,15,190,206,205,7.32,3.65,4.48,11.72
+Region_Tier,Hyderabad Metro,290,42,121,127,163,25.77,14.48,19.67,32.98
 Region_Tier,International,38,6,24,8,30,20.0,15.79,9.5,37.31
-Region_Tier,Tier-2 Domestic,2822,130,1241,1451,1371,9.48,4.61,8.04,11.15
+Region_Tier,Tier-2 Domestic,3106,130,1241,1735,1371,9.48,4.19,8.04,11.15
 Occupation_Category,Business & Entrepreneur,9,0,6,3,6,0.0,0.0,0.0,39.03
 Occupation_Category,Core Engineering,10,0,4,6,4,0.0,0.0,0.0,48.99
 Occupation_Category,Corporate & Management,151,3,82,66,85,3.53,1.99,1.21,9.87
@@ -31,7 +31,7 @@ Occupation_Category,HR & Talent,43,2,26,15,28,7.14,4.65,1.98,22.65
 Occupation_Category,Healthcare & Medicine,160,7,87,66,94,7.45,4.38,3.65,14.58
 Occupation_Category,Management & Consulting,93,7,45,41,52,13.46,7.53,6.68,25.27
 Occupation_Category,Not Working / Homemaker,208,14,91,103,105,13.33,6.73,8.11,21.14
-Occupation_Category,Other,1491,32,607,852,639,5.01,2.15,3.57,6.98
+Occupation_Category,Other,1804,32,607,1165,639,5.01,1.77,3.57,6.98
 Occupation_Category,Other Corporate Roles,323,62,108,153,170,36.47,19.2,29.61,43.93
 Occupation_Category,Software & Data Tech,330,11,194,125,205,5.37,3.33,3.02,9.35
 Occupation_Category,Software & Technology,334,38,146,150,184,20.65,11.38,15.43,27.07
@@ -103,6 +103,7 @@ Caste,Brahmin - Niyogi,8,1,3,4,4,25.0,12.5,4.56,69.94
 Caste,Brahmin - Other,35,1,13,21,14,7.14,2.86,1.27,31.47
 Caste,Brahmin - Panda,4,1,2,1,3,33.33,25.0,6.15,79.23
 Caste,Brahmin - Punjabi,2,0,1,1,1,0.0,0.0,0.0,79.35
+Caste,Brahmin - Rarhi,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Brahmin - Rudraj,2,0,0,2,0,0.0,0.0,0.0,0.0
 Caste,Brahmin - Sakaldwipi,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Brahmin - Sanadya,4,0,3,1,3,0.0,0.0,0.0,56.15
@@ -144,7 +145,7 @@ Caste,Gavara,5,0,1,4,1,0.0,0.0,0.0,79.35
 Caste,Goala,7,0,5,2,5,0.0,0.0,0.0,43.45
 Caste,Goan,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Goswami,1,0,0,1,0,0.0,0.0,0.0,0.0
-Caste,Goud,1391,58,419,914,477,12.16,4.17,9.52,15.4
+Caste,Goud,1698,58,419,1221,477,12.16,3.42,9.52,15.4
 Caste,Gounder,6,0,4,2,4,0.0,0.0,0.0,48.99
 Caste,Gowda,7,1,4,2,5,20.0,14.29,3.62,62.45
 Caste,Gudia,2,1,1,0,2,50.0,50.0,9.45,90.55
@@ -171,9 +172,9 @@ Caste,Kapu Naidu,7,1,3,3,4,25.0,14.29,4.56,69.94
 Caste,Karana,13,0,8,5,8,0.0,0.0,0.0,32.44
 Caste,Karmakar,4,0,3,1,3,0.0,0.0,0.0,56.15
 Caste,Kasar,1,0,0,1,0,0.0,0.0,0.0,0.0
-Caste,Kashyap,22,1,14,7,15,6.67,4.55,1.19,29.82
+Caste,Kashyap,23,1,14,8,15,6.67,4.35,1.19,29.82
 Caste,Kashyap (Kahar),1,0,1,0,1,0.0,0.0,0.0,79.35
-Caste,Kayastha,115,4,69,42,73,5.48,3.48,2.15,13.26
+Caste,Kayastha,116,4,69,43,73,5.48,3.45,2.15,13.26
 Caste,Khandayat,6,0,5,1,5,0.0,0.0,0.0,43.45
 Caste,Khandayat (khandayat),1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Khandelwal,1,0,0,1,0,0.0,0.0,0.0,0.0
@@ -212,7 +213,7 @@ Caste,Madhesiya,2,0,0,2,0,0.0,0.0,0.0,0.0
 Caste,Mahajan,2,0,1,1,1,0.0,0.0,0.0,79.35
 Caste,Maharashtrian,2,0,1,1,1,0.0,0.0,0.0,79.35
 Caste,Mahendra,3,1,2,0,3,33.33,33.33,6.15,79.23
-Caste,Maheshwari,7,1,3,3,4,25.0,14.29,4.56,69.94
+Caste,Maheshwari,8,1,3,4,4,25.0,12.5,4.56,69.94
 Caste,Mahishya,13,1,10,2,11,9.09,7.69,1.62,37.74
 Caste,Mala,5,0,5,0,5,0.0,0.0,0.0,43.45
 Caste,Mali,5,1,2,2,3,33.33,20.0,6.15,79.23
@@ -276,7 +277,7 @@ Caste,Prajapati,5,0,5,0,5,0.0,0.0,0.0,43.45
 Caste,Pulaya,1,0,1,0,1,0.0,0.0,0.0,79.35
 Caste,Punjabi,7,0,6,1,6,0.0,0.0,0.0,39.03
 Caste,Rajaka/Chakali/Dhobi,2,0,2,0,2,0.0,0.0,0.0,65.76
-Caste,Rajput,40,5,13,22,18,27.78,12.5,12.5,50.87
+Caste,Rajput,41,5,13,23,18,27.78,12.2,12.5,50.87
 Caste,Rajput - Garhwali,1,0,1,0,1,0.0,0.0,0.0,79.35
 Caste,Rajput - Kumaoni,4,0,2,2,2,0.0,0.0,0.0,65.76
 Caste,Rajput - Lodhi,2,0,2,0,2,0.0,0.0,0.0,65.76
@@ -345,7 +346,7 @@ Caste,Vaniya Chettiar,3,0,2,1,2,0.0,0.0,0.0,65.76
 Caste,Vanjara,2,0,2,0,2,0.0,0.0,0.0,65.76
 Caste,Vankar,3,0,3,0,3,0.0,0.0,0.0,56.15
 Caste,Vannar,3,0,3,0,3,0.0,0.0,0.0,56.15
-Caste,Vanniyakullak Kshatriya,12,0,10,2,10,0.0,0.0,0.0,27.75
+Caste,Vanniyakullak Kshatriya,13,0,10,3,10,0.0,0.0,0.0,27.75
 Caste,Vanniyakullak Kshatriya (Naicker),1,0,1,0,1,0.0,0.0,0.0,79.35
 Caste,Vanniyar,7,0,6,1,6,0.0,0.0,0.0,39.03
 Caste,Veerashaiva,6,0,5,1,5,0.0,0.0,0.0,43.45
@@ -373,5 +374,5 @@ Education_Category,MS / M.Tech (Domestic & US),164,6,94,64,100,6.0,3.66,2.78,12.
 Education_Category,Master / Postgrad,137,11,58,68,69,15.94,8.03,9.14,26.33
 Education_Category,Medicine (MBBS / MD),53,1,25,27,26,3.85,1.89,0.68,18.89
 Education_Category,Other,1,0,0,1,0,0.0,0.0,0.0,0.0
-Education_Category,Other / Non-Tech Degree,1409,37,560,812,597,6.2,2.63,4.53,8.43
+Education_Category,Other / Non-Tech Degree,1722,37,560,1125,597,6.2,2.15,4.53,8.43
 Education_Category,Professional Degree / Other,198,12,76,110,88,13.64,6.06,7.98,22.34
