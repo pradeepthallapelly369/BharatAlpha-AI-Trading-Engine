@@ -1,17 +1,17 @@
 {
   "status": "sending",
-  "batch": "Batch 3 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
+  "batch": "Batch 4 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
   "total_approved": 2418,
-  "dispatched_today": 561,
+  "dispatched_today": 573,
   "daily_limit": 99999,
-  "remaining": 956,
+  "remaining": 941,
   "current_candidate": {
-    "pid": "1SH40453094",
-    "name": "Krutika Rathod",
-    "income": "GBP Dont want to specify",
-    "city": "Coventry",
-    "batch": 3,
+    "pid": "5SHc6153151",
+    "name": "Dr Shruthi",
+    "income": "INR Dont want to specify",
+    "city": "Kurnool",
+    "batch": 4,
     "delivery_type": "DIRECT CHAT"
   },
-  "last_updated": "2026-11-23 04:13:11 IST"
+  "last_updated": "2026-11-23 04:17:51 IST"
 }
