@@ -2,16 +2,16 @@
   "status": "sending",
   "batch": "Batch 3 (of Batch 1, Batch 2, Batch 3, Batch 4, Batch 5)",
   "total_approved": 2418,
-  "dispatched_today": 547,
+  "dispatched_today": 562,
   "daily_limit": 99999,
-  "remaining": 972,
+  "remaining": 954,
   "current_candidate": {
-    "pid": "ASH99328192",
-    "name": "Team Member / Staff (Surat)",
-    "income": "INR INR 2 Lakh to 4 Lakh",
-    "city": "Surat",
+    "pid": "ZSH97539564",
+    "name": "Akanksha Bobde",
+    "income": "INR Dont want to specify",
+    "city": "Chhindwara",
     "batch": 3,
     "delivery_type": "DIRECT CHAT"
   },
-  "last_updated": "2026-11-23 04:07:50 IST"
+  "last_updated": "2026-11-23 04:13:36 IST"
 }
