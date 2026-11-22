@@ -2,14 +2,14 @@
   "status": "sending",
   "batch": "Batch 2",
   "total_approved": 476,
-  "dispatched_today": 37,
+  "dispatched_today": 169,
   "daily_limit": 200,
-  "remaining": 258,
+  "remaining": 104,
   "current_candidate": {
-    "pid": "1SH88485244",
-    "name": "Kanika Kohli",
+    "pid": "1SHj0890528",
+    "name": "Ruchitha Palegar",
     "income": "USD Dont want to specify",
-    "city": "Calgary"
+    "city": "Irbid"
   },
-  "last_updated": "2026-11-22 00:16:01 IST"
+  "last_updated": "2026-11-22 01:17:22 IST"
 }
