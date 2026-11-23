@@ -669,13 +669,17 @@ def run_inbound_cycle():
                 unmasked_mob, unmasked_email = unmask_contact_details(member_id, brief_id, token, app_key)
 
             if not unmasked_mob:
-                # Fallback: Extract from chat/connect text if mobile masked
+                # Fallback: Extract from inbound messages (never our own sent messages)
+                my_digits = ''.join(c for c in my_whatsapp if c.isdigit())[-10:]
                 for m in msgs:
+                    if m.get('from') == member_id:
+                        continue
                     txt = m.get('message_text') or m.get('message') or ''
                     matches = re.findall(r'[6-9]\d{9}', txt)
-                    if matches:
-                        unmasked_mob = matches[0]
-                        log(f'-> Extracted phone +91 {unmasked_mob} from message text of {name} ({target_pid})')
+                    valid_cand_phones = [ph for ph in matches if ph != my_digits]
+                    if valid_cand_phones:
+                        unmasked_mob = valid_cand_phones[0]
+                        log(f'-> Extracted phone +91 {unmasked_mob} from inbound message of {name} ({target_pid})')
                         break
 
             mobile = unmasked_mob or ''
