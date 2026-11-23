@@ -128,13 +128,18 @@ def batch_unmask_contacts(member_id, pids, token, app_key, batch_size=10):
                     for pid, cdata in d.items():
                         details = cdata.get('details', {})
                         mob = details.get('mobile') or details.get('telephone') or ''
+                        isd = str(details.get('mob_isd') or details.get('tel_isd') or '+91').replace('+', '').strip()
                         email = cdata.get('email', {}).get('emailid') or cdata.get('email_privacy', {}).get('emailid') or ''
                         clean_digits = ''.join(c for c in str(mob) if c.isdigit())
-                        if len(clean_digits) < 10 or 'X' in str(mob).upper():
+                        if len(clean_digits) < 8 or 'X' in str(mob).upper():
                             mob = ''
+                            cp = ''
+                        else:
+                            cp = f"{isd}{clean_digits}" if isd and isd != "91" else clean_digits[-10:]
                         results[pid] = {
                             'mobile': mob,
-                            'clean_phone': clean_digits[-10:] if len(clean_digits) >= 10 else '',
+                            'isd': isd,
+                            'clean_phone': cp,
                             'email': email,
                             'verified': details.get('mobile_verified') == 'Y'
                         }
@@ -149,11 +154,18 @@ def batch_unmask_contacts(member_id, pids, token, app_key, batch_size=10):
                         cdata = s_res.get('contacts', {}).get('data', {}).get(p, {})
                         details = cdata.get('details', {})
                         mob = details.get('mobile') or details.get('telephone') or ''
+                        isd = str(details.get('mob_isd') or details.get('tel_isd') or '+91').replace('+', '').strip()
                         email = cdata.get('email', {}).get('emailid') or ''
                         clean_digits = ''.join(c for c in str(mob) if c.isdigit())
+                        if len(clean_digits) < 8 or 'X' in str(mob).upper():
+                            mob = ''
+                            cp = ''
+                        else:
+                            cp = f"{isd}{clean_digits}" if isd and isd != "91" else clean_digits[-10:]
                         results[p] = {
-                            'mobile': mob if len(clean_digits) >= 10 and 'X' not in str(mob).upper() else '',
-                            'clean_phone': clean_digits[-10:] if len(clean_digits) >= 10 else '',
+                            'mobile': mob,
+                            'isd': isd,
+                            'clean_phone': cp,
                             'email': email,
                             'verified': details.get('mobile_verified') == 'Y'
                         }
@@ -257,16 +269,18 @@ def sync_all_accepted():
         accepted_dump[pid] = item
 
         # Ingest into phone_dir
-        if clean_phone and len(clean_phone) == 10:
+        if clean_phone and len(clean_phone) >= 10:
             key = clean_phone
             existing_pinfo = phone_dir.get(key, {})
             current_st = existing_pinfo.get('status', 'Accepted Connection')
             if current_st in ['queued', 'unknown', 'pending']:
                 current_st = 'Accepted Connection'
 
+            is_intl = len(clean_phone) > 10
+            disp_phone = f"+{clean_phone}" if is_intl else f"+91 {clean_phone}"
             phone_dir[key] = {
                 'phone': clean_phone,
-                'full_phone': f'+91 {clean_phone}',
+                'full_phone': disp_phone,
                 'name': name,
                 'pid': pid,
                 'email': email or existing_pinfo.get('email', ''),

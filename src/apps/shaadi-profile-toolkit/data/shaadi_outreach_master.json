@@ -125223,7 +125223,7 @@
     "Location": "Pune",
     "Managed_By": "Self",
     "Outreach_Status": "SENT",
-    "Response_Status": "Delivered",
+    "Response_Status": "Accepted",
     "Outreach_Outcome": "connected",
     "Outreach_Timestamp": "2026-11-20T00:46:52.341047",
     "Sent_Timestamp": "2026-11-20T00:46:52.341086",
@@ -125236,10 +125236,13 @@
     ],
     "Photo_Count": 1,
     "Photo_Status": "blurred",
-    "Delivery_Status": "Delivered",
+    "Delivery_Status": "Accepted",
     "Viewed_Status": "Viewed",
     "Last_Sync": "2026-11-23 01:03:44 IST",
-    "Viewed_Date": "20261120155142"
+    "Viewed_Date": "20261120155142",
+    "Phone": "+91 8600991980",
+    "Clean_Phone": "8600991980",
+    "Email": "sushma.palaiah15@gmail.com"
   },
   {
     "PID": "2SH68026886",
@@ -146055,8 +146058,8 @@
   {
     "PID": "MSHy6375246",
     "Profile_ID": "MSHy6375246",
-    "Full_Name": "Customer Support / Bpo / Kpo Professional (Kuala Lumpur)",
-    "Name": "Customer Support / Bpo / Kpo Professional (Kuala Lumpur)",
+    "Full_Name": "Tanushree Reddy",
+    "Name": "Tanushree Reddy",
     "age": 27,
     "Age": 27,
     "Height": "5ft 6in (168 cm)",
@@ -146073,9 +146076,9 @@
     "Batch": "CNB_Batch3_500",
     "Note_Sent": "Hello,\n\nI came across your profile and was genuinely drawn to your perspective. Learning about your journey as a Customer Support and your education from Kings University College is truly admirable.\n\nA brief introduction about me: I am Pradeep, working as a Senior Data Architect & AI Systems Lead in Hyderabad (100% remote for an enterprise tech firm). I hold deep respect for ambitious, thoughtful women and believe deeply in open communication, mutual respect, and shared intellectual and personal growth. Being from a traditional Telugu family myself, it is wonderful to see our shared cultural roots.\n\nYour focused professional trajectory and commitment to excellence in your field genuinely stood out.\n\nIf you feel our life values, wavelengths, and outlook align, I would be delighted to connect, chat, and get to know each other better.",
     "Delivery_Status": "Accepted",
-    "Phone": "+91 1127706882",
-    "Clean_Phone": "1127706882",
-    "WhatsApp_Sent": true,
+    "Phone": "+60 11 2770 6882",
+    "Clean_Phone": "601127706882",
+    "WhatsApp_Sent": false,
     "email": "dasaritanushreereddy55596@atomicmail.io",
     "Email": "dasaritanushreereddy55596@atomicmail.io"
   },
@@ -147329,12 +147332,16 @@
     "Location": "Kuala Lumpur",
     "Managed_By": "Self",
     "Outreach_Status": "SENT",
-    "Response_Status": "Delivered",
+    "Response_Status": "Accepted",
     "Outreach_Outcome": "connected",
     "Outreach_Timestamp": "2026-11-23T01:35:35.951511",
     "Sent_Timestamp": "2026-11-23T01:35:35.951595",
     "Batch": "CNB_Batch3_500",
-    "Note_Sent": "Hi Abburidivya,\n\nI came across your profile and was genuinely drawn to your perspective. Learning about your journey as a Human Resources Professional and your education from Universiti Malaya, Kuala Lumpur is truly admirable. I especially appreciated reading about your grounded, down-to-earth nature and respect for core values.\n\nA brief introduction about me: I am Pradeep, working as a Senior Data Architect & AI Systems Lead in Hyderabad (100% remote for an enterprise tech firm). I hold deep respect for ambitious, thoughtful women and believe deeply in open communication, mutual respect, and shared intellectual and personal growth. Being from a traditional Telugu family myself, it is wonderful to see our shared cultural roots.\n\nYour focused professional trajectory and commitment to excellence in your field genuinely stood out.\n\nIf you feel our life values, wavelengths, and outlook align, I would be delighted to connect, chat, and get to know each other better."
+    "Note_Sent": "Hi Abburidivya,\n\nI came across your profile and was genuinely drawn to your perspective. Learning about your journey as a Human Resources Professional and your education from Universiti Malaya, Kuala Lumpur is truly admirable. I especially appreciated reading about your grounded, down-to-earth nature and respect for core values.\n\nA brief introduction about me: I am Pradeep, working as a Senior Data Architect & AI Systems Lead in Hyderabad (100% remote for an enterprise tech firm). I hold deep respect for ambitious, thoughtful women and believe deeply in open communication, mutual respect, and shared intellectual and personal growth. Being from a traditional Telugu family myself, it is wonderful to see our shared cultural roots.\n\nYour focused professional trajectory and commitment to excellence in your field genuinely stood out.\n\nIf you feel our life values, wavelengths, and outlook align, I would be delighted to connect, chat, and get to know each other better.",
+    "Delivery_Status": "Accepted",
+    "Phone": "+91 1151259045",
+    "Clean_Phone": "1151259045",
+    "Email": "abburidivyachowdary55569@atomicmail.io"
   },
   {
     "PID": "3SH78596861",

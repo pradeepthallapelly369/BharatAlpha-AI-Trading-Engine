@@ -141,6 +141,7 @@ function isAlreadySent(phone, candidateId) {
             if (!e) return false;
             const st = String(e.status || "").toLowerCase();
             if (st === "queued_for_dispatch" || st === "queued") return false;
+            if (e.message_id === "not_on_whatsapp" || e.status === "not_on_whatsapp") return false;
             return true;
         };
 
@@ -186,7 +187,7 @@ function isAlreadySent(phone, candidateId) {
                 const wd = JSON.parse(fs.readFileSync(wp, "utf-8"));
                 const isSentStatus = (st) => {
                     const s = String(st || "").toLowerCase();
-                    if (!s || s === "queued" || s === "queued_for_dispatch" || s === "pending") return false;
+                    if (!s || s === "queued" || s === "queued_for_dispatch" || s === "pending" || s === "not_on_whatsapp" || s === "failed") return false;
                     return true;
                 };
 
@@ -273,7 +274,7 @@ function isAlreadySent(phone, candidateId) {
 function recordSent(phone, candidateId, name, msgId) {
     const digits = (phone || "").replace(/\D/g, "");
     const phone10 = digits.slice(-10);
-    const phone12 = "91" + phone10;
+    const phone12 = digits.length > 10 ? digits : ("91" + phone10);
     const nowIso = new Date().toISOString();
 
     if (phone10) sentSessionSet.add(phone10);
@@ -323,8 +324,9 @@ function syncToWhatsAppCRM(phone, candidateId, name, msgId, status = "WhatsApp D
     try {
         const digits = (phone || "").replace(/\D/g, "");
         const phone10 = digits.slice(-10);
-        if (!phone10 || phone10.length !== 10) return;
-        const phone12 = "91" + phone10;
+        if (!phone10 || phone10.length < 8) return;
+        const phone12 = digits.length > 10 ? digits : ("91" + phone10);
+        const fullDisplayPhone = digits.length > 10 ? ("+" + digits) : ("+91 " + phone10);
         const nowIso = new Date().toISOString();
 
         // 1. Direct synchronous atomic update of shaadi_phone_directory.json
@@ -344,10 +346,10 @@ function syncToWhatsAppCRM(phone, candidateId, name, msgId, status = "WhatsApp D
             }
         }
 
-        const existing = phoneDir[phone10] || {};
+        const existing = phoneDir[phone10] || phoneDir[digits] || {};
         phoneDir[phone10] = {
-            phone: phone10,
-            full_phone: "+91 " + phone10,
+            phone: digits,
+            full_phone: fullDisplayPhone,
             name: name || existing.name || (candidateId ? candidateId : "Lead " + phone10),
             pid: candidateId || existing.pid || "",
             email: existing.email || "",
@@ -646,7 +648,7 @@ client.on("ready", async () => {
 
         const rawPhone = String(targetPhone || "").trim();
         let cleanPhone = rawPhone.replace(/[^0-9]/g, "");
-        if (cleanPhone.length === 10 && !rawPhone.startsWith("+") && !cleanPhone.startsWith("65")) {
+        if (cleanPhone.length === 10 && !rawPhone.startsWith("+") && !cleanPhone.startsWith("65") && !cleanPhone.startsWith("60") && !cleanPhone.startsWith("1")) {
             cleanPhone = "91" + cleanPhone;
         }
 
@@ -734,7 +736,7 @@ function startQueuePoller() {
                 const { phone, message, candidate_id, name } = item;
                 const rawPhone = String(phone || "").trim();
                 let cleanPhone = rawPhone.replace(/[^0-9]/g, "");
-                if (cleanPhone.length === 10 && !rawPhone.startsWith("+") && !cleanPhone.startsWith("65")) {
+                if (cleanPhone.length === 10 && !rawPhone.startsWith("+") && !cleanPhone.startsWith("65") && !cleanPhone.startsWith("60") && !cleanPhone.startsWith("1")) {
                     cleanPhone = "91" + cleanPhone;
                 }
 
