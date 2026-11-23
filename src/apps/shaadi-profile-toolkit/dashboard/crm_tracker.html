@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💍 Shaadi Matrimony CRM & Call Manager</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #1e293b;
+            --surface-card: #182234;
+            --surface-hover: #243248;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --accent: #10b981;
+            --wa-green: #25d366;
+            --wa-green-hover: #1ebd59;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --danger: #ef4444;
+            --purple: #a855f7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background: var(--bg); color: var(--text-main); padding-bottom: 80px; -webkit-font-smoothing: antialiased; }
+
+        /* Top Sticky Header */
+        .header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(11, 17, 32, 0.94);
+            backdrop-filter: blur(14px);
+            padding: 12px 16px 8px 16px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .app-title { font-size: 1.15rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+        .btn-top {
+            font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 20px;
+            text-decoration: none; display: flex; align-items: center; gap: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3); border: none; cursor: pointer; transition: 0.15s ease;
+        }
+        .btn-vcf { background: var(--wa-green); color: #fff; }
+        .btn-vcf:hover { background: var(--wa-green-hover); }
+
+        /* Search Bar */
+        .search-container { position: relative; margin-bottom: 8px; }
+        .search-input {
+            width: 100%; padding: 11px 40px 11px 42px; font-size: 0.95rem; border-radius: 12px;
+            background: #1e293b; border: 1px solid #475569; color: #fff; outline: none; transition: 0.2s;
+        }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; color: var(--text-muted); }
+        .clear-btn {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            font-size: 1.1rem; color: #94a3b8; background: none; border: none; cursor: pointer; display: none;
+        }
+
+        /* Filter Chips */
+        .filters-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px 0; -webkit-overflow-scrolling: touch; }
+        .filters-scroll::-webkit-scrollbar { display: none; }
+        .chip {
+            padding: 5px 12px; border-radius: 16px; font-size: 0.78rem; font-weight: 600;
+            background: #1e293b; border: 1px solid var(--border); color: var(--text-muted);
+            white-space: nowrap; cursor: pointer; transition: 0.15s; display: flex; align-items: center; gap: 5px;
+        }
+        .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .chip-badge { background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 10px; font-size: 0.72rem; }
+
+        .meta-stats {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.75rem; color: var(--text-muted); padding: 2px 4px 0 4px;
+        }
+
+        /* Main Container & Cards */
+        .container { max-width: 900px; margin: 0 auto; padding: 12px 14px; }
+        .cards-list { display: flex; flex-direction: column; gap: 14px; }
+
+        .lead-card {
+            background: var(--surface-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); transition: transform 0.15s ease, border-color 0.15s ease;
+            position: relative; overflow: hidden;
+        }
+        .lead-card.starred { border-left: 4px solid var(--gold); }
+        .lead-card.has-call { border-color: #f59e0b; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15); }
+
+        /* Card Header */
+        .card-top { display: flex; gap: 12px; align-items: flex-start; }
+        .avatar-wrap { position: relative; width: 68px; height: 68px; flex-shrink: 0; }
+        .avatar {
+            width: 100%; height: 100%; border-radius: 12px; object-fit: cover;
+            background: #334155; border: 1px solid var(--border-light);
+        }
+        .star-toggle {
+            position: absolute; top: -6px; right: -6px; width: 26px; height: 26px;
+            background: rgba(15, 23, 42, 0.9); border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 0.85rem; cursor: pointer;
+            border: 1px solid var(--border); color: #64748b;
+        }
+        .star-toggle.active { color: var(--gold); border-color: var(--gold); }
+
+        .card-header-info { flex: 1; min-width: 0; }
+        .name-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .name-text { font-size: 1.05rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; align-items: center; }
+        .tag { font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
+        .tag-goud { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .tag-gray { background: #334155; color: #cbd5e1; }
+        .tag-replied { background: rgba(37, 211, 102, 0.2); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); }
+        .tag-call { background: rgba(245, 158, 11, 0.25); color: #f59e0b; border: 1px solid #f59e0b; }
+        .tag-stage { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+        .phone-text { font-size: 0.82rem; font-weight: 700; color: #38bdf8; margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+
+        /* Call Appointment Highlight Banner */
+        .appointment-banner {
+            margin-top: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .appointment-info { font-size: 0.82rem; color: #fef08a; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .appointment-badge {
+            font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+            background: #f59e0b; color: #000; text-transform: uppercase;
+        }
+
+        /* Candidate Details Grid */
+        .info-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 10px 0;
+            background: #0f172a; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.04);
+        }
+        .info-cell { overflow: hidden; }
+        .info-label { font-size: 0.68rem; color: #64748b; font-weight: 600; text-transform: uppercase; display: block; }
+        .info-value { font-size: 0.82rem; color: #e2e8f0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Action Buttons Row */
+        .actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .btn-act {
+            padding: 9px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+            text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;
+            gap: 6px; border: none; cursor: pointer; transition: 0.1s;
+        }
+        .btn-wa { background: var(--wa-green); color: #fff; }
+        .btn-wa:active { background: var(--wa-green-hover); transform: scale(0.98); }
+        .btn-sched { background: #d97706; color: #fff; }
+        .btn-sched:active { background: #b45309; transform: scale(0.98); }
+        .btn-secondary { background: #334155; color: #94a3b8; }
+        .btn-secondary:active { background: #475569; }
+
+        /* Notes & Timeline Box */
+        .notes-wrap { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
+        .notes-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 0.75rem; color: var(--text-muted); }
+        .save-indicator { font-size: 0.72rem; color: var(--accent); opacity: 0; transition: opacity 0.3s; font-weight: 600; }
+        .notes-textarea {
+            width: 100%; background: #0f172a; border: 1px solid var(--border); border-radius: 8px;
+            color: #cbd5e1; padding: 8px 10px; font-size: 0.84rem; line-height: 1.4; outline: none;
+            resize: vertical; min-height: 48px; transition: border-color 0.2s;
+        }
+        .notes-textarea:focus { border-color: var(--primary); }
+
+        /* Call Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); z-index: 1000;
+            display: none; align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal-box {
+            background: #1e293b; border: 1px solid #475569; border-radius: 16px;
+            width: 100%; max-width: 480px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .form-group { margin-bottom: 12px; }
+        .form-label { font-size: 0.78rem; font-weight: 600; color: #94a3b8; margin-bottom: 5px; display: block; text-transform: uppercase; }
+        .form-input, .form-select {
+            width: 100%; padding: 10px 12px; font-size: 0.9rem; border-radius: 8px;
+            background: #0f172a; border: 1px solid var(--border); color: #fff; outline: none;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--primary); }
+        .quick-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+        .q-chip {
+            font-size: 0.72rem; padding: 3px 8px; border-radius: 12px; background: #334155;
+            color: #cbd5e1; cursor: pointer; border: none;
+        }
+        .q-chip:hover { background: var(--primary); color: #fff; }
+
+        .modal-footer { display: flex; gap: 10px; margin-top: 18px; }
+        .btn-modal-save {
+            flex: 1; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem;
+            padding: 11px; border-radius: 8px; border: none; cursor: pointer;
+        }
+        .btn-modal-save:active { background: var(--primary-hover); }
+        .btn-modal-cancel {
+            padding: 11px 16px; background: #334155; color: #cbd5e1; font-weight: 600;
+            border-radius: 8px; border: none; cursor: pointer;
+        }
+
+        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <div class="header-top">
+        <div class="app-title">💍 Matrimony CRM & Call Tracker</div>
+        <div class="header-actions">
+            <a href="/shaadi_contacts.vcf" download="shaadi_contacts.vcf" class="btn-top btn-vcf">
+                📲 VCF Contacts
+            </a>
+        </div>
+    </div>
+
+    <!-- Search Input -->
+    <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Type last 4 digits (e.g. 79993), name, city, caste..." autocomplete="off">
+        <button id="clearSearch" class="clear-btn">✕</button>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="filters-scroll">
+        <button class="chip active" data-filter="all">All <span class="chip-badge" id="badge-all">0</span></button>
+        <button class="chip" data-filter="calls">📅 Calls Scheduled <span class="chip-badge" id="badge-calls">0</span></button>
+        <button class="chip" data-filter="replied">💬 Replied / In Talks <span class="chip-badge" id="badge-replied">0</span></button>
+        <button class="chip" data-filter="goud">⭐ Goud Community <span class="chip-badge" id="badge-goud">0</span></button>
+        <button class="chip" data-filter="starred">★ Shortlisted</button>
+        <button class="chip" data-filter="tech">💻 Tech / Software</button>
+        <button class="chip" data-filter="doctors">🩺 Doctors</button>
+        <button class="chip" data-filter="phone">📞 Has Phone</button>
+    </div>
+
+    <div class="meta-stats">
+        <span id="matchStats">Loading CRM leads...</span>
+        <span>Tap "Schedule Call" to set agenda</span>
+    </div>
+</div>
+
+<!-- Main Cards List -->
+<div class="container">
+    <div id="cardsList" class="cards-list"></div>
+    <div id="emptyState" class="empty-state" style="display:none;">
+        <p style="font-size:1.1rem; font-weight:600; color:#fff;">No profiles found</p>
+        <p style="font-size:0.85rem; margin-top:4px;">Try searching by phone digits (e.g. 81789) or candidate name.</p>
+    </div>
+</div>
+
+<!-- Call Scheduling Modal -->
+<div id="callModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-title">📅 Schedule Call / Meeting</div>
+        <input type="hidden" id="modalPid">
+
+        <div class="form-group">
+            <label class="form-label">Candidate & Family</label>
+            <div id="modalCandidateSummary" style="font-size:0.9rem; font-weight:600; color:#38bdf8;"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div class="form-group">
+                <label class="form-label">Date</label>
+                <input type="date" id="modalDate" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Time</label>
+                <input type="time" id="modalTime" class="form-input">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Call Type</label>
+            <select id="modalCallType" class="form-select">
+                <option value="Introductory Call with Candidate">Introductory Call with Candidate</option>
+                <option value="Call with Parents / Family">Call with Parents / Family</option>
+                <option value="WhatsApp Video Call">WhatsApp Video Call</option>
+                <option value="In-Person Meeting">In-Person Meeting</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Call Agenda / Key Points to Cover</label>
+            <input type="text" id="modalAgenda" class="form-input" placeholder="e.g. Warangal roots, job relocation, Kundali match...">
+            <div class="quick-chips">
+                <button type="button" class="q-chip" onclick="addAgenda('Warangal Roots & Family')">+ Warangal Roots</button>
+                <button type="button" class="q-chip" onclick="addAgenda('Job Location & Remote Work')">+ Relocation</button>
+                <button type="button" class="q-chip" onclick="addAgenda('Horoscope & Gunas match')">+ Horoscope</button>
+                <button type="button" class="q-chip" onclick="addAgenda('Lifestyle & Food habits')">+ Lifestyle</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Call Status</label>
+            <select id="modalCallStatus" class="form-select">
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Follow-up Needed">Follow-up Needed</option>
+                <option value="Rescheduled">Rescheduled</option>
+                <option value="Cancelled">Cancelled / Missed</option>
+            </select>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+            <button type="button" class="btn-modal-save" onclick="saveModalAppointment()">Save Call Appointment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let leads = {};
+    let currentFilter = 'all';
+
+    // Fetch live CRM data from server
+    async function loadCRMData() {
+        try {
+            const res = await fetch('/api/crm/leads');
+            leads = await res.json();
+            updateCounts();
+            renderCards();
+        } catch (e) {
+            console.error('Failed to load CRM data:', e);
+            document.getElementById('matchStats').innerText = 'Error loading data. Retrying...';
+        }
+    }
+
+    function updateCounts() {
+        const arr = Object.values(leads);
+        document.getElementById('badge-all').innerText = arr.length;
+        document.getElementById('badge-calls').innerText = arr.filter(l => l.call_status === 'Scheduled').length;
+        document.getElementById('badge-replied').innerText = arr.filter(l => l.stage === 'replied').length;
+        document.getElementById('badge-goud').innerText = arr.filter(l => (l.caste||'').toLowerCase().includes('goud')).length;
+    }
+
+    function toggleStar(pid) {
+        if (!leads[pid]) return;
+        leads[pid].star = !leads[pid].star;
+        saveLeadField(pid, { star: leads[pid].star });
+        renderCards();
+    }
+
+    async function saveLeadField(pid, payload) {
+        payload.pid = pid;
+        try {
+            const res = await fetch('/api/crm/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success && data.lead) {
+                leads[pid] = data.lead;
+                showSavedIndicator(pid);
+                updateCounts();
+            }
+        } catch (e) {
+            console.error('Save failed:', e);
+        }
+    }
+
+    function showSavedIndicator(pid) {
+        const ind = document.getElementById('saved-' + pid);
+        if (ind) {
+            ind.style.opacity = '1';
+            setTimeout(() => { ind.style.opacity = '0'; }, 2000);
+        }
+    }
+
+    function openScheduleModal(pid) {
+        const l = leads[pid];
+        if (!l) return;
+        document.getElementById('modalPid').value = pid;
+        document.getElementById('modalCandidateSummary').innerText = `${l.name} (${l.phone ? '+91 ' + l.phone : 'No Phone'}) • ${l.caste || ''} • Managed by ${l.posted_by}`;
+        
+        // Defaults
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const yyyy = tomorrow.toISOString().split('T')[0];
+        document.getElementById('modalDate').value = l.call_date || yyyy;
+        document.getElementById('modalTime').value = l.call_time || '19:30';
+        document.getElementById('modalAgenda').value = l.call_agenda || '';
+        document.getElementById('modalCallStatus').value = l.call_status !== 'None' ? l.call_status : 'Scheduled';
+
+        document.getElementById('callModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('callModal').style.display = 'none';
+    }
+
+    function addAgenda(text) {
+        const inp = document.getElementById('modalAgenda');
+        inp.value = inp.value ? inp.value + ', ' + text : text;
+    }
+
+    async function saveModalAppointment() {
+        const pid = document.getElementById('modalPid').value;
+        const callDate = document.getElementById('modalDate').value;
+        const callTime = document.getElementById('modalTime').value;
+        const callType = document.getElementById('modalCallType').value;
+        const agenda = document.getElementById('modalAgenda').value;
+        const status = document.getElementById('modalCallStatus').value;
+
+        const payload = {
+            call_date: callDate,
+            call_time: callTime,
+            call_agenda: `${callType}: ${agenda}`.trim(),
+            call_status: status,
+            stage: status === 'Scheduled' ? 'replied' : (leads[pid]?.stage || 'replied')
+        };
+
+        await saveLeadField(pid, payload);
+        closeModal();
+        renderCards();
+    }
+
+    function renderCards() {
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        document.getElementById('clearSearch').style.display = q ? 'block' : 'none';
+
+        const listEl = document.getElementById('cardsList');
+        const emptyEl = document.getElementById('emptyState');
+        const arr = Object.values(leads);
+
+        const filtered = arr.filter(item => {
+            if (currentFilter === 'calls' && item.call_status !== 'Scheduled') return false;
+            if (currentFilter === 'replied' && item.stage !== 'replied') return false;
+            if (currentFilter === 'goud' && !(item.caste||'').toLowerCase().includes('goud')) return false;
+            if (currentFilter === 'starred' && !item.star) return false;
+            if (currentFilter === 'tech' && !['software','developer','engineer','data','tech','ai','architect'].some(k => (item.occ||'').toLowerCase().includes(k))) return false;
+            if (currentFilter === 'doctors' && !['doctor','physician','surgeon','mbbs','medical','dentist'].some(k => (item.occ||'').toLowerCase().includes(k))) return false;
+            if (currentFilter === 'phone' && !item.phone) return false;
+
+            if (!q) return true;
+            return (
+                (item.phone && item.phone.includes(q)) ||
+                (item.name && item.name.toLowerCase().includes(q)) ||
+                (item.pid && item.pid.toLowerCase().includes(q)) ||
+                (item.caste && item.caste.toLowerCase().includes(q)) ||
+                (item.loc && item.loc.toLowerCase().includes(q)) ||
+                (item.occ && item.occ.toLowerCase().includes(q)) ||
+                (item.notes && item.notes.toLowerCase().includes(q))
+            );
+        });
+
+        // Priority Sorting:
+        // 1. Scheduled Calls
+        // 2. Replied
+        // 3. Starred (Goud / Favorites)
+        filtered.sort((a, b) => {
+            const aCall = a.call_status === 'Scheduled' ? 100 : 0;
+            const bCall = b.call_status === 'Scheduled' ? 100 : 0;
+            if (aCall !== bCall) return bCall - aCall;
+
+            const aRep = a.stage === 'replied' ? 50 : 0;
+            const bRep = b.stage === 'replied' ? 50 : 0;
+            if (aRep !== bRep) return bRep - aRep;
+
+            const aStar = a.star ? 25 : 0;
+            const bStar = b.star ? 25 : 0;
+            return bStar - aStar;
+        });
+
+        document.getElementById('matchStats').innerText = `Showing ${filtered.length} of ${arr.length} leads`;
+
+        if (filtered.length === 0) {
+            listEl.innerHTML = '';
+            emptyEl.style.display = 'block';
+            return;
+        }
+        emptyEl.style.display = 'none';
+
+        // Render max 80 for silky smooth performance
+        const toShow = filtered.slice(0, 80);
+
+        listEl.innerHTML = toShow.map(l => {
+            const isGoud = (l.caste||'').toLowerCase().includes('goud');
+            const goudBadge = isGoud ? `<span class="tag tag-goud">⭐ Goud</span>` : `<span class="tag tag-gray">${l.caste || 'Caste N/A'}</span>`;
+            const photoSrc = l.photo || 'https://img2.shaadi.com/imgs/my-shaadi/profile-default-female-250.png';
+            
+            const hasPhone = Boolean(l.phone && l.phone.length === 10);
+            const phoneDisp = hasPhone ? `+91 ${l.phone.slice(0,5)} ${l.phone.slice(5)}` : 'Phone hidden / not unmasked';
+            
+            let stageBadge = `<span class="tag tag-stage">${l.stage}</span>`;
+            if (l.stage === 'replied') stageBadge = `<span class="tag tag-replied">💬 Replied</span>`;
+
+            // Appointment banner
+            let appointmentHtml = '';
+            if (l.call_status === 'Scheduled' && l.call_date) {
+                appointmentHtml = `
+                <div class="appointment-banner">
+                    <div class="appointment-info">
+                        <span>📞</span>
+                        <span>Call on <strong>${l.call_date} at ${l.call_time || 'TBD'}</strong> (${l.call_agenda || 'Introductory Call'})</span>
+                    </div>
+                    <span class="appointment-badge">Scheduled</span>
+                </div>`;
+            }
+
+            return `
+            <div class="lead-card ${l.star ? 'starred' : ''} ${l.call_status === 'Scheduled' ? 'has-call' : ''}">
+                <div class="card-top">
+                    <div class="avatar-wrap">
+                        <img class="avatar" src="${photoSrc}" alt="avatar" loading="lazy" onerror="this.src='https://img2.shaadi.com/imgs/my-shaadi/profile-default-female-250.png'">
+                        <div class="star-toggle ${l.star ? 'active' : ''}" onclick="toggleStar('${l.pid}')">★</div>
+                    </div>
+                    <div class="card-header-info">
+                        <div class="name-line">
+                            <span class="name-text">${l.name}</span>
+                            ${stageBadge}
+                        </div>
+                        <div class="tags-row">
+                            ${l.age ? `<span class="tag tag-gray">${l.age} yrs</span>` : ''}
+                            ${goudBadge}
+                            <span class="tag tag-gray">Managed by ${l.posted_by}</span>
+                        </div>
+                        <div class="phone-text">
+                            📞 ${phoneDisp}
+                        </div>
+                    </div>
+                </div>
+
+                ${appointmentHtml}
+
+                <div class="info-grid">
+                    <div class="info-cell">
+                        <span class="info-label">Profession</span>
+                        <span class="info-value">${l.occ || 'N/A'}</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Education</span>
+                        <span class="info-value">${l.edu || 'N/A'}</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">${l.loc || 'N/A'}</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Shaadi ID</span>
+                        <span class="info-value">${l.pid}</span>
+                    </div>
+                </div>
+
+                <div class="actions-row">
+                    ${hasPhone ? `
+                    <a href="https://wa.me/91${l.phone}" target="_blank" class="btn-act btn-wa">
+                        💬 WhatsApp
+                    </a>` : `
+                    <button class="btn-act btn-secondary" style="opacity:0.5; cursor:not-allowed;" disabled>
+                        No Phone
+                    </button>`}
+
+                    <button class="btn-act btn-sched" onclick="openScheduleModal('${l.pid}')">
+                        📅 ${l.call_status === 'Scheduled' ? 'Edit Call' : 'Schedule Call'}
+                    </button>
+
+                    <a href="https://my.shaadi.com/profile?profileid=${l.pid}" target="_blank" class="btn-act btn-secondary">
+                        🔗 Shaadi Profile
+                    </a>
+
+                    ${hasPhone ? `
+                    <a href="tel:+91${l.phone}" class="btn-act btn-secondary">
+                        📞 Call Now
+                    </a>` : `
+                    <button class="btn-act btn-secondary" onclick="toggleStar('${l.pid}')">
+                        ${l.star ? '★ Shortlisted' : '☆ Shortlist'}
+                    </button>`}
+                </div>
+
+                <div class="notes-wrap">
+                    <div class="notes-header">
+                        <span>📝 Conversation Notes & Discussion History</span>
+                        <span class="save-indicator" id="saved-${l.pid}">✓ Saved</span>
+                    </div>
+                    <textarea class="notes-textarea" 
+                              placeholder="Write notes (e.g. spoke with father at 8pm, Warangal roots, expects 25 LPA, call back Sunday)..."
+                              onblur="saveLeadField('${l.pid}', { notes: this.value })"
+                              oninput="document.getElementById('saved-${l.pid}').style.opacity='0.4'">${l.notes || ''}</textarea>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    // Event listeners
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+    document.getElementById('clearSearch').addEventListener('click', () => {
+        document.getElementById('searchInput').value = '';
+        renderCards();
+        document.getElementById('searchInput').focus();
+    });
+
+    document.querySelectorAll('.chip').forEach(c => {
+        c.addEventListener('click', () => {
+            document.querySelectorAll('.chip').forEach(ch => ch.classList.remove('active'));
+            c.classList.add('active');
+            currentFilter = c.dataset.filter;
+            renderCards();
+        });
+    });
+
+    // Close modal on click outside
+    window.onclick = function(e) {
+        if (e.target === document.getElementById('callModal')) {
+            closeModal();
+        }
+    };
+
+    // Load initial data
+    loadCRMData();
+</script>
+
+</body>
+</html>

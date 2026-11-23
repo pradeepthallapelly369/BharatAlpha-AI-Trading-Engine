@@ -92,8 +92,66 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
 
+        # Dedicated route for Matrimony CRM Tracker
+        if clean_path in ['/crm', '/crm.html', '/crm_tracker.html', '/tracker', '/tracker.html']:
+            crm_file = os.path.join(DASHBOARD_DIR, 'crm_tracker.html')
+            if not os.path.exists(crm_file):
+                crm_file = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/dashboard/crm_tracker.html'
+            if os.path.exists(crm_file):
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+                try:
+                    with open(crm_file, 'rb') as f:
+                        content = f.read()
+                    self.send_header('Content-Length', str(len(content)))
+                    self.end_headers()
+                    self.wfile.write(content)
+                    return
+                except Exception:
+                    pass
+
+        if clean_path == '/api/crm/leads':
+            leads_paths = [
+                '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/matrimony_crm_leads.json',
+                '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/matrimony_crm_leads.json',
+                '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/matrimony_crm_leads.json'
+            ]
+            data = {}
+            for lp in leads_paths:
+                if os.path.exists(lp):
+                    try:
+                        with open(lp, 'r', encoding='utf-8') as f:
+                            data = json.load(f)
+                        break
+                    except Exception:
+                        pass
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps(data).encode('utf-8'))
+            return
+
+        # Dedicated route for Goud Matrimony Selection Portal
+        if clean_path in ['/goud', '/goud.html', '/goud_matrimony_portal.html', '/goud_matrimony_portal', '/goud-portal', '/goud_selection.html']:
+            goud_file = os.path.join(DASHBOARD_DIR, 'goud_matrimony_portal.html')
+            if os.path.exists(goud_file):
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+                try:
+                    with open(goud_file, 'rb') as f:
+                        content = f.read()
+                    self.send_header('Content-Length', str(len(content)))
+                    self.end_headers()
+                    self.wfile.write(content)
+                    return
+                except Exception:
+                    pass
+
         # Directly serve Shaadi Portal for root and default portal routes
-        if clean_path in ['/', '', '/index.html', '/dashboard.html', '/goud_matrimony_portal.html',
+        if clean_path in ['/', '', '/index.html', '/dashboard.html',
                           '/Shaadi_Live_Dashboard.html', '/Shaadi_Suite_Portal.html', '/shaadi_portal.html',
                           '/shaadi_portal', '/shaadi-portal', '/shaadi-portal.html', '/shaadi',
                           '/portal', '/before_batch.html', '/beacon.html',
@@ -254,6 +312,51 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
         except Exception:
             data = {}
 
+        if self.path == '/api/crm/save':
+            pid = data.get('pid')
+            if pid:
+                leads_paths = [
+                    '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/matrimony_crm_leads.json',
+                    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/matrimony_crm_leads.json',
+                    '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/matrimony_crm_leads.json'
+                ]
+                leads = {}
+                for lp in leads_paths:
+                    if os.path.exists(lp):
+                        try:
+                            with open(lp, 'r', encoding='utf-8') as f:
+                                leads = json.load(f)
+                            break
+                        except Exception:
+                            pass
+                if pid in leads:
+                    lead = leads[pid]
+                    for field in ['notes', 'stage', 'call_date', 'call_time', 'call_agenda', 'call_status', 'star']:
+                        if field in data:
+                            lead[field] = data[field]
+                    from datetime import datetime
+                    lead['updated_at'] = datetime.now().isoformat()
+                    leads[pid] = lead
+                    for lp in leads_paths:
+                        try:
+                            os.makedirs(os.path.dirname(lp), exist_ok=True)
+                            with open(lp, 'w', encoding='utf-8') as f:
+                                json.dump(leads, f, indent=2)
+                        except Exception:
+                            pass
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'application/json')
+                    self.send_header('Access-Control-Allow-Origin', '*')
+                    self.end_headers()
+                    self.wfile.write(json.dumps({'success': True, 'lead': lead}).encode('utf-8'))
+                    return
+            self.send_response(400)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({'error': 'Invalid PID or missing data'}).encode('utf-8'))
+            return
+
         if self.path == '/api/exclude':
             pid = data.get('pid')
             if pid:
@@ -305,6 +408,22 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                             json.dump(merged, f, indent=2)
                         with open(os.path.join(d_path, 'approved_15lpa_pids.json'), 'w', encoding='utf-8') as f:
                             json.dump(merged, f, indent=2)
+                        with open(os.path.join(d_path, 'approved_goud_selection.json'), 'w', encoding='utf-8') as f:
+                            json.dump({'timestamp': '2026-11-23T00:00:00', 'approved_count': len(pids), 'approved_pids': pids}, f, indent=2)
+
+                        m_file = os.path.join(d_path, 'goud_matrimony_master.json')
+                        if os.path.exists(m_file):
+                            try:
+                                with open(m_file, 'r', encoding='utf-8') as mf:
+                                    m_data = json.load(mf)
+                                p_set = set(pids)
+                                for cand in m_data:
+                                    if cand.get('Profile_ID') in p_set:
+                                        cand['Selected'] = True
+                                with open(m_file, 'w', encoding='utf-8') as mf:
+                                    json.dump(m_data, mf, indent=2, ensure_ascii=False)
+                            except Exception as m_err:
+                                print(f'Error updating master in approve: {m_err}')
                 except Exception as e:
                     print(f'Error saving approved pids: {e}')
             self.send_response(200)
@@ -339,6 +458,35 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 'success': True,
                 'status': 'launched',
                 'message': 'Autonomous dispatch launched for remaining non-excluded candidates!'
+            }).encode('utf-8'))
+            return
+        elif self.path in ['/api/dispatch-205', '/api/dispatch-selected']:
+            pids = data.get('pids', [])
+            if pids:
+                try:
+                    for d_path in ['/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data', '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data']:
+                        os.makedirs(d_path, exist_ok=True)
+                        with open(os.path.join(d_path, 'approved_goud_205_pids.json'), 'w', encoding='utf-8') as pf:
+                            json.dump(pids, pf, indent=2)
+                        with open(os.path.join(d_path, 'user_approved_pids.json'), 'w', encoding='utf-8') as pf:
+                            json.dump(pids, pf, indent=2)
+                        with open(os.path.join(d_path, 'approved_goud_selection.json'), 'w', encoding='utf-8') as pf:
+                            json.dump({'timestamp': '2026-11-23T23:55:00', 'approved_count': len(pids), 'approved_pids': pids}, pf, indent=2)
+                except Exception as e:
+                    print(f"Notice saving 205 approved: {e}")
+
+            dispatch_script_205 = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/scripts/dispatch_selected_goud_205.py'
+            subprocess.Popen(['python3', dispatch_script_205, '--approved'], cwd='/home/upc/shaadi-worktree')
+
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({
+                'success': True,
+                'status': 'launched',
+                'approved_count': len(pids),
+                'message': f'Autonomous High-EQ dispatch launched for {len(pids)} profiles!'
             }).encode('utf-8'))
             return
 
