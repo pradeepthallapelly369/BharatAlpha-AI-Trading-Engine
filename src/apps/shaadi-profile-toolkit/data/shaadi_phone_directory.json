@@ -1225,7 +1225,8 @@
     "status": "WhatsApp Dispatched",
     "sent_at": "2026-10-31T21:53:15.452524",
     "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com/profile?profileid=qSH86106829"
+    "profile_url": "https://my.shaadi.com/profile?profileid=qSH86106829",
+    "photo": "/2024/08/21/qSH86106829-1724257669905674988-Female.jpg"
   },
   "9483112504": {
     "phone": "9483112504",
@@ -5541,5 +5542,47 @@
     "last_activity": "2026-11-23T10:57:23.881Z",
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com"
+  },
+  "9691441088": {
+    "phone": "9691441088",
+    "full_phone": "+91 9691441088",
+    "name": "Archana Senpuriya",
+    "pid": "uSH85381150",
+    "email": "rachanasenpuriya96@gmail.com",
+    "source": "accepted_connection",
+    "status": "Accepted Connection",
+    "sent_at": "2026-11-23T23:30:02.407398",
+    "message_id": "accepted_connect",
+    "profile_url": "https://my.shaadi.com/profile?profileid=uSH85381150",
+    "photo": "/2026/08/23/uSH85381150-1787509356684530465-Female.jpg",
+    "age": "29",
+    "city": "",
+    "state": "",
+    "income": "",
+    "education": "",
+    "occupation": "",
+    "caste": "Brahmin - Other",
+    "subcaste": "-"
+  },
+  "7981355410": {
+    "phone": "7981355410",
+    "full_phone": "+91 7981355410",
+    "name": "Kavya Maruvada",
+    "pid": "tSH58210091",
+    "email": "kavyamaruvada@gmail.com",
+    "source": "accepted_connection",
+    "status": "Accepted Connection",
+    "sent_at": "2026-11-23T23:30:03.660079",
+    "message_id": "accepted_connect",
+    "profile_url": "https://my.shaadi.com/profile?profileid=tSH58210091",
+    "photo": "/2026/11/23/tSH58210091-1795434032662655684-Female.jpg",
+    "age": "29",
+    "city": "",
+    "state": "",
+    "income": "",
+    "education": "",
+    "occupation": "",
+    "caste": "Goud",
+    "subcaste": "-"
   }
 }
