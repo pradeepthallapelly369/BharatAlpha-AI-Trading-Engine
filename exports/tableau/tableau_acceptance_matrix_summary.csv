@@ -1,23 +1,23 @@
 Dimension,Segment_Value,Total_Sent,Accepted_Count,Declined_Count,Pending_Count,Decided_Count,Decided_Acceptance_Rate_Pct,Total_Acceptance_Rate_Pct,Wilson_95_CI_Lower_Pct,Wilson_95_CI_Upper_Pct
-Age_Group,25–26,868,45,388,435,433,10.39,5.18,7.86,13.62
-Age_Group,27–29,2028,95,821,1112,916,10.37,4.68,8.56,12.51
-Age_Group,30–32,864,50,324,490,374,13.37,5.79,10.29,17.19
-Age_Group,<25,85,3,43,39,46,6.52,3.53,2.24,17.5
+Age_Group,25–26,1025,45,388,592,433,10.39,4.39,7.86,13.62
+Age_Group,27–29,2477,95,821,1561,916,10.37,3.84,8.56,12.51
+Age_Group,30–32,1141,50,324,767,374,13.37,4.38,10.29,17.19
+Age_Group,<25,121,3,43,75,46,6.52,2.48,2.24,17.5
 Income_Tier,< ₹4 LPA,166,7,55,104,62,11.29,4.22,5.58,21.52
 Income_Tier,Above ₹50 LPA,59,4,24,31,28,14.29,6.78,5.7,31.49
 Income_Tier,Entry Level,1,1,0,0,1,100.0,100.0,20.65,100.0
 Income_Tier,Other,109,6,50,53,56,10.71,5.5,5.0,21.47
 Income_Tier,Undisclosed,500,32,230,238,262,12.21,6.4,8.79,16.73
-Income_Tier,₹10–15 LPA,112,6,48,58,54,11.11,5.36,5.19,22.19
-Income_Tier,₹15–20 LPA,553,78,184,291,262,29.77,14.1,24.56,35.57
-Income_Tier,₹20–30 LPA,414,10,191,213,201,4.98,2.42,2.72,8.91
-Income_Tier,₹30L+ / Super Elite,798,12,302,484,314,3.82,1.5,2.2,6.56
+Income_Tier,₹10–15 LPA,167,6,48,113,54,11.11,3.59,5.19,22.19
+Income_Tier,₹15–20 LPA,677,78,184,415,262,29.77,11.52,24.56,35.57
+Income_Tier,₹20–30 LPA,474,10,191,273,201,4.98,2.11,2.72,8.91
+Income_Tier,₹30L+ / Super Elite,941,12,302,627,314,3.82,1.28,2.2,6.56
 Income_Tier,₹4–7 LPA,108,10,44,54,54,18.52,9.26,10.38,30.84
-Income_Tier,₹7–10 LPA,1025,27,448,550,475,5.68,2.63,3.94,8.14
-Region_Tier,Bengaluru Metro,411,15,190,206,205,7.32,3.65,4.48,11.72
-Region_Tier,Hyderabad Metro,290,42,121,127,163,25.77,14.48,19.67,32.98
+Income_Tier,₹7–10 LPA,1562,27,448,1087,475,5.68,1.73,3.94,8.14
+Region_Tier,Bengaluru Metro,494,15,190,289,205,7.32,3.04,4.48,11.72
+Region_Tier,Hyderabad Metro,351,42,121,188,163,25.77,11.97,19.67,32.98
 Region_Tier,International,38,6,24,8,30,20.0,15.79,9.5,37.31
-Region_Tier,Tier-2 Domestic,3106,130,1241,1735,1371,9.48,4.19,8.04,11.15
+Region_Tier,Tier-2 Domestic,3881,130,1241,2510,1371,9.48,3.35,8.04,11.15
 Occupation_Category,Business & Entrepreneur,9,0,6,3,6,0.0,0.0,0.0,39.03
 Occupation_Category,Core Engineering,10,0,4,6,4,0.0,0.0,0.0,48.99
 Occupation_Category,Corporate & Management,151,3,82,66,85,3.53,1.99,1.21,9.87
@@ -31,7 +31,7 @@ Occupation_Category,HR & Talent,43,2,26,15,28,7.14,4.65,1.98,22.65
 Occupation_Category,Healthcare & Medicine,160,7,87,66,94,7.45,4.38,3.65,14.58
 Occupation_Category,Management & Consulting,93,7,45,41,52,13.46,7.53,6.68,25.27
 Occupation_Category,Not Working / Homemaker,208,14,91,103,105,13.33,6.73,8.11,21.14
-Occupation_Category,Other,1804,32,607,1165,639,5.01,1.77,3.57,6.98
+Occupation_Category,Other,2723,32,607,2084,639,5.01,1.18,3.57,6.98
 Occupation_Category,Other Corporate Roles,323,62,108,153,170,36.47,19.2,29.61,43.93
 Occupation_Category,Software & Data Tech,330,11,194,125,205,5.37,3.33,3.02,9.35
 Occupation_Category,Software & Technology,334,38,146,150,184,20.65,11.38,15.43,27.07
@@ -145,7 +145,7 @@ Caste,Gavara,5,0,1,4,1,0.0,0.0,0.0,79.35
 Caste,Goala,7,0,5,2,5,0.0,0.0,0.0,43.45
 Caste,Goan,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Goswami,1,0,0,1,0,0.0,0.0,0.0,0.0
-Caste,Goud,1698,58,419,1221,477,12.16,3.42,9.52,15.4
+Caste,Goud,2617,58,419,2140,477,12.16,2.22,9.52,15.4
 Caste,Gounder,6,0,4,2,4,0.0,0.0,0.0,48.99
 Caste,Gowda,7,1,4,2,5,20.0,14.29,3.62,62.45
 Caste,Gudia,2,1,1,0,2,50.0,50.0,9.45,90.55
@@ -374,5 +374,5 @@ Education_Category,MS / M.Tech (Domestic & US),164,6,94,64,100,6.0,3.66,2.78,12.
 Education_Category,Master / Postgrad,137,11,58,68,69,15.94,8.03,9.14,26.33
 Education_Category,Medicine (MBBS / MD),53,1,25,27,26,3.85,1.89,0.68,18.89
 Education_Category,Other,1,0,0,1,0,0.0,0.0,0.0,0.0
-Education_Category,Other / Non-Tech Degree,1722,37,560,1125,597,6.2,2.15,4.53,8.43
+Education_Category,Other / Non-Tech Degree,2641,37,560,2044,597,6.2,1.4,4.53,8.43
 Education_Category,Professional Degree / Other,198,12,76,110,88,13.64,6.06,7.98,22.34
