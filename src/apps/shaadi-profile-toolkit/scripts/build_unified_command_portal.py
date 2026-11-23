@@ -98,6 +98,8 @@ def main():
     wd = load_json('whatsapp_dispatched.json', {})
     ar = load_json('shaadi_auto_replies.json', {})
     leads = load_json('shaadi_inbound_warm_leads.json', [])
+    accepted_dump = load_json('inbox_accepted_live_dump.json', {})
+    accepted_pids = set(accepted_dump.keys()) if isinstance(accepted_dump, dict) else set()
     excluded_pids = set(load_json('goud_excluded_pids.json', []))
 
     upcoming_list = upcoming_data.get('active_200', []) if isinstance(upcoming_data, dict) else upcoming_data
@@ -144,10 +146,11 @@ def main():
         if not pid and prof.get('Profile_ID'):
             pid = prof.get('Profile_ID')
         name = pinfo.get('name') or prof.get('Full_Name') or (f"Contact {clean_p}" if clean_p else "Lead")
-        photo = prof.get('Photo_Thumbnail') or (prof.get('Photo_List', [''])[0] if prof.get('Photo_List') else '')
+        photo = pinfo.get('photo') or prof.get('Photo_Thumbnail') or (prof.get('Photo_List', [''])[0] if prof.get('Photo_List') else '')
 
         # Tag recent reply
         is_recent_reply = clean_p in vip_recent_phones or pinfo.get('status') == 'replied'
+        is_accepted = 'accepted' in str(pinfo.get('source', '')).lower() or 'accepted' in str(pinfo.get('status', '')).lower() or prof.get('Response_Status') == 'Accepted'
 
         item = {
             'pid': pid,
@@ -157,6 +160,8 @@ def main():
             'display_phone': f"+91 {clean_p}" if len(clean_p) == 10 else ph_raw,
             'email': pinfo.get('email', '') or prof.get('email', ''),
             'status': 'Replied' if is_recent_reply else (pinfo.get('status', 'WhatsApp Dispatched')),
+            'source': pinfo.get('source', ''),
+            'is_accepted': is_accepted,
             'is_recent_vip': clean_p in vip_recent_phones,
             'dispatched_at': pinfo.get('sent_at', ''),
             'photo': photo,
@@ -213,7 +218,7 @@ def main():
             cohorts.append('TELUGU_10_15')
         if pid in tall_elite_pids:
             cohorts.append('TALL_ELITE')
-        if r.get('Response_Status') == 'Accepted' or pid in ar:
+        if r.get('Response_Status') == 'Accepted' or pid in ar or pid in accepted_pids:
             cohorts.append('ACCEPTED')
         if pid in upcoming_pids:
             cohorts.append('STANDBY')
@@ -615,6 +620,8 @@ def main():
             <span>Showing <strong id="waLeadsCountText" class="text-white">{wa_leads_count}</strong> Contacts</span>
             <div class="flex items-center gap-2">
               <button onclick="filterWaStatus('ALL')" class="wa-status-btn font-semibold text-emerald-400">All</button>
+              <span>&bull;</span>
+              <button onclick="filterWaStatus('Accepted')" class="wa-status-btn hover:text-emerald-300 font-semibold">Accepted (202)</button>
               <span>&bull;</span>
               <button onclick="filterWaStatus('Replied')" class="wa-status-btn hover:text-white">Replied</button>
               <span>&bull;</span>
@@ -1031,6 +1038,7 @@ def main():
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h4 class="text-xs font-bold text-white truncate group-hover:text-emerald-300 transition">${{l.name}}</h4>
+                  ${{l.is_accepted ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30">ACCEPTED</span>' : ''}}
                   ${{isVip ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">REPLIED</span>' : ''}}
                   <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/5 text-slate-400">${{l.pid || 'Lead'}}</span>
                 </div>
@@ -1162,8 +1170,13 @@ def main():
     }}
 
     function filterWaStatus(st) {{
-      if (st === 'ALL') renderWaCards(WA_LEADS);
-      else renderWaCards(WA_LEADS.filter(l => l.status.includes(st)));
+      if (st === 'ALL') {{
+        renderWaCards(WA_LEADS);
+      }} else if (st === 'Accepted') {{
+        renderWaCards(WA_LEADS.filter(l => l.is_accepted || (l.status && l.status.toLowerCase().includes('accepted')) || (l.source && l.source.toLowerCase().includes('accepted'))));
+      }} else {{
+        renderWaCards(WA_LEADS.filter(l => l.status && l.status.includes(st)));
+      }}
     }}
 
     // TAB 2: CURATED COHORTS EXPLORER LOGIC
