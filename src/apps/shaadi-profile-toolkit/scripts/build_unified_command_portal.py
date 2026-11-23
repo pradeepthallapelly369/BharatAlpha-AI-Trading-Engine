@@ -403,7 +403,7 @@ def main():
     json_wa_leads = json.dumps(wa_leads, ensure_ascii=False)
     json_candidates = json.dumps(candidates_list, ensure_ascii=False)
     # Recent 250 beacons for radar tab
-    recent_beacons = beacons[:250] if isinstance(beacons, list) else []
+    recent_beacons = beacons[:250] if isinstance(beacons, list) else list(beacons.values())[:250] if isinstance(beacons, dict) else []
     json_beacons = json.dumps(recent_beacons, ensure_ascii=False)
     json_leads = json.dumps(leads if isinstance(leads, list) else list(leads.values()) if isinstance(leads, dict) else [], ensure_ascii=False)
 
