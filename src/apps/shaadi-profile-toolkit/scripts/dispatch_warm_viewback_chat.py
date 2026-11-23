@@ -200,7 +200,6 @@ def run_dispatch(dry_run=False, limit=0):
     for i in range(0, len(pids), 15):
         chunk = pids[i:i+15]
         chunk_ids = ",".join(chunk)
-        chunk_ids = ",".join(chunk)
         payload = {"profiles": {"method": "get", "relative_url": f"/profiles/{member_id}?profileids={chunk_ids}&source=search"}}
         b_url = f'https://ww4.shaadi.com/api/batch/{member_id}'
         try:
