@@ -34878,15 +34878,18 @@
     "Kundali_Score": 27.0,
     "Photo_Thumbnail": "",
     "Sent_Timestamp": "2026-10-31 01:53:12 IST",
-    "Delivery_Status": "Delivered",
-    "Response_Status": "Invited",
+    "Delivery_Status": "Accepted",
+    "Response_Status": "Accepted",
     "Message_Sent": "Hello Uncle & Aunty,\n\nI came across Kavya's profile and was genuinely filled with respect learning about her accomplishments and background. I am Pradeep (30, 6'0\", Senior Data Engineer based in Hyderabad, working remotely for an enterprise technology firm).\n\nHailing from a cultured Telugu Goud family, we hold deep regard for traditional values, mutual respect, humility, and family harmony.\n\nOur family would consider it a true honor to connect with yours and share our complete family biodata and horoscope details if you feel our profiles could be a harmonious match.",
     "Last_Sync": "2026-11-23 01:03:44 IST",
     "Last_Online": "16h ago",
     "Photo_List": [],
     "Photo_Count": 0,
     "Photo_Status": "photo_request",
-    "Viewed_Status": "Unopened"
+    "Viewed_Status": "Unopened",
+    "Phone": "+91 7981355410",
+    "Clean_Phone": "7981355410",
+    "Email": "kavyamaruvada@gmail.com"
   },
   {
     "Profile_ID": "5SHo6616329",
@@ -60052,7 +60055,8 @@
     ],
     "Photo_Count": 4,
     "Photo_Status": "show_photo",
-    "Last_Sync": "2026-11-23 01:03:44 IST"
+    "Last_Sync": "2026-11-23 01:03:44 IST",
+    "Email": "kailash.paherwar@gmail.com"
   },
   {
     "Profile_ID": "pSHr0261806",
@@ -113089,7 +113093,7 @@
     "Sub_Caste": "-",
     "City": "Other",
     "Managed_By": "Self",
-    "Delivery_Status": "Delivered",
+    "Delivery_Status": "Accepted",
     "Dispatched_At": "2026-11-18T01:55:05.590558",
     "Invitation_Note": "Hi Archana,\n\nI came across your profile and genuinely found your journey and perspective very admirable. A brief background about me: I am Pradeep, working as a Senior Data Architect & AI Systems Lead in Hyderabad (100% remote).\n\nI hold deep respect for ambitious, grounded women and value open communication, mutual respect, and shared growth.\n\nIf you feel our paths and life values align, I would be delighted to connect and get to know each other better.",
     "Last_Sync": "2026-11-23 01:03:44 IST",
@@ -113099,7 +113103,7 @@
     "Annual_Salary": "INR INR 10 Lakh to 15 Lakh",
     "Location": "Other",
     "Outreach_Status": "SENT",
-    "Response_Status": "Delivered",
+    "Response_Status": "Accepted",
     "Outreach_Outcome": "DIRECT CHAT: api_error_400: member_contacted",
     "Outreach_Timestamp": "2026-11-23T01:55:55.282303",
     "Sent_Timestamp": "2026-11-23T01:55:55.282348",
@@ -113128,7 +113132,10 @@
     "Viewed_Status": "Unopened",
     "Delivery_Type": "DIRECT CHAT",
     "Chat_Msg_ID": "web-MSHj5543545-uSH85381150-9493-1910-1795379154876",
-    "Connect_Outcome": "api_error_400: member_contacted"
+    "Connect_Outcome": "api_error_400: member_contacted",
+    "Phone": "+91 9691441088",
+    "Clean_Phone": "9691441088",
+    "Email": "rachanasenpuriya96@gmail.com"
   },
   {
     "PID": "6SH06933243",
@@ -115683,7 +115690,7 @@
     "Location": "Ernakulam",
     "Managed_By": "Self",
     "Outreach_Status": "SENT",
-    "Response_Status": "Delivered",
+    "Response_Status": "Accepted (Replied in Chat)",
     "Outreach_Outcome": "connected",
     "Outreach_Timestamp": "2026-11-19T00:41:31.620375",
     "Sent_Timestamp": "2026-11-19T00:41:31.620542",
@@ -115707,7 +115714,11 @@
     "Personalized_Chat_Sent": true,
     "Personalized_Note": "Hi Anusree,\n\nI came across your profile and was genuinely drawn to your perspective. Learning about your journey as a Software Developer and your education from Sree Narayana Gurukulam College of Engineering is truly admirable. I especially appreciated reading about your optimistic and cheerful spirit that reflects so warmly.\n\nA brief introduction about me: I am Pradeep, working as a Senior Data Architect & AI Systems Lead in Hyderabad (100% remote for an enterprise tech firm). I hold deep respect for ambitious, thoughtful women and believe deeply in open communication, mutual respect, and shared intellectual and personal growth.\n\nComing from an enterprise technology architecture background myself, I truly respect the dedication and creative problem-solving that engineering demands.\n\nIf you feel our life values, wavelengths, and outlook align, I would be delighted to connect, chat, and get to know each other better.",
     "Chat_Msg_ID": "web-MSHj5543545-3SH45904149-239c-263d-1795032909370",
-    "Personalized_Timestamp": "2026-11-19T01:45:09.844847"
+    "Personalized_Timestamp": "2026-11-19T01:45:09.844847",
+    "Phone": "+91 8136848217",
+    "Clean_Phone": "8136848217",
+    "WhatsApp_Sent": true,
+    "Email": "anusree.kj6@gmail.com"
   },
   {
     "PID": "5SH18921652",

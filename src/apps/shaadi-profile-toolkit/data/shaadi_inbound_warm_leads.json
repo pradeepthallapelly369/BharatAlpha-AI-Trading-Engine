@@ -141,7 +141,7 @@
     "profile_id": "pSH06126889",
     "detected_at": "2026-10-27T22:48:46.039547",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR",
+    "status": "CHAT_OUTREACH_SENT",
     "name": "Sumithra Panduga",
     "age": "30",
     "city": "Hyderabad",
@@ -152,7 +152,8 @@
     "education": "B.Sc",
     "photo_url": "/2026/08/06/pSH06126889-1786007074576982347-Female.jpg",
     "profile_url": "https://my.shaadi.com/profile?profileid=pSH06126889",
-    "about": "Hello, here is a quick introduction about my sister.She has completed her B.Sc.and D.ED. She is working as an government SGT teacher in vikarabad ,so Please drop in a message if you would like to know more."
+    "about": "Hello, here is a quick introduction about my sister.She has completed her B.Sc.and D.ED. She is working as an government SGT teacher in vikarabad ,so Please drop in a message if you would like to know more.",
+    "chat_sent_at": "2026-11-23 23:25:55 IST"
   },
   "bSHr1089188": {
     "profile_id": "bSHr1089188",
@@ -223,7 +224,9 @@
     "photo_url": "",
     "detected_at": "2026-10-29T01:14:13.380536",
     "was_beaconed": false,
-    "contact_status": "Uncontacted"
+    "contact_status": "Uncontacted",
+    "chat_sent_at": "2026-11-23 23:25:33 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "qSH83306057": {
     "profile_id": "qSH83306057",
@@ -236,7 +239,9 @@
     "photo_url": "",
     "detected_at": "2026-10-29T01:14:13.380571",
     "was_beaconed": false,
-    "contact_status": "Uncontacted"
+    "contact_status": "Uncontacted",
+    "chat_sent_at": "2026-11-23 23:25:44 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "jSH52137934": {
     "profile_id": "jSH52137934",
@@ -340,7 +345,9 @@
     "photo_url": "",
     "detected_at": "2026-10-30T22:19:38.243187",
     "was_beaconed": false,
-    "contact_status": "Uncontacted"
+    "contact_status": "Uncontacted",
+    "chat_sent_at": "2026-11-23 23:25:04 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "aSH40803673": {
     "profile_id": "aSH40803673",
@@ -379,7 +386,9 @@
     "photo_url": "",
     "detected_at": "2026-10-30T22:19:38.243260",
     "was_beaconed": false,
-    "contact_status": "Uncontacted"
+    "contact_status": "Uncontacted",
+    "chat_sent_at": "2026-11-23 23:25:12 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "3SH21799782": {
     "profile_id": "3SH21799782",
@@ -418,17 +427,23 @@
     "photo_url": "",
     "detected_at": "2026-10-30T22:19:38.243304",
     "was_beaconed": false,
-    "contact_status": "Uncontacted"
+    "contact_status": "Uncontacted",
+    "chat_sent_at": "2026-11-23 23:25:21 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "mSH30096160": {
     "pid": "mSH30096160",
     "discovered_at": "2026-11-01 02:38:16 IST",
-    "source": "Sunday Mega Beacon Reciprocal View"
+    "source": "Sunday Mega Beacon Reciprocal View",
+    "chat_sent_at": "2026-11-23 23:24:31 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "pSH85281858": {
     "pid": "pSH85281858",
     "discovered_at": "2026-11-01 02:38:16 IST",
-    "source": "Sunday Mega Beacon Reciprocal View"
+    "source": "Sunday Mega Beacon Reciprocal View",
+    "chat_sent_at": "2026-11-23 23:24:42 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "7SH42702364": {
     "pid": "7SH42702364",
@@ -438,7 +453,9 @@
   "3SHn7223296": {
     "pid": "3SHn7223296",
     "discovered_at": "2026-11-01 02:38:16 IST",
-    "source": "Sunday Mega Beacon Reciprocal View"
+    "source": "Sunday Mega Beacon Reciprocal View",
+    "chat_sent_at": "2026-11-23 23:24:52 IST",
+    "status": "CHAT_OUTREACH_SENT"
   },
   "0SH18496952": {
     "pid": "0SH18496952",
@@ -469,13 +486,15 @@
     "profile_id": "USH18912447",
     "detected_at": "2026-11-23T16:55:45.366043",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:20:54 IST"
   },
   "5SH02136142": {
     "profile_id": "5SH02136142",
     "detected_at": "2026-11-23T16:55:45.366111",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:21:01 IST"
   },
   "SSH86005054": {
     "profile_id": "SSH86005054",
@@ -487,85 +506,99 @@
     "profile_id": "aSH91798765",
     "detected_at": "2026-11-23T16:55:45.366531",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:21:08 IST"
   },
   "5SHt3585924": {
     "profile_id": "5SHt3585924",
     "detected_at": "2026-11-23T16:55:45.366592",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:21:20 IST"
   },
   "3SH02309268": {
     "profile_id": "3SH02309268",
     "detected_at": "2026-11-23T16:55:45.366610",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:21:32 IST"
   },
   "cSH62433887": {
     "profile_id": "cSH62433887",
     "detected_at": "2026-11-23T16:55:45.366623",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:21:39 IST"
   },
   "mSHm7812184": {
     "profile_id": "mSHm7812184",
     "detected_at": "2026-11-23T16:55:45.366637",
     "was_beacon_target": true,
-    "status": "RECIPROCAL_VIEW_BACK"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:21:47 IST"
   },
   "4SHm5454099": {
     "profile_id": "4SHm5454099",
     "detected_at": "2026-11-23T16:55:45.367052",
     "was_beacon_target": true,
-    "status": "RECIPROCAL_VIEW_BACK"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:21:56 IST"
   },
   "ZSHf8892953": {
     "profile_id": "ZSHf8892953",
     "detected_at": "2026-11-23T16:55:45.367363",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:22:02 IST"
   },
   "tSHo8306819": {
     "profile_id": "tSHo8306819",
     "detected_at": "2026-11-23T16:55:45.367386",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:22:09 IST"
   },
   "6SH19115321": {
     "profile_id": "6SH19115321",
     "detected_at": "2026-11-23T16:55:45.367401",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:22:16 IST"
   },
   "hSHf8702789": {
     "profile_id": "hSHf8702789",
     "detected_at": "2026-11-23T16:55:45.367416",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:22:27 IST"
   },
   "5SHa1504139": {
     "profile_id": "5SHa1504139",
     "detected_at": "2026-11-23T16:55:45.367431",
     "was_beacon_target": true,
-    "status": "RECIPROCAL_VIEW_BACK"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:22:39 IST"
   },
   "iSH06875631": {
     "profile_id": "iSH06875631",
     "detected_at": "2026-11-23T16:55:45.367760",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:22:48 IST"
   },
   "mSHt7357305": {
     "profile_id": "mSHt7357305",
     "detected_at": "2026-11-23T16:55:45.367803",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:22:55 IST"
   },
   "fSHg0974354": {
     "profile_id": "fSHg0974354",
     "detected_at": "2026-11-23T16:55:45.367817",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:23:05 IST"
   },
   "3SHk0898487": {
     "profile_id": "3SHk0898487",
@@ -577,43 +610,50 @@
     "profile_id": "PSH08097501",
     "detected_at": "2026-11-23T16:55:45.367845",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:23:17 IST"
   },
   "YSH87534535": {
     "profile_id": "YSH87534535",
     "detected_at": "2026-11-23T16:55:45.367859",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:23:25 IST"
   },
   "WSHy2799732": {
     "profile_id": "WSHy2799732",
     "detected_at": "2026-11-23T16:55:45.367872",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:23:34 IST"
   },
   "5SH49769705": {
     "profile_id": "5SH49769705",
     "detected_at": "2026-11-23T16:55:45.367886",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:23:46 IST"
   },
   "KSH67721856": {
     "profile_id": "KSH67721856",
     "detected_at": "2026-11-23T16:55:45.367900",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:23:53 IST"
   },
   "vSHa4021913": {
     "profile_id": "vSHa4021913",
     "detected_at": "2026-11-23T16:55:45.367914",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:24:03 IST"
   },
   "OSH87729292": {
     "profile_id": "OSH87729292",
     "detected_at": "2026-11-23T16:55:45.367926",
     "was_beacon_target": true,
-    "status": "RECIPROCAL_VIEW_BACK"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:24:15 IST"
   },
   "USH94949024": {
     "profile_id": "USH94949024",
@@ -625,6 +665,7 @@
     "profile_id": "dSHc8431915",
     "detected_at": "2026-11-23T16:55:45.368233",
     "was_beacon_target": false,
-    "status": "ORGANIC_VISITOR"
+    "status": "CHAT_OUTREACH_SENT",
+    "chat_sent_at": "2026-11-23 23:24:23 IST"
   }
 }

@@ -1,4 +1,14 @@
 {
+  "1436837008": {
+    "name": "Unknown",
+    "phone": "911436837008",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-23T12:34:22.427Z",
+    "sent_at": "2026-11-23T12:34:22.427Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
   "1447428112": {
     "name": "Unknown",
     "phone": "911447428112",
@@ -76,6 +86,16 @@
     "profile_id": "",
     "queued_at": "2026-11-02T17:36:40.482748",
     "sent_at": "2026-11-02T17:36:40.482748",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "3881245897": {
+    "name": "Unknown",
+    "phone": "913881245897",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-23T13:31:25.221Z",
+    "sent_at": "2026-11-23T13:31:25.315Z",
     "status": "Replied",
     "message_id": "sent_ok"
   },
@@ -2719,7 +2739,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-23T03:05:48.817Z",
-    "sent_at": "2026-11-23T11:25:17.046Z",
+    "sent_at": "2026-11-23T15:14:30.349Z",
     "status": "Replied",
     "message_id": "sent_ok"
   },
@@ -2809,7 +2829,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-23T09:06:21.846Z",
-    "sent_at": "2026-11-23T10:57:23.881Z",
+    "sent_at": "2026-11-23T13:53:05.250Z",
     "status": "Replied",
     "message_id": "sent_ok"
   },
@@ -2889,7 +2909,57 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-23T10:51:12.390Z",
-    "sent_at": "2026-11-23T10:53:29.597Z",
+    "sent_at": "2026-11-23T11:33:36.514Z",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "tSH58210091": {
+    "name": "Kavya Maruvada",
+    "phone": "917981355410",
+    "email": "kavyamaruvada@gmail.com",
+    "profile_id": "tSH58210091",
+    "queued_at": "2026-11-23T18:04:18.947353",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delay.\n\nI am a Senior Data Architect based in Hyderabad (working 100% remote). Would be delighted to connect and arrange a convenient time to speak.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T18:04:23.748234"
+  },
+  "uSH85381150": {
+    "name": "Archana Senpuriya",
+    "phone": "919691441088",
+    "email": "rachanasenpuriya96@gmail.com",
+    "profile_id": "uSH85381150",
+    "queued_at": "2026-11-23T19:01:23.079530",
+    "status": "WhatsApp Dispatched",
+    "message": "Hello!\n\nThis is Pradeep Thallapelly from Shaadi.com.\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for suggesting we take the conversation forward. Reaching out directly here on WhatsApp as messages on the portal can often experience delay.\n\nI am a Senior Data Architect based in Hyderabad (working 100% remote). Would be delighted to connect and arrange a convenient time to speak.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-23T19:01:28.979535"
+  },
+  "6169626727": {
+    "name": "Unknown",
+    "phone": "916169626727",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-23T17:26:47.675Z",
+    "sent_at": "2026-11-23T22:56:48.065127",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "3SH45904149": {
+    "name": "Anusree Kj",
+    "phone": "918136848217",
+    "email": "",
+    "profile_id": "3SH45904149",
+    "queued_at": "2026-11-23T17:26:50.667Z",
+    "sent_at": "2026-11-23T22:59:05.090180",
+    "status": "WhatsApp Dispatched",
+    "message_id": "sent_ok"
+  },
+  "4776088634": {
+    "name": "Unknown",
+    "phone": "914776088634",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-23T17:34:46.802Z",
+    "sent_at": "2026-11-23T17:37:45.049Z",
     "status": "Replied",
     "message_id": "sent_ok"
   }
