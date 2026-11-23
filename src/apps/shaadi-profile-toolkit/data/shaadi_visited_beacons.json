@@ -17978,9 +17978,11 @@
   "zSH45572068": {
     "pid": "zSH45572068",
     "name": "Gunjan Walia",
-    "visited_at": "2026-11-01 05:34:28 IST",
-    "channel": "Dual-Channel Snowplow Trueview + Batch View",
-    "session": "Sunday 5K Mega Beacon"
+    "location": "Kurukshetra",
+    "age": 29,
+    "visited_at": "2026-11-23 17:00:40 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
   },
   "3SHn2975545": {
     "pid": "3SHn2975545",
@@ -18181,9 +18183,11 @@
   "CSH57608963": {
     "pid": "CSH57608963",
     "name": "Dipika Devre",
-    "visited_at": "2026-11-01 05:36:29 IST",
-    "channel": "Dual-Channel Snowplow Trueview + Batch View",
-    "session": "Sunday 5K Mega Beacon"
+    "location": "Pune",
+    "age": 30,
+    "visited_at": "2026-11-23 17:00:35 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
   },
   "4SHj8765018": {
     "pid": "4SHj8765018",
@@ -35015,10 +35019,12 @@
   },
   "GSH43175711": {
     "pid": "GSH43175711",
-    "name": "GSH43175711",
-    "visited_at": "2026-11-01 08:26:49 IST",
-    "channel": "Dual-Channel Snowplow Trueview + Batch View",
-    "session": "Sunday 5K Mega Beacon"
+    "name": "Sneha Yogesh",
+    "location": "Dubai",
+    "age": 27,
+    "visited_at": "2026-11-23 17:00:29 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
   },
   "fSH16252543": {
     "pid": "fSH16252543",
@@ -35054,5 +35060,68 @@
     "visited_at": "2026-11-01 08:27:10 IST",
     "channel": "Dual-Channel Snowplow Trueview + Batch View",
     "session": "Sunday 5K Mega Beacon"
+  },
+  "OSH75551379": {
+    "pid": "OSH75551379",
+    "name": "Yesha Dani",
+    "location": "Ottawa",
+    "age": 28,
+    "visited_at": "2026-11-23 17:00:08 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "QSHw7591271": {
+    "pid": "QSHw7591271",
+    "name": "Rishika Palli",
+    "location": "Other",
+    "age": 28,
+    "visited_at": "2026-11-23 17:00:14 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "TSHd0791930": {
+    "pid": "TSHd0791930",
+    "name": "Lawyer (Patna)",
+    "location": "Patna",
+    "age": 30,
+    "visited_at": "2026-11-23 17:00:19 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "4SHv7375088": {
+    "pid": "4SHv7375088",
+    "name": "Tanya Gupta",
+    "location": "Milano",
+    "age": 30,
+    "visited_at": "2026-11-23 17:00:23 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "aSH07114563": {
+    "pid": "aSH07114563",
+    "name": "Dentist (Other)",
+    "location": "Other",
+    "age": 27,
+    "visited_at": "2026-11-23 17:00:46 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "DSHt8400764": {
+    "pid": "DSHt8400764",
+    "name": "Admin Professional (New York)",
+    "location": "New York",
+    "age": 26,
+    "visited_at": "2026-11-23 17:00:52 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "hSHc3848014": {
+    "pid": "hSHc3848014",
+    "name": "Mechanical / Production Engineer (Banka)",
+    "location": "Banka",
+    "age": 30,
+    "visited_at": "2026-11-23 17:00:57 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
   }
 }

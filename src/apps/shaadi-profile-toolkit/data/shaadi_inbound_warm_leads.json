@@ -464,5 +464,167 @@
     "pid": "tSH93865904",
     "discovered_at": "2026-11-01 04:16:38 IST",
     "source": "Sunday Mega Beacon Reciprocal View"
+  },
+  "USH18912447": {
+    "profile_id": "USH18912447",
+    "detected_at": "2026-11-23T16:55:45.366043",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "5SH02136142": {
+    "profile_id": "5SH02136142",
+    "detected_at": "2026-11-23T16:55:45.366111",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "SSH86005054": {
+    "profile_id": "SSH86005054",
+    "detected_at": "2026-11-23T16:55:45.366133",
+    "was_beacon_target": true,
+    "status": "RECIPROCAL_VIEW_BACK"
+  },
+  "aSH91798765": {
+    "profile_id": "aSH91798765",
+    "detected_at": "2026-11-23T16:55:45.366531",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "5SHt3585924": {
+    "profile_id": "5SHt3585924",
+    "detected_at": "2026-11-23T16:55:45.366592",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "3SH02309268": {
+    "profile_id": "3SH02309268",
+    "detected_at": "2026-11-23T16:55:45.366610",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "cSH62433887": {
+    "profile_id": "cSH62433887",
+    "detected_at": "2026-11-23T16:55:45.366623",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "mSHm7812184": {
+    "profile_id": "mSHm7812184",
+    "detected_at": "2026-11-23T16:55:45.366637",
+    "was_beacon_target": true,
+    "status": "RECIPROCAL_VIEW_BACK"
+  },
+  "4SHm5454099": {
+    "profile_id": "4SHm5454099",
+    "detected_at": "2026-11-23T16:55:45.367052",
+    "was_beacon_target": true,
+    "status": "RECIPROCAL_VIEW_BACK"
+  },
+  "ZSHf8892953": {
+    "profile_id": "ZSHf8892953",
+    "detected_at": "2026-11-23T16:55:45.367363",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "tSHo8306819": {
+    "profile_id": "tSHo8306819",
+    "detected_at": "2026-11-23T16:55:45.367386",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "6SH19115321": {
+    "profile_id": "6SH19115321",
+    "detected_at": "2026-11-23T16:55:45.367401",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "hSHf8702789": {
+    "profile_id": "hSHf8702789",
+    "detected_at": "2026-11-23T16:55:45.367416",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "5SHa1504139": {
+    "profile_id": "5SHa1504139",
+    "detected_at": "2026-11-23T16:55:45.367431",
+    "was_beacon_target": true,
+    "status": "RECIPROCAL_VIEW_BACK"
+  },
+  "iSH06875631": {
+    "profile_id": "iSH06875631",
+    "detected_at": "2026-11-23T16:55:45.367760",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "mSHt7357305": {
+    "profile_id": "mSHt7357305",
+    "detected_at": "2026-11-23T16:55:45.367803",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "fSHg0974354": {
+    "profile_id": "fSHg0974354",
+    "detected_at": "2026-11-23T16:55:45.367817",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "3SHk0898487": {
+    "profile_id": "3SHk0898487",
+    "detected_at": "2026-11-23T16:55:45.367832",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "PSH08097501": {
+    "profile_id": "PSH08097501",
+    "detected_at": "2026-11-23T16:55:45.367845",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "YSH87534535": {
+    "profile_id": "YSH87534535",
+    "detected_at": "2026-11-23T16:55:45.367859",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "WSHy2799732": {
+    "profile_id": "WSHy2799732",
+    "detected_at": "2026-11-23T16:55:45.367872",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "5SH49769705": {
+    "profile_id": "5SH49769705",
+    "detected_at": "2026-11-23T16:55:45.367886",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "KSH67721856": {
+    "profile_id": "KSH67721856",
+    "detected_at": "2026-11-23T16:55:45.367900",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "vSHa4021913": {
+    "profile_id": "vSHa4021913",
+    "detected_at": "2026-11-23T16:55:45.367914",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "OSH87729292": {
+    "profile_id": "OSH87729292",
+    "detected_at": "2026-11-23T16:55:45.367926",
+    "was_beacon_target": true,
+    "status": "RECIPROCAL_VIEW_BACK"
+  },
+  "USH94949024": {
+    "profile_id": "USH94949024",
+    "detected_at": "2026-11-23T16:55:45.368208",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
+  },
+  "dSHc8431915": {
+    "profile_id": "dSHc8431915",
+    "detected_at": "2026-11-23T16:55:45.368233",
+    "was_beacon_target": false,
+    "status": "ORGANIC_VISITOR"
   }
 }

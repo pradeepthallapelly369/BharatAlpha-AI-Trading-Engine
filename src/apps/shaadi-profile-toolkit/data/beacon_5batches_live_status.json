@@ -1,0 +1,16 @@
+{
+  "status": "RUNNING",
+  "total_candidates": 2339,
+  "visited_count": 10,
+  "remaining_count": 2329,
+  "progress_pct": 0.4,
+  "current_batch": "Batch 1",
+  "current_candidate": {
+    "name": "Mechanical / Production Engineer (Banka)",
+    "pid": "hSHc3848014",
+    "location": "Banka"
+  },
+  "elapsed_minutes": 0.9,
+  "estimated_remaining_minutes": 220.1,
+  "last_updated": "2026-11-23 17:00:57 IST"
+}
