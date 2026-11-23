@@ -226,10 +226,26 @@
       border-color: var(--border-highlight);
       box-shadow: var(--shadow-elevation);
     }
+    .candidate-card {
+      cursor: pointer;
+      user-select: none;
+    }
+    .candidate-card:not(.selected) {
+      opacity: 0.52;
+      border-color: rgba(255, 255, 255, 0.08);
+      filter: grayscale(0.35);
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .candidate-card:not(.selected):hover {
+      opacity: 0.85;
+      filter: none;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
     .candidate-card.selected {
-      border-color: var(--accent-gold);
+      opacity: 1;
+      border-color: #10b981;
       background: rgba(30, 41, 59, 0.98);
-      box-shadow: 0 0 0 1px var(--accent-gold), 0 12px 30px rgba(245, 158, 11, 0.15);
+      box-shadow: 0 0 0 1.5px #10b981, 0 12px 30px rgba(16, 185, 129, 0.2);
     }
 
     /* CARD HEADER & CHECKBOX */
@@ -598,10 +614,16 @@
 
   <!-- CONTROLS STRIP -->
   <div class="controls-strip">
-    <div class="tab-pills">
+<div class="tab-pills">
       <button class="tab-btn active" onclick="setTab('all')" id="tab-all">All Matches (202)</button>
       <button class="tab-btn" onclick="setTab('uncontacted')" id="tab-uncontacted">🎯 Ready to Send (60)</button>
       <button class="tab-btn" onclick="setTab('delivered')" id="tab-delivered">💌 Contacted (142)</button>
+    </div>
+
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <button class="btn-quick" onclick="selectAllMatches()" style="color: #a5b4fc; border-color: rgba(165, 180, 252, 0.4); font-weight: 700; background: rgba(99, 102, 241, 0.15);">✓ Select All 202</button>
+      <button class="btn-quick" onclick="selectAllUncontacted()" style="color: #6ee7b7; border-color: rgba(110, 231, 183, 0.4); font-weight: 600; background: rgba(16, 185, 129, 0.12);">All 60 Uncontacted</button>
+      <button class="btn-quick" onclick="clearSelection()" style="color: #fda4af; border-color: rgba(253, 164, 175, 0.4); font-weight: 600; background: rgba(244, 63, 94, 0.12);">✕ Deselect All</button>
     </div>
 
     <div class="search-filter-box">
@@ -621,11 +643,11 @@
         Selected: <span id="barSelectedCount">0</span> / 202
       </div>
       <div class="quick-selectors">
-        <button class="btn-quick" onclick="selectTop(10)">Top 10</button>
+        <button class="btn-quick" onclick="selectAllMatches()" style="color: #a5b4fc; border-color: rgba(165, 180, 252, 0.4); font-weight: 700; background: rgba(99, 102, 241, 0.2);">✓ Select All (202)</button>
+        <button class="btn-quick" onclick="selectAllUncontacted()" style="color: #6ee7b7; border-color: rgba(110, 231, 183, 0.4); font-weight: 600;">All 60 Uncontacted</button>
         <button class="btn-quick" onclick="selectTop(25)">Top 25</button>
         <button class="btn-quick" onclick="selectTop(50)">Top 50</button>
-        <button class="btn-quick" onclick="selectAllUncontacted()" style="color: #10b981; border-color: rgba(16, 185, 129, 0.4);">All 60 Uncontacted</button>
-        <button class="btn-quick" onclick="clearSelection()" style="color: #f43f5e;">Clear</button>
+        <button class="btn-quick" onclick="clearSelection()" style="color: #fda4af; border-color: rgba(253, 164, 175, 0.4); font-weight: 600;">✕ Deselect All</button>
       </div>
     </div>
     <div class="bar-right">
@@ -664,9 +686,18 @@
     let currentTab = 'uncontacted'; // Default to fresh leads
 
     function init() {
-      // Auto-select all uncontacted on initial load
-      UNCONTACTED_PIDS.forEach(pid => selectedPids.add(pid));
-      setTab('uncontacted');
+      // AUTO-SELECT ALL 202 PROFILES BY DEFAULT as requested by user
+      CANDIDATES.forEach(c => selectedPids.add(c.Profile_ID));
+      setTab('all');
+      updateSelectionUI();
+    }
+
+    function selectAllMatches() {
+      CANDIDATES.forEach(c => selectedPids.add(c.Profile_ID));
+      document.querySelectorAll('.candidate-card').forEach(card => {
+        const pid = card.id.replace('card-', '');
+        updateCardClass(pid);
+      });
       updateSelectionUI();
     }
 
@@ -759,6 +790,12 @@
             </a>
           </div>
         `;
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button') || e.target.closest('.photo-thumb') || e.target.closest('a') || e.target.closest('input') || e.target.closest('textarea')) {
+            return;
+          }
+          toggleSelect(c.Profile_ID, e);
+        });
         grid.appendChild(card);
       });
     }
