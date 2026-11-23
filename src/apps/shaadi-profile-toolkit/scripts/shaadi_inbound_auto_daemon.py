@@ -817,19 +817,58 @@ def run_inbound_cycle():
             if already_sent_phone:
                 continue
 
-            wa_template = (
-                "Hello!\n\n"
-                "This is Pradeep Thallapelly from Shaadi.com.\n\n"
-                "You can view my complete profile here:\n"
-                "🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n"
-                "Thank you so much for your kind response and for suggesting we take the conversation forward. "
-                "Reaching out directly here on WhatsApp as messages on the portal can often experience delay.\n\n"
-                "I am a Senior Data Architect based in Hyderabad (working 100% remote). "
-                "Would be delighted to connect and arrange a convenient time to speak.\n\n"
-                "Looking forward to speaking with you and your family!\n\n"
-                "Warm regards,\nPradeep Thallapelly"
-            )
-            wa_template = re.sub(r'\b(namasthe|namaste|namaskaram)\b', 'Hello', wa_template, flags=re.IGNORECASE)
+            # Determine recipient context & sanitize name
+            posted_by = new_rec.get('posted_by') or (cand.get('account', {}).get('posted_by') if cand else 'Self')
+            posted_lower = posted_by.lower()
+            is_parent = any(k in posted_lower for k in ['parent', 'guardian', 'father', 'mother'])
+            is_sibling = any(k in posted_lower for k in ['sibling', 'brother', 'sister'])
+            
+            clean_name = re.sub(r'^(Dr\.|Dr|Mr\.|Mr|Ms\.|Ms|Mrs\.|Mrs)\s+', '', name or '', flags=re.IGNORECASE).strip()
+            is_code = bool(re.match(r'^(?:SH|MSH|DSH|NSH)?[a-zA-Z0-9]{7,15}$', clean_name, re.IGNORECASE))
+            first_name = clean_name.split()[0].capitalize() if clean_name and not is_code and clean_name.lower() != 'unknown' else None
+
+            if is_parent:
+                cand_ref = f"{first_name}’s" if first_name else "your daughter’s"
+                wa_template = (
+                    f"Hello Uncle & Aunty,\n\n"
+                    f"This is Pradeep Thallapelly reaching out regarding {cand_ref} profile on Shaadi.com ({target_pid}).\n\n"
+                    f"You can view my complete profile here:\n"
+                    f"🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n"
+                    f"Thank you so much for your kind response and for accepting our connection! "
+                    f"Reaching out directly on WhatsApp as portal messages can often experience delay.\n\n"
+                    f"I am a Senior Data Architect based in Hyderabad (working 100% remote with an enterprise firm). "
+                    f"Coming from a cultured Telugu family with Warangal roots, we would be delighted to share our family details, horoscope, or arrange a convenient time for an introductory call.\n\n"
+                    f"Looking forward to speaking with you and your family!\n\n"
+                    f"Warm regards,\nPradeep Thallapelly"
+                )
+            elif is_sibling:
+                cand_ref = f"{first_name}’s" if first_name else "your sister’s"
+                wa_template = (
+                    f"Hello,\n\n"
+                    f"This is Pradeep Thallapelly reaching out regarding your sister {cand_ref} profile on Shaadi.com ({target_pid}).\n\n"
+                    f"You can view my complete profile here:\n"
+                    f"🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n"
+                    f"Thank you for accepting the connection! Would love to connect and introduce our families to take this forward.\n\n"
+                    f"Warm regards,\nPradeep Thallapelly"
+                )
+            else:
+                salutation = f"Hi {first_name}," if first_name else "Hello,"
+                wa_template = (
+                    f"{salutation}\n\n"
+                    f"This is Pradeep Thallapelly reaching out regarding our connection on Shaadi.com ({target_pid}).\n\n"
+                    f"You can view my complete profile here:\n"
+                    f"🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n"
+                    f"Thank you so much for accepting the connection! Reaching out directly on WhatsApp as portal messages can often experience delay.\n\n"
+                    f"I am a Senior Data Architect based in Hyderabad (working 100% remote). "
+                    f"Would love to connect and arrange a convenient time to speak.\n\n"
+                    f"Looking forward to connecting!\n\n"
+                    f"Warm regards,\nPradeep Thallapelly"
+                )
+
+            if 'namaste' in wa_template.lower() or 'namasthe' in wa_template.lower():
+                wa_template = re.sub(r'\b(namaste|namasthe)\b Uncle & Aunty', 'Hello Uncle & Aunty', wa_template, flags=re.IGNORECASE)
+                wa_template = re.sub(r'\b(namaste|namasthe)\b', 'Hello', wa_template, flags=re.IGNORECASE)
+            assert 'namaste' not in wa_template.lower() and 'namasthe' not in wa_template.lower(), "FATAL: Namaste in WhatsApp template!"
 
             queued_ok = queue_whatsapp_message(clean_p, name, target_pid, wa_template)
             if queued_ok:
