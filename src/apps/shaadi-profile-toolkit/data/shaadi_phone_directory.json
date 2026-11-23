@@ -47,18 +47,6 @@
     "message_id": "sent_ok",
     "profile_url": "https://my.shaadi.com/profile?profileid=8304793612"
   },
-  "8886551138": {
-    "phone": "8886551138",
-    "full_phone": "+91 8886551138",
-    "name": "Pradeep Thallapelly (8886551138)",
-    "pid": "8886551138",
-    "email": "",
-    "source": "whatsapp_crm_sync",
-    "status": "WhatsApp Dispatched",
-    "sent_at": "2026-11-20T23:44:05.436Z",
-    "message_id": "sent_ok",
-    "profile_url": "https://my.shaadi.com/profile?profileid=8886551138"
-  },
   "9892594913": {
     "phone": "9892594913",
     "full_phone": "+91 9892594913",
@@ -2771,7 +2759,7 @@
   "8712208151": {
     "phone": "8712208151",
     "full_phone": "+91 8712208151",
-    "name": "Sara✨ (8712208151)",
+    "name": "Sara\u2728 (8712208151)",
     "pid": "NSHu1045099",
     "email": "",
     "source": "whatsapp_dispatched",
@@ -3215,7 +3203,7 @@
   "9121942772": {
     "phone": "9121942772",
     "full_phone": "+91 9121942772",
-    "name": "Deepthi Chowdary🧚😊💐 (9121942772)",
+    "name": "Deepthi Chowdary\ud83e\uddda\ud83d\ude0a\ud83d\udc90 (9121942772)",
     "pid": "9121942772",
     "email": "",
     "source": "whatsapp_dispatched",
@@ -4082,7 +4070,7 @@
   "8886112207": {
     "phone": "8886112207",
     "full_phone": "+91 8886112207",
-    "name": "KrAnThi Patel💜 (8886112207)",
+    "name": "KrAnThi Patel\ud83d\udc9c (8886112207)",
     "pid": "8886112207",
     "email": "",
     "source": "whatsapp_crm_sync",
