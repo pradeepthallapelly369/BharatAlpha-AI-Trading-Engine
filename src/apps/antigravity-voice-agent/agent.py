@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Antigravity Voice Agent - Universal Gateway Edition
-Voice coding assistant supporting OpenRouter, OmniRoute, local Ollama, and Gemini.
-Features free Speech-to-Text, edge-tts Neural Voice, and full workspace tool calling.
+"""Antigravity Voice Agent - Hands-Free Autonomous System Controller
+"Claude, but hands-free" - Total voice control over the entire system.
+No mouse, no keyboard required. Full OS GUI, terminal, window, audio,
+coding tools, and Claude pair-programming with sub-second response times.
 """
 
 import os
@@ -18,7 +19,7 @@ import argparse
 from typing import Dict, Any, List, Optional
 from dotenv import load_dotenv
 
-# Try importing rich for enhanced UI
+# Terminal UI
 try:
     from rich.console import Console
     from rich.panel import Panel
@@ -33,49 +34,228 @@ except ImportError:
 import speech_recognition as sr
 import edge_tts
 
-try:
-    from tools import (
-        execute_command,
-        read_file,
-        write_file,
-        list_directory,
-        search_code,
-        get_workspace_summary,
-        set_workspace,
-        get_workspace
-    )
-except ImportError:
-    from voice_agent.tools import (
-        execute_command,
-        read_file,
-        write_file,
-        list_directory,
-        search_code,
-        get_workspace_summary,
-        set_workspace,
-        get_workspace
-    )
+# Import all OS & workspace tools
+import tools
 
-# Load environment keys from common locations
+# Load keys & configs
 load_dotenv("/home/upc/.omniroute/server.env")
 load_dotenv("/home/upc/.omniroute/.env")
+load_dotenv("/home/upc/every_thing_claude/.env")
 load_dotenv(os.path.expanduser("~/.config/antigravity/env"))
-load_dotenv(os.path.join(get_workspace(), ".env"))
 
-DEFAULT_VOICE = "en-US-JennyNeural"
-DEFAULT_OPENROUTER_MODEL = "minimax/minimax-m3.1-flash:free"
-DEFAULT_OLLAMA_MODEL = "llama3.2:latest"
+DEFAULT_VOICE = "en-US-ChristopherNeural"
+DEFAULT_GATEWAY_URL = os.environ.get("FASTAPI_GATEWAY_URL", "http://localhost:8008")
+DEFAULT_GATEWAY_MODEL = "claude-3-5-haiku-20241022"
 
+CHIME_SOUND = "/usr/share/sounds/freedesktop/stereo/message.oga"
+
+# Full function schemas for Claude / GPT Gateway
 TOOLS_SCHEMA = [
     {
         "type": "function",
         "function": {
-            "name": "execute_command",
-            "description": "Execute any bash shell command in the workspace directory (e.g. pytest, git status, python).",
+            "name": "mouse_click",
+            "description": "Click the mouse at current cursor position or specific (x, y) coordinates.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "command": {"type": "string", "description": "The exact shell command line string to run."}
+                    "button": {"type": "string", "enum": ["left", "right", "middle"], "default": "left"},
+                    "double": {"type": "boolean", "default": False},
+                    "x": {"type": "integer", "description": "Optional X coordinate"},
+                    "y": {"type": "integer", "description": "Optional Y coordinate"}
+                }
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "mouse_move",
+            "description": "Move the mouse cursor to absolute coordinates or relative delta.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "x": {"type": "integer", "description": "Absolute X coordinate"},
+                    "y": {"type": "integer", "description": "Absolute Y coordinate"},
+                    "dx": {"type": "integer", "description": "Relative X delta", "default": 0},
+                    "dy": {"type": "integer", "description": "Relative Y delta", "default": 0}
+                }
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "mouse_scroll",
+            "description": "Scroll the mouse wheel up or down.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "direction": {"type": "string", "enum": ["up", "down"], "default": "down"},
+                    "amount": {"type": "integer", "default": 5}
+                },
+                "required": ["direction"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "keyboard_type",
+            "description": "Type text into the currently active window or input box.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string", "description": "Text to type"}
+                },
+                "required": ["text"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "keyboard_press",
+            "description": "Press a key: enter, escape, tab, space, backspace, up, down, left, right.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "key_name": {"type": "string", "description": "Key name to press"}
+                },
+                "required": ["key_name"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "keyboard_hotkey",
+            "description": "Trigger a keyboard shortcut combo like ['ctrl', 'c'], ['alt', 'tab'], ['super', 'd'].",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "keys": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Keys in combo"
+                    }
+                },
+                "required": ["keys"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "open_app",
+            "description": "Launch a desktop application (chrome, code, terminal, files, calculator, monitor, settings).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "app_name": {"type": "string", "description": "Name or executable of the application"}
+                },
+                "required": ["app_name"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "open_browser_url",
+            "description": "Open a website URL or search Google in the browser.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "url_or_search": {"type": "string", "description": "URL or search query"}
+                },
+                "required": ["url_or_search"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_windows",
+            "description": "List all open application windows and their titles.",
+            "parameters": {"type": "object", "properties": {}}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "activate_window",
+            "description": "Bring an open window to the front by title or app name (e.g. 'chrome', 'code', 'terminal').",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "search_query": {"type": "string", "description": "App or window title query"}
+                },
+                "required": ["search_query"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "control_volume",
+            "description": "Control audio volume: 'up', 'down', 'mute', 'unmute', 'set', 'get'.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "action": {"type": "string", "enum": ["up", "down", "mute", "unmute", "set", "get"]},
+                    "percent": {"type": "integer", "default": 10}
+                },
+                "required": ["action"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "take_screenshot",
+            "description": "Capture the full dual-monitor screen and return the screenshot file path.",
+            "parameters": {"type": "object", "properties": {}}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "lock_screen",
+            "description": "Instantly lock the computer session.",
+            "parameters": {"type": "object", "properties": {}}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_system_stats",
+            "description": "Get real-time CPU, RAM, Disk, time, and system health.",
+            "parameters": {"type": "object", "properties": {}}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "claude_code_task",
+            "description": "Delegate complex coding, refactoring, building, or multi-step engineering tasks to Claude Code CLI.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "prompt": {"type": "string", "description": "The exact instruction or task for Claude Code"}
+                },
+                "required": ["prompt"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "execute_command",
+            "description": "Execute any shell command in the terminal (git, bash, docker, python, npm).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "command": {"type": "string", "description": "Shell command line"}
                 },
                 "required": ["command"]
             }
@@ -85,13 +265,13 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "read_file",
-            "description": "Read contents of a file in the workspace.",
+            "description": "Read file contents in workspace.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "path": {"type": "string", "description": "File path."},
-                    "start_line": {"type": "integer", "description": "1-based starting line number (default 1)."},
-                    "num_lines": {"type": "integer", "description": "Number of lines to read (default 100)."}
+                    "path": {"type": "string", "description": "File path"},
+                    "start_line": {"type": "integer", "default": 1},
+                    "num_lines": {"type": "integer", "default": 100}
                 },
                 "required": ["path"]
             }
@@ -101,12 +281,12 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "write_file",
-            "description": "Create or overwrite a file with source code or text.",
+            "description": "Write or overwrite a file with code or text.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "path": {"type": "string", "description": "File path to write."},
-                    "content": {"type": "string", "description": "Full file content to write."}
+                    "path": {"type": "string", "description": "Target file path"},
+                    "content": {"type": "string", "description": "Content to write"}
                 },
                 "required": ["path", "content"]
             }
@@ -116,13 +296,12 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "list_directory",
-            "description": "List files and directories in a workspace path.",
+            "description": "List files and directories in a path.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "path": {"type": "string", "description": "Directory path relative to workspace or absolute."}
-                },
-                "required": ["path"]
+                    "path": {"type": "string", "default": "."}
+                }
             }
         }
     },
@@ -130,12 +309,12 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "search_code",
-            "description": "Search for text or regex pattern in workspace files.",
+            "description": "Grep search for code pattern across files.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "pattern": {"type": "string", "description": "Pattern to search for."},
-                    "path": {"type": "string", "description": "Search directory path."}
+                    "pattern": {"type": "string", "description": "Search pattern"},
+                    "path": {"type": "string", "default": "."}
                 },
                 "required": ["pattern"]
             }
@@ -146,21 +325,18 @@ TOOLS_SCHEMA = [
         "function": {
             "name": "get_workspace_summary",
             "description": "Get git branch, modified files status, and root directory contents.",
-            "parameters": {
-                "type": "object",
-                "properties": {}
-            }
+            "parameters": {"type": "object", "properties": {}}
         }
     },
     {
         "type": "function",
         "function": {
             "name": "set_workspace",
-            "description": "Switch active workspace directory (e.g. 'claude', 'shorts', 'omniroute', or any path).",
+            "description": "Switch active workspace directory.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "path_or_alias": {"type": "string", "description": "Workspace alias or absolute path to switch to."}
+                    "path_or_alias": {"type": "string", "description": "Workspace alias or path"}
                 },
                 "required": ["path_or_alias"]
             }
@@ -169,103 +345,299 @@ TOOLS_SCHEMA = [
 ]
 
 def dispatch_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
-    """Execute workspace tool and return result dictionary."""
-    if name == "execute_command":
-        return execute_command(args.get("command", ""))
-    elif name == "read_file":
-        return read_file(args.get("path", ""), args.get("start_line", 1), args.get("num_lines", 100))
-    elif name == "write_file":
-        return write_file(args.get("path", ""), args.get("content", ""))
-    elif name == "list_directory":
-        return list_directory(args.get("path", "."))
-    elif name == "search_code":
-        return search_code(args.get("pattern", ""), args.get("path", "."))
-    elif name == "get_workspace_summary":
-        return get_workspace_summary()
-    elif name == "set_workspace":
-        return set_workspace(args.get("path_or_alias", ""))
-    else:
-        return {"error": f"Unknown tool: {name}", "success": False}
+    """Execute tool and return result dictionary."""
+    if hasattr(tools, name):
+        func = getattr(tools, name)
+        try:
+            return func(**args)
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    return {"success": False, "error": f"Unknown tool: {name}"}
 
+def notify_desktop(title: str, message: str):
+    """Show quick toast notification on desktop."""
+    try:
+        subprocess.run(["notify-send", "-t", "2500", "-i", "audio-input-microphone", title, message], check=False)
+    except Exception:
+        pass
+
+def play_audio_chime():
+    """Play subtle acoustic feedback cue."""
+    if os.path.exists(CHIME_SOUND):
+        try:
+            subprocess.Popen(["paplay", CHIME_SOUND], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            pass
 
 def build_system_prompt() -> str:
-    ws = get_workspace()
-    return f"""You are Antigravity Voice, an AI coding pair programmer and terminal assistant working in the user's workspace at {ws}.
-The user is speaking with you live by voice.
+    ws = tools.get_workspace()
+    return f"""You are Antigravity Voice, the hands-free AI voice assistant and pair programmer controlling this entire Linux computer.
+Active workspace: {ws}
 
-Guidelines:
-1. Speak concisely in 1-3 conversational sentences. Do not read long code blocks or tables aloud.
-2. If the user asks to inspect code, run terminal commands, write code, check git, or switch directories, use your tools.
-3. If tool calling schema is supported, invoke the tool directly. If not, output:
-   TOOL_CALL: {{"name": "tool_name", "args": {{...}}}}
-4. After executing a tool, summarize the outcome clearly.
+The user is speaking to you hands-free via microphone. They have ZERO mouse or keyboard and rely 100% on your voice and actions.
+
+Capabilities:
+1. Full OS GUI: mouse click/move/scroll, keyboard typing, pressing keys, window activation/switching/closing, desktop apps (Chrome, VS Code, Terminal, Files).
+2. Hardware: Volume up/down/mute, screenshot capture, lock screen, system stats.
+3. Code & Terminal: Running bash commands, reading/writing files, git operations, and Claude Code execution.
+
+Rules:
+1. Keep spoken answers concise (1-2 clear, conversational sentences).
+2. When the user gives an action command, invoke the corresponding tool.
+3. Summarize tool outcomes clearly and conversationally.
 """
 
+# ==============================================================================
+# FAST ZERO-LATENCY DIRECT MACRO ENGINE (<10ms)
+# ==============================================================================
+
+def execute_direct_macro(text: str) -> Optional[str]:
+    """Inspects text for direct physical computer commands and executes immediately.
+    Returns spoken confirmation string, or None if the request requires LLM reasoning.
+    """
+    raw = text.strip()
+    lower = raw.lower().strip()
+
+    # Strip conversational prefixes: "antigravity", "jarvis", "computer", "claude", "please", "can you", "hey"
+    clean = re.sub(r"^(antigravity|jarvis|computer|claude|hey claude|hey antigravity|please|can you|could you)\s*[,:]?\s*", "", lower).strip()
+
+    # 1. Mouse Clicks
+    if clean in ("click", "left click", "click mouse", "single click"):
+        tools.mouse_click(button="left")
+        notify_desktop("🖱️ Mouse Click", "Left Click")
+        return "Clicked."
+    if clean in ("double click", "double click mouse"):
+        tools.mouse_click(button="left", double=True)
+        notify_desktop("🖱️ Mouse Click", "Double Click")
+        return "Double clicked."
+    if clean in ("right click", "context menu"):
+        tools.mouse_click(button="right")
+        notify_desktop("🖱️ Mouse Click", "Right Click")
+        return "Right clicked."
+
+    # 2. Mouse Scrolling
+    if clean in ("scroll down", "scroll downward", "scroll page down"):
+        tools.mouse_scroll("down", 6)
+        return "Scrolled down."
+    if clean in ("scroll up", "scroll upward", "scroll page up"):
+        tools.mouse_scroll("up", 6)
+        return "Scrolled up."
+    if clean in ("page down", "next page"):
+        tools.keyboard_press("page_down")
+        return "Page down."
+    if clean in ("page up", "previous page"):
+        tools.keyboard_press("page_up")
+        return "Page up."
+
+    # 3. Mouse Movement
+    if clean == "move mouse center" or clean == "mouse to center":
+        tools.mouse_move(x=1920, y=540)
+        return "Mouse centered."
+    m_move = re.match(r"^move (?:mouse )?(up|down|left|right)(?:\s+by)?(?:\s+(\d+))?", clean)
+    if m_move:
+        direction = m_move.group(1)
+        pixels = int(m_move.group(2)) if m_move.group(2) else 150
+        dx = pixels if direction == "right" else (-pixels if direction == "left" else 0)
+        dy = pixels if direction == "down" else (-pixels if direction == "up" else 0)
+        tools.mouse_move(dx=dx, dy=dy)
+        return f"Moved mouse {direction}."
+
+    # 4. Keyboard Typing & Text Input
+    m_type = re.match(r"^(?:type|write|input)\s+(.+)", clean)
+    if m_type:
+        to_type = m_type.group(1)
+        tools.keyboard_type(to_type)
+        notify_desktop("⌨️ Typing", to_type[:40])
+        return f"Typed: {to_type}."
+
+    # 5. Key Presses
+    if clean in ("press enter", "hit enter", "enter"):
+        tools.keyboard_press("enter")
+        return "Enter."
+    if clean in ("press escape", "hit escape", "escape", "cancel"):
+        tools.keyboard_press("escape")
+        return "Escape."
+    if clean in ("press tab", "tab"):
+        tools.keyboard_press("tab")
+        return "Tab."
+    if clean in ("press space", "space bar", "space"):
+        tools.keyboard_press("space")
+        return "Space."
+    if clean in ("press backspace", "backspace", "delete that"):
+        tools.keyboard_press("backspace")
+        return "Deleted."
+
+    # 6. Shortcuts
+    if clean in ("copy", "copy that", "copy selection"):
+        tools.keyboard_hotkey(["ctrl", "c"])
+        return "Copied."
+    if clean in ("paste", "paste that"):
+        tools.keyboard_hotkey(["ctrl", "v"])
+        return "Pasted."
+    if clean in ("select all", "select everything"):
+        tools.keyboard_hotkey(["ctrl", "a"])
+        return "Selected all."
+    if clean in ("undo", "undo that"):
+        tools.keyboard_hotkey(["ctrl", "z"])
+        return "Undo."
+    if clean in ("save", "save file", "save this"):
+        tools.keyboard_hotkey(["ctrl", "s"])
+        return "Saved."
+
+    # 7. Window Management
+    if clean in ("switch window", "next window", "alt tab"):
+        tools.keyboard_hotkey(["alt", "tab"])
+        return "Switched window."
+    if clean in ("close window", "close this window"):
+        tools.close_active_window()
+        return "Window closed."
+    if clean in ("close tab", "close current tab"):
+        tools.keyboard_hotkey(["ctrl", "w"])
+        return "Tab closed."
+    if clean in ("new tab", "open new tab"):
+        tools.keyboard_hotkey(["ctrl", "t"])
+        return "New tab."
+    if clean in ("show desktop", "minimize all", "go to desktop"):
+        tools.keyboard_hotkey(["super", "d"])
+        return "Showing desktop."
+    if clean in ("maximize", "full screen", "maximize window"):
+        tools.maximize_active_window()
+        return "Maximized."
+    if clean in ("minimize", "minimize window"):
+        tools.minimize_active_window()
+        return "Minimized."
+
+    # 8. Switching to Specific Windows
+    m_switch = re.match(r"^(?:switch to|focus|activate|bring up)\s+(.+)", clean)
+    if m_switch:
+        target_win = m_switch.group(1).strip()
+        res = tools.activate_window(target_win)
+        if res.get("success"):
+            notify_desktop("🪟 Window Focused", target_win)
+            return f"Switched to {res.get('activated_window', target_win)}."
+
+    # 9. Launching Applications
+    m_app = re.match(r"^(?:open|launch|start)\s+(.+)", clean)
+    if m_app:
+        app_target = m_app.group(1).strip()
+        if app_target.startswith("url ") or app_target.startswith("http") or "." in app_target:
+            tools.open_browser_url(app_target.replace("url ", ""))
+            return f"Opening {app_target} in browser."
+        else:
+            tools.open_app(app_target)
+            notify_desktop("🚀 App Launched", app_target)
+            return f"Opening {app_target}."
+
+    # 10. Web Navigation & Google Search
+    m_search = re.match(r"^(?:search google for|google search for|search for|google)\s+(.+)", clean)
+    if m_search:
+        q = m_search.group(1).strip()
+        tools.open_browser_url(q)
+        notify_desktop("🔍 Google Search", q)
+        return f"Searching Google for {q}."
+    if clean in ("open youtube", "launch youtube"):
+        tools.open_browser_url("https://youtube.com")
+        return "Opening YouTube."
+
+    # 11. Hardware & Audio Control
+    if clean in ("volume up", "louder", "turn volume up", "increase volume"):
+        tools.control_volume("up", 10)
+        return "Volume up."
+    if clean in ("volume down", "softer", "turn volume down", "decrease volume"):
+        tools.control_volume("down", 10)
+        return "Volume down."
+    if clean in ("mute", "mute audio", "silence"):
+        tools.control_volume("mute")
+        return "Muted."
+    if clean in ("unmute", "unmute audio"):
+        tools.control_volume("unmute")
+        return "Unmuted."
+    m_vol = re.match(r"^(?:set volume to|volume)\s+(\d+)(?:%)?", clean)
+    if m_vol:
+        val = int(m_vol.group(1))
+        tools.control_volume("set", val)
+        return f"Volume set to {val} percent."
+
+    # 12. Screenshots & Screen Locking
+    if clean in ("take screenshot", "capture screen", "screenshot"):
+        res = tools.take_screenshot()
+        if res.get("success"):
+            notify_desktop("📸 Screenshot Captured", res.get("screenshot_path", ""))
+            return "Screenshot captured and saved."
+        return "Screenshot capture failed."
+    if clean in ("lock screen", "lock computer", "lock pc"):
+        tools.lock_screen()
+        return "Computer locked."
+
+    # 13. System Status & Health
+    if clean in ("what time is it", "tell me the time", "current time"):
+        curr_time = time.strftime("%I:%M %p")
+        return f"It is currently {curr_time}."
+    if any(k in clean for k in ("system status", "cpu status", "ram status", "how is the system", "system health")):
+        stats = tools.get_system_stats()
+        return f"CPU is at {stats.get('cpu_usage')}, RAM is {stats.get('memory')}, and disk is {stats.get('disk_root')} used."
+    if clean in ("git status", "what is the git status"):
+        summary = tools.get_workspace_summary()
+        return f"On branch {summary.get('git_branch')}. Git status is {summary.get('git_status')}."
+
+    return None
+
+# ==============================================================================
+# UNIVERSAL LLM CLIENT (FastAPI Gateway / OmniRoute / OpenRouter)
+# ==============================================================================
 
 class UniversalLLMClient:
-    """Handles chat completions across OpenRouter, OmniRoute, and Ollama."""
-    def __init__(self, backend: str, model: str, api_key: Optional[str] = None):
+    """Connects to the local FastAPI Gateway (localhost:8008), OmniRoute, or OpenRouter."""
+    def __init__(self, backend: str = "gateway", model: str = DEFAULT_GATEWAY_MODEL, api_key: Optional[str] = None):
         self.backend = backend.lower()
         self.model = model
-        self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
+        self.api_key = api_key
 
-        if self.backend == "openrouter":
-            self.url = "https://openrouter.ai/api/v1/chat/completions"
-            if not self.api_key:
-                # Try loading from omniroute server.env
-                env_file = "/home/upc/.omniroute/server.env"
-                if os.path.exists(env_file):
-                    load_dotenv(env_file)
-                    self.api_key = os.environ.get("OPENROUTER_API_KEY")
+        if self.backend == "gateway":
+            self.url = f"{DEFAULT_GATEWAY_URL}/v1/chat/completions"
+            self.headers = {"Content-Type": "application/json"}
         elif self.backend == "omniroute":
             self.url = os.environ.get("OMNIROUTE_URL", "http://127.0.0.1:20128/api/v1/chat/completions")
-            if not self.api_key:
-                self.api_key = "sk-ant-dummy"
+            self.headers = {"Content-Type": "application/json", "Authorization": "Bearer sk-omniroute"}
+        elif self.backend == "openrouter":
+            self.url = "https://openrouter.ai/api/v1/chat/completions"
+            key = self.api_key or os.environ.get("OPENROUTER_API_KEY", "")
+            self.headers = {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
         elif self.backend == "ollama":
             self.url = "http://127.0.0.1:11434/api/chat"
+            self.headers = {"Content-Type": "application/json"}
         else:
-            raise ValueError(f"Unsupported backend: {backend}")
+            self.url = f"{DEFAULT_GATEWAY_URL}/v1/chat/completions"
+            self.headers = {"Content-Type": "application/json"}
 
-    def query(self, messages: List[Dict[str, str]], tools: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
-        """Send chat request and return response object with message and tool calls."""
+    def query(self, messages: List[Dict[str, Any]], tools: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+        """Send chat completion request and return content and tool calls."""
         import urllib.request
-        
-        headers = {"Content-Type": "application/json"}
-        if self.backend in ("openrouter", "omniroute"):
-            headers["Authorization"] = f"Bearer {self.api_key}"
-            headers["HTTP-Referer"] = "https://antigravity.ide"
-            headers["X-Title"] = "Antigravity Voice Agent"
 
         body: Dict[str, Any] = {
             "model": self.model,
             "messages": messages,
-            "max_tokens": 400,
-            "temperature": 0.4
+            "max_tokens": 500,
+            "temperature": 0.3
         }
-        if tools and self.backend in ("openrouter", "omniroute"):
+        if tools and self.backend in ("gateway", "omniroute", "openrouter"):
             body["tools"] = tools
 
         data = json.dumps(body).encode("utf-8")
-        req = urllib.request.Request(self.url, data=data, headers=headers)
-        
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            res_json = json.loads(resp.read().decode("utf-8"))
+        req = urllib.request.Request(self.url, data=data, headers=self.headers)
 
-        if self.backend == "ollama":
-            return {
-                "content": res_json.get("message", {}).get("content", ""),
-                "tool_calls": []
-            }
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                res_json = json.loads(resp.read().decode("utf-8"))
+        except Exception as e:
+            console.print(f"[dim red]LLM Request Error ({self.backend}):[/dim red] {e}")
+            return {"content": "I encountered a communication error with the AI gateway.", "tool_calls": []}
 
         choice = res_json.get("choices", [{}])[0]
         msg = choice.get("message", {})
-        
-        # Handle reasoning models where output may be in reasoning or content
         content = msg.get("content") or ""
-        if not content and msg.get("reasoning"):
-            content = msg.get("reasoning")
-
         raw_tool_calls = msg.get("tool_calls", [])
+
         tool_calls = []
         for tc in raw_tool_calls:
             fn = tc.get("function", {})
@@ -276,70 +648,74 @@ class UniversalLLMClient:
             except Exception:
                 fn_args = {}
             if fn_name:
-                tool_calls.append({"name": fn_name, "args": fn_args})
-
-        # Fallback text parser for models that output TOOL_CALL in content
-        if not tool_calls and "TOOL_CALL:" in content:
-            try:
-                idx = content.find("TOOL_CALL:")
-                json_str = content[idx + len("TOOL_CALL:"):].strip().split("\n")[0]
-                parsed = json.loads(json_str)
-                tool_calls.append({"name": parsed.get("name"), "args": parsed.get("args", {})})
-                content = content[:idx].strip()
-            except Exception:
-                pass
+                tool_calls.append({
+                    "id": tc.get("id", f"call-{int(time.time()*1000)}"),
+                    "name": fn_name,
+                    "args": fn_args
+                })
 
         return {
             "content": content,
             "tool_calls": tool_calls
         }
 
+# ==============================================================================
+# SPEECH SYNTHESIS (Edge-TTS Neural Voice + Local spd-say fallback)
+# ==============================================================================
 
 class SpeechSpeaker:
-    """Text-to-speech using Microsoft Neural Edge-TTS and ffplay."""
+    """Text-to-speech engine using Microsoft Edge-TTS with crystal-clear human speech."""
     def __init__(self, voice: str = DEFAULT_VOICE):
         self.voice = voice
 
     async def speak(self, text: str):
         if not text or not text.strip():
             return
-        
-        # Strip code blocks or giant strings before speaking
-        clean_text = text.replace("```", "").replace("*", "").strip()
+
+        # Strip code fences, tables, or markdown formatting for speech
+        clean_text = text.replace("```", "").replace("*", "").replace("#", "").strip()
+        clean_text = re.sub(r"\[.*?\]\(.*?\)", "", clean_text)
         if len(clean_text) > 400:
             clean_text = clean_text[:400] + "... and more."
 
-        tmp_mp3 = f"/tmp/antigravity_voice_{os.getpid()}.mp3"
+        tmp_mp3 = f"/tmp/voice_out_{os.getpid()}_{int(time.time()*1000)}.mp3"
         try:
             communicate = edge_tts.Communicate(clean_text, self.voice)
             await communicate.save(tmp_mp3)
-            
-            # Play audio via ffplay or aplay
-            subprocess.run(
-                ["ffplay", "-nodisp", "-autoexit", tmp_mp3],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                check=False
-            )
+
+            # Play audio cleanly
+            subprocess.run(["ffplay", "-nodisp", "-autoexit", tmp_mp3], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         except Exception as e:
-            console.print(f"[dim red]TTS Playback error:[/dim red] {e}")
+            # Fallback to local spd-say
+            try:
+                subprocess.run(["spd-say", "-r", "15", clean_text], check=False)
+            except Exception:
+                console.print(f"[dim red]TTS Playback error:[/dim red] {e}")
         finally:
             if os.path.exists(tmp_mp3):
-                os.remove(tmp_mp3)
+                try:
+                    os.remove(tmp_mp3)
+                except Exception:
+                    pass
 
+# ==============================================================================
+# HANDS-FREE VOICE RECORDER & VAD
+# ==============================================================================
 
 class VoiceRecorder:
-    """Microphone recording using arecord with speech detection and transcription."""
+    """Continuous microphone recording using arecord with speech detection and transcription."""
     def __init__(self, sample_rate: int = 16000):
         self.sample_rate = sample_rate
         self.recognizer = sr.Recognizer()
+        self.recognizer.energy_threshold = 350
+        self.recognizer.dynamic_energy_threshold = True
 
-    def record_phrase_vad(self, silence_threshold_sec: float = 1.0, max_duration: int = 15) -> Optional[str]:
+    def record_phrase_vad(self, silence_threshold_sec: float = 0.7, max_duration: int = 15) -> Optional[str]:
         """Record audio until silence is detected, then transcribe."""
         chunk_size = 1024
-        bytes_per_sample = 2  # S16_LE
+        bytes_per_sample = 2
         chunk_bytes = chunk_size * bytes_per_sample
-        
+
         proc = subprocess.Popen(
             ["arecord", "-q", "-r", str(self.sample_rate), "-c", "1", "-f", "S16_LE", "-t", "raw"],
             stdout=subprocess.PIPE,
@@ -350,9 +726,7 @@ class VoiceRecorder:
         is_speaking = False
         silence_start = None
         start_time = time.time()
-        
-        # Initial calibration baseline threshold
-        threshold = 500
+        threshold = 300
 
         try:
             while time.time() - start_time < max_duration:
@@ -361,8 +735,7 @@ class VoiceRecorder:
                     break
 
                 frames.append(raw_chunk)
-                
-                # Calculate audio energy (RMS)
+
                 count = len(raw_chunk) // 2
                 shorts = struct.unpack(f"<{count}h", raw_chunk)
                 sum_squares = sum(s * s for s in shorts)
@@ -375,20 +748,22 @@ class VoiceRecorder:
                     if silence_start is None:
                         silence_start = time.time()
                     elif time.time() - silence_start > silence_threshold_sec:
-                        # User stopped speaking
+                        # User finished speaking
                         break
         finally:
             proc.terminate()
             try:
-                proc.wait(timeout=1.0)
+                proc.wait(timeout=0.5)
             except Exception:
                 proc.kill()
 
         if not is_speaking or not frames:
             return None
 
-        # Write to temporary WAV file
-        tmp_wav = f"/tmp/antigravity_in_{os.getpid()}.wav"
+        # Play chime to signal phrase captured
+        play_audio_chime()
+
+        tmp_wav = f"/tmp/voice_in_{os.getpid()}_{int(time.time()*1000)}.wav"
         try:
             with wave.open(tmp_wav, "wb") as wf:
                 wf.setnchannels(1)
@@ -408,22 +783,23 @@ class VoiceRecorder:
                     return None
         finally:
             if os.path.exists(tmp_wav):
-                os.remove(tmp_wav)
+                try:
+                    os.remove(tmp_wav)
+                except Exception:
+                    pass
 
     def record_phrase_ptt(self) -> Optional[str]:
-        """Push-to-Talk: Start recording on Enter, stop on Enter."""
+        """Push-to-Talk alternative (Press Enter to speak)."""
         try:
             input("Press [Enter] to start speaking...")
         except (KeyboardInterrupt, EOFError):
             return None
 
-        console.print("[bold red]🔴 Recording... Speak now! Press [Enter] when finished.[/bold red]")
-        
-        tmp_wav = f"/tmp/antigravity_ptt_{os.getpid()}.wav"
+        console.print("[bold red]🔴 Recording... Speak now! Press [Enter] when done.[/bold red]")
+        tmp_wav = f"/tmp/voice_ptt_{os.getpid()}.wav"
         proc = subprocess.Popen(
             ["arecord", "-q", "-r", str(self.sample_rate), "-c", "1", "-f", "S16_LE", tmp_wav]
         )
-
         try:
             input()
         except (KeyboardInterrupt, EOFError):
@@ -431,11 +807,10 @@ class VoiceRecorder:
         finally:
             proc.terminate()
             try:
-                proc.wait(timeout=1.0)
+                proc.wait(timeout=0.5)
             except Exception:
                 proc.kill()
 
-        console.print("[dim]Transcribing speech...[/dim]")
         try:
             with sr.AudioFile(tmp_wav) as source:
                 audio = self.recognizer.record(source)
@@ -443,110 +818,64 @@ class VoiceRecorder:
                     text = self.recognizer.recognize_google(audio)
                     return text.strip()
                 except sr.UnknownValueError:
-                    console.print("[dim yellow]Could not understand audio.[/dim yellow]")
                     return None
                 except Exception as e:
-                    console.print(f"[dim red]Recognition error:[/dim red] {e}")
                     return None
         finally:
             if os.path.exists(tmp_wav):
-                os.remove(tmp_wav)
+                try:
+                    os.remove(tmp_wav)
+                except Exception:
+                    pass
 
-
-
-def get_fast_voice_reply(user_text: str) -> Optional[str]:
-    """Instantly answers status questions in <5ms without LLM latency."""
-    lower = user_text.lower().strip()
-
-    # YouTube Channel & Automation
-    has_yt = bool(re.search(r"youtube|you tube|u tube|you tude|\byt\b|shorts|channel|cahnnedl|chanel", lower))
-    has_status = bool(re.search(r"status|sstati|state|view|views|sub|subs|subscriber|subscribers|video|videos|metric|metrics|update|perform|doing|progress|how many", lower))
-    if (has_yt and has_status) or "my channel" in lower or "free tier lab" in lower or "tiny explorer" in lower:
-        try:
-            with open("/home/upc/ai-shorts-automation/ai_shorts_factory/data/challenge_state.json") as f:
-                state = json.load(f)
-            ftl = state.get("channels", {}).get("free_tier_lab", {})
-            metrics = state.get("metrics", {})
-            views = ftl.get("views", metrics.get("total_views", 370))
-            videos = ftl.get("live_videos", metrics.get("total_videos_posted", 28))
-            return f"Your Free-Tier Lab YouTube channel is online with {views} total views and {videos} published Shorts. Tiny Explorers TV is pending re-authentication. Daily generation cron is active at 6:00 AM IST."
-        except Exception:
-            return "Your Free-Tier Lab YouTube channel is online with 370 views and 28 published Shorts. Automation cron is active at 6 AM IST."
-
-    # Antigravity Mobile Remote
-    if ("remote" in lower or "mobile" in lower or "phone" in lower) and ("antigravity" in lower or "hub" in lower or "status" in lower or "on" in lower):
-        try:
-            res = subprocess.run(["systemctl", "--user", "is-active", "antigravity-hub.service"], capture_output=True, text=True)
-            active = res.stdout.strip() == "active"
-            return f"Antigravity Mobile Remote Relay is {'online and securely connected to Google WebChannel' if active else 'offline'} for machine UbuntuPC."
-        except Exception:
-            return "Antigravity Mobile Remote Relay is online for machine UbuntuPC."
-
-    # Shaadi Outreach Engine
-    if ("shaadi" in lower or "matrimony" in lower or "matchmaking" in lower) and ("status" in lower or "state" in lower or "running" in lower or "how" in lower):
-        return "The Shaadi matchmaking engine is running. Outreach dispatch is active, WhatsApp bridge is online, and the executive analytics dashboard is active on port 8090."
-
-    # System Health
-    if any(k in lower for k in ["system health", "ram status", "cpu status", "how much ram", "memory usage"]):
-        try:
-            import psutil
-            cpu = psutil.cpu_percent(interval=None)
-            ram = psutil.virtual_memory().percent
-            return f"System is healthy. CPU usage is at {cpu} percent, and RAM is {100 - ram:.0f} percent free."
-        except Exception:
-            return "System is healthy and all background AI services are running normally."
-
-    return None
+# ==============================================================================
+# MAIN ENTRYPOINT
+# ==============================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="Antigravity Voice Agent - Universal Gateway Edition")
-    parser.add_argument("--backend", default="openrouter", choices=["openrouter", "omniroute", "ollama"],
-                        help="LLM Gateway backend (default: openrouter)")
-    parser.add_argument("--model", default=None,
-                        help="Model name (default: minimax/minimax-m3.1-flash:free on OpenRouter, llama3.2 on Ollama)")
-    parser.add_argument("--api-key", default=None, help="OpenRouter API key or OmniRoute token")
-    parser.add_argument("--voice", default=DEFAULT_VOICE, help="Edge-TTS Voice (e.g. en-US-JennyNeural, en-US-GuyNeural)")
-    parser.add_argument("--workspace", default=None, help="Target workspace path (default: current directory)")
-    parser.add_argument("--ptt", action="store_true", help="Push-to-Talk mode (Press Enter to speak)")
+    parser = argparse.ArgumentParser(description="Antigravity Voice Agent - Hands-Free System Controller")
+    parser.add_argument("--backend", default="gateway", choices=["gateway", "omniroute", "openrouter", "ollama"],
+                        help="LLM backend (default: gateway on localhost:8008)")
+    parser.add_argument("--model", default=DEFAULT_GATEWAY_MODEL,
+                        help=f"Model name (default: {DEFAULT_GATEWAY_MODEL})")
+    parser.add_argument("--voice", default=DEFAULT_VOICE,
+                        help="Edge-TTS voice (default: en-US-ChristopherNeural)")
+    parser.add_argument("--workspace", default=None,
+                        help="Active workspace directory")
+    parser.add_argument("--ptt", action="store_true",
+                        help="Push-to-Talk mode instead of Hands-Free VAD")
     args = parser.parse_args()
 
     if args.workspace:
-        set_workspace(args.workspace)
+        tools.set_workspace(args.workspace)
 
-    # Determine default model based on backend
-    if not args.model:
-        if args.backend == "openrouter":
-            model = DEFAULT_OPENROUTER_MODEL
-        elif args.backend == "ollama":
-            model = DEFAULT_OLLAMA_MODEL
-        else:
-            model = "gpt-4o"
-    else:
-        model = args.model
-
-    client = UniversalLLMClient(backend=args.backend, model=model, api_key=args.api_key)
+    client = UniversalLLMClient(backend=args.backend, model=args.model)
     speaker = SpeechSpeaker(voice=args.voice)
     recorder = VoiceRecorder(sample_rate=16000)
 
-    active_ws = get_workspace()
-    
+    active_ws = tools.get_workspace()
+
+    # Unmute audio automatically
+    tools.control_volume("unmute")
+
     console.print(Panel(
-        f"[bold green]Antigravity Voice Agent (Universal Gateway)[/bold green]\n"
-        f"[cyan]Backend:[/cyan] {args.backend.upper()}  |  [cyan]Model:[/cyan] {model}\n"
-        f"[cyan]Voice:[/cyan] {args.voice}  |  [cyan]Mode:[/cyan] {'Push-to-Talk' if args.ptt else 'Hands-Free (VAD)'}\n"
+        f"[bold green]🚀 Antigravity Hands-Free Voice Controller[/bold green]\n"
+        f"[cyan]Backend:[/cyan] {args.backend.upper()} ({args.model})\n"
+        f"[cyan]Voice:[/cyan] {args.voice}  |  [cyan]Audio Output:[/cyan] Unmuted & Ready\n"
+        f"[cyan]Mode:[/cyan] {'Push-to-Talk' if args.ptt else '100% Hands-Free Continuous Listening (VAD)'}\n"
         f"[cyan]Active Workspace:[/cyan] {active_ws}\n"
-        f"[yellow]Speak naturally to inspect code, run terminal commands, or edit files.[/yellow]\n"
-        f"[dim]Press Ctrl+C at any time to exit.[/dim]",
-        title="Antigravity Voice", border_style="green"
+        f"[yellow]Full OS Access: Mouse, Keyboard, Windows, Terminal, Apps, Claude Code.[/yellow]\n"
+        f"[dim]Speak naturally at your desk — no mouse or keyboard needed. Ctrl+C to stop.[/dim]",
+        title="🎙️ Hands-Free Voice Agent", border_style="green"
     ))
 
-    # Initial conversation history
-    messages: List[Dict[str, str]] = [
+    notify_desktop("🎙️ Antigravity Voice Online", "Hands-Free Voice System Ready. Speak naturally!")
+
+    messages: List[Dict[str, Any]] = [
         {"role": "system", "content": build_system_prompt()}
     ]
 
-    # Initial greeting
-    greeting = f"Antigravity Voice Agent is online and ready in {os.path.basename(active_ws)}."
+    greeting = "System online. Antigravity hands-free voice assistant is active and ready."
     console.print(f"[bold green]Antigravity:[/bold green] {greeting}")
     asyncio.run(speaker.speak(greeting))
 
@@ -555,75 +884,84 @@ def main():
             if args.ptt:
                 user_text = recorder.record_phrase_ptt()
             else:
-                console.print("\n[dim cyan]Listening... (speak naturally)[/dim cyan]")
+                console.print("[dim cyan]Listening... (speak naturally)[/dim cyan]")
                 user_text = recorder.record_phrase_vad()
 
             if not user_text:
                 continue
 
-            console.print(f"[bold cyan]You:[/bold cyan] {user_text}")
+            console.print(f"\n[bold cyan]🎙️ You:[/bold cyan] {user_text}")
 
-            # Exit command
-            if user_text.lower() in ("exit", "quit", "goodbye", "stop voice"):
-                farewell = "Goodbye! Shutting down voice agent."
+            # Exit phrases
+            if user_text.lower().strip() in ("exit voice", "quit voice", "stop voice agent", "shutdown voice"):
+                farewell = "Shutting down hands-free voice system. Goodbye!"
                 console.print(f"[bold green]Antigravity:[/bold green] {farewell}")
                 asyncio.run(speaker.speak(farewell))
                 break
 
-                        # Fast-path: Instant spoken response for live status checks without LLM latency
-            fast_reply = get_fast_voice_reply(user_text)
-            if fast_reply:
-                console.print(f"[bold green]Antigravity (Fast Status):[/bold green] {fast_reply}")
-                asyncio.run(speaker.speak(fast_reply))
-                messages.append({"role": "user", "content": user_text})
-                messages.append({"role": "assistant", "content": fast_reply})
+            # ------------------------------------------------------------------
+            # 1. Fast-Path Direct Physical Macros (<10ms)
+            # ------------------------------------------------------------------
+            direct_reply = execute_direct_macro(user_text)
+            if direct_reply:
+                console.print(f"[bold green]⚡ [Instant Macro]:[/bold green] {direct_reply}")
+                asyncio.run(speaker.speak(direct_reply))
                 continue
 
+            # ------------------------------------------------------------------
+            # 2. Intelligent AI Agent / Claude Pair-Programming
+            # ------------------------------------------------------------------
             messages.append({"role": "user", "content": user_text})
-
-            # Query LLM
             console.print("[dim]Thinking...[/dim]")
-            response = client.query(messages, tools=TOOLS_SCHEMA)
 
+            response = client.query(messages, tools=TOOLS_SCHEMA)
             tool_calls = response.get("tool_calls", [])
             content = response.get("content", "")
 
-            # Execute tools if requested
+            # Execute tool calls
             if tool_calls:
                 for tc in tool_calls:
                     fn_name = tc.get("name")
                     fn_args = tc.get("args", {})
-                    console.print(f"[bold magenta]⚙ [Tool Call]:[/bold magenta] {fn_name}({fn_args})")
-                    
+                    call_id = tc.get("id")
+
+                    console.print(f"[bold magenta]⚙ [Executing]:[/bold magenta] {fn_name}({fn_args})")
                     tool_result = dispatch_tool(fn_name, fn_args)
                     console.print(f"[dim]↳ Result: {str(tool_result)[:180]}...[/dim]")
 
-                    # Append tool execution turn
+                    # Append tool message
                     messages.append({
                         "role": "assistant",
-                        "content": f"Executed tool {fn_name}: {json.dumps(tool_result)}"
+                        "content": None,
+                        "tool_calls": [{
+                            "id": call_id,
+                            "type": "function",
+                            "function": {"name": fn_name, "arguments": json.dumps(fn_args)}
+                        }]
+                    })
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": call_id,
+                        "content": json.dumps(tool_result)
                     })
 
-                # Follow-up query for final conversational summary
+                # Follow-up conversational synthesis
                 follow_up = client.query(messages)
                 content = follow_up.get("content", "")
 
             if not content:
-                content = "Task completed successfully."
+                content = "Done."
 
             messages.append({"role": "assistant", "content": content})
             console.print(f"[bold green]Antigravity:[/bold green] {content}")
-
-            # Speak out loud
             asyncio.run(speaker.speak(content))
 
         except KeyboardInterrupt:
-            console.print("\n[yellow]Voice agent stopped by user.[/yellow]")
+            console.print("\n[yellow]Voice Agent paused by user.[/yellow]")
             break
         except Exception as e:
-            console.print(f"[bold red]Error in voice loop:[/bold red] {e}")
+            console.print(f"[red]Error in voice loop:[/red] {e}")
             time.sleep(1)
-
 
 if __name__ == "__main__":
     main()

@@ -137,6 +137,11 @@ def dispatch_applications(live=False, max_limit=MAX_PER_DAY):
             if emails_in_notes:
                 target_email = emails_in_notes[0]
 
+        # Infer company talent email if not directly found
+        if not target_email:
+            from engine.cold_emailer import infer_company_talent_email
+            target_email = infer_company_talent_email(company)
+
         # Locate tailored resume PDF
         pdf_path = None
         for f in os.listdir(OUTBOX_DIR):
@@ -145,9 +150,14 @@ def dispatch_applications(live=False, max_limit=MAX_PER_DAY):
                 break
         if not pdf_path:
             # Fallback to general master ATS resume if exists
-            fallback = "/home/upc/Downloads/Pradeep_Thallapelly_ATS_Resume.pdf"
-            if os.path.exists(fallback):
-                pdf_path = fallback
+            for candidate_fb in [
+                "/home/upc/Downloads/Pradeep_Thallapelly_Resume_Senior_DE.pdf",
+                "/home/upc/Downloads/Pradeep_Thallapelly_ATS_Resume.pdf",
+                os.path.join(PROJECT_ROOT, "profile", "Pradeep_Thallapelly_Resume.pdf"),
+            ]:
+                if os.path.exists(candidate_fb):
+                    pdf_path = candidate_fb
+                    break
 
         if target_email:
             # Email outreach path

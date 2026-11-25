@@ -1,0 +1,116 @@
+{
+  "run": "2026-11-19_0700",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 8,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "Senior Data Engineer (Azure Databricks + dbt) | EU Remote Only \ud83c\uddea\ud83c\uddfa",
+      "company": "Valletta.Software | AI-Care",
+      "url": "https://www.linkedin.com/jobs/view/4487460846",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/VallettaSoftware__AI-Care_Senior_Data_Engineer_Azure_Databricks__dbt__EU_Remote_Only_li_485"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4486034233",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_-55"
+    },
+    {
+      "title": "Staff Engineer, BigQuery Managed Storage, High Throughput Streaming",
+      "company": "Google",
+      "url": "https://www.linkedin.com/jobs/view/4491830938",
+      "match_score": 85,
+      "location": "Sunnyvale, CA",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/Google_Staff_Engineer_BigQuery_Managed_Storage_High_Throughput_Stre_li_-73"
+    },
+    {
+      "title": "Staff Engineer, BigQuery Managed Storage, High Throughput Streaming",
+      "company": "Google",
+      "url": "https://www.linkedin.com/jobs/view/4491836801",
+      "match_score": 85,
+      "location": "Kirkland, WA",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/Google_Staff_Engineer_BigQuery_Managed_Storage_High_Throughput_Stre_li_-59"
+    },
+    {
+      "title": "Staff Engineer, BigQuery Managed Storage, High Throughput Streaming",
+      "company": "Google",
+      "url": "https://www.linkedin.com/jobs/view/4491840646",
+      "match_score": 85,
+      "location": "Seattle, WA",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/Google_Staff_Engineer_BigQuery_Managed_Storage_High_Throughput_Stre_li_496"
+    },
+    {
+      "title": "Senior Qlik Sense Developer -Canberra, Brisbane, Melbourne and Sydney",
+      "company": "IT Alliance Australia",
+      "url": "https://www.linkedin.com/jobs/view/4491132382",
+      "match_score": 85,
+      "location": "Canberra, Australian Capital Territory, Australia",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/IT_Alliance_Australia_Senior_Qlik_Sense_Developer_-Canberra_Brisbane_Melbourne_and_li_146"
+    },
+    {
+      "title": "Lead Azure Databricks Engineer",
+      "company": "MACHINE LEARNING TECHNOLOGIES LLC",
+      "url": "https://www.linkedin.com/jobs/view/4491107408",
+      "match_score": 85,
+      "location": "Cincinnati, OH",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/MACHINE_LEARNING_TECHNOLOGIES_LLC_Lead_Azure_Databricks_Engineer_li_-78"
+    },
+    {
+      "title": "Senior SAP Business One & Power BI Consultant",
+      "company": "Toptal",
+      "url": "https://www.linkedin.com/jobs/view/4490676934",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-19_0700/Toptal_Senior_SAP_Business_One__Power_BI_Consultant_li_173"
+    }
+  ]
+}

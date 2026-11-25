@@ -1,0 +1,32 @@
+Enterprise BI migrations don't fail on charts. They fail in the load script, line 4,000.
+
+Most teams eyeball their way through a Qlik-to-Databricks move.
+The dashboard looks right.
+The KPI matches.
+Everyone signs off.
+
+Then finance opens month-end and the numbers are off by 4.2%. Not a rounding error. A structural break.
+
+I've seen the same four root causes on almost every migration I've touched:
+
+- Set analysis buried in chart properties, never documented anywhere.
+- Hidden variables overriding the data model at runtime.
+- Joins that quietly doubled rows in month-slices.
+- Excel exports nobody retested after go-live.
+
+Visual diffing misses all of this. Human eyeballs aren't a control. You can't click your way to correctness.
+
+So at the Tier-1 UK bank I migrated, we stopped comparing charts. We pushed reconciliation into the pipeline:
+
+1. dbt staging, intermediate and reporting marts. No orphaned logic.
+2. Schema tests on every PR. Nulls, dupes, referential integrity. Break the build, block the merge.
+3. Grain-level variance checks vs legacy Qlik extracts. Millions of rows, under 30 seconds.
+4. Row 14,000 drifts by 0.1%? CI fails. Production never hears about it.
+
+Result: month-end queries dropped 45 minutes to 3. Zero SLA breaches. Audit got reproducible evidence, not screenshots. The "did it work?" meeting died.
+
+If your migration plan lacks automated reconciliation, it's not a plan. It's a hope in a Gantt chart.
+
+What would you delete from a BI migration checklist?
+
+#DataEngineering #Databricks #dbt

@@ -160,7 +160,14 @@ def record_cold_email_in_db(job_id: str, to_email: str, subject: str, body: str)
             INSERT INTO cold_emails (job_id, to_email, subject, body, sent_at, status)
             VALUES (?, ?, ?, ?, ?, 'sent')
         """, (job_id, to_email, subject, body, datetime.now().isoformat()))
-        c.execute("UPDATE applications SET cold_email_sent = 1, recruiter_contact = ? WHERE id = ?", (to_email, job_id))
+        if to_email and to_email.lower() != TARGET_EMAIL.lower():
+            c.execute("""
+                UPDATE applications 
+                SET cold_email_sent = 1, recruiter_contact = ?, status = 'Applied', applied_date = strftime('%Y-%m-%d', 'now') 
+                WHERE id = ?
+            """, (to_email, job_id))
+        else:
+            c.execute("UPDATE applications SET cold_email_sent = 1, recruiter_contact = ? WHERE id = ?", (to_email, job_id))
         conn.commit()
         conn.close()
     except Exception as e:

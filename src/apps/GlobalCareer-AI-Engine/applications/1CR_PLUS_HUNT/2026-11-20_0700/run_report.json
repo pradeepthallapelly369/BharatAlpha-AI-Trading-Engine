@@ -1,0 +1,116 @@
+{
+  "run": "2026-11-20_0700",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 8,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "Senior Data Engineer (Azure Databricks + dbt) | EU Remote Only \ud83c\uddea\ud83c\uddfa",
+      "company": "Valletta.Software | AI-Care",
+      "url": "https://www.linkedin.com/jobs/view/4487460846",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/VallettaSoftware__AI-Care_Senior_Data_Engineer_Azure_Databricks__dbt__EU_Remote_Only_li_485"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4486034233",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_-55"
+    },
+    {
+      "title": "Azure Data Lakehouse & Power BI Workforce Analytics Lead",
+      "company": "Red Sun Technology",
+      "url": "https://www.linkedin.com/jobs/view/4492496028",
+      "match_score": 85,
+      "location": "St Paul, MN",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/Red_Sun_Technology_Azure_Data_Lakehouse__Power_BI_Workforce_Analytics_Lead_li_503"
+    },
+    {
+      "title": "Senior Qlik Sense Developer -Canberra, Brisbane, Melbourne and Sydney",
+      "company": "IT Alliance Australia",
+      "url": "https://www.linkedin.com/jobs/view/4491132382",
+      "match_score": 85,
+      "location": "Canberra, Australian Capital Territory, Australia",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/IT_Alliance_Australia_Senior_Qlik_Sense_Developer_-Canberra_Brisbane_Melbourne_and_li_146"
+    },
+    {
+      "title": "Lead Azure Databricks Engineer",
+      "company": "MACHINE LEARNING TECHNOLOGIES LLC",
+      "url": "https://www.linkedin.com/jobs/view/4491107408",
+      "match_score": 85,
+      "location": "Cincinnati, OH",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/MACHINE_LEARNING_TECHNOLOGIES_LLC_Lead_Azure_Databricks_Engineer_li_-78"
+    },
+    {
+      "title": "Senior SAP Business One & Power BI Consultant",
+      "company": "Toptal",
+      "url": "https://www.linkedin.com/jobs/view/4490676934",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/Toptal_Senior_SAP_Business_One__Power_BI_Consultant_li_173"
+    },
+    {
+      "title": "Azure Databricks Administrator - Remote (EST) // W2 // GC or USC",
+      "company": "SIDRAM TECHNOLOGIES",
+      "url": "https://www.linkedin.com/jobs/view/4490368304",
+      "match_score": 85,
+      "location": "Atlanta, GA",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/SIDRAM_TECHNOLOGIES_Azure_Databricks_Administrator_-_Remote_EST__W2__GC_or_USC_li_-52"
+    },
+    {
+      "title": "Senior Qlik Sense Developer",
+      "company": "IT Alliance Australia",
+      "url": "https://www.linkedin.com/jobs/view/4490099237",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-20_0700/IT_Alliance_Australia_Senior_Qlik_Sense_Developer_li_-55"
+    }
+  ]
+}

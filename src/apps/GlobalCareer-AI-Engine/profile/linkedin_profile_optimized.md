@@ -7,7 +7,7 @@
 ## 📌 Section 1: LinkedIn Headline Options (Copy One)
 
 ### Option A — Balanced Senior Lead (Recommended)
-> **Senior BI Developer | Data Engineer | Technical Lead — Open to Remote (US & EU Hours Overlap) | Qlik Sense Data Architect & Databricks Certified | dbt Core & AI Agents**
+> **Senior BI Developer | Data Engineer | Technical Lead | Qlik Sense | dbt | Remote US/EU Overlap**
 
 ### Option B — Remote USD Focus
 > **Senior Data Engineer & BI Architect | Qlik Sense | dbt Core | Databricks | Python | Open for Worldwide Remote (USD/EUR) & Consulting**
@@ -20,16 +20,15 @@
 ## 📝 Section 2: "About" Section (Copy & Paste Entire Block)
 
 ```text
-Senior BI Developer and Data Engineer with 6+ years of experience delivering enterprise analytics solutions for banking, insurance, and service clients — including a top-tier UK banking client — using Qlik Sense, SQL, dbt Core, Databricks, and Python.
+Senior BI Developer and Data Engineer with 6+ years delivering enterprise analytics for banking and insurance clients — including a top-tier UK banking client — using Qlik Sense, SQL, dbt Core, and Databricks.
 
-Currently Technical Lead on an enterprise Qlik-to-Databricks/Power BI migration, owning validation through dbt schema tests, SQL transformations, and AI-agent-assisted data reconciliation using MCP servers. Across my career, I have delivered 100+ production dashboards, improved application performance by ~30%, and reduced data redundancy by 20%.
+Currently Technical Lead on enterprise Qlik-to-Power BI/Databricks migration, owning validation through dbt tests and AI-agent-assisted data reconciliation. Across my career, I have delivered 100+ production dashboards with ~30% performance improvement and 20% data redundancy reduction.
 
 Core Technical Capabilities:
-• BI Development: Qlik Sense (Dashboard Design, Data Modeling, Scripting, Set Analysis, QVD Creation, Security Rules, Performance Optimization), NPrinting, Power BI, Figma-to-BI UX Implementation.
-• Analytics Engineering & ETL: SQL, Databricks, dbt Core (Staging/Intermediate/Marts Layering, Schema Tests, Data Quality Checks), Incremental Loads, Data Transformations, Data Warehousing.
-• Agentic AI & Reconciliation: AI-Agent Integration, MCP Servers, Automated Data Variance Reconciliation.
-• Databases & Big Data: MS SQL Server, Oracle, Hadoop, Hive, Star Schema, Snowflake Schema, Fact & Dimension Tables.
-• Agile & Stakeholder Management: Requirements Gathering, BRD/FRS Documentation, Git/GitHub, JIRA, Confluence, Cross-Time-Zone Remote Collaboration.
+• BI Development: Qlik Sense (Dashboard Design, Data Modeling, Scripting, Set Analysis, QVD Creation, Security Rules, Performance Optimization), NPrinting, Power BI
+• Analytics Engineering & ETL: SQL, Databricks, dbt Core (Staging/Intermediate/Marts Layering, Schema Tests, Data Quality Checks)
+• Agentic AI & Reconciliation: AI-Agent Integration, MCP Servers, Automated Data Variance Reconciliation
+• Databases & Big Data: MS SQL Server, Oracle, Hadoop, Hive, Star/Snowflake Schemas
 
 Verified Certifications:
 ✔ Qlik Sense Data Architect Qualification (2025)

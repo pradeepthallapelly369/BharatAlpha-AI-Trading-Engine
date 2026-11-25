@@ -1,0 +1,19 @@
+The 4-step automated data reconciliation framework.
+
+If you are migrating a legacy BI platform to a modern stack, you are probably asking stakeholders to compare dashboard numbers in Excel. That is not a verification strategy. That is a prayer.
+
+Here is the framework I put into CI/CD on every migration:
+
+Step 1 — dbt staging, intermediate, reporting marts. No orphaned logic. Every model has a schema test (not-null, unique, accepted_range). If a PR breaks a test, it does not merge.
+
+Step 2 — Grain-level variance checks. Query legacy extracts and new tables at the grain. Millions of rows. Under 30 seconds. If row 14,000 diverges by 0.1%, the build breaks.
+
+Step 3 — AI-agent reconciliation. MCP servers compare row-level values across the boundary. When the legacy QVD and the Databricks Delta table disagree on a metric, the agent logs it. No human eyeballing 1,000 rows to "spot the drift."
+
+Step 4 — Production rollback gate. If any test fails or any variance exceeds the threshold, the build does not promote. The legacy stack stays live. No SLA breaks. No "oops, let's try it in prod" moments.
+
+We ran this on a Tier-1 UK bank: 100+ legacy models to Databricks SQL and dbt. Month-end queries dropped from 45 minutes to 3. No financial reporting deadlines were missed.
+
+If your migration plan has no automated reconciliation gate, it's not a plan. It's a risk you're asking stakeholders to take.
+
+#DataEngineering #Databricks #dbt

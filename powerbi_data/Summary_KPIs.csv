@@ -1,13 +1,13 @@
 Metric,Value,Category
-Total Jobs Sourced in DB,2107,Sourcing
-Total Shortlisted Roles,2203,Evaluation
-Total Direct Applications Submitted,344,Application
-Total Web Portals Queued,121,Application
-Total Cold Emails Dispatched,1296,Outreach
-Cold Emails Dispatched Today,32,Outreach
+Total Jobs Sourced in DB,5780,Sourcing
+Total Shortlisted Roles,3754,Evaluation
+Total Direct Applications Submitted,920,Application
+Total Web Portals Queued,118,Application
+Total Cold Emails Dispatched,2047,Outreach
+Cold Emails Dispatched Today,46,Outreach
 Verified Recruiter Contacts Extracted,189,Outreach
-Average Match Score,75.7,Quality
+Average Match Score,76.4,Quality
 Candidate Name,Pradeep Thallapelly,Candidate
 Candidate Headline,Senior BI Developer | Data Engineer | Technical Lead,Candidate
 Candidate Experience,6.4+ Years,Candidate
-Dataset Last Refresh,2026-11-08 20:31:26 IST,System
+Dataset Last Refresh,2026-11-25 14:32:44 IST,System

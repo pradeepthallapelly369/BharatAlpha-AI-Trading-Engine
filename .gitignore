@@ -117,6 +117,8 @@ shaadi_beacon_queue_2000.json
 /mattpocock-skills/
 /rea/
 /superpowers-repo/
+community-plugins/
+/community-plugins/
 /claude_fastapi_gateway.py
 
 # WhatsApp QR Code ephemeral authentication tokens
@@ -158,3 +160,8 @@ linkedin_outreach_bot
 !/.gitignore
 !/.gitmodules
 !/.env.example
+
+# Claude IDE settings
+.claude/
+*.tmp*
+*.pid

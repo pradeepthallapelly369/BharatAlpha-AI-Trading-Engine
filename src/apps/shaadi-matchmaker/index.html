@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#070b14] text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>💍 Shaadi Matchmaker • 33 Guna Compatibility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+            },
+            whatsapp: {
+              500: '#25D366',
+              600: '#128C7E',
+              700: '#075E54',
+            },
+            surface: {
+              950: '#04070e',
+              900: '#070b14',
+              850: '#0b101c',
+              800: '#0f172a',
+              750: '#151f33',
+              700: '#1e293b',
+              600: '#334155'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium Smooth Scroll & Utilities */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .glow-rose {
+      box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.28);
+    }
+    .glow-green {
+      box-shadow: 0 0 25px -5px rgba(37, 211, 102, 0.28);
+    }
+    .tab-nav.active {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .tab-nav-wa.active {
+      background: rgba(37, 211, 102, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(37, 211, 102, 0.4);
+    }
+    .chip-active {
+      background: #e11d48 !important;
+      color: #ffffff !important;
+      border-color: #f43f5e !important;
+    }
+    .guna-badge {
+      transition: all 0.2s ease;
+    }
+    .guna-badge.match {
+      background: rgba(37, 211, 102, 0.2);
+      color: #22c55e;
+      border: 1px solid rgba(37, 211, 102, 0.4);
+    }
+    .guna-badge.mismatch {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-sans selection:bg-brand-500/30 selection:text-white overflow-hidden">
+
+  <!-- TOP APP BAR -->
+  <header class="h-16 border-b border-white/10 bg-surface-900/90 backdrop-blur-md px-6 flex items-center justify-between shrink-0 sticky top-0 z-40">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-600 via-pink-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-900/30">
+        <span class="text-xl">💍</span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-base font-bold font-display tracking-tight text-white">Shaadi Matchmaker</h1>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase tracking-wider">33 Guna v1.0</span>
+        </div>
+        <p class="text-xs text-slate-400">Autonomous High-EQ Matchmaking &bull; Astro Intelligence &bull; WhatsApp CRM</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="https://wa.me/919876543210" target="_blank" class="px-4 py-2 rounded-lg text-sm font-bold bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-500/25 transition flex items-center gap-1.5">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8h-1M15 13l-3-3L9 21l-3-3L3 9l-3 3L9 3l3 3L15 9l3 3V5a2 2 0 0 0-2-2 2 2 0 0 0-2 2v3m3.2-3.2l1.4 1.4m0 4.8l1.4-1.4m-5.6 0l1.4-1.4M9 15H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4v2h-2a2 2 0 0 0-2 2v2a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h2z"/>
+        </svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 p-6 md:p-12 overflow-y-auto">
+
+    <!-- SIDEBAR / PROFILE SUMMARY -->
+    <section class="mb-8 md:mb-12">
+      <div class="glass-card p-6 rounded-2xl border border-white/10 mb-6">
+        <h2 class="font-display font-bold text-lg mb-4 text-white">Your Profile</h2>
+        <div class="grid grid-cols-2 gap-4 text-slate-300 text-sm">
+          <div>
+            <div class="text-slate-500">Name</div>
+            <div class="font-medium text-white">Pradeep Thallapelly</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Age</div>
+            <div class="font-medium text-white">30</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Location</div>
+            <div class="font-medium text-white">Hyderabad, Telangana</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Community</div>
+            <div class="font-medium text-white">Hindu Telugu Goud</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Height</div>
+            <div class="font-medium text-white">6'0" (183 cm)</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Income</div>
+            <div class="font-medium text-white">₹20L – ₹30L p.a.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 rounded-2xl border border-white/10">
+        <h2 class="font-display font-bold text-lg mb-4 text-white">Compatibility & Astro</h2>
+        <div class="grid grid-cols-2 gap-4 text-slate-300 text-sm">
+          <div>
+            <div class="text-slate-500">Nakshatra</div>
+            <div class="font-medium text-white">Krittika</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Rasi</div>
+            <div class="font-medium text-white">Vrishabh (Taurus)</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Manglik</div>
+            <div class="font-medium text-white">Non-Manglik</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Gunas Matched</div>
+            <div class="font-medium text-white">0 / 33</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCHMAKER SEARCH -->
+    <section class="mb-8">
+      <h2 class="font-display font-bold text-lg mb-6 text-white">Find Your Matches</h2>
+      <div class="glass-card p-6 rounded-2xl border border-white/10">
+        <form id="match-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-slate-400 text-xs mb-2">Minimum Gunas Match</label>
+            <input type="number" id="min-gunas" name="min-gunas" min="0" max="33" value="18" class="w-full bg-surface-900/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-2">Maximum Distance</label>
+            <input type="number" id="max-distance" name="max-distance" min="0" max="5000" value="500" class="w-full bg-surface-900/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-2">Minimum Income</label>
+            <input type="number" id="min-income" name="min-income" min="0" max="100" value="15" class="w-full bg-surface-900/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+          </div>
+        </form>
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <button type="button" id="search-btn" class="px-8 py-3 rounded-lg text-sm font-bold bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-lg shadow-rose-500/25 transition hover:opacity-90">
+          🔍 Search Matches
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="hidden mb-8">
+      <h2 class="font-display font-bold text-lg mb-6 text-white">Match Results</h2>
+      <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="h-14 bg-surface-900/90 border-t border-white/10 backdrop-blur-md flex items-center justify-center text-xs text-slate-500">
+    <span>Shaadi Matchmaker AI • Built with Claude Code &middot; Data sourced from lakehouse intelligence</span>
+  </footer>
+
+  <script>
+    // Load profiles from generated data
+    let sampleProfiles = [];
+    let currentMode = 'auto'; // 'auto' or 'voice'
+
+    fetch('data/profiles.json')
+      .then(response => response.json())
+      .then(profiles => {
+        sampleProfiles = profiles;
+        // Initialize the app after data loads
+        initApp();
+      })
+      .catch(err => {
+        console.error('Failed to load profiles, using fallback:', err);
+        // Fallback sample data if fetch fails
+        sampleProfiles = [
+          {
+            id: 1,
+            name: "Ananya Singh",
+            age: 28,
+            location: "Delhi",
+            height: "5'6\"",
+            income: 18,
+            community: "Hindu Brahmin",
+            gunas: 28,
+            nakshatra: "Rohini",
+            rasi: "Vrishabh",
+            profession: "Senior Software Engineer",
+            whatsapp: "919876543211",
+            img: "https://via.placeholder.com/150/ef4444/ffffff?text=A"
+          },
+          {
+            id: 2,
+            name: "Priya Reddy",
+            age: 29,
+            location: "Bangalore",
+            height: "5'5\"",
+            income: 22,
+            community: "Hindu Telugu",
+            gunas: 24,
+            nakshatra: "Mrigashira",
+            rasi: "Mithuna",
+            profession: "Data Analyst",
+            whatsapp: "919876543212",
+            img: "https://via.placeholder.com/150/f97316/ffffff?text=P"
+          },
+          {
+            id: 3,
+            name: "Kavya Sharma",
+            age: 30,
+            location: "Hyderabad",
+            height: "5'7\"",
+            income: 25,
+            community: "Hindu Goud",
+            gunas: 31,
+            nakshatra: "Krittika",
+            rasi: "Vrishabh",
+            profession: "Product Manager",
+            whatsapp: "919876543213",
+            img: "https://via.placeholder.com/150/22c55e/ffffff?text=K"
+          }
+        ];
+        initApp();
+      });
+
+    // Initialize voice integration with Antigravity Voice
+    function initVoiceIntegration() {
+      // Check if running in Antigravity Voice environment
+      if (window.AntigravityVoice) {
+        window.AntigravityVoice.registerApp('shaadi-matchmaker', {
+          getStatus: () => ({
+            app: 'Shaadi Matchmaker',
+            profiles: sampleProfiles.length,
+            gunaSystem: '33 Guna Vedic Compatibility'
+          }),
+          searchByGuna: (minGunas) => {
+            const filtered = sampleProfiles.filter(p => p.gunas >= minGunas);
+            return filtered.sort((a, b) => b.gunas - a.gunas);
+          },
+          initiateWhatsApp: (profileIndex) => {
+            if (profileIndex > 0 && profileIndex <= sampleProfiles.length) {
+              const profile = sampleProfiles[profileIndex - 1];
+              window.open(`https://wa.me/${profile.whatsapp}`, '_blank');
+            }
+          },
+          listProfiles: () => sampleProfiles.slice(0, 10)
+        });
+        console.log('Antigravity Voice integration activated');
+      }
+    }
+
+    // Initialize app after data is loaded
+    function initApp() {
+
+    // Guna compatibility calculation
+    function calculateGunaCompatibility(profile, minGunas) {
+      const totalGunas = profile.gunas || 0;
+      const matchPercentage = Math.round((totalGunas / 33) * 100);
+      const matchesMin = totalGunas >= minGunas;
+
+      return {
+        totalGunas,
+        matchPercentage,
+        matchesMin,
+        status: matchesMin ? 'match' : 'mismatch',
+        verdict: matchesMin ? 'Excellent' : totalGunas >= 18 ? 'Good' : 'Below threshold'
+      };
+    }
+
+    // Render guna badge
+    function renderGunaBadge(gunaNumber) {
+      const status = gunaNumber >= 18 ? 'match' : 'mismatch';
+      return `<span class="guna-badge ${status} rounded-full px-2 py-1 text-[10px] font-medium">${gunaNumber}</span>`;
+    }
+
+    // Render profile card
+    function renderProfileCard(profile) {
+      const compatibility = calculateGunaCompatibility(profile, parseInt(document.getElementById('min-gunas').value || '18'));
+
+      return `
+        <div class="glass-card p-5 rounded-xl border border-white/10 hover:border-brand-500/30 transition-colors cursor-pointer"
+             onclick="window.open('https://wa.me/${profile.whatsapp}', '_blank')">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 flex items-center justify-center flex-shrink-0">
+              <span class="text-white font-bold">${profile.name.charAt(0)}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-2">
+                <h3 class="font-display font-medium text-white truncate w-full">${profile.name}</h3>
+                <span class="text-slate-500 text-xs">${profile.age}</span>
+              </div>
+              <p class="text-slate-400 text-sm mb-2">${profile.location} • ${profile.community}</p>
+
+              <div class="mb-3">
+                <div class="text-slate-500 text-xs mb-1">Guna Compatibility</div>
+                <div class="flex flex-wrap gap-1">
+                  ${[...Array(33).keys()].map((i, idx) => {
+                    const passed = idx < profile.gunas;
+                    return `<span class="guna-badge ${passed ? 'match' : 'mismatch'} rounded-full px-1.5 py-0.5 text-[10px] font-medium">${idx + 1}</span>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>${profile.gunas}/33 Gunas</span>
+                <span class="${compatibility.status === 'match' ? 'font-medium text-emerald-400' : 'font-medium text-rose-400'}">${compatibility.verdict}</span>
+              </div>
+
+              <p class="text-slate-500 text-xs mt-3">${profile.profession}</p>
+              <p class="text-slate-500 text-xs mt-1">${profile.income}L ₹ income</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize app
+    document.getElementById('search-btn')?.addEventListener('click', () => {
+      const minGunas = parseInt(document.getElementById('min-gunas').value || '18');
+      const resultsGrid = document.getElementById('results-grid');
+      const resultsSection = document.getElementById('results');
+
+      // Filter profiles based on criteria
+      const filtered = sampleProfiles.filter(p => {
+        const compatibility = calculateGunaCompatibility(p, minGunas);
+        return compatibility.matchesMin;
+      });
+
+      // Sort by guna match (highest first)
+      filtered.sort((a, b) => calculateGunaCompatibility(b, minGunas).totalGunas - calculateGunaCompatibility(a, minGunas).totalGunas);
+
+      // Render results
+      resultsGrid.innerHTML = filtered.map(profile => renderProfileCard(profile)).join('');
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pre-render with minimum gunas threshold
+      document.getElementById('min-gunas').value = '18';
+      document.getElementById('search-btn').click();
+    });
+  </script>
+</body>
+</html>

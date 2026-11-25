@@ -1,0 +1,23 @@
+The 2:00 AM production rollback from hidden set analysis.
+
+I was on a call at 2:00 AM. The loan portfolio dashboard was down. A Tier-1 UK banking client.
+
+The business stakeholder walked me through the KPI they needed: total approved loans, broken out by region and risk tier. Set analysis was supposed to filter correctly.
+
+I opened the Qlik Sense app. The expression had five nested set analyses, three variables I didn't recognize, and a variable override in the chart properties that changed the denominator on the fly.
+
+I asked the stakeholder: "When did this start?"
+
+"We deployed two weeks ago. It's been fine until yesterday."
+
+Nobody had documented why the variable existed. Nobody knew which chart overrode it. The business logic lived in five different places, none of them in a requirements doc, all of them discoverable only by stumbling on the chart properties at 2:00 AM.
+
+I rebuilt the data model from scratch. Staging, intermediate, reporting marts in dbt. Schema tests on every pull request. Grain-level reconciliation against the legacy extract.
+
+The dashboard came back at 5:30 AM. No more hidden variables. No more set analysis living only in chart properties. The stakeholder could see exactly which expression produced which number, and why.
+
+That was the last time I let business logic live behind a UI property.
+
+If your migration doesn't include a reconciliation gate, you're betting your SLA on people remembering why a variable exists two weeks after they wrote it.
+
+#DataEngineering #Databricks #dbt

@@ -1,0 +1,103 @@
+{
+  "run": "2026-11-09_1720",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 7,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "Senior Data Engineer (Databricks) - Remote Work | REF#308450",
+      "company": "BairesDev",
+      "url": "https://www.linkedin.com/jobs/view/4487012577",
+      "match_score": 95,
+      "location": "",
+      "region": "Global",
+      "salary": "",
+      "recipient": "pradeep.thallapelly369@outlook.com",
+      "recipient_source": "db:recruiter_contact",
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/.claude/worktrees/globalcareer-engine/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-09_1720/BairesDev_Senior_Data_Engineer_Databricks_-_Remote_Work__REF308450_200876"
+    },
+    {
+      "title": "Senior Data Engineer (Azure Databricks) - Remote Work | REF#308826",
+      "company": "BairesDev",
+      "url": "https://www.linkedin.com/jobs/view/4487024306",
+      "match_score": 80,
+      "location": "",
+      "region": "Global",
+      "salary": "",
+      "recipient": "pradeep.thallapelly369@outlook.com",
+      "recipient_source": "db:recruiter_contact",
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/.claude/worktrees/globalcareer-engine/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-09_1720/BairesDev_Senior_Data_Engineer_Azure_Databricks_-_Remote_Work__REF3088_8112cf"
+    },
+    {
+      "title": "Databricks Engineer - Senior/ Lead",
+      "company": "Blend",
+      "url": "https://www.linkedin.com/jobs/view/4476169509",
+      "match_score": 80,
+      "location": "Hyderabad, Telangana, India",
+      "region": "Global",
+      "salary": "",
+      "recipient": "pradeep.thallapelly369@outlook.com",
+      "recipient_source": "db:recruiter_contact",
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/.claude/worktrees/globalcareer-engine/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-09_1720/Blend_Databricks_Engineer_-_Senior_Lead_9290b1"
+    },
+    {
+      "title": "Senior Data Engineer",
+      "company": "Dynamo Technologies",
+      "url": "https://www.indeed.com/viewjob?jk=d66233a71eb6ee4d",
+      "match_score": 75,
+      "location": "Remote, US",
+      "region": "Global",
+      "salary": "USD 100000.0 - 125000.0",
+      "recipient": "pradeep.thallapelly369@outlook.com",
+      "recipient_source": "db:recruiter_contact",
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/.claude/worktrees/globalcareer-engine/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-09_1720/Dynamo_Technologies_Senior_Data_Engineer_9f0695"
+    },
+    {
+      "title": "Data Engineer",
+      "company": "Samsara",
+      "url": "https://www.linkedin.com/jobs/view/4483401370",
+      "match_score": 88,
+      "location": "Toronto, Ontario, Canada",
+      "region": "Global",
+      "salary": "",
+      "recipient": "pradeep.thallapelly369@outlook.com",
+      "recipient_source": "db:recruiter_contact",
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/.claude/worktrees/globalcareer-engine/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-09_1720/Samsara_Data_Engineer_0111b7"
+    },
+    {
+      "title": "Data Engineer",
+      "company": "Samsara",
+      "url": "https://www.linkedin.com/jobs/view/4483089993",
+      "match_score": 88,
+      "location": "San Francisco, CA",
+      "region": "Global",
+      "salary": "",
+      "recipient": "pradeep.thallapelly369@outlook.com",
+      "recipient_source": "db:recruiter_contact",
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/.claude/worktrees/globalcareer-engine/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-09_1720/Samsara_Data_Engineer_32f9ed"
+    },
+    {
+      "title": "Senior Data Engineer - BeReal",
+      "company": "BeReal.",
+      "url": "https://www.linkedin.com/jobs/view/4446387035",
+      "match_score": 80,
+      "location": "Paris, \u00cele-de-France, France",
+      "region": "Global",
+      "salary": "",
+      "recipient": "pradeep.thallapelly369@outlook.com",
+      "recipient_source": "db:recruiter_contact",
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/.claude/worktrees/globalcareer-engine/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-09_1720/BeReal_Senior_Data_Engineer_-_BeReal_5ac4eb"
+    }
+  ]
+}

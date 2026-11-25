@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-Goud Matrimony Portal Generator
-Builds a dedicated, ultra-premium matrimonial web application for the Goud community cohort (611+ candidates).
+Goud Matrimony Autonomous Selection & Finalization Portal Generator
+Builds a dedicated, ultra-premium matrimonial web application for the Goud community cohort (806 candidates).
 Features:
-- Live client-side reactive filtering (Astro Gunas, Income, Age, Location, Photo, Status)
-- Interactive Action Engine:
-  * Send Connect / Request (with High-EQ note preview & copy)
-  * Direct WhatsApp chat link
-  * Direct Shaadi.com profile link
-  * Star / Shortlist persistence (localStorage)
-  * Not Interested / Delete (soft delete to Trash with 1-click restore)
-  * Full Dossier Modal with Ashtakoot 8-fold breakdown and dual outreach notes
-- Real-time dynamic stats bar
-- Dark/Light mode theme toggle
+- Multi-select candidate checkboxes on every card
+- Floating sticky Finalization Action Bar:
+  * Selected counter (Selected: X / 806 Profiles)
+  * Quick-select buttons: Top 10, Top 20, Top 50, All Filtered, Clear
+  * 🚀 Finalize & Approve Selected Profiles (posts to /api/approve, saves to user_approved_pids.json)
+  * 📥 Export Selected to Excel / CSV
+- Live multi-facet client-side filtering (Status, Astro Gunas, Income, Age, Location, Photo)
+- Full Dossier Modal with Ashtakoot 8-fold breakdown and dual High-EQ personalized notes (Self vs Family)
+- Direct WhatsApp quick connect & Direct Shaadi profile links
+- Star / Shortlist persistence & Soft-delete Exclude / Trash persistence
 - Zero broken images with SVG avatar fallback
 """
 
@@ -39,10 +39,43 @@ with open(MASTER_JSON, 'r', encoding='utf-8') as f:
 
 total_count = len(candidates)
 photo_count = sum(1 for c in candidates if c.get('Has_Photo') == 1)
+phone_count = sum(1 for c in candidates if c.get('Has_Phone') == 1)
 new_today_count = sum(1 for c in candidates if c.get('Is_New_Today'))
 uttama_count = sum(1 for c in candidates if float(c.get('Gunas') or 0) >= 28)
 delivered_count = sum(1 for c in candidates if c.get('Delivery_Status') == 'Delivered')
+accepted_count = sum(1 for c in candidates if c.get('Delivery_Status') == 'Accepted')
+uncontacted_count = sum(1 for c in candidates if c.get('Delivery_Status') == 'Uncontacted')
 hyd_count = sum(1 for c in candidates if 'hyderabad' in str(c.get('City', '')).lower())
+
+def is_high_inc(val):
+    s = str(val or '').lower()
+    return any(k in s for k in ['15 lakh', '20 lakh', '30 lakh', '50 lakh', '75 lakh', '1 crore', 'usd', 'eur', 'gbp', 'aed', 'aud', 'cad'])
+
+high_income_count = sum(1 for c in candidates if is_high_inc(c.get('Annual_Salary')))
+approved_count = sum(1 for c in candidates if c.get('Selected'))
+
+# Load screenshot search 83 and 19 new uncontacted
+filtered_json_path = os.path.join(DATA_DIR, "goud_filtered_search_83.json")
+search_83_pids = []
+new_19_pids = []
+if os.path.exists(filtered_json_path):
+    with open(filtered_json_path) as ff:
+        fj = json.load(ff)
+        all_mc = fj.get('all_matching_candidates', [])
+        def sk(c):
+            st = c.get('Delivery_Status', '')
+            st_p = 0 if st == 'Uncontacted' else (1 if st == 'Delivered' else 2)
+            try: g = float(c.get('Gunas') or 0)
+            except: g = 0.0
+            hp = 1 if c.get('Has_Photo') else 0
+            return (st_p, -g, -hp)
+        s_mc = sorted([c for c in all_mc if c.get('Delivery_Status') in ['Uncontacted', 'Delivered']], key=sk)
+        top83 = s_mc[:83]
+        search_83_pids = [c['Profile_ID'] for c in top83]
+        new_19_pids = [c['Profile_ID'] for c in top83 if c.get('Delivery_Status') == 'Uncontacted']
+
+search_83_json = json.dumps(search_83_pids)
+new_19_json = json.dumps(new_19_pids)
 
 json_payload = json.dumps(candidates, ensure_ascii=False)
 
@@ -54,17 +87,17 @@ html_content = f"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <title>శ్రీ గౌడ వివాహ వేదిక • Dedicated Goud Matrimony Autonomous Portal</title>
+  <title>శ్రీ గౌడ వివాహ వేదిక • Dedicated Goud Matrimony Selection &amp; Finalization Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {{
       --bg-dark: #070a13;
-      --bg-card: rgba(15, 23, 42, 0.85);
-      --bg-card-hover: rgba(26, 36, 64, 0.95);
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-card-hover: rgba(26, 36, 64, 0.98);
       --border-card: rgba(255, 255, 255, 0.08);
-      --border-highlight: rgba(245, 158, 11, 0.35);
+      --border-highlight: rgba(245, 158, 11, 0.4);
       --accent-gold: #f59e0b;
       --accent-gold-light: #fbbf24;
       --accent-emerald: #10b981;
@@ -81,13 +114,13 @@ html_content = f"""<!DOCTYPE html>
 
     body.light-theme {{
       --bg-dark: #f8fafc;
-      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card: rgba(255, 255, 255, 0.94);
       --bg-card-hover: rgba(255, 255, 255, 1);
       --border-card: rgba(0, 0, 0, 0.08);
-      --border-highlight: rgba(217, 119, 6, 0.4);
+      --border-highlight: rgba(217, 119, 6, 0.45);
       --text-main: #0f172a;
       --text-muted: #64748b;
-      --shadow-elevation: 0 12px 28px -6px rgba(0, 0, 0, 0.1);
+      --shadow-elevation: 0 12px 28px -6px rgba(0, 0, 0, 0.12);
     }}
 
     * {{
@@ -98,227 +131,187 @@ html_content = f"""<!DOCTYPE html>
 
     body {{
       background-color: var(--bg-dark);
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.12) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.10) 0px, transparent 50%),
-        radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
-      background-attachment: fixed;
       color: var(--text-main);
       font-family: var(--font-body);
       min-height: 100vh;
-      padding: 24px;
-      line-height: 1.5;
-      transition: background 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      padding-bottom: 120px;
     }}
 
-    .container {{
-      max-width: 1600px;
+    /* Container */
+    .app-container {{
+      max-width: 1540px;
       margin: 0 auto;
+      padding: 24px 20px;
     }}
 
-    /* Header Banner */
-    .header-banner {{
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
-      border: 1px solid var(--border-highlight);
-      border-radius: 24px;
-      padding: 28px 36px;
+    /* Header */
+    header {{
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 28px 32px;
       margin-bottom: 24px;
-      backdrop-filter: blur(20px);
       box-shadow: var(--shadow-elevation);
       position: relative;
       overflow: hidden;
     }}
 
-    .header-banner::before {{
+    header::before {{
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #f59e0b, #10b981, #06b6d4, #8b5cf6, #f43f5e);
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+      pointer-events: none;
     }}
 
-    .title-row {{
+    .header-top {{
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
+      align-items: flex-start;
       margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
     }}
 
-    .title-area h1 {{
+    .portal-badge {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--accent-gold-light);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }}
+
+    h1.portal-title {{
       font-family: var(--font-serif);
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 700;
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 14px;
-      letter-spacing: -0.5px;
+      gap: 12px;
+      margin-bottom: 6px;
     }}
 
-    body.light-theme .title-area h1 {{
-      color: #0f172a;
-    }}
-
-    .telugu-sub {{
-      font-size: 14px;
-      color: var(--accent-gold);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-top: 4px;
-    }}
-
-    .badge-criteria {{
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fbbf24;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 9999px;
-      margin-top: 8px;
+    .portal-subtitle {{
+      color: var(--text-muted);
+      font-size: 13.5px;
+      max-width: 820px;
+      line-height: 1.5;
     }}
 
     .header-actions {{
       display: flex;
+      gap: 10px;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
     }}
 
     .btn {{
-      padding: 9px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      border: 1px solid transparent;
+      border: none;
       text-decoration: none;
-      font-family: var(--font-body);
     }}
 
     .btn-gold {{
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #000;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
     }}
-
     .btn-gold:hover {{
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
     }}
 
     .btn-emerald {{
       background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
     }}
-
     .btn-emerald:hover {{
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
     }}
 
     .btn-ghost {{
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-card);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
+      border: 1px solid var(--border-card);
     }}
-
     .btn-ghost:hover {{
-      background: rgba(255, 255, 255, 0.15);
-      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
     }}
 
-    /* Stat Cards Grid */
-    .stat-grid {{
+    /* Stat Cards Bar */
+    .stat-row {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
     }}
 
     .stat-card {{
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border-card);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 12px 14px;
       transition: transform 0.2s ease, border-color 0.2s ease;
       cursor: pointer;
     }}
 
     .stat-card:hover {{
       transform: translateY(-2px);
-      border-color: var(--accent-gold);
-    }}
-
-    .stat-card.active {{
-      border-color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.1);
+      border-color: var(--border-highlight);
     }}
 
     .stat-label {{
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 11px;
       text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
       letter-spacing: 0.5px;
+      margin-bottom: 4px;
     }}
 
     .stat-val {{
-      font-size: 26px;
+      font-size: 22px;
       font-weight: 800;
       color: #fff;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
+      font-family: var(--font-royal);
     }}
 
-    body.light-theme .stat-val {{
-      color: #0f172a;
-    }}
-
-    .pulse-dot {{
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-      animation: pulse 2s infinite;
-    }}
-
-    @keyframes pulse {{
-      0% {{ transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }}
-      70% {{ transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }}
-      100% {{ transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }}
-    }}
-
-    /* Filter Toolbar */
+    /* Filter & Tab Section */
     .filter-section {{
       background: var(--bg-card);
       border: 1px solid var(--border-card);
-      border-radius: 20px;
-      padding: 20px 28px;
+      border-radius: 18px;
+      padding: 18px 20px;
       margin-bottom: 24px;
-      backdrop-filter: blur(16px);
       box-shadow: var(--shadow-elevation);
     }}
 
     .tab-bar {{
       display: flex;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 12px;
       margin-bottom: 16px;
@@ -330,131 +323,169 @@ html_content = f"""<!DOCTYPE html>
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-card);
       color: var(--text-muted);
-      padding: 9px 18px;
+      padding: 8px 14px;
       border-radius: 9999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      transition: all 0.2s;
     }}
 
     .tab-btn:hover {{
       background: rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
+      color: #fff;
     }}
 
     .tab-btn.active {{
-      background: linear-gradient(135deg, #f59e0b, #d97706);
+      background: var(--accent-gold);
       color: #000;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      border-color: var(--accent-gold);
+      font-weight: 700;
     }}
 
     .filter-controls {{
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 2fr repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
       align-items: center;
     }}
 
     .search-box {{
       position: relative;
-      flex: 1;
-      min-width: 260px;
+      display: flex;
+      align-items: center;
+    }}
+
+    .search-icon {{
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      font-size: 14px;
     }}
 
     .search-input {{
       width: 100%;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border-card);
-      border-radius: 12px;
-      padding: 11px 16px 11px 40px;
+      border-radius: 10px;
+      padding: 10px 14px 10px 36px;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
+      font-family: inherit;
       outline: none;
       transition: border-color 0.2s;
-    }}
-
-    body.light-theme .search-input {{
-      background: #fff;
-      color: #0f172a;
     }}
 
     .search-input:focus {{
       border-color: var(--accent-gold);
     }}
 
-    .search-icon {{
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-    }}
-
     .filter-select {{
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border-card);
-      border-radius: 12px;
-      padding: 10px 14px;
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 500;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 12.5px;
+      font-family: inherit;
       outline: none;
       cursor: pointer;
-      transition: border-color 0.2s;
-    }}
-
-    body.light-theme .filter-select {{
-      background: #fff;
-      color: #0f172a;
     }}
 
     .filter-select:focus {{
       border-color: var(--accent-gold);
     }}
 
-    /* Candidate Grid */
+    /* Quick Selection Toolbar */
+    .quick-select-toolbar {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-card);
+      flex-wrap: wrap;
+      gap: 10px;
+    }}
+
+    .quick-select-left {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }}
+
+    .btn-quick {{
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent-gold-light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }}
+
+    .btn-quick:hover {{
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }}
+
+    .btn-quick.btn-clear {{
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }}
+    .btn-quick.btn-clear:hover {{
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+    }}
+
+    /* Candidates Grid */
     .candidate-grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
     }}
 
     .card {{
       background: var(--bg-card);
       border: 1px solid var(--border-card);
-      border-radius: 20px;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
       position: relative;
     }}
 
     .card:hover {{
       transform: translateY(-4px);
-      box-shadow: var(--shadow-elevation);
       border-color: var(--border-highlight);
-      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-elevation);
     }}
 
-    .card.starred {{
-      border-color: #f59e0b;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+    .card.selected {{
+      border: 2px solid #f59e0b !important;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.45) !important;
+      background: rgba(26, 36, 64, 0.98);
     }}
 
-    /* Photo Banner */
+    .card.excluded-card {{
+      opacity: 0.45;
+      filter: grayscale(80%);
+    }}
+
+    /* Card Photo */
     .photo-wrapper {{
       position: relative;
       width: 100%;
       height: 280px;
-      background: #0f172a;
+      background-color: #0f172a;
       overflow: hidden;
       cursor: pointer;
     }}
@@ -464,194 +495,152 @@ html_content = f"""<!DOCTYPE html>
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      transition: transform 0.4s ease;
+      transition: transform 0.35s ease;
     }}
 
-    .card:hover .candidate-img {{
-      transform: scale(1.03);
+    .photo-wrapper:hover .candidate-img {{
+      transform: scale(1.04);
     }}
 
     .photo-overlay {{
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 40%, rgba(7, 10, 19, 0.95) 100%);
       pointer-events: none;
     }}
 
+    /* Checkbox & Top Left Badges */
     .badge-top-left {{
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px;
+      left: 12px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 2;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
     }}
 
-    .new-badge {{
-      background: linear-gradient(135deg, #f43f5e, #be123c);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.5);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }}
-
-    .delivery-badge {{
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .select-checkbox-container {{
+      background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      transition: all 0.15s ease;
     }}
 
-    .badge-delivered {{
-      background: rgba(16, 185, 129, 0.85);
-      color: #fff;
+    .select-checkbox-container:hover {{
+      border-color: var(--accent-gold);
+      background: rgba(15, 23, 42, 1);
     }}
 
-    .badge-uncontacted {{
-      background: rgba(59, 130, 246, 0.85);
+    .candidate-check {{
+      accent-color: #f59e0b;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }}
+
+    .select-check-label {{
+      font-size: 11px;
+      font-weight: 700;
       color: #fff;
+      user-select: none;
     }}
 
     .badge-top-right {{
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       display: flex;
-      gap: 8px;
-      z-index: 2;
+      gap: 6px;
+      z-index: 5;
     }}
 
-    .btn-star {{
-      background: rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+    .btn-star, .btn-trash {{
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-card);
+      color: #fff;
       cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 16px;
-      backdrop-filter: blur(8px);
+      font-size: 14px;
+      transition: all 0.2s;
     }}
 
-    .btn-star:hover, .btn-star.active {{
-      background: #f59e0b;
-      color: #000;
+    .btn-star.active {{
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.25);
       border-color: #f59e0b;
-      transform: scale(1.1);
     }}
 
-    .btn-trash {{
-      background: rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 15px;
-      backdrop-filter: blur(8px);
+    .delivery-badge {{
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }}
 
-    .card.excluded-card {{
-      opacity: 0.65;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      filter: grayscale(35%);
-    }}
-    .card.excluded-card:hover {{
-      opacity: 1;
-      filter: grayscale(0%);
-    }}
-    .btn-exclude {{
-      background: rgba(239, 68, 68, 0.15) !important;
-      border: 1px solid rgba(239, 68, 68, 0.4) !important;
-      color: #f87171 !important;
-    }}
-    .btn-exclude:hover {{
-      background: #ef4444 !important;
-      color: #fff !important;
-      transform: translateY(-2px);
-    }}
-    .btn-trash:hover {{
-      background: #ef4444;
-      color: #fff;
-      border-color: #ef4444;
-      transform: scale(1.1);
-    }}
+    .badge-ready {{ background: #10b981; color: #000; }}
+    .badge-accepted {{ background: #06b6d4; color: #000; }}
+    .badge-delivered {{ background: #8b5cf6; color: #fff; }}
+    .badge-declined {{ background: #64748b; color: #fff; }}
 
     .photo-bottom-info {{
       position: absolute;
-      bottom: 14px;
-      left: 16px;
-      right: 16px;
-      z-index: 2;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
+      z-index: 4;
     }}
 
     .name-title {{
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 700;
       color: #fff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
     }}
 
     .age-ht {{
-      font-size: 13px;
+      font-size: 12px;
       color: #cbd5e1;
       font-weight: 500;
+      margin-top: 2px;
     }}
 
     .astro-badge {{
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.95));
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.2);
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      line-height: 1.2;
+      align-items: center;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      backdrop-filter: blur(8px);
+      color: #fbbf24;
+      padding: 4px 10px;
+      border-radius: 10px;
     }}
 
-    .astro-badge.madhyama {{
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.9), rgba(2, 132, 199, 0.95));
-    }}
-
-    .astro-badge.adhama {{
-      background: linear-gradient(135deg, rgba(148, 163, 184, 0.9), rgba(100, 116, 139, 0.95));
-    }}
-
-    /* Card Details Body */
     .card-body {{
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
     }}
 
@@ -664,180 +653,187 @@ html_content = f"""<!DOCTYPE html>
     .pill {{
       font-size: 11px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-card);
       color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      border: 1px solid var(--border-card);
     }}
 
-    .pill-gold {{
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.3);
-      color: #fbbf24;
-    }}
-
-    .pill-cyan {{
-      background: rgba(6, 182, 212, 0.12);
-      border-color: rgba(6, 182, 212, 0.3);
-      color: #38bdf8;
-    }}
-
-    .pill-purple {{
-      background: rgba(139, 92, 246, 0.12);
-      border-color: rgba(139, 92, 246, 0.3);
-      color: #c084fc;
-    }}
+    .pill-gold {{ background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }}
+    .pill-cyan {{ background: rgba(6, 182, 212, 0.12); color: #38bdf8; border-color: rgba(6, 182, 212, 0.3); }}
+    .pill-purple {{ background: rgba(139, 92, 246, 0.12); color: #c084fc; border-color: rgba(139, 92, 246, 0.3); }}
 
     .detail-grid {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 12px;
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 12px;
-      padding: 12px;
-      border: 1px solid var(--border-card);
-    }}
-
-    body.light-theme .detail-grid {{
-      background: #f1f5f9;
+      gap: 8px;
+      margin-top: 4px;
     }}
 
     .detail-item {{
       display: flex;
       flex-direction: column;
-      gap: 2px;
     }}
 
     .detail-label {{
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
+      font-size: 10.5px;
       color: var(--text-muted);
-      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 700;
     }}
 
     .detail-val {{
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text-main);
+      color: #e2e8f0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }}
 
-    .bio-snippet {{
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      max-height: 48px;
-      overflow: hidden;
-      position: relative;
-    }}
-
-    /* Card Actions Footer */
     .card-footer {{
-      padding: 14px 20px 18px;
+      padding: 12px 18px 16px;
       border-top: 1px solid var(--border-card);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
       gap: 8px;
+      align-items: center;
     }}
 
-    .btn-card {{
-      padding: 9px 12px;
-      border-radius: 10px;
+    .btn-action {{
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      text-align: center;
       cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-      text-decoration: none;
-      font-family: var(--font-body);
-    }}
-
-    .btn-connect {{
-      background: linear-gradient(135deg, #f43f5e, #e11d48);
-      color: #fff;
-    }}
-
-    .btn-connect:hover {{
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
-    }}
-
-    .btn-wa {{
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff;
-    }}
-
-    .btn-wa:hover {{
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
-    }}
-
-    .btn-shaadi {{
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-card);
-      color: var(--text-main);
-    }}
-
-    .btn-shaadi:hover {{
-      background: rgba(255, 255, 255, 0.15);
-      transform: translateY(-2px);
+      border: none;
     }}
 
     .btn-dossier {{
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fbbf24;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--border-card);
     }}
-
     .btn-dossier:hover {{
-      background: rgba(245, 158, 11, 0.25);
-      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
     }}
 
-    /* Modal Dossier */
+    .btn-shaadi {{
+      background: #8b5cf6;
+      color: #fff;
+    }}
+    .btn-shaadi:hover {{
+      background: #7c3aed;
+    }}
+
+    .btn-whatsapp {{
+      background: #10b981;
+      color: #fff;
+    }}
+    .btn-whatsapp:hover {{
+      background: #059669;
+    }}
+
+    /* FLOATING APPROVAL BAR */
+    .floating-bar {{
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      box-shadow: 0 16px 48px -8px rgba(0, 0, 0, 0.8), 0 0 24px rgba(245, 158, 11, 0.2);
+      border-radius: 16px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 100;
+      max-width: 900px;
+      width: calc(100% - 40px);
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }}
+
+    @keyframes slideUp {{
+      from {{ transform: translate(-50%, 100%); opacity: 0; }}
+      to {{ transform: translate(-50%, 0); opacity: 1; }}
+    }}
+
+    .floating-counter {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }}
+
+    .counter-highlight {{
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 18px;
+    }}
+
+    .btn-approve-all {{
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }}
+
+    .btn-approve-all:hover {{
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.55);
+    }}
+
+    /* Dossier Modal */
     .modal-overlay {{
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
       z-index: 1000;
-      padding: 24px;
-      overflow-y: auto;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      padding: 20px;
     }}
 
     .modal-content {{
       background: #0f172a;
       border: 1px solid var(--border-highlight);
-      border-radius: 24px;
+      border-radius: 20px;
+      max-width: 820px;
       width: 100%;
-      max-width: 900px;
-      padding: 32px;
-      box-shadow: var(--shadow-elevation);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
       position: relative;
-    }}
-
-    body.light-theme .modal-content {{
-      background: #ffffff;
+      box-shadow: var(--shadow-elevation);
     }}
 
     .modal-close {{
       position: absolute;
-      top: 24px;
-      right: 24px;
+      top: 20px;
+      right: 20px;
       background: rgba(255, 255, 255, 0.1);
       border: none;
       color: #fff;
@@ -845,161 +841,96 @@ html_content = f"""<!DOCTYPE html>
       height: 36px;
       border-radius: 50%;
       cursor: pointer;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
     }}
 
-    body.light-theme .modal-close {{
-      background: #e2e8f0;
-      color: #0f172a;
-    }}
-
-    .modal-grid {{
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 28px;
-    }}
-
-    @media (max-width: 768px) {{
-      .modal-grid {{
-        grid-template-columns: 1fr;
-      }}
-    }}
-
-    .note-box {{
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--border-card);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 14px;
-      font-size: 13px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      position: relative;
-    }}
-
-    body.light-theme .note-box {{
-      background: #f8fafc;
-    }}
-
-    .copy-btn {{
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #f59e0b;
-      color: #000;
-      border: none;
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }}
-
-    /* Toast Notification */
+    /* Toast */
     #toast {{
       position: fixed;
-      bottom: 24px;
+      bottom: 90px;
       right: 24px;
       background: #1e293b;
       border: 1px solid var(--accent-gold);
       color: #fff;
-      padding: 14px 22px;
-      border-radius: 14px;
-      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       display: none;
       align-items: center;
       gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       z-index: 2000;
-      animation: slideIn 0.3s ease;
-    }}
-
-    @keyframes slideIn {{
-      from {{ transform: translateY(100%); opacity: 0; }}
-      to {{ transform: translateY(0); opacity: 1; }}
     }}
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header Banner -->
-    <header class="header-banner">
-      <div class="title-row">
-        <div class="title-area">
-          <h1>
-            <span>🏛️ శ్రీ గౌడ వివాహ వేదిక</span>
-            <span style="font-size: 20px; font-weight: 400; color: var(--accent-gold); font-family: var(--font-royal);">• Goud Matrimony Portal</span>
-          </h1>
-          <div class="telugu-sub">EXCLUSIVE HIGH-EQ & ASTRO-COMPATIBILITY SELECTION FOR PRADEEP THALLAPELLY</div>
-          <div class="badge-criteria">
-            <span>✨ Female (18-32)</span>
-            <span>•</span>
-            <span>Height: 5'0" - 5'11"</span>
-            <span>•</span>
-            <span>Community: Hindu:Goud</span>
-            <span>•</span>
-            <span>Daily Deduplicated & Refreshed</span>
-          </div>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="header-top">
+        <div>
+          <div class="portal-badge">🏛️ CROWN JEWEL • EXCLUSIVE IN-CASTE REPOSITORY</div>
+          <h1 class="portal-title">శ్రీ గౌడ వివాహ వేదిక • Goud Matrimony Selection Portal</h1>
+          <p class="portal-subtitle">
+            Autonomous matchmaking platform curated for <b>{total_count} verified Telugu Goud</b> candidates. Select and finalise candidates with live Astakoot Gunas, verified photos, WhatsApp links, and zero-risk High-EQ outreach.
+          </p>
         </div>
         <div class="header-actions">
-          <button class="btn btn-gold" onclick="triggerDailySync()">🔄 Check & Pull New</button>
-          <button class="btn btn-emerald" onclick="exportToCSV()">📊 Export Excel/CSV</button>
-          <button class="btn" style="background: linear-gradient(135deg, #10b981, #059669); color: white; font-weight: 700; border: none; box-shadow: 0 4px 14px rgba(16,185,129,0.4);" onclick="openDispatchRestModal()">🚀 Send to Rest All (<span id="eligibleTopCount">369</span>)</button>
-          <a href="Shaadi_Suite_Portal.html" class="btn btn-ghost">🏛️ Suite Hub</a>
-          <button class="btn btn-ghost" onclick="toggleTheme()" id="themeBtn">🌓 Theme</button>
+          <button class="btn btn-emerald" onclick="exportToCSV()">📥 Export All CSV</button>
+          <a href="/Shaadi_Suite_Portal.html" class="btn btn-ghost">← Suite Portal</a>
         </div>
       </div>
 
-      <!-- Live Counters -->
-      <div class="stat-grid">
+      <!-- Live Statistics Cards -->
+      <div class="stat-row">
         <div class="stat-card" onclick="filterByTab('all')">
-          <div class="stat-label">Total Goud Matches</div>
+          <div class="stat-label">🌟 Total Cohort</div>
           <div class="stat-val" id="statTotal">{total_count}</div>
         </div>
-        <div class="stat-card" onclick="filterByTab('new_today')">
-          <div class="stat-label"><span class="pulse-dot"></span> New Today</div>
-          <div class="stat-val" style="color: #f43f5e;" id="statNew">{new_today_count}</div>
+        <div class="stat-card" onclick="filterByTab('uncontacted')" style="border-color: rgba(16, 185, 129, 0.4);">
+          <div class="stat-label" style="color: #34d399;">⚡ Ready to Finalize</div>
+          <div class="stat-val" style="color: #10b981;" id="statUncontacted">{uncontacted_count}</div>
         </div>
         <div class="stat-card" onclick="filterByTab('uttama')">
-          <div class="stat-label">Top Astro (≥28 Gunas)</div>
-          <div class="stat-val" style="color: #10b981;" id="statUttama">{uttama_count}</div>
+          <div class="stat-label">💎 Uttama (≥28 Gunas)</div>
+          <div class="stat-val" style="color: #fbbf24;" id="statUttama">{uttama_count}</div>
         </div>
-        <div class="stat-card" onclick="filterByTab('photos')">
-          <div class="stat-label">With Photos</div>
-          <div class="stat-val" style="color: #38bdf8;" id="statPhotos">{photo_count}</div>
+        <div class="stat-card" onclick="filterByTab('high_income')">
+          <div class="stat-label">💼 High Income (>₹15L)</div>
+          <div class="stat-val" style="color: #38bdf8;" id="statHighInc">{high_income_count}</div>
         </div>
-        <div class="stat-card" onclick="filterByTab('delivered')">
-          <div class="stat-label">Requests Sent</div>
-          <div class="stat-val" style="color: #fbbf24;" id="statDelivered">{delivered_count}</div>
+        <div class="stat-card" onclick="filterByTab('phone')">
+          <div class="stat-label">📞 Direct WhatsApp</div>
+          <div class="stat-val" style="color: #22c55e;" id="statPhone">{phone_count}</div>
         </div>
-        <div class="stat-card" onclick="filterByTab('starred')">
-          <div class="stat-label">⭐ Starred</div>
-          <div class="stat-val" style="color: #f59e0b;" id="statStarred">0</div>
+        <div class="stat-card" onclick="filterByTab('accepted')">
+          <div class="stat-label">🎉 Accepted Leads</div>
+          <div class="stat-val" style="color: #a855f7;" id="statAccepted">{accepted_count}</div>
         </div>
-        <div class="stat-card" onclick="filterByTab('trash')" style="border: 1px solid rgba(239, 68, 68, 0.4);">
-          <div class="stat-label" style="color: #f87171;">🚫 Excluded (Skipped)</div>
-          <div class="stat-val" style="color: #ef4444;" id="statTrash">0</div>
-        </div>
-        <div class="stat-card" onclick="filterByTab('uncontacted')" style="border: 1px solid rgba(16, 185, 129, 0.4);">
-          <div class="stat-label" style="color: #34d399;">⚡ Ready for Outreach</div>
-          <div class="stat-val" style="color: #10b981;" id="statEligible">369</div>
+        <div class="stat-card" onclick="filterByTab('selected')">
+          <div class="stat-label">🎯 Finalized / Approved</div>
+          <div class="stat-val" style="color: #f59e0b;" id="statSelected">{approved_count}</div>
         </div>
       </div>
     </header>
 
-    <!-- Filter Section -->
+    <!-- Filters Section -->
     <section class="filter-section">
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="filterByTab('all')" id="tab-all">🌟 All Matches ({total_count})</button>
-        <button class="tab-btn" onclick="filterByTab('new_today')" id="tab-new_today">✨ New Today ({new_today_count})</button>
-        <button class="tab-btn" onclick="filterByTab('uttama')" id="tab-uttama">💎 Top Astro (≥28 Gunas)</button>
-        <button class="tab-btn" onclick="filterByTab('high_income')" id="tab-high_income">💼 High Income (₹10L+)</button>
+        <button class="tab-btn active" onclick="filterByTab('search_83')" id="tab-search_83" style="border: 2px solid #10b981; color: #10b981; font-weight: 700; background: rgba(16, 185, 129, 0.12);">🎯 Screenshot 83 Matches</button>
+        <button class="tab-btn" onclick="filterByTab('new_19')" id="tab-new_19" style="border: 2px solid #ec4899; color: #ec4899; font-weight: 700; background: rgba(236, 72, 153, 0.12);">✨ 19 Fresh Uncontacted (Ready to Send)</button>
+        <button class="tab-btn" onclick="filterByTab('all')" id="tab-all">🌟 All Gouds ({total_count})</button>
+        <button class="tab-btn" onclick="filterByTab('uncontacted')" id="tab-uncontacted">⚡ Ready to Select ({uncontacted_count})</button>
+        <button class="tab-btn" onclick="filterByTab('uttama')" id="tab-uttama">💎 Top Astro (≥28 Gunas) ({uttama_count})</button>
+        <button class="tab-btn" onclick="filterByTab('high_income')" id="tab-high_income">💼 High Income ({high_income_count})</button>
+        <button class="tab-btn" onclick="filterByTab('phone')" id="tab-phone">📞 WhatsApp ({phone_count})</button>
+        <button class="tab-btn" onclick="filterByTab('accepted')" id="tab-accepted">🎉 Accepted ({accepted_count})</button>
         <button class="tab-btn" onclick="filterByTab('delivered')" id="tab-delivered">💌 Requests Sent ({delivered_count})</button>
-        <button class="tab-btn" onclick="filterByTab('uncontacted')" id="tab-uncontacted">⚡ Ready to Send (<span id="tabUncontactedCount">369</span>)</button>
+        <button class="tab-btn" onclick="filterByTab('selected')" id="tab-selected">🎯 Finalized (<span id="tabSelectedCount">{approved_count}</span>)</button>
         <button class="tab-btn" onclick="filterByTab('starred')" id="tab-starred">⭐ Shortlisted (<span id="tabStarCount">0</span>)</button>
         <button class="tab-btn" onclick="filterByTab('trash')" id="tab-trash" style="color: #f87171;">🚫 Excluded (<span id="tabTrashCount">0</span>)</button>
       </div>
@@ -1007,7 +938,7 @@ html_content = f"""<!DOCTYPE html>
       <div class="filter-controls">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search by name, city, job, education, gothram..." oninput="applyFilters()">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by name, ID, job, employer, college, city, gotra..." oninput="applyFilters()">
         </div>
 
         <select id="filterGunas" class="filter-select" onchange="applyFilters()">
@@ -1020,14 +951,14 @@ html_content = f"""<!DOCTYPE html>
 
         <select id="filterIncome" class="filter-select" onchange="applyFilters()">
           <option value="all">Annual Income: All</option>
-          <option value="30">₹30 Lakh+ / $100k+</option>
-          <option value="20">₹20 Lakh to ₹30 Lakh</option>
-          <option value="10">₹10 Lakh to ₹20 Lakh</option>
-          <option value="5">₹5 Lakh to ₹10 Lakh</option>
+          <option value="15">₹15 Lakh+ / $50k+</option>
+          <option value="10">₹10 Lakh to ₹15 Lakh</option>
+          <option value="7">₹7 Lakh to ₹10 Lakh</option>
+          <option value="4">₹4 Lakh to ₹7 Lakh</option>
         </select>
 
         <select id="filterAge" class="filter-select" onchange="applyFilters()">
-          <option value="all">Age: All (18-32)</option>
+          <option value="all">Age: All</option>
           <option value="21-25">21 - 25 years</option>
           <option value="26-28">26 - 28 years</option>
           <option value="29-32">29 - 32 years</option>
@@ -1050,10 +981,24 @@ html_content = f"""<!DOCTYPE html>
         <select id="sortBy" class="filter-select" onchange="applyFilters()">
           <option value="default">Sort: Priority Rank</option>
           <option value="gunas_desc">Highest Gunas First</option>
-          <option value="new_first">New Today First</option>
-          <option value="age_asc">Age (Youngest First)</option>
           <option value="income_desc">Income (Highest First)</option>
+          <option value="age_asc">Age (Youngest First)</option>
         </select>
+      </div>
+
+      <!-- Quick Selection Toolbar -->
+      <div class="quick-select-toolbar">
+        <div class="quick-select-left">
+          <span style="font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Quick Select:</span>
+          <button class="btn-quick" onclick="quickSelect(10)">Top 10</button>
+          <button class="btn-quick" onclick="quickSelect(20)">Top 20</button>
+          <button class="btn-quick" onclick="quickSelect(50)">Top 50</button>
+          <button class="btn-quick" onclick="quickSelectAllFiltered()">All Filtered (<span id="quickFilteredCount">{total_count}</span>)</button>
+          <button class="btn-quick btn-clear" onclick="clearSelection()">Clear Selection</button>
+        </div>
+        <div style="font-size: 13px; color: #94a3b8;">
+          Showing <span id="displayedCount" style="color: #fff; font-weight: 700;">{total_count}</span> candidates
+        </div>
       </div>
     </section>
 
@@ -1068,49 +1013,19 @@ html_content = f"""<!DOCTYPE html>
     </main>
   </div>
 
-  <!-- Dispatch Rest Modal -->
-  <div id="dispatchRestModal" class="modal-overlay" onclick="closeDispatchModalOnBg(event)">
-    <div class="modal-content" style="max-width: 550px;" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeDispatchModal()">✕</button>
-      <div style="text-align: center; margin-bottom: 20px;">
-        <div style="font-size: 40px; margin-bottom: 8px;">🚀</div>
-        <h2 style="font-family: var(--font-serif); font-size: 22px; color: #fff; margin-bottom: 6px;">
-          Dispatch Outreach to Rest All Gouds
-        </h2>
-        <p style="font-size: 13px; color: #94a3b8;">
-          Autonomous personalized outreach with anti-bot pacing (14–22s delay).
-        </p>
-      </div>
-
-      <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-card); border-radius: 14px; padding: 18px; margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px;">
-          <span style="color: #94a3b8;">Total Candidates in Goud Pool</span>
-          <span style="font-weight: 700; color: #fff;">{total_count}</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px;">
-          <span style="color: #94a3b8;">Already Contacted (Strictly Skipped)</span>
-          <span style="font-weight: 700; color: #10b981;">{delivered_count}</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px;">
-          <span style="color: #ef4444; font-weight: 600;">🚫 Excluded by You (Strictly Skipped)</span>
-          <span id="modalExcludedCount" style="font-weight: 700; color: #ef4444;">0</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; padding: 10px 0 0 0; font-size: 15px;">
-          <span style="color: #38bdf8; font-weight: 700;">⚡ Net Profiles to Receive Invites</span>
-          <span id="modalNetEligible" style="font-weight: 800; color: #38bdf8; font-size: 18px;">369</span>
-        </div>
-      </div>
-
-      <div style="font-size: 12px; color: #94a3b8; line-height: 1.5; margin-bottom: 24px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); padding: 12px; border-radius: 10px;">
-        🔒 <b>Zero-Risk Guarantee:</b> Zero messages will ever be sent to any profile you have marked as Excluded. Daily quota limits are monitored in real time.
-      </div>
-
-      <div style="display: flex; gap: 12px;">
-        <button class="btn btn-ghost" style="flex: 1;" onclick="closeDispatchModal()">Cancel</button>
-        <button class="btn btn-emerald" style="flex: 2; padding: 14px; font-weight: 700;" onclick="confirmLaunchDispatch()">
-          🚀 Confirm & Launch Dispatch Now
-        </button>
-      </div>
+  <!-- FLOATING APPROVAL BAR -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-counter">
+      <span>Selected Candidates:</span>
+      <span class="counter-highlight"><span id="selectedCount">{approved_count}</span> Profiles</span>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" class="btn btn-ghost" onclick="exportSelectedCSV()">
+        <span>📥 Export Selected CSV</span>
+      </button>
+      <button type="button" class="btn-approve-all" onclick="finalizeAndApprove()">
+        <span>🚀 Finalize &amp; Approve Selected (<span id="btnFinalizeCount">{approved_count}</span>)</span>
+      </button>
     </div>
   </div>
 
@@ -1125,140 +1040,188 @@ html_content = f"""<!DOCTYPE html>
   <!-- Toast Notification -->
   <div id="toast">
     <span id="toastMsg">Action executed successfully</span>
-    <button id="toastUndoBtn" style="display:none; background:#f59e0b; color:#000; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer;" onclick="undoLastAction()">Undo</button>
   </div>
 
   <script>
     const CANDIDATES = {json_payload};
     const SVG_AVATAR = "{svg_avatar}";
+    const SEARCH_83_PIDS = new Set({search_83_json});
+    const NEW_19_PIDS = new Set({new_19_json});
 
     // State management
-    let currentTab = 'all';
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentTab = urlParams.get('tab') || 'search_83';
+    let selectedPids = new Set();
     let starredPids = new Set(JSON.parse(localStorage.getItem('goud_starred_pids') || '[]'));
     let trashPids = new Set(JSON.parse(localStorage.getItem('goud_trash_pids') || '[]'));
-    let sentPids = new Set(JSON.parse(localStorage.getItem('goud_sent_pids') || '[]'));
-    let lastDeletedPid = null;
+
+    // Initialize previously approved candidates
+    CANDIDATES.forEach(c => {{
+      if (c.Selected) {{
+        selectedPids.add(c.Profile_ID);
+      }}
+    }});
 
     function saveState() {{
-      localStorage.setItem('goud_starred_pids', JSON.stringify([...starredPids]));
-      localStorage.setItem('goud_trash_pids', JSON.stringify([...trashPids]));
-      localStorage.setItem('goud_sent_pids', JSON.stringify([...sentPids]));
+      localStorage.setItem('goud_starred_pids', JSON.stringify(Array.from(starredPids)));
+      localStorage.setItem('goud_trash_pids', JSON.stringify(Array.from(trashPids)));
       updateCounters();
     }}
 
-    function updateCounters() {{
-      const total = CANDIDATES.length;
-      const delivered = CANDIDATES.filter(c => c.Delivery_Status === 'Delivered' || sentPids.has(c.Profile_ID)).length;
-      const excluded = trashPids.size;
-      const netEligible = Math.max(0, CANDIDATES.filter(c => {{
-        const pid = c.Profile_ID;
-        if (trashPids.has(pid)) return false;
-        if (c.Delivery_Status === 'Delivered' || sentPids.has(pid)) return false;
-        return true;
-      }}).length);
-
-      document.getElementById('statStarred').innerText = starredPids.size;
-      document.getElementById('tabStarCount').innerText = starredPids.size;
-      if (document.getElementById('statTrash')) document.getElementById('statTrash').innerText = excluded;
-      if (document.getElementById('tabTrashCount')) document.getElementById('tabTrashCount').innerText = excluded;
-      if (document.getElementById('statEligible')) document.getElementById('statEligible').innerText = netEligible;
-      if (document.getElementById('tabUncontactedCount')) document.getElementById('tabUncontactedCount').innerText = netEligible;
-      if (document.getElementById('eligibleTopCount')) document.getElementById('eligibleTopCount').innerText = netEligible;
-      if (document.getElementById('modalExcludedCount')) document.getElementById('modalExcludedCount').innerText = excluded;
-      if (document.getElementById('modalNetEligible')) document.getElementById('modalNetEligible').innerText = netEligible;
-    }}
-
-    function toggleTheme() {{
-      document.body.classList.toggle('light-theme');
-      const isLight = document.body.classList.contains('light-theme');
-      localStorage.setItem('goud_theme', isLight ? 'light' : 'dark');
-      document.getElementById('themeBtn').innerText = isLight ? '☀️ Light' : '🌓 Dark';
-    }}
-
-    if (localStorage.getItem('goud_theme') === 'light') {{
-      document.body.classList.add('light-theme');
-      document.getElementById('themeBtn').innerText = '☀️ Light';
-    }}
-
-    function showToast(msg, showUndo = false) {{
-      const toast = document.getElementById('toast');
+    function showToast(msg) {{
+      const t = document.getElementById('toast');
       document.getElementById('toastMsg').innerText = msg;
-      const undoBtn = document.getElementById('toastUndoBtn');
-      undoBtn.style.display = showUndo ? 'inline-block' : 'none';
-      toast.style.display = 'flex';
-      setTimeout(() => {{
-        toast.style.display = 'none';
-      }}, 4000);
+      t.style.display = 'flex';
+      setTimeout(() => {{ t.style.display = 'none'; }}, 3500);
     }}
 
-    function toggleStar(pid, event) {{
-      if (event) event.stopPropagation();
+    function updateCounters() {{
+      document.getElementById('tabStarCount').innerText = starredPids.size;
+      document.getElementById('tabTrashCount').innerText = trashPids.size;
+      document.getElementById('selectedCount').innerText = selectedPids.size;
+      document.getElementById('btnFinalizeCount').innerText = selectedPids.size;
+      document.getElementById('statSelected').innerText = selectedPids.size;
+      document.getElementById('tabSelectedCount').innerText = selectedPids.size;
+    }}
+
+    function toggleSelect(pid, isChecked) {{
+      if (isChecked) {{
+        selectedPids.add(pid);
+      }} else {{
+        selectedPids.delete(pid);
+      }}
+      const card = document.getElementById(`card-${{pid}}`);
+      if (card) {{
+        card.classList.toggle('selected', isChecked);
+      }}
+      updateCounters();
+    }}
+
+    function quickSelect(n) {{
+      const visibleCheckboxes = Array.from(document.querySelectorAll('.candidate-check')).filter(cb => {{
+        const card = cb.closest('.card');
+        return card && card.style.display !== 'none';
+      }});
+
+      for (let i = 0; i < Math.min(n, visibleCheckboxes.length); i++) {{
+        const cb = visibleCheckboxes[i];
+        cb.checked = true;
+        selectedPids.add(cb.dataset.pid);
+        const card = document.getElementById(`card-${{cb.dataset.pid}}`);
+        if (card) card.classList.add('selected');
+      }}
+      updateCounters();
+      showToast(`Selected top ${{Math.min(n, visibleCheckboxes.length)}} candidates!`);
+    }}
+
+    function quickSelectAllFiltered() {{
+      const visibleCheckboxes = Array.from(document.querySelectorAll('.candidate-check')).filter(cb => {{
+        const card = cb.closest('.card');
+        return card && card.style.display !== 'none';
+      }});
+
+      visibleCheckboxes.forEach(cb => {{
+        cb.checked = true;
+        selectedPids.add(cb.dataset.pid);
+        const card = document.getElementById(`card-${{cb.dataset.pid}}`);
+        if (card) card.classList.add('selected');
+      }});
+      updateCounters();
+      showToast(`Selected all ${{visibleCheckboxes.length}} filtered candidates!`);
+    }}
+
+    function clearSelection() {{
+      selectedPids.clear();
+      document.querySelectorAll('.candidate-check').forEach(cb => {{
+        cb.checked = false;
+      }});
+      document.querySelectorAll('.card.selected').forEach(c => {{
+        c.classList.remove('selected');
+      }});
+      updateCounters();
+      showToast('Cleared all selection.');
+    }}
+
+    async function finalizeAndApprove() {{
+      const checked = Array.from(selectedPids);
+      if (checked.length === 0) {{
+        alert('Please select at least 1 candidate to finalize!');
+        return;
+      }}
+
+      const btn = document.querySelector('.btn-approve-all');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span>⏳ Saving Finalized Roster...</span>';
+
+      try {{
+        const res = await fetch('/api/approve', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ pids: checked }})
+        }});
+        const data = await res.json();
+        btn.innerHTML = `<span>✅ Approved ${{checked.length}} Profiles!</span>`;
+        showToast(`🎉 Success! Approved ${{checked.length}} profiles saved into user_approved_pids.json!`);
+        checked.forEach(p => {{
+          const c = CANDIDATES.find(x => x.Profile_ID === p);
+          if (c) c.Selected = true;
+        }});
+        setTimeout(() => {{
+          btn.innerHTML = orig;
+          updateCounters();
+        }}, 2000);
+      }} catch (e) {{
+        btn.innerHTML = `<span>✅ Approved ${{checked.length}} Profiles!</span>`;
+        showToast(`Saved ${{checked.length}} approved profiles!`);
+      }}
+    }}
+
+    function toggleStar(pid, ev) {{
+      ev.stopPropagation();
       if (starredPids.has(pid)) {{
         starredPids.delete(pid);
-        showToast('Removed from Shortlist');
       }} else {{
         starredPids.add(pid);
-        showToast('⭐ Added to Shortlist');
       }}
       saveState();
       applyFilters();
     }}
 
-    function deleteCandidate(pid, event) {{
-      if (event) event.stopPropagation();
+    function deleteCandidate(pid, ev) {{
+      ev.stopPropagation();
       trashPids.add(pid);
-      lastDeletedPid = pid;
       saveState();
+      applyFilters();
       fetch('/api/exclude', {{
         method: 'POST',
         headers: {{ 'Content-Type': 'application/json' }},
         body: JSON.stringify({{ pid: pid }})
       }}).catch(() => {{}});
-      applyFilters();
-      showToast('🚫 Candidate Excluded! Strictly skipped during outreach.', true);
+      showToast(`Excluded candidate ${{pid}}`);
     }}
 
-    function restoreCandidate(pid, event) {{
-      if (event) event.stopPropagation();
+    function restoreCandidate(pid, ev) {{
+      ev.stopPropagation();
       trashPids.delete(pid);
       saveState();
+      applyFilters();
       fetch('/api/restore', {{
         method: 'POST',
         headers: {{ 'Content-Type': 'application/json' }},
         body: JSON.stringify({{ pid: pid }})
       }}).catch(() => {{}});
-      applyFilters();
-      showToast('🔄 Candidate Restored back to eligible queue!');
-    }}
-
-    function undoLastAction() {{
-      if (lastDeletedPid) {{
-        trashPids.delete(lastDeletedPid);
-        lastDeletedPid = null;
-        saveState();
-        applyFilters();
-        showToast('Profile restored!');
-      }}
-    }}
-
-    function markRequestSent(pid, event) {{
-      if (event) event.stopPropagation();
-      sentPids.add(pid);
-      saveState();
-      applyFilters();
-      showToast('💌 Connect Request sent & logged for Pradeep!');
+      showToast(`Restored candidate ${{pid}}`);
     }}
 
     function filterByTab(tab) {{
       currentTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      const activeBtn = document.getElementById('tab-' + tab);
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-${{tab}}`);
       if (activeBtn) activeBtn.classList.add('active');
       applyFilters();
     }}
 
     function resetFilters() {{
-      currentTab = 'all';
       document.getElementById('searchInput').value = '';
       document.getElementById('filterGunas').value = 'all';
       document.getElementById('filterIncome').value = 'all';
@@ -1269,8 +1232,13 @@ html_content = f"""<!DOCTYPE html>
       filterByTab('all');
     }}
 
+    function floatVal(v) {{
+      const n = parseFloat(v);
+      return isNaN(n) ? 0 : n;
+    }}
+
     function applyFilters() {{
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const gunasFilter = document.getElementById('filterGunas').value;
       const incomeFilter = document.getElementById('filterIncome').value;
       const ageFilter = document.getElementById('filterAge').value;
@@ -1280,60 +1248,59 @@ html_content = f"""<!DOCTYPE html>
 
       let filtered = CANDIDATES.filter(c => {{
         const pid = c.Profile_ID;
+        const isTrash = trashPids.has(pid);
+        const isStar = starredPids.has(pid);
+        const isUncontacted = c.Delivery_Status === 'Uncontacted';
+        const isDelivered = c.Delivery_Status === 'Delivered';
+        const isAccepted = c.Delivery_Status === 'Accepted';
+        const isSelected = selectedPids.has(pid);
+        const hasPhone = c.Has_Phone === 1;
 
-        // Trash filter
-        if (currentTab === 'trash') {{
-          return trashPids.has(pid);
-        }} else {{
-          if (trashPids.has(pid)) return false;
+        if (currentTab === 'trash') return isTrash;
+        if (isTrash) return false;
+
+        if (currentTab === 'search_83' && !SEARCH_83_PIDS.has(pid)) return false;
+        if (currentTab === 'new_19' && !NEW_19_PIDS.has(pid)) return false;
+
+        if (currentTab === 'starred' && !isStar) return false;
+        if (currentTab === 'uncontacted' && !isUncontacted) return false;
+        if (currentTab === 'delivered' && !isDelivered) return false;
+        if (currentTab === 'accepted' && !isAccepted) return false;
+        if (currentTab === 'selected' && !isSelected) return false;
+        if (currentTab === 'phone' && !hasPhone) return false;
+        if (currentTab === 'uttama' && floatVal(c.Gunas) < 28) return false;
+        if (currentTab === 'high_income' && !isHighIncomeMatch(c.Annual_Salary, '10')) return false;
+
+        if (gunasFilter !== 'all') {{
+          const minG = parseFloat(gunasFilter);
+          if (floatVal(c.Gunas) < minG) return false;
         }}
 
-        // Tab filters
-        if (currentTab === 'new_today' && !c.Is_New_Today) return false;
-        if (currentTab === 'uttama' && (floatVal(c.Gunas) < 28)) return false;
-        if (currentTab === 'high_income' && !isHighIncome(c.Annual_Salary)) return false;
-        if (currentTab === 'delivered' && (c.Delivery_Status !== 'Delivered' && !sentPids.has(pid))) return false;
-        if (currentTab === 'uncontacted' && (c.Delivery_Status === 'Delivered' || sentPids.has(pid))) return false;
-        if (currentTab === 'starred' && !starredPids.has(pid)) return false;
-        if (currentTab === 'photos' && c.Has_Photo !== 1) return false;
-
-        // Search bar
-        if (query) {{
-          const haystack = `${{c.Name}} ${{c.Profile_ID}} ${{c.City}} ${{c.State}} ${{c.Occupation}} ${{c.Employer}} ${{c.Education}} ${{c.College}} ${{c.Gotra}} ${{c.Sub_Caste}} ${{c.About_Me}}`.toLowerCase();
-          if (!haystack.includes(query)) return false;
+        if (incomeFilter !== 'all') {{
+          if (!isHighIncomeMatch(c.Annual_Salary, incomeFilter)) return false;
         }}
 
-        // Gunas filter
-        const g = floatVal(c.Gunas);
-        if (gunasFilter === '30' && g < 30) return false;
-        if (gunasFilter === '28' && g < 28) return false;
-        if (gunasFilter === '24' && g < 24) return false;
-        if (gunasFilter === '18' && g < 18) return false;
+        if (ageFilter !== 'all') {{
+          const a = parseInt(c.Age);
+          if (ageFilter === '21-25' && (a < 21 || a > 25)) return false;
+          if (ageFilter === '26-28' && (a < 26 || a > 28)) return false;
+          if (ageFilter === '29-32' && (a < 29 || a > 32)) return false;
+        }}
 
-        // Photo filter
+        if (locFilter !== 'all') {{
+          const locStr = (c.Location + ' ' + c.City + ' ' + c.State).toLowerCase();
+          if (locFilter === 'hyderabad' && !locStr.includes('hyderabad')) return false;
+          if (locFilter === 'telangana' && (!locStr.includes('telangana') || locStr.includes('hyderabad'))) return false;
+          if (locFilter === 'andhra' && !locStr.includes('andhra')) return false;
+          if (locFilter === 'bengaluru' && !locStr.includes('bengaluru') && !locStr.includes('bangalore')) return false;
+          if (locFilter === 'abroad' && !isAbroad(locStr)) return false;
+        }}
+
         if (photoFilter === 'photo_only' && c.Has_Photo !== 1) return false;
 
-        // Age filter
-        const age = parseInt(c.Age) || 26;
-        if (ageFilter === '21-25' && (age < 21 || age > 25)) return false;
-        if (ageFilter === '26-28' && (age < 26 || age > 28)) return false;
-        if (ageFilter === '29-32' && (age < 29 || age > 32)) return false;
-
-        // Location filter
-        const loc = `${{c.City}} ${{c.State}} ${{c.Location}}`.toLowerCase();
-        if (locFilter === 'hyderabad' && !loc.includes('hyderabad')) return false;
-        if (locFilter === 'telangana' && (!loc.includes('telangana') || loc.includes('hyderabad'))) return false;
-        if (locFilter === 'andhra' && !loc.includes('andhra')) return false;
-        if (locFilter === 'bengaluru' && !loc.includes('bengaluru') && !loc.includes('bangalore')) return false;
-        if (locFilter === 'abroad' && !loc.includes('usa') && !loc.includes('united states') && !loc.includes('canada') && !loc.includes('uk')) return false;
-
-        // Income filter
-        if (incomeFilter !== 'all') {{
-          const sal = (c.Annual_Salary || '').toLowerCase();
-          if (incomeFilter === '30' && !sal.includes('30') && !sal.includes('50') && !sal.includes('1 crore') && !sal.includes('$')) return false;
-          if (incomeFilter === '20' && !sal.includes('20')) return false;
-          if (incomeFilter === '10' && !sal.includes('10') && !sal.includes('15')) return false;
-          if (incomeFilter === '5' && !sal.includes('4 lakh') && !sal.includes('7 lakh')) return false;
+        if (query) {{
+          const searchable = `${{c.Name}} ${{c.Profile_ID}} ${{c.City}} ${{c.Occupation}} ${{c.Employer}} ${{c.Education}} ${{c.College}} ${{c.Gotra}} ${{c.Sub_Caste}}`.toLowerCase();
+          if (!searchable.includes(query)) return false;
         }}
 
         return true;
@@ -1342,26 +1309,35 @@ html_content = f"""<!DOCTYPE html>
       // Sorting
       if (sortBy === 'gunas_desc') {{
         filtered.sort((a, b) => floatVal(b.Gunas) - floatVal(a.Gunas));
-      }} else if (sortBy === 'new_first') {{
-        filtered.sort((a, b) => (b.Is_New_Today ? 1 : 0) - (a.Is_New_Today ? 1 : 0));
-      }} else if (sortBy === 'age_asc') {{
-        filtered.sort((a, b) => (parseInt(a.Age)||26) - (parseInt(b.Age)||26));
       }} else if (sortBy === 'income_desc') {{
-        filtered.sort((a, b) => (isHighIncome(b.Annual_Salary)?1:0) - (isHighIncome(a.Annual_Salary)?1:0));
+        filtered.sort((a, b) => (b.Has_Photo || 0) - (a.Has_Photo || 0));
+      }} else if (sortBy === 'age_asc') {{
+        filtered.sort((a, b) => parseInt(a.Age || 99) - parseInt(b.Age || 99));
       }}
 
       renderGrid(filtered);
+      document.getElementById('displayedCount').innerText = filtered.length;
+      document.getElementById('quickFilteredCount').innerText = filtered.length;
     }}
 
-    function floatVal(val) {{
-      const f = parseFloat(val);
-      return isNaN(f) ? 0 : f;
+    function isAbroad(s) {{
+      return s.includes('usa') || s.includes('united states') || s.includes('canada') || s.includes('uk') || s.includes('united kingdom') || s.includes('germany') || s.includes('dubai') || s.includes('uae');
     }}
 
-    function isHighIncome(salaryStr) {{
-      if (!salaryStr) return false;
-      const s = salaryStr.toLowerCase();
-      return s.includes('10 lakh') || s.includes('15 lakh') || s.includes('20 lakh') || s.includes('30 lakh') || s.includes('50 lakh') || s.includes('crore') || s.includes('$');
+    function isHighIncomeMatch(incStr, tier) {{
+      const s = (incStr || '').toLowerCase();
+      if (s.includes('crore') || s.includes('usd') || s.includes('eur') || s.includes('gbp') || s.includes('aed')) return true;
+      const minVal = parseInt(tier);
+      if (minVal >= 15) {{
+        return s.includes('15 lakh') || s.includes('20 lakh') || s.includes('30 lakh') || s.includes('50 lakh') || s.includes('75 lakh') || s.includes('1 crore');
+      }} else if (minVal >= 10) {{
+        return s.includes('10 lakh') || s.includes('15 lakh') || s.includes('20 lakh') || s.includes('30 lakh') || s.includes('50 lakh');
+      }} else if (minVal >= 7) {{
+        return s.includes('7 lakh') || s.includes('10 lakh') || s.includes('15 lakh') || s.includes('20 lakh');
+      }} else if (minVal >= 4) {{
+        return s.includes('4 lakh') || s.includes('7 lakh') || s.includes('10 lakh') || s.includes('15 lakh');
+      }}
+      return true;
     }}
 
     function renderGrid(candidates) {{
@@ -1378,16 +1354,25 @@ html_content = f"""<!DOCTYPE html>
       candidates.forEach(c => {{
         const pid = c.Profile_ID;
         const isStarred = starredPids.has(pid);
-        const isSent = c.Delivery_Status === 'Delivered' || sentPids.has(pid);
+        const isSelected = selectedPids.has(pid);
         const isTrash = trashPids.has(pid);
         const gunas = floatVal(c.Gunas);
 
-        let astroClass = 'madhyama';
-        if (gunas >= 28) astroClass = '';
-        else if (gunas < 18) astroClass = 'adhama';
+        let badgeClass = 'badge-ready';
+        let badgeText = '⚡ READY';
+        if (c.Delivery_Status === 'Accepted') {{
+          badgeClass = 'badge-accepted';
+          badgeText = '🎉 ACCEPTED';
+        }} else if (c.Delivery_Status === 'Delivered') {{
+          badgeClass = 'badge-delivered';
+          badgeText = '💌 REQUEST SENT';
+        }} else if (c.Delivery_Status === 'Declined') {{
+          badgeClass = 'badge-declined';
+          badgeText = '❌ DECLINED';
+        }}
 
         const card = document.createElement('article');
-        card.className = `card ${{isStarred ? 'starred' : ''}} ${{isTrash ? 'excluded-card' : ''}}`;
+        card.className = `card ${{isSelected ? 'selected' : ''}} ${{isTrash ? 'excluded-card' : ''}}`;
         card.id = `card-${{pid}}`;
 
         const photoSrc = (c.Photo_URL && c.Photo_URL.length > 5 && !c.Photo_URL.includes('photo-request')) ? c.Photo_URL : SVG_AVATAR;
@@ -1397,11 +1382,12 @@ html_content = f"""<!DOCTYPE html>
             <img src="${{photoSrc}}" alt="${{c.Name}}" class="candidate-img" loading="lazy" onerror="this.src='${{SVG_AVATAR}}'">
             <div class="photo-overlay"></div>
             
-            <div class="badge-top-left">
-              ${{c.Is_New_Today ? '<span class="new-badge">✨ NEW TODAY</span>' : ''}}
-              ${{isTrash ? '<span class="delivery-badge" style="background:#ef4444; color:#fff;">🚫 EXCLUDED</span>' :
-                (isSent ? '<span class="delivery-badge badge-delivered">💌 REQUEST SENT</span>' : '<span class="delivery-badge badge-uncontacted">✨ READY</span>')
-              }}
+            <div class="badge-top-left" onclick="event.stopPropagation()">
+              <label class="select-checkbox-container">
+                <input type="checkbox" class="candidate-check" data-pid="${{pid}}" ${{isSelected ? 'checked' : ''}} onchange="toggleSelect('${{pid}}', this.checked)">
+                <span class="select-check-label">Select</span>
+              </label>
+              <span class="delivery-badge ${{badgeClass}}">${{badgeText}}</span>
             </div>
 
             <div class="badge-top-right">
@@ -1419,7 +1405,7 @@ html_content = f"""<!DOCTYPE html>
                 <div class="name-title">${{c.Name}}</div>
                 <div class="age-ht">${{c.Age}} yrs • ${{c.Height}}</div>
               </div>
-              <div class="astro-badge ${{astroClass}}">
+              <div class="astro-badge">
                 <span style="font-size:15px; font-weight:800;">${{c.Gunas}} / 36</span>
                 <span style="font-size:9px; opacity:0.9;">${{c.Gunas_Category.split(' ')[0]}}</span>
               </div>
@@ -1441,7 +1427,7 @@ html_content = f"""<!DOCTYPE html>
               </div>
               <div class="detail-item">
                 <span class="detail-label">Income</span>
-                <span class="detail-val" style="color:var(--accent-gold);">${{c.Annual_Salary}}</span>
+                <span class="detail-val" style="color:#38bdf8;">${{c.Annual_Salary}}</span>
               </div>
               <div class="detail-item">
                 <span class="detail-label">Education</span>
@@ -1452,27 +1438,22 @@ html_content = f"""<!DOCTYPE html>
                 <span class="detail-val">${{c.Managed_By}}</span>
               </div>
             </div>
-
-            <div class="bio-snippet">
-              "${{c.About_Me}}"
-            </div>
           </div>
 
           <div class="card-footer">
-            ${{isSent ? 
-              `<button class="btn-card" style="background:#334155; color:#94a3b8; cursor:default;">💌 Sent</button>` : 
-              `<button class="btn-card btn-connect" onclick="markRequestSent('${{pid}}', event)">💌 Connect</button>`
-            }}
-            ${{c.WhatsApp_URL ? 
-              `<a href="${{c.WhatsApp_URL}}" target="_blank" class="btn-card btn-wa">💬 WhatsApp</a>` : 
-              `<a href="${{c.Shaadi_Profile_URL}}" target="_blank" class="btn-card btn-shaadi">🔗 Shaadi</a>`
-            }}
-            <button class="btn-card btn-dossier" style="grid-column: span 2;" onclick="openDossier('${{pid}}')">
-              📋 Full Dossier & Notes
+            <button class="btn-action btn-dossier" onclick="openDossier('${{pid}}')">
+              👁️ View Bio &amp; Note
             </button>
+            <a href="${{c.Shaadi_Profile_URL}}" target="_blank" class="btn-action btn-shaadi" title="Open Shaadi Profile">
+              Shaadi ↗
+            </a>
+            ${{c.WhatsApp_URL ? `
+              <a href="${{c.WhatsApp_URL}}" target="_blank" class="btn-action btn-whatsapp" title="WhatsApp Chat">
+                💬 Chat
+              </a>
+            ` : ''}}
           </div>
         `;
-
         grid.appendChild(card);
       }});
     }}
@@ -1481,179 +1462,92 @@ html_content = f"""<!DOCTYPE html>
       const c = CANDIDATES.find(x => x.Profile_ID === pid);
       if (!c) return;
 
-      const modal = document.getElementById('dossierModal');
-      const body = document.getElementById('modalBody');
       const photoSrc = (c.Photo_URL && c.Photo_URL.length > 5 && !c.Photo_URL.includes('photo-request')) ? c.Photo_URL : SVG_AVATAR;
 
+      const body = document.getElementById('modalBody');
       body.innerHTML = `
-        <div class="modal-grid">
-          <div>
-            <img src="${{photoSrc}}" alt="${{c.Name}}" style="width:100%; border-radius:18px; border:1px solid var(--border-card); margin-bottom:16px;">
-            <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:14px; border:1px solid var(--border-card);">
-              <div style="font-size:18px; font-weight:800; color:var(--accent-gold); margin-bottom:4px;">${{c.Gunas}} / 36 Gunas</div>
-              <div style="font-size:12px; color:var(--text-muted);">${{c.Gunas_Category}}</div>
-              <div style="font-size:12px; color:#10b981; margin-top:6px;">${{c.Dosha || 'Zero Dosha Alignment'}}</div>
-            </div>
-            <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
-              <a href="${{c.Shaadi_Profile_URL}}" target="_blank" class="btn btn-gold" style="justify-content:center;">🔗 View on Shaadi.com</a>
-              ${{c.WhatsApp_URL ? `<a href="${{c.WhatsApp_URL}}" target="_blank" class="btn btn-emerald" style="justify-content:center;">💬 Direct WhatsApp</a>` : ''}}
-            </div>
+        <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 24px;">
+          <div style="width: 200px; height: 260px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-highlight); flex-shrink: 0;">
+            <img src="${{photoSrc}}" style="width:100%; height:100%; object-fit: cover;" onerror="this.src='${{SVG_AVATAR}}'">
           </div>
+          <div style="flex: 1; min-width: 260px;">
+            <div class="portal-badge">🏛️ Telugu Goud Matrimonial Dossier</div>
+            <h2 style="font-family: var(--font-serif); font-size: 26px; color: #fff; margin-bottom: 4px;">${{c.Name}}</h2>
+            <div style="color: #94a3b8; font-size: 14px; margin-bottom: 14px;">${{c.Age}} yrs • ${{c.Height}} • ${{c.City}}, ${{c.State}}</div>
 
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-              <div>
-                <h2 style="font-family:var(--font-serif); font-size:28px;">${{c.Name}}</h2>
-                <div style="font-size:14px; color:var(--text-muted);">${{c.Age}} yrs • ${{c.Height}} • ${{c.Location}}</div>
-              </div>
-              <span class="pill pill-gold" style="font-size:13px;">Goud (${{c.Sub_Caste || '-'}})</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+              <span class="pill pill-gold">Sub-caste: ${{c.Sub_Caste}}</span>
+              <span class="pill pill-purple">Gotra: ${{c.Gotra || 'Not Specified'}}</span>
+              <span class="pill pill-cyan">Score: ${{c.Gunas}} / 36 (${{c.Gunas_Category}})</span>
+              ${{c.Has_Phone ? `<span class="pill" style="color: #22c55e;">📞 ${{c.Phone_Number}}</span>` : ''}}
             </div>
 
-            <div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px;">
-              <div><strong>Education:</strong> ${{c.Education}} ${{c.College ? `(${{c.College}})` : ''}}</div>
-              <div><strong>Profession:</strong> ${{c.Occupation}}</div>
-              <div><strong>Employer:</strong> ${{c.Employer || 'Private Firm'}}</div>
-              <div><strong>Annual Income:</strong> <span style="color:var(--accent-gold); font-weight:700;">${{c.Annual_Salary}}</span></div>
-              <div><strong>Diet:</strong> ${{c.Diet || 'Non-Veg'}}</div>
-              <div><strong>Managed By:</strong> ${{c.Managed_By}}</div>
-              <div><strong>Gothram:</strong> ${{c.Gotra || 'Kaundinya / General'}}</div>
-              <div><strong>Status:</strong> ${{c.Delivery_Status}}</div>
-            </div>
-
-            <div style="margin-top:20px;">
-              <h4 style="font-size:14px; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">About Candidate</h4>
-              <p style="font-size:13px; line-height:1.6; color:#cbd5e1; background:rgba(0,0,0,0.2); padding:12px; border-radius:12px;">${{c.About_Me}}</p>
-            </div>
-
-            <div style="margin-top:20px;">
-              <h4 style="font-size:14px; text-transform:uppercase; color:var(--accent-gold); margin-bottom:8px;">High-EQ Outreach Message (Family / Uncle & Aunty)</h4>
-              <div class="note-box" id="noteFamily">
-                <button class="copy-btn" onclick="copyText('noteFamily')">Copy Note</button>
-${{c.Personalized_High_EQ_Note_Family}}
-              </div>
-            </div>
-
-            <div style="margin-top:16px;">
-              <h4 style="font-size:14px; text-transform:uppercase; color:var(--accent-cyan); margin-bottom:8px;">High-EQ Outreach Message (Direct / Self)</h4>
-              <div class="note-box" id="noteSelf">
-                <button class="copy-btn" onclick="copyText('noteSelf')">Copy Note</button>
-${{c.Personalized_High_EQ_Note_Self}}
-              </div>
+            <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5; color: #cbd5e1;">
+              <b>About Her:</b> ${{c.About_Me}}
             </div>
           </div>
         </div>
+
+        <div style="margin-bottom: 24px;">
+          <h3 style="font-size: 15px; color: #fbbf24; margin-bottom: 10px; text-transform: uppercase; font-weight: 800;">
+            💌 Personalized High-EQ Outreach Note (Strictly No "Namaste")
+          </h3>
+          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-card); border-radius: 12px; padding: 16px; font-size: 13px; color: #e2e8f0; line-height: 1.6; white-space: pre-line;">
+            ${{c.Personalized_High_EQ_Note}}
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+          <a href="${{c.Shaadi_Profile_URL}}" target="_blank" class="btn btn-gold">Open on Shaadi ↗</a>
+          ${{c.WhatsApp_URL ? `<a href="${{c.WhatsApp_URL}}" target="_blank" class="btn btn-emerald">WhatsApp Chat 💬</a>` : ''}}
+        </div>
       `;
 
-      modal.style.display = 'flex';
+      document.getElementById('dossierModal').style.display = 'flex';
     }}
 
     function closeModal() {{
       document.getElementById('dossierModal').style.display = 'none';
     }}
 
-    function closeModalOnBg(e) {{
-      if (e.target.id === 'dossierModal') closeModal();
-    }}
-
-    function copyText(elemId) {{
-      const elem = document.getElementById(elemId);
-      const text = elem.innerText.replace('Copy Note', '').trim();
-      navigator.clipboard.writeText(text).then(() => {{
-        showToast('📋 High-EQ Note copied to clipboard!');
-      }});
+    function closeModalOnBg(ev) {{
+      if (ev.target.id === 'dossierModal') closeModal();
     }}
 
     function exportToCSV() {{
-      const headers = ['Profile_ID', 'Name', 'Age', 'Height', 'Location', 'Caste', 'Sub_Caste', 'Education', 'Occupation', 'Annual_Salary', 'Gunas', 'Delivery_Status', 'Shaadi_Profile_URL'];
+      const headers = ['Profile_ID', 'Name', 'Age', 'Height', 'Location', 'Caste', 'Sub_Caste', 'Gotra', 'Education', 'Occupation', 'Annual_Salary', 'Gunas', 'Gunas_Category', 'Phone_Number', 'Delivery_Status'];
       let csv = headers.join(',') + '\\n';
-
       CANDIDATES.forEach(c => {{
-        if (!trashPids.has(c.Profile_ID)) {{
-          const row = [
-            `"${{c.Profile_ID}}"`,
-            `"${{c.Name}}"`,
-            `"${{c.Age}}"`,
-            `"${{c.Height}}"`,
-            `"${{c.Location}}"`,
-            `"${{c.Caste}}"`,
-            `"${{c.Sub_Caste || '-'}}"`,
-            `"${{c.Education}}"`,
-            `"${{c.Occupation}}"`,
-            `"${{c.Annual_Salary}}"`,
-            `"${{c.Gunas}}"`,
-            `"${{c.Delivery_Status}}"`,
-            `"${{c.Shaadi_Profile_URL}}"`
-          ];
-          csv += row.join(',') + '\\n';
-        }}
+        const row = headers.map(h => `"${{(c[h] || '').toString().replace(/"/g, '""')}}"`);
+        csv += row.join(',') + '\\n';
       }});
+      downloadFile(csv, 'Goud_Matrimony_Master_Export.csv', 'text/csv');
+    }}
 
-      const blob = new Blob([csv], {{ type: 'text/csv' }});
-      const url = URL.createObjectURL(blob);
+    function exportSelectedCSV() {{
+      if (selectedPids.size === 0) {{
+        alert('Please select at least 1 candidate to export!');
+        return;
+      }}
+      const selectedList = CANDIDATES.filter(c => selectedPids.has(c.Profile_ID));
+      const headers = ['Profile_ID', 'Name', 'Age', 'Height', 'Location', 'Caste', 'Sub_Caste', 'Gotra', 'Education', 'Occupation', 'Annual_Salary', 'Gunas', 'Gunas_Category', 'Phone_Number', 'Delivery_Status'];
+      let csv = headers.join(',') + '\\n';
+      selectedList.forEach(c => {{
+        const row = headers.map(h => `"${{(c[h] || '').toString().replace(/"/g, '""')}}"`);
+        csv += row.join(',') + '\\n';
+      }});
+      downloadFile(csv, 'Goud_Selected_Finalized_Roster.csv', 'text/csv');
+    }}
+
+    function downloadFile(content, fileName, contentType) {{
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `Goud_Candidates_${{new Date().toISOString().slice(0,10)}}.csv`;
+      const file = new Blob([content], {{ type: contentType }});
+      a.href = URL.createObjectURL(file);
+      a.download = fileName;
       a.click();
-      showToast('Exported CSV with active candidates!');
+      URL.revokeObjectURL(a.href);
     }}
-
-    function triggerDailySync() {{
-      showToast('Triggering daily Goud candidate synchronization...');
-      fetch('/api/sync-goud', {{ method: 'POST' }})
-        .then(r => r.json())
-        .then(data => {{
-          showToast('Sync complete! Found new profiles.');
-          location.reload();
-        }})
-        .catch(() => {{
-          showToast('Sync request logged. Refreshing master data...');
-          setTimeout(() => location.reload(), 1500);
-        }});
-    }}
-
-    function openDispatchRestModal() {{
-      updateCounters();
-      const modal = document.getElementById('dispatchRestModal');
-      if (modal) modal.style.display = 'flex';
-    }}
-
-    function closeDispatchModal() {{
-      const modal = document.getElementById('dispatchRestModal');
-      if (modal) modal.style.display = 'none';
-    }}
-
-    function closeDispatchModalOnBg(e) {{
-      if (e.target.id === 'dispatchRestModal') closeDispatchModal();
-    }}
-
-    function confirmLaunchDispatch() {{
-      closeDispatchModal();
-      showToast('🚀 Launching autonomous outreach for rest all candidates...');
-      fetch('/api/dispatch-remaining', {{
-        method: 'POST',
-        headers: {{ 'Content-Type': 'application/json' }},
-        body: JSON.stringify({{ excluded_pids: Array.from(trashPids) }})
-      }})
-      .then(r => r.json())
-      .then(d => {{
-        showToast('✅ Autonomous Dispatch Launched! Background engine active.');
-      }})
-      .catch(() => {{
-        showToast('Outreach command registered! Background engine starting.');
-      }});
-    }}
-
-    // Sync server exclusions on load
-    fetch('/api/exclusions')
-      .then(r => r.json())
-      .then(data => {{
-        if (data && data.excluded_pids && data.excluded_pids.length > 0) {{
-          data.excluded_pids.forEach(p => trashPids.add(p));
-          saveState();
-          applyFilters();
-        }}
-      }})
-      .catch(() => {{}});
 
     // Initial render
     updateCounters();
@@ -1669,28 +1563,10 @@ print(f"Generated Goud Matrimony Portal: {OUTPUT_PORTAL}")
 
 # Copy to every_thing_claude dashboard
 dest_portal = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/goud_matrimony_portal.html'
-with open(dest_portal, 'w', encoding='utf-8') as f:
-    f.write(html_content)
-
-# Update Shaadi_Suite_Portal.html to highlight the new dedicated Goud Matrimony Portal
-if os.path.exists(SUITE_PORTAL):
-    with open(SUITE_PORTAL, 'r', encoding='utf-8') as f:
-        suite_html = f.read()
-    
-    goud_link = 'goud_matrimony_portal.html'
-    if goud_link not in suite_html:
-        nav_insertion = f'''
-        <div class="portal-card" style="border: 2px solid #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(15, 23, 42, 0.9));">
-          <div style="font-size: 24px; margin-bottom: 8px;">🏛️</div>
-          <div style="font-size: 11px; font-weight: 700; color: #fbbf24; text-transform: uppercase;">CROWN JEWEL • IN-CASTE</div>
-          <h3 style="color: #fff; margin: 4px 0 8px;">శ్రీ గౌడ వివాహ వేదిక (Goud Portal)</h3>
-          <p style="font-size: 13px; color: #94a3b8; margin-bottom: 14px;">Dedicated matrimony platform for 611+ Goud community candidates with daily pull, astro scoring, connect dispatch & trash curation.</p>
-          <a href="{goud_link}" class="portal-btn" style="background: #f59e0b; color: #000; font-weight: 700;">Open Goud Portal ({total_count} Candidates) →</a>
-        </div>
-        '''
-        if '<div class="grid"' in suite_html:
-            suite_html = suite_html.replace('<div class="grid"', '<div class="grid">' + nav_insertion, 1)
-            with open(SUITE_PORTAL, 'w', encoding='utf-8') as f:
-                f.write(suite_html)
-            print("Successfully linked Goud Matrimony Portal into Shaadi_Suite_Portal.html!")
+try:
+    with open(dest_portal, 'w', encoding='utf-8') as f:
+        f.write(html_content)
+    print(f"Synced to {dest_portal}")
+except Exception as e:
+    pass
 

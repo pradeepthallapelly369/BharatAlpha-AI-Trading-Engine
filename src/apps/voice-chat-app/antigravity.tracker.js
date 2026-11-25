@@ -96,7 +96,7 @@ class AntigravityTracker {
     ];
     this.cache = null;
     this.lastCacheTime = 0;
-    this.cacheTTL = 4000; // 4 seconds in-memory cache
+    this.cacheTTL = 30000; // 30 seconds in-memory cache
   }
 
   /**

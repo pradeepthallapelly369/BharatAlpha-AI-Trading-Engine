@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import OrderBlockScreener from './components/OrderBlockScreener';
 
 export default function App() {
   const [tab, setTab] = useState('swarm');
@@ -240,6 +241,7 @@ export default function App() {
   };
 
   const tabs = [
+    { id: 'orderblock', label: '🎯 OrderBlock & Breadth' },
     { id: 'swarm', label: '🐟 MiroFish Swarm Sandbox' },
     { id: 'copilot', label: '⚡ Arya Options AI Co-Pilot' },
     { id: 'chain', label: 'Option Chain' },
@@ -327,6 +329,14 @@ export default function App() {
 
       {/* Main Content Body */}
       <main style={{ maxWidth: 1400, margin: '28px auto', padding: '0 28px', flex: 1, width: '100%' }}>
+
+        {/* INTRADAY ORDERBLOCK & MARKET BREADTH TAB */}
+        {tab === 'orderblock' && (
+          <OrderBlockScreener 
+            onTradeExecuted={fetchPositions}
+            brokerStatus={brokerStatus}
+          />
+        )}
 
         {/* MIROFISH SWARM SANDBOX TAB */}
         {tab === 'swarm' && (
