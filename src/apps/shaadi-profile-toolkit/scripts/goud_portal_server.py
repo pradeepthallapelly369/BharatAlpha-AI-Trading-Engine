@@ -111,6 +111,25 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
 
+        if clean_path == '/api/crm/sync':
+            try:
+                from datetime import datetime
+                sync_script = os.path.join(os.path.dirname(__file__), 'sync_accepted_to_crm.py')
+                if not os.path.exists(sync_script):
+                    sync_script = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/scripts/sync_accepted_to_crm.py'
+                subprocess.run([sys.executable, sync_script], check=True, timeout=15)
+                success = True
+                msg = "CRM successfully synchronized with latest accepted profiles."
+            except Exception as e:
+                success = False
+                msg = str(e)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': success, 'message': msg, 'timestamp': datetime.now().isoformat()}).encode('utf-8'))
+            return
+
         if clean_path == '/api/crm/leads':
             leads_paths = [
                 '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/matrimony_crm_leads.json',
