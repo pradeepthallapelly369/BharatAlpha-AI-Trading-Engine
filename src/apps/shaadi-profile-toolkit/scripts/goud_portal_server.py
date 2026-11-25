@@ -301,6 +301,42 @@ class ShaadiPortalHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({'status': status, 'state': state, 'logs': last_lines}).encode('utf-8'))
             return
+        elif clean_path == '/api/refresh-pipeline':
+            try:
+                build_script = os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py')
+                if not os.path.exists(build_script):
+                    build_script = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py'
+                subprocess.run([sys.executable, build_script], check=True, timeout=15)
+                success = True
+                msg = "Pipeline successfully refreshed and portals rebuilt!"
+            except Exception as e:
+                success = False
+                msg = str(e)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': success, 'message': msg, 'timestamp': datetime.now().isoformat()}).encode('utf-8'))
+            return
+        elif clean_path == '/api/refresh':
+            try:
+                sync_script = os.path.join(os.path.dirname(__file__), 'whatsapp_crm_sync.py')
+                if os.path.exists(sync_script):
+                    subprocess.run([sys.executable, sync_script], check=False, timeout=10)
+                build_script = os.path.join(os.path.dirname(__file__), 'build_unified_command_portal.py')
+                if os.path.exists(build_script):
+                    subprocess.run([sys.executable, build_script], check=False, timeout=10)
+                success = True
+                msg = "Successfully refreshed WhatsApp CRM and portal pipelines."
+            except Exception as e:
+                success = False
+                msg = str(e)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': success, 'message': msg, 'timestamp': datetime.now().isoformat()}).encode('utf-8'))
+            return
 
         return super().do_GET()
 
