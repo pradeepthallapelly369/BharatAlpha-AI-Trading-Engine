@@ -251,10 +251,57 @@ def sync_contact_to_crm(phone, pid=None, name=None, email=None, status='WhatsApp
                     item['Response_Status'] = 'Replied'
                 elif not item.get('Response_Status') or item.get('Response_Status') in ['Pending', 'Auto-Dispatched']:
                     item['Response_Status'] = 'WhatsApp Contacted'
+                # NEW: Auto-sync Accepted status to WhatsApp CRM
+                elif status == 'Accepted' or item.get('Response_Status') == 'Accepted':
+                    item['Response_Status'] = 'Accepted'
                 master_updated = True
                 break
         if master_updated:
             save_json_multi('shaadi_outreach_master.json', master)
+
+    # 5. Auto-sync Accepted status to WhatsApp CRM files
+    if prof and resolved_pid:
+        # Sync to whatsapp_dispatched.json
+        wd = load_json_multi('whatsapp_dispatched.json', default={})
+        d_key = resolved_pid
+        if d_key not in wd:
+            wd[d_key] = {
+                'name': clean_name,
+                'phone': f'+91 {phone10}',
+                'email': clean_email,
+                'profile_id': resolved_pid,
+                'queued_at': now_iso,
+                'sent_at': now_iso,
+                'status': 'Accepted' if (status == 'Accepted' or item.get('Response_Status') == 'Accepted') else 'WhatsApp Dispatched',
+                'message_id': message_id
+            }
+        else:
+            wd[d_key]['status'] = 'Accepted' if (status == 'Accepted' or item.get('Response_Status') == 'Accepted') else wd[d_key].get('status', 'WhatsApp Dispatched')
+            wd[d_key]['sent_at'] = now_iso
+        save_json_multi('whatsapp_dispatched.json', wd)
+
+        # Sync to whatsapp_sent_registry.json
+        sr = load_json_multi('whatsapp_sent_registry.json', default={'phones': {}, 'profile_ids': {}, 'updated_at': now_iso})
+        if 'phones' not in sr: sr['phones'] = {}
+        if 'profile_ids' not in sr: sr['profile_ids'] = {}
+        sr_entry = sr['phones'].get(phone10, {})
+        if status == 'Accepted' or (sr_entry.get('status') != 'Accepted' and item.get('Response_Status') == 'Accepted'):
+            sr_entry.update({
+                'phone10': phone10,
+                'full_phone': phone12,
+                'profile_id': resolved_pid or sr_entry.get('profile_id', 'unknown'),
+                'name': clean_name or sr_entry.get('name', 'Unknown'),
+                'first_sent_at': sr_entry.get('first_sent_at', now_iso),
+                'last_sent_at': now_iso,
+                'send_count': sr_entry.get('send_count', 0) + 1,
+                'message_id': message_id,
+                'status': 'Accepted'
+            })
+        sr['phones'][phone10] = sr_entry
+        if resolved_pid:
+            sr['profile_ids'][str(resolved_pid)] = phone10
+        save_json_multi('whatsapp_sent_registry.json', sr, is_service=True)
+        save_json_multi('whatsapp_sent_registry.json', sr, is_service=False)
 
     if rebuild:
         trigger_portal_build()
@@ -355,19 +402,23 @@ def sync_all_whatsapp_sources(rebuild=True):
         for q in queue:
             ingest_entry(q.get('phone'), q.get('candidate_id'), q.get('name'), '', 'WhatsApp Dispatched', q.get('timestamp'), 'outbox_queue')
 
-    # 5. Ingest master
+    # 5. Ingest master - propagate Accepted status
     for m in master:
         ph = m.get('Phone') or m.get('Clean_Phone') or ''
         st = str(m.get('Response_Status') or '')
         wa = m.get('WhatsApp_Sent')
         if wa or any(k in st for k in ['Contacted', 'Replied', 'Accepted', 'Sent']):
-            ingest_entry(ph, m.get('Profile_ID'), m.get('Full_Name'), m.get('email'), st, '', 'shaadi_outreach_master')
+            # Propagate Accepted status to CRM files
+            if st == 'Accepted':
+                ingest_entry(ph, m.get('Profile_ID'), m.get('Full_Name'), m.get('email'), 'Accepted', '', 'shaadi_outreach_master_master')
+            else:
+                ingest_entry(ph, m.get('Profile_ID'), m.get('Full_Name'), m.get('email'), st, '', 'shaadi_outreach_master')
 
     # Save synchronized phone_dir across all locations
     save_json_multi('shaadi_phone_directory.json', normalized)
     print(f"✓ Saved {len(normalized)} normalized, fully-enriched contacts to shaadi_phone_directory.json")
 
-    # Sync back to master
+    # Sync back to master - ensure Accepted is preserved
     master_updated = False
     for item in master:
         pid = item.get('Profile_ID')
@@ -385,6 +436,10 @@ def sync_all_whatsapp_sources(rebuild=True):
                 item['Clean_Phone'] = item_ph
                 item['WhatsApp_Sent'] = True
                 master_updated = True
+        # Preserve Accepted status from master if CRM doesn't have it
+        if item.get('Response_Status') != 'Accepted' and st == 'Accepted':
+            item['Response_Status'] = 'Accepted'
+            master_updated = True
     if master_updated:
         save_json_multi('shaadi_outreach_master.json', master)
         print("✓ Synchronized phone numbers & WhatsApp status into shaadi_outreach_master.json")

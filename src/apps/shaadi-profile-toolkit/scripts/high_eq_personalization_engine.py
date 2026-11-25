@@ -111,8 +111,6 @@ def extract_career_hook(occ, comp, edu):
         return "A commitment to higher academic inquiry, intellectual rigor, and knowledge creation is something I deeply value."
     if any(k in combo for k in ['not working', 'non working', 'homemaker', 'seeking job', 'none']):
         return "A grounded foundation in education, cultured family values, and humility are qualities I hold in the highest personal regard."
-    if any(k in combo for k in ['not working', 'non working', 'homemaker', 'seeking job', 'none']):
-        return "A grounded foundation in education, cultured family values, and humility are qualities I hold in the highest personal regard."
     if any(k in combo for k in ['software', 'developer', 'engineer', 'tech', 'data', 'cloud', 'ai', 'devops', 'product manager']):
         return "Coming from an enterprise technology architecture background myself, I truly respect the dedication and creative problem-solving that engineering demands."
     return "Your focused professional trajectory and commitment to excellence in your field genuinely stood out."
