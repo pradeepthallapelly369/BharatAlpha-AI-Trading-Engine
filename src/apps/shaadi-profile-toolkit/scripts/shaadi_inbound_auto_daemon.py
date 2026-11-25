@@ -763,6 +763,7 @@ def run_inbound_cycle():
 
         # Sync back to shaadi_outreach_master.json
         m_rec = master_by_pid.get(target_pid)
+        new_rec = None
         if m_rec:
             if m_rec.get('Response_Status') != 'Accepted':
                 m_rec['Response_Status'] = 'Accepted'
@@ -818,8 +819,9 @@ def run_inbound_cycle():
                 continue
 
             # Determine recipient context & sanitize name
-            posted_by = new_rec.get('posted_by') or (cand.get('account', {}).get('posted_by') if cand else 'Self')
-            posted_lower = posted_by.lower()
+            target_rec = m_rec if m_rec else new_rec
+            cand_posted = (target_rec.get('posted_by') if target_rec else '') or item.get('account', {}).get('posted_by', '') or 'Self'
+            posted_lower = cand_posted.lower()
             is_parent = any(k in posted_lower for k in ['parent', 'guardian', 'father', 'mother'])
             is_sibling = any(k in posted_lower for k in ['sibling', 'brother', 'sister'])
             

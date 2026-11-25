@@ -164,3 +164,4 @@ linkedin_outreach_bot
 # Claude IDE settings
 .claude/
 *.tmp*
+*.pid
