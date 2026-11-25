@@ -893,6 +893,13 @@ def run_inbound_cycle():
         save_json_with_mirrors(MASTER_FILE, master)
         log('🔨 Rebuilding Central Portal & WhatsApp CRM Dashboards with newly accepted profiles...')
         trigger_portal_build()
+        try:
+            sync_script = os.path.join(os.path.dirname(__file__), "sync_accepted_to_crm.py")
+            if os.path.exists(sync_script):
+                subprocess.run([sys.executable, sync_script], timeout=15)
+                log("✓ [AUTO-CRM] Matrimony CRM leads & VCF contacts auto-synced successfully!")
+        except Exception as e:
+            log(f"Warning: CRM sync in daemon failed: {e}")
         log('🎉 [AUTO-CRM] WhatsApp CRM & portals successfully rebuilt!')
 
 def main():

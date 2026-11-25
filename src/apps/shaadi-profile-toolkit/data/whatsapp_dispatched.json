@@ -3099,7 +3099,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-24T08:01:53.509Z",
-    "sent_at": "2026-11-25T10:26:45.557352",
+    "sent_at": "2026-11-25T19:22:57.896012",
     "status": "Replied",
     "message_id": "sent_ok"
   },
@@ -3275,7 +3275,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-24T17:07:48.555Z",
-    "sent_at": "2026-11-24T17:07:48.555Z",
+    "sent_at": "2026-11-25T14:38:27.939Z",
     "status": "Replied",
     "message_id": "sent_ok"
   },
@@ -3385,7 +3385,7 @@
     "email": "",
     "profile_id": "",
     "queued_at": "2026-11-25T07:44:56.904Z",
-    "sent_at": "2026-11-25T17:24:15.918912",
+    "sent_at": "2026-11-25T19:32:53.864359",
     "status": "Replied",
     "message_id": "sent_ok"
   },
@@ -3486,6 +3486,26 @@
     "profile_id": "",
     "queued_at": "2026-11-25T18:18:13.846488",
     "sent_at": "2026-11-25T18:18:13.846488",
+    "status": "Replied",
+    "message_id": "sent_ok"
+  },
+  "rSH54219915": {
+    "name": "Hemangi Sawant",
+    "phone": "919967585632",
+    "email": "",
+    "profile_id": "rSH54219915",
+    "queued_at": "2026-11-25T19:24:39.771451",
+    "status": "Accepted",
+    "message": "Hello Uncle & Aunty,\n\nThis is Pradeep Thallapelly reaching out regarding Hemangi’s profile on Shaadi.com (rSH54219915).\n\nYou can view my complete profile here:\n🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\nThank you so much for your kind response and for accepting our connection! Reaching out directly on WhatsApp as portal messages can often experience delay.\n\nI am a Senior Data Architect based in Hyderabad (working 100% remote with an enterprise firm). Coming from a cultured Telugu family with Warangal roots, we would be delighted to share our family details, horoscope, or arrange a convenient time for an introductory call.\n\nLooking forward to speaking with you and your family!\n\nWarm regards,\nPradeep Thallapelly",
+    "sent_at": "2026-11-25T19:24:48.697762"
+  },
+  "9812379764": {
+    "name": "Unknown",
+    "phone": "919812379764",
+    "email": "",
+    "profile_id": "",
+    "queued_at": "2026-11-25T13:54:44.551Z",
+    "sent_at": "2026-11-25T19:24:44.839573",
     "status": "Replied",
     "message_id": "sent_ok"
   }

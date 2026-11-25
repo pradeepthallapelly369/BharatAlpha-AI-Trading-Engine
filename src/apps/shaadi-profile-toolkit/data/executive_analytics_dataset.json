@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Shaadi.com Partner Search Intelligence & Executive Analytics",
-    "generated_at": "2026-11-25 18:06:17 IST",
+    "generated_at": "2026-11-25 20:07:22 IST",
     "candidate_name": "Pradeep Thallapelly",
     "candidate_role": "Senior Data Engineer (Remote)",
     "candidate_location": "Hyderabad, Telangana (Native: Warangal)",
@@ -20,8 +20,8 @@
     "rejection_rate_pct": 22.86,
     "pending_rate_pct": 0.0,
     "total_mutual_matches": 14,
-    "total_conversations": 297,
-    "active_conversations": 197,
+    "total_conversations": 300,
+    "active_conversations": 198,
     "meaningful_conversations": 42,
     "response_rate_pct": 129.63,
     "avg_response_time_days": 2.4,
@@ -49,15 +49,15 @@
     },
     {
       "stage_name": "4. Active Conversations",
-      "volume": 297,
-      "conversion_pct": 5.58,
+      "volume": 300,
+      "conversion_pct": 5.64,
       "dropoff_pct": 0.0
     },
     {
       "stage_name": "5. Meaningful Dialogue",
       "volume": 42,
-      "conversion_pct": 14.14,
-      "dropoff_pct": 85.86
+      "conversion_pct": 14.0,
+      "dropoff_pct": 86.0
     },
     {
       "stage_name": "6. Mutual Family Connect",
@@ -195877,8 +195877,8 @@
       "is_pending": false,
       "pending_days": 14,
       "pending_bucket": "8\u201315 Days (Follow-up Window)",
-      "conversation_stage": "Stage 3: Accepted",
-      "messages_exchanged": 1,
+      "conversation_stage": "Stage 4: WhatsApp Active",
+      "messages_exchanged": 2,
       "last_online": "Online recently",
       "managed_by": "Self",
       "photo_status": "show_photo",
