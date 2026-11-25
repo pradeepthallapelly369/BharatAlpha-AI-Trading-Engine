@@ -35015,10 +35015,12 @@
   },
   "GSH43175711": {
     "pid": "GSH43175711",
-    "name": "GSH43175711",
-    "visited_at": "2026-11-01 08:26:49 IST",
-    "channel": "Dual-Channel Snowplow Trueview + Batch View",
-    "session": "Sunday 5K Mega Beacon"
+    "name": "Sneha Yogesh",
+    "location": "Dubai",
+    "age": 27,
+    "visited_at": "2026-11-23 16:55:43 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
   },
   "fSH16252543": {
     "pid": "fSH16252543",
@@ -35054,5 +35056,41 @@
     "visited_at": "2026-11-01 08:27:10 IST",
     "channel": "Dual-Channel Snowplow Trueview + Batch View",
     "session": "Sunday 5K Mega Beacon"
+  },
+  "OSH75551379": {
+    "pid": "OSH75551379",
+    "name": "Yesha Dani",
+    "location": "Ottawa",
+    "age": 28,
+    "visited_at": "2026-11-23 16:57:16 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "QSHw7591271": {
+    "pid": "QSHw7591271",
+    "name": "Rishika Palli",
+    "location": "Other",
+    "age": 28,
+    "visited_at": "2026-11-23 16:57:21 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "TSHd0791930": {
+    "pid": "TSHd0791930",
+    "name": "Lawyer (Patna)",
+    "location": "Patna",
+    "age": 30,
+    "visited_at": "2026-11-23 16:55:33 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
+  },
+  "4SHv7375088": {
+    "pid": "4SHv7375088",
+    "name": "Tanya Gupta",
+    "location": "Milano",
+    "age": 30,
+    "visited_at": "2026-11-23 16:55:38 IST",
+    "channel": "Dual-Channel Trueview + Batch API",
+    "session": "5-Batch Beacon Watch (Batch 1)"
   }
 }

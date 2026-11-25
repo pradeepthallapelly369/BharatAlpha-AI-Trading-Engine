@@ -31,89 +31,54 @@ SESSION_FILE = os.path.join(DATA_DIR, 'shaadi_session.json')
 AUTO_REPLIES_FILE = os.path.join(DATA_DIR, 'shaadi_auto_replies.json')
 WHATSAPP_QUEUE_FILE = os.path.join(SERVICE_DIR, 'whatsapp_outbox_queue.json')
 WHATSAPP_DISPATCHED_FILE = os.path.join(DATA_DIR, 'whatsapp_dispatched.json')
+ACCEPTED_DUMP_FILE = os.path.join(DATA_DIR, 'inbox_accepted_live_dump.json')
+PHONE_DIR_FILE = os.path.join(DATA_DIR, 'shaadi_phone_directory.json')
+MASTER_FILE = os.path.join(DATA_DIR, 'shaadi_outreach_master.json')
+
+MIRROR_DATA_DIRS = [
+    '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data',
+    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data',
+    '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data'
+]
+
+def save_json_with_mirrors(filepath, data):
+    save_json(filepath, data)
+    fname = os.path.basename(filepath)
+    for mdir in MIRROR_DATA_DIRS:
+        if os.path.exists(mdir):
+            try:
+                save_json(os.path.join(mdir, fname), data)
+            except Exception:
+                pass
+
+def trigger_portal_build():
+    build_script = '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py'
+    if not os.path.exists(build_script):
+        build_script = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py'
+    if os.path.exists(build_script):
+        try:
+            import subprocess
+            subprocess.run([sys.executable, build_script], check=True)
+            log("✓ Portals and WhatsApp CRM regenerated successfully!")
+        except Exception as e:
+            log(f"Error rebuilding portal: {e}")
 SENT_REGISTRY_FILE = os.path.join(DATA_DIR, 'whatsapp_sent_registry.json')
 BRIDGE_SENT_REGISTRY_FILE = os.path.join(SERVICE_DIR, 'whatsapp_sent_registry.json')
 
-def load_sent_registry():
-    candidates = [
-        SENT_REGISTRY_FILE,
-        BRIDGE_SENT_REGISTRY_FILE,
-        '/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
-        '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json',
-        '/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
-        '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json'
-    ]
-    for fpath in candidates:
-        if os.path.exists(fpath):
-            try:
-                with open(fpath, 'r', encoding='utf-8') as f:
-                    return json.load(f)
-            except Exception:
-                pass
-    return {'phones': {}, 'profile_ids': {}, 'updated_at': datetime.now().isoformat()}
-
-def save_sent_registry(reg):
-    reg['updated_at'] = datetime.now().isoformat()
-    all_paths = [
-        SENT_REGISTRY_FILE,
-        BRIDGE_SENT_REGISTRY_FILE,
-        '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json',
-        '/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
-        '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json',
-        '/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry.json'
-    ]
-    for fpath in set(all_paths):
-        try:
-            os.makedirs(os.path.dirname(fpath), exist_ok=True)
-            with open(fpath, 'w', encoding='utf-8') as f:
-                json.dump(reg, f, indent=2, ensure_ascii=False)
-        except Exception:
-            pass
-
-def is_already_sent_history(phone=None, pid=None):
-    reg = load_sent_registry()
-    wa_dispatched = load_json(WHATSAPP_DISPATCHED_FILE, default={})
-    queue = load_json(WHATSAPP_QUEUE_FILE, default=[])
-    if not isinstance(queue, list):
-        queue = []
-
-    # Check PID
-    if pid:
-        pid_clean = str(pid).strip()
-        pid_digits = ''.join(c for c in pid_clean if c.isdigit())
-        if pid_clean in wa_dispatched and wa_dispatched[pid_clean].get('status') in ['WhatsApp Dispatched', 'Replied']:
-            return True, f"PID {pid_clean} dispatched in whatsapp_dispatched.json"
-        if pid_clean in reg.get('profile_ids', {}):
-            return True, f"PID {pid_clean} in sent_registry"
-        if pid_digits and len(pid_digits) >= 6:
-            if any(pid_digits in k and wa_dispatched[k].get('status') in ['WhatsApp Dispatched', 'Replied'] for k in wa_dispatched.keys()):
-                return True, f"PID digits {pid_digits} dispatched in whatsapp_dispatched.json"
-            if pid_digits in reg.get('profile_ids', {}):
-                return True, f"PID digits {pid_digits} in sent_registry"
-        for q_item in queue:
-            if str(q_item.get('candidate_id', '')).strip() == pid_clean:
-                return True, f"PID {pid_clean} currently in outbox queue"
-
-    # Check Phone
-    if phone:
-        digits = ''.join(c for c in str(phone) if c.isdigit())
-        phone10 = digits[-10:] if len(digits) >= 10 else digits
-        phone12 = '91' + phone10
-        if phone10 in reg.get('phones', {}) or phone12 in reg.get('phones', {}):
-            return True, f"Phone +{phone12} in sent_registry"
-        for dpid, dinfo in wa_dispatched.items():
-            if dinfo.get('status') in ['WhatsApp Dispatched', 'Replied']:
-                dp = str(dinfo.get('phone', ''))
-                dp_digits = ''.join(c for c in dp if c.isdigit())
-                if dp_digits[-10:] == phone10:
-                    return True, f"Phone +{phone12} in whatsapp_dispatched under {dpid}"
-        for q_item in queue:
-            qp = str(q_item.get('phone', ''))
-            qp_digits = ''.join(c for c in qp if c.isdigit())
-            if qp_digits[-10:] == phone10:
-                return True, f"Phone +{phone12} currently in outbox queue"
-
-    return False, ""
+SENT_REGISTRY_FILES = [
+    SENT_REGISTRY_FILE,
+    BRIDGE_SENT_REGISTRY_FILE,
+    '/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
+    '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json',
+    '/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry.json',
+    '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json'
+]
+SENT_REGISTRY_BACKUPS = [
+    '/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry_master_backup.json',
+    '/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry_master_backup.json',
+    '/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry_master_backup.json',
+    '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry_master_backup.json'
+]
 
 LOG_FILE = os.path.join(LOG_DIR, 'inbound_auto_daemon.log')
 
@@ -123,7 +88,7 @@ def log(msg):
     print(line)
     try:
         with open(LOG_FILE, 'a', encoding='utf-8') as f:
-            f.write(line + '\n')
+            f.write(line + chr(10))
     except Exception:
         pass
 
@@ -137,16 +102,213 @@ def load_json(filepath, default=None):
         log(f'Error loading {filepath}: {e}')
         return default if default is not None else {}
 
-def save_json(filepath, data):
+def atomic_save_json(filepath, data):
     try:
-        with open(filepath, 'w', encoding='utf-8') as f:
+        os.makedirs(os.path.dirname(os.path.abspath(filepath)), exist_ok=True)
+        tmp_path = f"{filepath}.tmp.{os.getpid()}.{int(time.time()*1000)}"
+        with open(tmp_path, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, filepath)
+        return True
     except Exception as e:
-        log(f'Error saving {filepath}: {e}')
+        log(f'Error atomic saving {filepath}: {e}')
+        return False
 
+def save_json(filepath, data):
+    return atomic_save_json(filepath, data)
+
+def load_sent_registry():
+    best_reg = {'phones': {}, 'profile_ids': {}, 'updated_at': datetime.now().isoformat()}
+    max_count = 0
+
+    candidates = list(dict.fromkeys(SENT_REGISTRY_FILES + SENT_REGISTRY_BACKUPS))
+    for fpath in candidates:
+        if os.path.exists(fpath):
+            try:
+                with open(fpath, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                    if isinstance(data, dict):
+                        p_count = len(data.get('phones', {}))
+                        if p_count > max_count:
+                            max_count = p_count
+                            best_reg = data
+            except Exception as e:
+                log(f"Notice: Failed to load registry candidate {fpath}: {e}")
+
+    # Auto-heal any empty/missing live files if best_reg is populated
+    if max_count >= 200:
+        for fpath in SENT_REGISTRY_FILES:
+            try:
+                if not os.path.exists(fpath) or os.path.getsize(fpath) < 100:
+                    atomic_save_json(fpath, best_reg)
+            except Exception:
+                pass
+
+    if 'phones' not in best_reg: best_reg['phones'] = {}
+    if 'profile_ids' not in best_reg: best_reg['profile_ids'] = {}
+
+    return best_reg
+
+def save_sent_registry(reg):
+    if not isinstance(reg, dict):
+        log("CRITICAL: save_sent_registry called with non-dict. Aborting save.")
+        return
+
+    # Anti-shrinkage protection
+    current_reg = load_sent_registry()
+    curr_phones = current_reg.get('phones', {})
+    curr_pids = current_reg.get('profile_ids', {})
+
+    new_phones = reg.setdefault('phones', {})
+    new_pids = reg.setdefault('profile_ids', {})
+
+    if len(new_phones) < len(curr_phones):
+        log(f"PROTECTION: Incoming registry ({len(new_phones)}) < disk registry ({len(curr_phones)}). Merging.")
+        for k, v in curr_phones.items():
+            if k not in new_phones:
+                new_phones[k] = v
+        for k, v in curr_pids.items():
+            if k not in new_pids:
+                new_pids[k] = v
+        reg['phones'] = new_phones
+        reg['profile_ids'] = new_pids
+
+    reg['updated_at'] = datetime.now().isoformat()
+
+    all_paths = list(dict.fromkeys(SENT_REGISTRY_FILES + SENT_REGISTRY_BACKUPS))
+    for fpath in all_paths:
+        try:
+            atomic_save_json(fpath, reg)
+        except Exception as e:
+            log(f"Notice: Failed saving registry to {fpath}: {e}")
+
+def is_already_sent_history(phone=None, pid=None):
+    reg = load_sent_registry()
+    wa_dispatched = load_json(WHATSAPP_DISPATCHED_FILE, default={})
+    queue = load_json(WHATSAPP_QUEUE_FILE, default=[])
+    if not isinstance(queue, list):
+        queue = []
+
+    phone_dir_path = os.path.join(DATA_DIR, "shaadi_phone_directory.json")
+    phone_dir = load_json(phone_dir_path, default={})
+
+    # Helper to check if an entry in sent_registry is actually delivered
+    def is_reg_delivered(entry):
+        if not entry or not isinstance(entry, dict):
+            return False
+        st = str(entry.get("status", "")).lower()
+        if st in ["queued", "queued_for_dispatch", "pending"]:
+            return False
+        return entry.get("send_count", 0) > 0 or entry.get("message_id") not in [None, "", "queued"]
+
+    # Check PID across ALL sources
+    if pid:
+        pid_clean = str(pid).strip()
+        pid_digits = "".join(c for c in pid_clean if c.isdigit())
+
+        # 1. wa_dispatched (ONLY if genuinely dispatched, not merely queued)
+        if pid_clean in wa_dispatched:
+            st = str(wa_dispatched[pid_clean].get("status", "unknown")).lower()
+            if st not in ["queued", "queued_for_dispatch", "pending"]:
+                return True, f"PID {pid_clean} in whatsapp_dispatched.json (status: {st})"
+            # If merely queued, check if currently sitting in active outbox queue
+            if any(str(q.get("candidate_id", "")).strip() == pid_clean for q in queue):
+                return True, f"PID {pid_clean} currently in outbox queue"
+
+        # 2. Sent registry profile_ids
+        if pid_clean in reg.get("profile_ids", {}):
+            assoc_p = reg["profile_ids"][pid_clean]
+            assoc_entry = reg.get("phones", {}).get(assoc_p, {}) or reg.get("phones", {}).get("91" + assoc_p, {})
+            if is_reg_delivered(assoc_entry):
+                return True, f"PID {pid_clean} delivered in sent_registry"
+
+        # 3. Digit match in wa_dispatched or sent_registry
+        if pid_digits and len(pid_digits) >= 6:
+            for k, v in wa_dispatched.items():
+                if pid_digits in k:
+                    st = str(v.get("status", "")).lower()
+                    if st not in ["queued", "queued_for_dispatch", "pending"]:
+                        return True, f"PID digits {pid_digits} in whatsapp_dispatched under {k} (status: {v.get("status")})"
+            if pid_digits in reg.get("profile_ids", {}):
+                assoc_p = reg["profile_ids"][pid_digits]
+                assoc_entry = reg.get("phones", {}).get(assoc_p, {}) or reg.get("phones", {}).get("91" + assoc_p, {})
+                if is_reg_delivered(assoc_entry):
+                    return True, f"PID digits {pid_digits} delivered in sent_registry"
+
+        # 4. Outbox queue
+        for q_item in queue:
+            if str(q_item.get("candidate_id", "")).strip() == pid_clean:
+                return True, f"PID {pid_clean} currently in outbox queue"
+
+        # 5. shaadi_phone_directory
+        for p10, pinfo in phone_dir.items():
+            if isinstance(pinfo, dict) and str(pinfo.get("pid", "")).strip() == pid_clean:
+                st = str(pinfo.get("status", "")).lower()
+                if st in ["whatsapp dispatched", "replied", "sent", "inbound whatsapp lead"]:
+                    assoc_entry = reg.get("phones", {}).get(p10, {}) or reg.get("phones", {}).get("91" + p10, {})
+                    if is_reg_delivered(assoc_entry):
+                        return True, f"PID {pid_clean} delivered in shaadi_phone_directory.json"
+
+    # Check Phone across ALL sources
+    if phone:
+        digits = "".join(c for c in str(phone) if c.isdigit())
+        phone10 = digits[-10:] if len(digits) >= 10 else digits
+        phone12 = "91" + phone10
+
+        # 1. Sent registry
+        p_entry = reg.get("phones", {}).get(phone10) or reg.get("phones", {}).get(phone12)
+        if is_reg_delivered(p_entry):
+            return True, f"Phone +{phone12} delivered in sent_registry"
+
+        # 2. wa_dispatched
+        for dpid, dinfo in wa_dispatched.items():
+            dp = str(dinfo.get("phone", ""))
+            dp_digits = "".join(c for c in dp if c.isdigit())
+            if dp_digits[-10:] == phone10:
+                st = str(dinfo.get("status", "unknown")).lower()
+                if st not in ["queued", "queued_for_dispatch", "pending"]:
+                    return True, f"Phone +{phone12} in whatsapp_dispatched under {dpid} (status: {st})"
+                if any("".join(c for c in str(q.get("phone", "")) if c.isdigit())[-10:] == phone10 for q in queue):
+                    return True, f"Phone +{phone12} currently in outbox queue"
+
+        # 3. Outbox queue
+        for q_item in queue:
+            qp = str(q_item.get("phone", ""))
+            qp_digits = "".join(c for c in qp if c.isdigit())
+            if qp_digits[-10:] == phone10:
+                return True, f"Phone +{phone12} currently in outbox queue"
+
+        # 4. shaadi_phone_directory
+        pinfo = phone_dir.get(phone10) or phone_dir.get(phone12)
+        if pinfo and isinstance(pinfo, dict):
+            st = str(pinfo.get("status", "")).lower()
+            if st in ["whatsapp dispatched", "replied", "sent", "inbound whatsapp lead"]:
+                if is_reg_delivered(p_entry):
+                    return True, f"Phone +{phone12} delivered in shaadi_phone_directory.json"
+
+        # 5. Fallback bridge log scan (recent log entries)
+        bridge_log_paths = [
+            os.path.join(LOG_DIR, "whatsapp_bridge.log"),
+            "/home/upc/pradeep-workspace/logs/whatsapp_bridge.log",
+            "/home/upc/every_thing_claude/logs/whatsapp_bridge.log"
+        ]
+        for lp in bridge_log_paths:
+            if os.path.exists(lp):
+                try:
+                    with open(lp, "r", encoding="utf-8", errors="ignore") as lf:
+                        lf.seek(max(0, os.path.getsize(lp) - 2000000))
+                        content = lf.read()
+                        if f"Dispatched to +{phone10} successfully" in content or f"Dispatched to +{phone12} successfully" in content:
+                            return True, f"Phone +{phone12} found confirmed dispatched in {os.path.basename(lp)}"
+                except Exception:
+                    pass
+
+    return False, ""
 
 SC_PATTERNS = re.compile(
-    r'\b(?:'
+    r'(?:'
     r'sc|st|scheduled\s*caste|scheduled\s*tribe|'
     r'madiga|mala|adi\s*dravida|adi\s*andhra|adi\s*karnataka|chamar|jatav|valmiki|'
     r'meghwal|mahar|dalit|matang|paraiyar|pallan|chakkiliyan|arunthathiyar|'
@@ -154,7 +316,7 @@ SC_PATTERNS = re.compile(
     r'namasudra|rajbanshi|poundra|sunri|bagdi|lohar|ghasi|musahar|dusadh|bhuiya|'
     r'meena|bhil|gond|santhal|munda|oraon|khasi|garo|mizo|naga|boroboro|bodo|'
     r'lambada|banjara|sugali|yerukula|yanadi|chenchu|koya'
-    r')\b',
+    r')',
     re.IGNORECASE
 )
 
@@ -209,7 +371,7 @@ def get_headers(token, app_key):
         'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
     }
 
-def fetch_live_accepted(member_id, token, app_key, max_pages=12):
+def fetch_live_accepted(member_id, token, app_key, max_pages=25):
     all_accepted = []
     seen_ids = set()
     for page in range(1, max_pages + 1):
@@ -245,20 +407,39 @@ def fetch_live_accepted(member_id, token, app_key, max_pages=12):
     return all_accepted
 
 def check_chat_replies_status(member_id, target_pid, token, app_key):
-    url = f'https://ww4.shaadi.com/api/messages/{member_id}?recipient_ids={target_pid}&type=unified'
-    req = urllib.request.Request(url, headers=get_headers(token, app_key), method='GET')
+    url = f"https://ww4.shaadi.com/api/messages/{member_id}?recipient_ids={target_pid}&type=unified"
+    req = urllib.request.Request(url, headers=get_headers(token, app_key), method="GET")
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode('utf-8')).get('data', {}).get(target_pid, {})
-            msgs = data.get('messages', [])
-            sent_replies = [m for m in msgs if m.get('from') == member_id and m.get('type') == 'chat']
-            her_msgs = [m for m in msgs if m.get('from') == target_pid]
-            latest_inbound_id = her_msgs[0].get('message_id') if her_msgs else ''
-            latest_inbound_type = her_msgs[0].get('type', 'chat') if her_msgs else 'chat'
-            return len(sent_replies) > 0, latest_inbound_id, latest_inbound_type, msgs
+            data = json.loads(resp.read().decode("utf-8")).get("data", {}).get(target_pid, {})
+            msgs = data.get("messages", [])
+            sent_replies = [m for m in msgs if m.get("from") == member_id and m.get("type") == "chat"]
+            her_msgs = [m for m in msgs if m.get("from") == target_pid]
+            latest_inbound_id = her_msgs[0].get("message_id") if her_msgs else ""
+            latest_inbound_type = her_msgs[0].get("type", "chat") if her_msgs else "chat"
+
+            def get_ts(m):
+                return str(m.get("time") or m.get("sent_time") or m.get("action_time") or "0")
+
+            latest_sent_ts = max((get_ts(m) for m in sent_replies), default="0")
+            latest_her_ts = max((get_ts(m) for m in her_msgs), default="0")
+
+            if her_msgs:
+                # We have replied ONLY IF our latest sent chat is NEWER than her latest message
+                has_replied = (latest_sent_ts >= latest_her_ts and latest_sent_ts != "0")
+                return has_replied, latest_inbound_id, latest_inbound_type, msgs
+            else:
+                # If she has not sent any message yet (accepted without message), check if we already sent our acceptance follow-up
+                has_replied = any(
+                    ("8886551138" in (m.get("message_text") or "") or
+                     "WhatsApp" in (m.get("message_text") or "") or
+                     "positive response" in (m.get("message_text") or ""))
+                    for m in sent_replies
+                )
+                return has_replied, "", "chat", msgs
     except Exception as e:
-        log(f'Error checking chat status for {target_pid}: {e}')
-        return False, '', 'chat', []
+        log(f"Error checking chat status for {target_pid}: {e}")
+        return False, "", "chat", []
 
 def mark_message_as_read(member_id, target_pid, msg_id, msg_type, token, app_key):
     if not msg_id:
@@ -331,12 +512,12 @@ def unmask_contact_details(member_id, target_pid, token, app_key):
         return '', ''
 
 def queue_whatsapp_message(phone, name, pid, message):
-    clean_phone = ''.join(c for c in phone if c.isdigit())
+    clean_phone = "".join(c for c in phone if c.isdigit())
     if len(clean_phone) < 10:
         log(f"Notice: Invalid or incomplete phone number '{phone}' for {name} ({pid}), skipping queue.")
         return False
     if len(clean_phone) == 10:
-        clean_phone = '91' + clean_phone
+        clean_phone = "91" + clean_phone
     phone10 = clean_phone[-10:]
 
     # STRICT ONCE-ONLY DEDUPLICATION CHECK
@@ -350,20 +531,22 @@ def queue_whatsapp_message(phone, name, pid, message):
         queue = []
 
     for item in queue:
-        item_phone = ''.join(c for c in str(item.get('phone', '')) if c.isdigit())
-        if item_phone[-10:] == phone10 or item.get('candidate_id') == pid:
+        item_phone = "".join(c for c in str(item.get("phone", "")) if c.isdigit())
+        if item_phone[-10:] == phone10 or (pid and item.get("candidate_id") == pid):
             log(f"Message already in active WhatsApp queue for {name} (+{clean_phone}), skipping.")
             return False
 
+    now_iso = datetime.now().isoformat()
+
     queue.append({
-        'phone': clean_phone,
-        'name': name,
-        'candidate_id': pid,
-        'message': message,
-        'timestamp': datetime.now().isoformat()
+        "phone": clean_phone,
+        "name": name,
+        "candidate_id": pid,
+        "message": message,
+        "timestamp": now_iso
     })
     save_json(WHATSAPP_QUEUE_FILE, queue)
-    log(f"-> QUEUED AUTONOMOUS WHATSAPP MESSAGE for {name} ({pid}) at +{clean_phone}")
+    log(f"-> QUEUED AUTONOMOUS WHATSAPP MESSAGE for {name} ({pid}) at +{clean_phone} into active outbox queue")
     return True
 
 def run_inbound_cycle():
@@ -381,9 +564,15 @@ def run_inbound_cycle():
 
     wa_dispatched = load_json(WHATSAPP_DISPATCHED_FILE, default={})
     shaadi_replies = load_json(AUTO_REPLIES_FILE, default={})
+    accepted_dump = load_json(ACCEPTED_DUMP_FILE, default={})
+    phone_dir = load_json(PHONE_DIR_FILE, default={})
+    master = load_json(MASTER_FILE, default=[])
+    master_by_pid = {r.get('Profile_ID') or r.get('PID'): r for r in master if (r.get('Profile_ID') or r.get('PID'))}
 
-    accepted_items = fetch_live_accepted(member_id, token, app_key)
+    accepted_items = fetch_live_accepted(member_id, token, app_key, max_pages=35)
     log(f'Scanned live inbox: found {len(accepted_items)} accepted connections.')
+
+    needs_portal_rebuild = False
 
     for item in accepted_items:
         pb = item.get('profileBrief', {})
@@ -393,11 +582,28 @@ def run_inbound_cycle():
         target_pid = conn.get('to') or conn.get('from') or brief_id
         if target_pid == member_id:
             target_pid = conn.get('from') or brief_id
+        if not target_pid:
+            continue
 
-        name = pb.get('Name', {}).get('displayName') or target_pid
+        name_obj = pb.get('Name', {})
+        name = name_obj.get('displayName') if isinstance(name_obj, dict) else (str(name_obj) if name_obj else target_pid)
         posted_by = item.get('account', {}).get('posted_by', '')
         caste = pb.get('caste', '')
         sub_caste = pb.get('sub_caste', '')
+        age = pb.get('age', 26)
+        height = pb.get('height', '5ft 4in')
+        city = pb.get('location', {}).get('city', '') if isinstance(pb.get('location'), dict) else ''
+        state = pb.get('location', {}).get('state', '') if isinstance(pb.get('location'), dict) else ''
+        income = pb.get('education_and_career', {}).get('annual_income', '') if isinstance(pb.get('education_and_career'), dict) else ''
+        occupation = pb.get('education_and_career', {}).get('occupation', '') if isinstance(pb.get('education_and_career'), dict) else ''
+        education = pb.get('education_and_career', {}).get('education', '') if isinstance(pb.get('education_and_career'), dict) else ''
+
+        photo = pb.get('photo', '')
+        if not photo:
+            pdetails = item.get('photo_details', {})
+            photos = pdetails.get('photos', [])
+            if photos and isinstance(photos, list):
+                photo = photos[0].get('medium') or photos[0].get('small') or ''
 
         # STRICT SC/ST EXCLUSION GATE:
         if is_sc_st(pb):
@@ -415,7 +621,7 @@ def run_inbound_cycle():
 
             if 'Parent' in posted_by or 'Guardian' in posted_by:
                 chat_msg = (
-                    "Hello!\n\n"
+                    "Hello Uncle & Aunty,\n\n"
                     "Thank you so much for your kind and positive response.\n\n"
                     "We are truly glad you connected with my profile and would love to take this conversation forward.\n\n"
                     f"Since messages on the portal can sometimes experience notification delays, we would be delighted to connect directly on WhatsApp / Phone: {my_whatsapp}.\n\n"
@@ -425,7 +631,7 @@ def run_inbound_cycle():
                 )
             else:
                 first_name = name.split()[0] if name else ''
-                greeting = f'Hello {first_name}!' if first_name else 'Hello!'
+                greeting = f'Hi {first_name},' if first_name else 'Hello!'
                 chat_msg = (
                     f"{greeting}\n\n"
                     "Thank you for your kind and positive response.\n\n"
@@ -447,92 +653,247 @@ def run_inbound_cycle():
                 }
                 save_json(AUTO_REPLIES_FILE, shaadi_replies)
 
-        # 2. WHATSAPP AUTO-DISPATCH
-        # Check PID against full sent history
-        already_sent_pid, pid_reason = is_already_sent_history(pid=target_pid)
-        if already_sent_pid:
-            continue
+        # 2. AUTOMATIC CONTACT UNMASKING & WHATSAPP CRM SYNCHRONIZATION
+        # Unmasking accepted members costs 0 credits (100% free mutual exchange)
+        existing_in_dump = accepted_dump.get(target_pid, {})
+        dump_contact = existing_in_dump.get('contact', {})
+        existing_phone = dump_contact.get('clean_phone') or dump_contact.get('mobile')
+        existing_email = dump_contact.get('email')
 
-        log(f'Processing WhatsApp dispatch for: {name} ({target_pid})')
-        mobile, email = unmask_contact_details(member_id, target_pid, token, app_key)
-        if not mobile and brief_id and brief_id != target_pid:
-            mobile, email = unmask_contact_details(member_id, brief_id, token, app_key)
+        mobile = ''
+        email = ''
 
-        if not mobile:
-            # Fallback: Extract 10-digit Indian mobile from chat / connect messages
-            for m in msgs:
-                txt = m.get('message_text') or m.get('message') or ''
-                matches = re.findall(r'[6-9]\d{9}', txt)
-                if matches:
-                    mobile = matches[0]
-                    log(f'-> Extracted phone +91 {mobile} from message text of {name} ({target_pid})')
-                    break
+        if not existing_phone:
+            unmasked_mob, unmasked_email = unmask_contact_details(member_id, target_pid, token, app_key)
+            if not unmasked_mob and brief_id and brief_id != target_pid:
+                unmasked_mob, unmasked_email = unmask_contact_details(member_id, brief_id, token, app_key)
 
-        if not mobile:
-            log(f'Notice: No mobile number available for {name} ({target_pid}).')
-            continue
+            if not unmasked_mob:
+                # Fallback: Extract from inbound messages (never our own sent messages)
+                my_digits = ''.join(c for c in my_whatsapp if c.isdigit())[-10:]
+                for m in msgs:
+                    if m.get('from') == member_id:
+                        continue
+                    txt = m.get('message_text') or m.get('message') or ''
+                    matches = re.findall(r'[6-9]\d{9}', txt)
+                    valid_cand_phones = [ph for ph in matches if ph != my_digits]
+                    if valid_cand_phones:
+                        unmasked_mob = valid_cand_phones[0]
+                        log(f'-> Extracted phone +91 {unmasked_mob} from inbound message of {name} ({target_pid})')
+                        break
 
-        log(f'-> Unmasked verified phone for {name}: +91 {mobile} (Email: {email})')
+            mobile = unmasked_mob or ''
+            email = unmasked_email or ''
+        else:
+            mobile = existing_phone
+            email = existing_email or ''
 
-        # STRICT ONCE-ONLY CHECK ON UNMASKED MOBILE
-        already_sent_phone, phone_reason = is_already_sent_history(phone=mobile, pid=target_pid)
-        if already_sent_phone:
-            log(f'🛑 [STRICT DEDUPLICATION] Contact +91 {mobile} for {name} ({target_pid}) was ALREADY sent in history ({phone_reason}). Never sending again.')
-            clean_digits = ''.join(c for c in mobile if c.isdigit())
-            p10 = clean_digits[-10:]
-            wa_dispatched[target_pid] = {
-                'name': name,
-                'phone': '91' + p10,
+        clean_digits = ''.join(c for c in str(mobile) if c.isdigit())
+        clean_p = clean_digits[-10:] if len(clean_digits) >= 10 else ''
+
+        # Update accepted_dump
+        item['contact'] = {
+            'mobile': mobile,
+            'clean_phone': clean_p,
+            'email': email,
+            'unmasked_at': datetime.now().isoformat()
+        }
+        accepted_dump[target_pid] = item
+
+        # Ingest into shaadi_phone_directory.json
+        crm_changed = False
+        if clean_p and len(clean_p) == 10:
+            if clean_p not in phone_dir:
+                phone_dir[clean_p] = {
+                    'phone': clean_p,
+                    'full_phone': f'+91 {clean_p}',
+                    'name': name,
+                    'pid': target_pid,
+                    'email': email,
+                    'source': 'accepted_connection',
+                    'status': 'Accepted Connection',
+                    'sent_at': datetime.now().isoformat(),
+                    'message_id': 'accepted_connect',
+                    'profile_url': f'https://my.shaadi.com/profile?profileid={target_pid}',
+                    'photo': photo,
+                    'age': age,
+                    'city': city,
+                    'state': state,
+                    'income': income,
+                    'education': education,
+                    'occupation': occupation,
+                    'caste': caste,
+                    'subcaste': sub_caste
+                }
+                crm_changed = True
+                log(f'✓ [AUTO-CRM] Automatically added accepted member: {name} (+91 {clean_p}) to WhatsApp CRM!')
+            else:
+                entry = phone_dir[clean_p]
+                if not entry.get('photo') and photo:
+                    entry['photo'] = photo
+                    crm_changed = True
+                if not entry.get('email') and email:
+                    entry['email'] = email
+                    crm_changed = True
+        else:
+            key = f"PID_{target_pid}"
+            if key not in phone_dir:
+                phone_dir[key] = {
+                    'phone': '',
+                    'full_phone': 'Shaadi Portal Connect',
+                    'name': name,
+                    'pid': target_pid,
+                    'email': email,
+                    'source': 'accepted_connection_chat_only',
+                    'status': 'Accepted Connection (Chat Only)',
+                    'sent_at': datetime.now().isoformat(),
+                    'message_id': 'accepted_connect',
+                    'profile_url': f'https://my.shaadi.com/profile?profileid={target_pid}',
+                    'photo': photo,
+                    'age': age,
+                    'city': city,
+                    'state': state,
+                    'income': income,
+                    'education': education,
+                    'occupation': occupation,
+                    'caste': caste
+                }
+                crm_changed = True
+                log(f'✓ [AUTO-CRM] Automatically added accepted chat-only member: {name} ({target_pid}) to WhatsApp CRM!')
+
+        # Sync back to shaadi_outreach_master.json
+        m_rec = master_by_pid.get(target_pid)
+        new_rec = None
+        if m_rec:
+            if m_rec.get('Response_Status') != 'Accepted':
+                m_rec['Response_Status'] = 'Accepted'
+                m_rec['Delivery_Status'] = 'Accepted'
+                crm_changed = True
+            if clean_p and not m_rec.get('Phone'):
+                m_rec['Phone'] = f'+91 {clean_p}'
+                m_rec['Clean_Phone'] = clean_p
+                crm_changed = True
+            if email and not m_rec.get('Email'):
+                m_rec['Email'] = email
+                crm_changed = True
+        else:
+            new_rec = {
+                'PID': target_pid,
+                'Profile_ID': target_pid,
+                'Full_Name': name,
+                'Name': name,
+                'age': age,
+                'Age': age,
+                'Height': height,
+                'Annual_Salary': income,
+                'Income': income,
+                'City': city,
+                'Location': city,
+                'State': state,
+                'Education': education,
+                'Occupation': occupation,
+                'Caste': caste,
+                'Subcaste': sub_caste,
+                'Response_Status': 'Accepted',
+                'Delivery_Status': 'Accepted',
+                'Phone': f'+91 {clean_p}' if clean_p else '',
+                'Clean_Phone': clean_p,
+                'Email': email,
                 'email': email,
-                'profile_id': target_pid,
-                'queued_at': datetime.now().isoformat(),
-                'status': 'already_sent_in_history'
+                'Photo_Thumbnail': photo,
+                'Profile_URL': f'https://my.shaadi.com/profile?profileid={target_pid}',
+                'Batch': 'Accepted',
+                'Outreach_Timestamp': datetime.now().isoformat()
             }
-            save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
-            continue
+            master.append(new_rec)
+            master_by_pid[target_pid] = new_rec
+            crm_changed = True
 
-        wa_template = templates.get('whatsapp_intro')
-        if not wa_template:
-            wa_template = (
-                'Hello!\n\n'
-                'This is Pradeep Thallapelly from Shaadi.com.\n\n'
-                'You can view my complete profile here:\n'
-                '🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n'
-                'Thank you so much for your kind response and for suggesting we take the conversation forward. '
-                'Reaching out directly here on WhatsApp as messages on the portal can often experience delays.\n\n'
-                'I am a Senior Data Engineer based in Hyderabad (working remotely). '
-                'Would be delighted to share any additional details you or your family might need, '
-                'or arrange a convenient time for an introductory call.\n\n'
-                'Looking forward to speaking with you and your family!\n\n'
-                'Warm regards,\nPradeep Thallapelly'
-            )
+        if crm_changed:
+            needs_portal_rebuild = True
 
-        wa_template = re.sub(r'\b(namasthe|namaste|namaskaram)\b', 'Hello', wa_template, flags=re.IGNORECASE)
+        # 3. AUTONOMOUS WHATSAPP QUEUEING (Strict Once-Only on verified 10-digit number)
+        if clean_p and len(clean_p) == 10:
+            already_sent_phone, phone_reason = is_already_sent_history(phone=clean_p, pid=target_pid)
+            if already_sent_phone:
+                continue
 
-        queued_ok = queue_whatsapp_message(mobile, name, target_pid, wa_template)
-        if queued_ok:
-            clean_phone = ''.join(c for c in mobile if c.isdigit())
-            if len(clean_phone) == 10:
-                clean_phone = '91' + clean_phone
-            p10 = clean_phone[-10:]
+            # Determine recipient context & sanitize name
+            target_rec = m_rec if m_rec else new_rec
+            cand_posted = (target_rec.get('posted_by') if target_rec else '') or item.get('account', {}).get('posted_by', '') or 'Self'
+            posted_lower = cand_posted.lower()
+            is_parent = any(k in posted_lower for k in ['parent', 'guardian', 'father', 'mother'])
+            is_sibling = any(k in posted_lower for k in ['sibling', 'brother', 'sister'])
+            
+            clean_name = re.sub(r'^(Dr\.|Dr|Mr\.|Mr|Ms\.|Ms|Mrs\.|Mrs)\s+', '', name or '', flags=re.IGNORECASE).strip()
+            is_code = bool(re.match(r'^(?:SH|MSH|DSH|NSH)?[a-zA-Z0-9]{7,15}$', clean_name, re.IGNORECASE))
+            first_name = clean_name.split()[0].capitalize() if clean_name and not is_code and clean_name.lower() != 'unknown' else None
 
-            wa_dispatched[target_pid] = {
-                'name': name,
-                'phone': clean_phone,
-                'email': email,
-                'profile_id': target_pid,
-                'queued_at': datetime.now().isoformat(),
-                'status': 'queued',
-                'message': wa_template
-            }
-            save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
-            log(f'Successfully queued WhatsApp message for {name} ({target_pid}) at +{clean_phone}.')
-            if sync_contact_to_crm:
-                try:
-                    sync_contact_to_crm(mobile, pid=target_pid, name=name, email=email, status='Queued', rebuild=True)
-                    log(f'✓ Auto-synced {name} (+{clean_phone}) into WhatsApp CRM & rebuilt dashboards!')
-                except Exception as e_sync:
-                    log(f'Notice: Error syncing to WhatsApp CRM: {e_sync}')
+            if is_parent:
+                cand_ref = f"{first_name}’s" if first_name else "your daughter’s"
+                wa_template = (
+                    f"Hello Uncle & Aunty,\n\n"
+                    f"This is Pradeep Thallapelly reaching out regarding {cand_ref} profile on Shaadi.com ({target_pid}).\n\n"
+                    f"You can view my complete profile here:\n"
+                    f"🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n"
+                    f"Thank you so much for your kind response and for accepting our connection! "
+                    f"Reaching out directly on WhatsApp as portal messages can often experience delay.\n\n"
+                    f"I am a Senior Data Architect based in Hyderabad (working 100% remote with an enterprise firm). "
+                    f"Coming from a cultured Telugu family with Warangal roots, we would be delighted to share our family details, horoscope, or arrange a convenient time for an introductory call.\n\n"
+                    f"Looking forward to speaking with you and your family!\n\n"
+                    f"Warm regards,\nPradeep Thallapelly"
+                )
+            elif is_sibling:
+                cand_ref = f"{first_name}’s" if first_name else "your sister’s"
+                wa_template = (
+                    f"Hello,\n\n"
+                    f"This is Pradeep Thallapelly reaching out regarding your sister {cand_ref} profile on Shaadi.com ({target_pid}).\n\n"
+                    f"You can view my complete profile here:\n"
+                    f"🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n"
+                    f"Thank you for accepting the connection! Would love to connect and introduce our families to take this forward.\n\n"
+                    f"Warm regards,\nPradeep Thallapelly"
+                )
+            else:
+                salutation = f"Hi {first_name}," if first_name else "Hello,"
+                wa_template = (
+                    f"{salutation}\n\n"
+                    f"This is Pradeep Thallapelly reaching out regarding our connection on Shaadi.com ({target_pid}).\n\n"
+                    f"You can view my complete profile here:\n"
+                    f"🔗 https://my.shaadi.com/profile?profileid=MSHj5543545\n\n"
+                    f"Thank you so much for accepting the connection! Reaching out directly on WhatsApp as portal messages can often experience delay.\n\n"
+                    f"I am a Senior Data Architect based in Hyderabad (working 100% remote). "
+                    f"Would love to connect and arrange a convenient time to speak.\n\n"
+                    f"Looking forward to connecting!\n\n"
+                    f"Warm regards,\nPradeep Thallapelly"
+                )
+
+            if 'namaste' in wa_template.lower() or 'namasthe' in wa_template.lower():
+                wa_template = re.sub(r'\b(namaste|namasthe)\b Uncle & Aunty', 'Hello Uncle & Aunty', wa_template, flags=re.IGNORECASE)
+                wa_template = re.sub(r'\b(namaste|namasthe)\b', 'Hello', wa_template, flags=re.IGNORECASE)
+            assert 'namaste' not in wa_template.lower() and 'namasthe' not in wa_template.lower(), "FATAL: Namaste in WhatsApp template!"
+
+            queued_ok = queue_whatsapp_message(clean_p, name, target_pid, wa_template)
+            if queued_ok:
+                wa_dispatched[target_pid] = {
+                    'name': name,
+                    'phone': '91' + clean_p,
+                    'email': email,
+                    'profile_id': target_pid,
+                    'queued_at': datetime.now().isoformat(),
+                    'status': 'queued',
+                    'message': wa_template
+                }
+                save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
+                log(f'Successfully queued WhatsApp message for {name} ({target_pid}) at +91 {clean_p}.')
+
+    # Rebuild portal if any new accepted profiles were added or updated
+    if needs_portal_rebuild:
+        save_json_with_mirrors(ACCEPTED_DUMP_FILE, accepted_dump)
+        save_json_with_mirrors(PHONE_DIR_FILE, phone_dir)
+        save_json_with_mirrors(MASTER_FILE, master)
+        log('🔨 Rebuilding Central Portal & WhatsApp CRM Dashboards with newly accepted profiles...')
+        trigger_portal_build()
+        log('🎉 [AUTO-CRM] WhatsApp CRM & portals successfully rebuilt!')
 
 def main():
     parser = argparse.ArgumentParser(description='Shaadi Inbound Auto-Responder Daemon')

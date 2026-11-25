@@ -393,7 +393,7 @@ async function collectLiveMetrics() {
 collectLiveMetrics();
 
 // Refresh cached metrics every 3 seconds
-setInterval(collectLiveMetrics, 3000);
+setInterval(collectLiveMetrics, 15000);
 
 // MIME type map
 const MIME_TYPES = {

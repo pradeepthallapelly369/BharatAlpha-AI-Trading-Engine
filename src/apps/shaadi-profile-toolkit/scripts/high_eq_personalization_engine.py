@@ -46,13 +46,14 @@ def clean_first_name(raw_name):
 def clean_occupation(occ):
     if not occ: return ''
     occ = re.sub(r'\(.*?\)', '', occ).strip()
+    if any(k in occ.lower() for k in ['not working', 'non working', 'unemployed', 'homemaker', 'seeking job', 'looking for job', 'none', 'null', 'others', 'other']):
+        return ''
     if 'Software Developer / Programmer' in occ: return 'Software Developer'
     if 'Sr. Manager / Manager' in occ: return 'Senior Manager'
     if 'Consultant / Supervisor / Team Leads' in occ: return 'Management Consultant'
     if 'Mechanical / Production Engineer' in occ: return 'Mechanical Engineer'
     if 'Software Professional' in occ: return 'Software Engineer'
     if ' / ' in occ: occ = occ.split(' / ')[0].strip()
-    if occ.lower() in ['others', 'other', 'null', 'none']: return 'Professional'
     return occ
 
 def clean_college(col):
@@ -108,6 +109,8 @@ def extract_career_hook(occ, comp, edu):
         return "Spearheading an enterprise takes bold vision, resilience, and independent leadership that I have immense respect for."
     if any(k in combo for k in ['professor', 'scientist', 'researcher', 'academic', 'faculty', 'phd']):
         return "A commitment to higher academic inquiry, intellectual rigor, and knowledge creation is something I deeply value."
+    if any(k in combo for k in ['not working', 'non working', 'homemaker', 'seeking job', 'none']):
+        return "A grounded foundation in education, cultured family values, and humility are qualities I hold in the highest personal regard."
     if any(k in combo for k in ['software', 'developer', 'engineer', 'tech', 'data', 'cloud', 'ai', 'devops', 'product manager']):
         return "Coming from an enterprise technology architecture background myself, I truly respect the dedication and creative problem-solving that engineering demands."
     return "Your focused professional trajectory and commitment to excellence in your field genuinely stood out."
@@ -177,8 +180,12 @@ def generate_high_eq_personalized_note(c):
             role_desc = f"her work as {article} {occ_clean} in {loc_str}"
         elif occ_clean:
             role_desc = f"her professional journey as {article} {occ_clean}"
+        elif edu_clean and loc_str:
+            role_desc = f"her educational background in {edu_clean} in {loc_str}"
+        elif edu_clean:
+            role_desc = f"her educational background in {edu_clean}"
         else:
-            role_desc = "her admirable trajectory"
+            role_desc = "her grounded perspective and admirable journey"
 
         p1 = f"Hello, I came across {target_sister} profile on Shaadi.com,"
         p2 = f"I was really inspired learning about {role_desc}.{bio_praise}"

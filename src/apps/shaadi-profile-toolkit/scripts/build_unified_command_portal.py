@@ -28,17 +28,22 @@ CLAUDE_DATA_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/
 
 OUT_PORTAL_PATHS = [
     os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html'),
+    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/shaadi_portal.html'),
     os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/index.html'),
     os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/dashboard.html'),
     '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html',
+    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/shaadi_portal.html',
     '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/index.html',
     '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/dashboard.html',
     '/home/upc/Documents/Shaadi_Suite_Portal.html',
+    '/home/upc/Documents/shaadi_portal.html',
     '/home/upc/Documents/dashboard.html',
     os.path.join(WORKSPACE_ROOT, 'Shaadi_Suite_Portal.html'),
+    os.path.join(WORKSPACE_ROOT, 'shaadi_portal.html'),
     os.path.join(WORKSPACE_ROOT, 'dashboard.html'),
     os.path.join(WORKSPACE_ROOT, 'index.html'),
     '/home/upc/every_thing_claude/Shaadi_Suite_Portal.html',
+    '/home/upc/every_thing_claude/shaadi_portal.html',
     '/home/upc/every_thing_claude/dashboard.html',
     '/home/upc/every_thing_claude/index.html'
 ]
@@ -93,6 +98,8 @@ def main():
     wd = load_json('whatsapp_dispatched.json', {})
     ar = load_json('shaadi_auto_replies.json', {})
     leads = load_json('shaadi_inbound_warm_leads.json', [])
+    accepted_dump = load_json('inbox_accepted_live_dump.json', {})
+    accepted_pids = set(accepted_dump.keys()) if isinstance(accepted_dump, dict) else set()
     excluded_pids = set(load_json('goud_excluded_pids.json', []))
 
     upcoming_list = upcoming_data.get('active_200', []) if isinstance(upcoming_data, dict) else upcoming_data
@@ -139,10 +146,11 @@ def main():
         if not pid and prof.get('Profile_ID'):
             pid = prof.get('Profile_ID')
         name = pinfo.get('name') or prof.get('Full_Name') or (f"Contact {clean_p}" if clean_p else "Lead")
-        photo = prof.get('Photo_Thumbnail') or (prof.get('Photo_List', [''])[0] if prof.get('Photo_List') else '')
+        photo = pinfo.get('photo') or prof.get('Photo_Thumbnail') or (prof.get('Photo_List', [''])[0] if prof.get('Photo_List') else '')
 
         # Tag recent reply
         is_recent_reply = clean_p in vip_recent_phones or pinfo.get('status') == 'replied'
+        is_accepted = 'accepted' in str(pinfo.get('source', '')).lower() or 'accepted' in str(pinfo.get('status', '')).lower() or prof.get('Response_Status') == 'Accepted'
 
         item = {
             'pid': pid,
@@ -152,6 +160,8 @@ def main():
             'display_phone': f"+91 {clean_p}" if len(clean_p) == 10 else ph_raw,
             'email': pinfo.get('email', '') or prof.get('email', ''),
             'status': 'Replied' if is_recent_reply else (pinfo.get('status', 'WhatsApp Dispatched')),
+            'source': pinfo.get('source', ''),
+            'is_accepted': is_accepted,
             'is_recent_vip': clean_p in vip_recent_phones,
             'dispatched_at': pinfo.get('sent_at', ''),
             'photo': photo,
@@ -208,7 +218,7 @@ def main():
             cohorts.append('TELUGU_10_15')
         if pid in tall_elite_pids:
             cohorts.append('TALL_ELITE')
-        if r.get('Response_Status') == 'Accepted' or pid in ar:
+        if r.get('Response_Status') == 'Accepted' or pid in ar or pid in accepted_pids:
             cohorts.append('ACCEPTED')
         if pid in upcoming_pids:
             cohorts.append('STANDBY')
@@ -393,7 +403,7 @@ def main():
     json_wa_leads = json.dumps(wa_leads, ensure_ascii=False)
     json_candidates = json.dumps(candidates_list, ensure_ascii=False)
     # Recent 250 beacons for radar tab
-    recent_beacons = beacons[:250] if isinstance(beacons, list) else []
+    recent_beacons = beacons[:250] if isinstance(beacons, list) else list(beacons.values())[:250] if isinstance(beacons, dict) else []
     json_beacons = json.dumps(recent_beacons, ensure_ascii=False)
     json_leads = json.dumps(leads if isinstance(leads, list) else list(leads.values()) if isinstance(leads, dict) else [], ensure_ascii=False)
 
@@ -402,7 +412,7 @@ def main():
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>💍 Shaadi Elite AI • Centralized Command & Matchmaking App</title>
+  <title>💍 Shaadi Portal • Centralized Command & Matchmaking App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -489,7 +499,7 @@ def main():
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-base font-bold font-display tracking-tight text-white">Shaadi Elite AI</h1>
+          <h1 class="text-base font-bold font-display tracking-tight text-white">Shaadi Portal</h1>
           <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase tracking-wider">Central v4.0</span>
           <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ALL PIPELINES LIVE
@@ -532,8 +542,8 @@ def main():
 
     <!-- RIGHT ACTION PILLS -->
     <div class="flex items-center gap-3">
-      <a href="/partner_search_executive_dashboard.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Open Executive Decision Intelligence & BI Cockpit">
-        <span>📊 Executive Analytics</span>
+      <a href="/analysis_portal.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Open Analysis Portal (Executive Decision Intelligence & BI Cockpit)">
+        <span>📊 Analysis Portal</span>
       </a>
       <div id="metaCooldownPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 font-mono">
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
@@ -610,6 +620,8 @@ def main():
             <span>Showing <strong id="waLeadsCountText" class="text-white">{wa_leads_count}</strong> Contacts</span>
             <div class="flex items-center gap-2">
               <button onclick="filterWaStatus('ALL')" class="wa-status-btn font-semibold text-emerald-400">All</button>
+              <span>&bull;</span>
+              <button onclick="filterWaStatus('Accepted')" class="wa-status-btn hover:text-emerald-300 font-semibold">Accepted (202)</button>
               <span>&bull;</span>
               <button onclick="filterWaStatus('Replied')" class="wa-status-btn hover:text-white">Replied</button>
               <span>&bull;</span>
@@ -1026,6 +1038,7 @@ def main():
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h4 class="text-xs font-bold text-white truncate group-hover:text-emerald-300 transition">${{l.name}}</h4>
+                  ${{l.is_accepted ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30">ACCEPTED</span>' : ''}}
                   ${{isVip ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">REPLIED</span>' : ''}}
                   <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/5 text-slate-400">${{l.pid || 'Lead'}}</span>
                 </div>
@@ -1157,8 +1170,13 @@ def main():
     }}
 
     function filterWaStatus(st) {{
-      if (st === 'ALL') renderWaCards(WA_LEADS);
-      else renderWaCards(WA_LEADS.filter(l => l.status.includes(st)));
+      if (st === 'ALL') {{
+        renderWaCards(WA_LEADS);
+      }} else if (st === 'Accepted') {{
+        renderWaCards(WA_LEADS.filter(l => l.is_accepted || (l.status && l.status.toLowerCase().includes('accepted')) || (l.source && l.source.toLowerCase().includes('accepted'))));
+      }} else {{
+        renderWaCards(WA_LEADS.filter(l => l.status && l.status.includes(st)));
+      }}
     }}
 
     // TAB 2: CURATED COHORTS EXPLORER LOGIC
