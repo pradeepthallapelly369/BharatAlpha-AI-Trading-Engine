@@ -1195,196 +1195,228 @@
       "dispatched_at": "2026-11-25 04:19:31 IST"
     },
     "ySH28614479": {
-      "connect_status": "quota_exceeded: limit_exceeded",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:19:53 IST"
+      "dispatched_at": "2026-11-25 04:19:53 IST",
+      "connect_sent_at": "2026-11-26 17:31:53 IST"
     },
     "KSHq8993497": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:20:18 IST"
+      "dispatched_at": "2026-11-25 04:20:18 IST",
+      "connect_sent_at": "2026-11-26 17:05:09 IST"
     },
     "7SHz2644477": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:20:40 IST"
+      "dispatched_at": "2026-11-25 04:20:40 IST",
+      "connect_sent_at": "2026-11-26 17:05:45 IST"
     },
     "0SHd8122959": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:21:07 IST"
+      "dispatched_at": "2026-11-25 04:21:07 IST",
+      "connect_sent_at": "2026-11-26 17:06:12 IST"
     },
     "vSH43229120": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:21:28 IST"
+      "dispatched_at": "2026-11-25 04:21:28 IST",
+      "connect_sent_at": "2026-11-26 17:06:36 IST"
     },
     "YSH28666831": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:21:53 IST"
+      "dispatched_at": "2026-11-25 04:21:53 IST",
+      "connect_sent_at": "2026-11-26 17:07:07 IST"
     },
     "8SHd6629174": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:22:15 IST"
+      "dispatched_at": "2026-11-25 04:22:15 IST",
+      "connect_sent_at": "2026-11-26 17:07:33 IST"
     },
     "XSH90202124": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:22:38 IST"
+      "dispatched_at": "2026-11-25 04:22:38 IST",
+      "connect_sent_at": "2026-11-26 17:08:09 IST"
     },
     "OSH13286724": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:23:03 IST"
+      "dispatched_at": "2026-11-25 04:23:03 IST",
+      "connect_sent_at": "2026-11-26 17:08:35 IST"
     },
     "CSH29247519": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:23:25 IST"
+      "dispatched_at": "2026-11-25 04:23:25 IST",
+      "connect_sent_at": "2026-11-26 17:09:02 IST"
     },
     "eSHa3139399": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:23:50 IST"
+      "dispatched_at": "2026-11-25 04:23:50 IST",
+      "connect_sent_at": "2026-11-26 17:09:28 IST"
     },
     "1SHo4805650": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:24:13 IST"
+      "dispatched_at": "2026-11-25 04:24:13 IST",
+      "connect_sent_at": "2026-11-26 17:10:01 IST"
     },
     "pSH89838675": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:24:36 IST"
+      "dispatched_at": "2026-11-25 04:24:36 IST",
+      "connect_sent_at": "2026-11-26 17:10:27 IST"
     },
     "mSH28369371": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:25:41 IST"
+      "dispatched_at": "2026-11-25 04:25:41 IST",
+      "connect_sent_at": "2026-11-26 17:10:58 IST"
     },
     "ySH00117193": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:26:07 IST"
+      "dispatched_at": "2026-11-25 04:26:07 IST",
+      "connect_sent_at": "2026-11-26 17:11:22 IST"
     },
     "tSH15884903": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:26:32 IST"
+      "dispatched_at": "2026-11-25 04:26:32 IST",
+      "connect_sent_at": "2026-11-26 17:11:53 IST"
     },
     "HSH31433693": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:26:54 IST"
+      "dispatched_at": "2026-11-25 04:26:54 IST",
+      "connect_sent_at": "2026-11-26 17:12:18 IST"
     },
     "FSH54531139": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:27:16 IST"
+      "dispatched_at": "2026-11-25 04:27:16 IST",
+      "connect_sent_at": "2026-11-26 17:32:19 IST"
     },
     "5SH07055838": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:27:41 IST"
+      "dispatched_at": "2026-11-25 04:27:41 IST",
+      "connect_sent_at": "2026-11-26 17:12:42 IST"
     },
     "zSH75590660": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:28:06 IST"
+      "dispatched_at": "2026-11-25 04:28:06 IST",
+      "connect_sent_at": "2026-11-26 17:13:08 IST"
     },
     "7SH45385003": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:28:31 IST"
+      "dispatched_at": "2026-11-25 04:28:31 IST",
+      "connect_sent_at": "2026-11-26 17:32:55 IST"
     },
     "DSH63425260": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:28:56 IST"
+      "dispatched_at": "2026-11-25 04:28:56 IST",
+      "connect_sent_at": "2026-11-26 17:13:43 IST"
     },
     "FSHv3959483": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:29:16 IST"
+      "dispatched_at": "2026-11-25 04:29:16 IST",
+      "connect_sent_at": "2026-11-26 17:33:29 IST"
     },
     "ISH15475497": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:29:41 IST"
+      "dispatched_at": "2026-11-25 04:29:41 IST",
+      "connect_sent_at": "2026-11-26 17:14:06 IST"
     },
     "TSH68296726": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:30:05 IST"
+      "dispatched_at": "2026-11-25 04:30:05 IST",
+      "connect_sent_at": "2026-11-26 17:14:38 IST"
     },
     "6SH20649065": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:30:31 IST"
+      "dispatched_at": "2026-11-25 04:30:31 IST",
+      "connect_sent_at": "2026-11-26 17:34:05 IST"
     },
     "OSH14646851": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:30:52 IST"
+      "dispatched_at": "2026-11-25 04:30:52 IST",
+      "connect_sent_at": "2026-11-26 17:15:02 IST"
     },
     "SSHb6487041": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:31:16 IST"
+      "dispatched_at": "2026-11-25 04:31:16 IST",
+      "connect_sent_at": "2026-11-26 17:34:27 IST"
     },
     "7SH78464561": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:32:21 IST"
+      "dispatched_at": "2026-11-25 04:32:21 IST",
+      "connect_sent_at": "2026-11-26 17:34:54 IST"
     },
     "YSH76475850": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:32:42 IST"
+      "dispatched_at": "2026-11-25 04:32:42 IST",
+      "connect_sent_at": "2026-11-26 17:15:30 IST"
     },
     "9SH50099158": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:33:07 IST"
+      "dispatched_at": "2026-11-25 04:33:07 IST",
+      "connect_sent_at": "2026-11-26 17:35:21 IST"
     },
     "OSH53342666": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:33:30 IST"
+      "dispatched_at": "2026-11-25 04:33:30 IST",
+      "connect_sent_at": "2026-11-26 17:35:50 IST"
     },
     "YSHf5402317": {
       "connect_status": "skipped_quota",
@@ -1393,64 +1425,74 @@
       "dispatched_at": "2026-11-25 04:33:50 IST"
     },
     "8SHo9444155": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:34:16 IST"
+      "dispatched_at": "2026-11-25 04:34:16 IST",
+      "connect_sent_at": "2026-11-26 17:36:17 IST"
     },
     "WSH23384601": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:34:42 IST"
+      "dispatched_at": "2026-11-25 04:34:42 IST",
+      "connect_sent_at": "2026-11-26 17:36:48 IST"
     },
     "dSH89346653": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:35:05 IST"
+      "dispatched_at": "2026-11-25 04:35:05 IST",
+      "connect_sent_at": "2026-11-26 17:37:23 IST"
     },
     "ISHd0338652": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:35:30 IST"
+      "dispatched_at": "2026-11-25 04:35:30 IST",
+      "connect_sent_at": "2026-11-26 17:37:56 IST"
     },
     "4SHe4096557": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:35:55 IST"
+      "dispatched_at": "2026-11-25 04:35:55 IST",
+      "connect_sent_at": "2026-11-26 17:16:17 IST"
     },
     "eSHw1996667": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:36:18 IST"
+      "dispatched_at": "2026-11-25 04:36:18 IST",
+      "connect_sent_at": "2026-11-26 17:38:23 IST"
     },
     "1SHj8251097": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:36:41 IST"
+      "dispatched_at": "2026-11-25 04:36:41 IST",
+      "connect_sent_at": "2026-11-26 17:38:55 IST"
     },
     "NSH23631585": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:37:01 IST"
+      "dispatched_at": "2026-11-25 04:37:01 IST",
+      "connect_sent_at": "2026-11-26 17:39:26 IST"
     },
     "ISH25297685": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:37:26 IST"
+      "dispatched_at": "2026-11-25 04:37:26 IST",
+      "connect_sent_at": "2026-11-26 17:39:59 IST"
     },
     "xSH17854062": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:37:48 IST"
+      "dispatched_at": "2026-11-25 04:37:48 IST",
+      "connect_sent_at": "2026-11-26 17:40:33 IST"
     },
     "5SHb1123435": {
       "connect_status": "skipped_quota",
@@ -1459,526 +1501,613 @@
       "dispatched_at": "2026-11-25 04:38:52 IST"
     },
     "OSHp4945317": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:39:11 IST"
+      "dispatched_at": "2026-11-25 04:39:11 IST",
+      "connect_sent_at": "2026-11-26 17:41:23 IST"
     },
     "hSHk3963824": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:39:33 IST"
+      "dispatched_at": "2026-11-25 04:39:33 IST",
+      "connect_sent_at": "2026-11-26 17:41:53 IST"
     },
     "7SH73345147": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:39:59 IST"
+      "dispatched_at": "2026-11-25 04:39:59 IST",
+      "connect_sent_at": "2026-11-26 17:42:18 IST"
     },
     "XSH66044832": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:40:23 IST"
+      "dispatched_at": "2026-11-25 04:40:23 IST",
+      "connect_sent_at": "2026-11-26 17:16:40 IST"
     },
     "ASHd0772440": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:40:42 IST"
+      "dispatched_at": "2026-11-25 04:40:42 IST",
+      "connect_sent_at": "2026-11-26 17:42:48 IST"
     },
     "JSH10347752": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:41:02 IST"
+      "dispatched_at": "2026-11-25 04:41:02 IST",
+      "connect_sent_at": "2026-11-26 17:43:18 IST"
     },
     "oSH88558728": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:41:22 IST"
+      "dispatched_at": "2026-11-25 04:41:22 IST",
+      "connect_sent_at": "2026-11-26 17:43:53 IST"
     },
     "TSH47564470": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:41:42 IST"
+      "dispatched_at": "2026-11-25 04:41:42 IST",
+      "connect_sent_at": "2026-11-26 17:44:28 IST"
     },
     "jSH39511835": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:42:07 IST"
+      "dispatched_at": "2026-11-25 04:42:07 IST",
+      "connect_sent_at": "2026-11-26 17:17:05 IST"
     },
     "PSHk2664583": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:42:30 IST"
+      "dispatched_at": "2026-11-25 04:42:30 IST",
+      "connect_sent_at": "2026-11-26 17:44:58 IST"
     },
     "3SH21536409": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:42:54 IST"
+      "dispatched_at": "2026-11-25 04:42:54 IST",
+      "connect_sent_at": "2026-11-26 17:45:24 IST"
     },
     "FSH41257373": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:43:14 IST"
+      "dispatched_at": "2026-11-25 04:43:14 IST",
+      "connect_sent_at": "2026-11-26 17:45:50 IST"
     },
     "1SH73092982": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:43:37 IST"
+      "dispatched_at": "2026-11-25 04:43:37 IST",
+      "connect_sent_at": "2026-11-26 17:46:25 IST"
     },
     "hSHb1297050": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:44:02 IST"
+      "dispatched_at": "2026-11-25 04:44:02 IST",
+      "connect_sent_at": "2026-11-26 17:17:37 IST"
     },
     "cSH32551765": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:45:17 IST"
+      "dispatched_at": "2026-11-25 04:45:17 IST",
+      "connect_sent_at": "2026-11-26 17:18:13 IST"
     },
     "2SHt6480001": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:45:39 IST"
+      "dispatched_at": "2026-11-25 04:45:39 IST",
+      "connect_sent_at": "2026-11-26 17:18:37 IST"
     },
     "BSHf2860225": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:46:05 IST"
+      "dispatched_at": "2026-11-25 04:46:05 IST",
+      "connect_sent_at": "2026-11-26 17:46:57 IST"
     },
     "HSH96087870": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:46:30 IST"
+      "dispatched_at": "2026-11-25 04:46:30 IST",
+      "connect_sent_at": "2026-11-26 17:47:27 IST"
     },
     "9SH44615541": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:46:49 IST"
+      "dispatched_at": "2026-11-25 04:46:49 IST",
+      "connect_sent_at": "2026-11-26 17:19:13 IST"
     },
     "oSH14476038": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:47:10 IST"
+      "dispatched_at": "2026-11-25 04:47:10 IST",
+      "connect_sent_at": "2026-11-26 17:19:41 IST"
     },
     "7SHb4196188": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:47:31 IST"
+      "dispatched_at": "2026-11-25 04:47:31 IST",
+      "connect_sent_at": "2026-11-26 17:47:50 IST"
     },
     "zSH49615682": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:47:51 IST"
+      "dispatched_at": "2026-11-25 04:47:51 IST",
+      "connect_sent_at": "2026-11-26 17:48:24 IST"
     },
     "FSH69733112": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:48:14 IST"
+      "dispatched_at": "2026-11-25 04:48:14 IST",
+      "connect_sent_at": "2026-11-26 17:48:53 IST"
     },
     "CSHf7715216": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:48:34 IST"
+      "dispatched_at": "2026-11-25 04:48:34 IST",
+      "connect_sent_at": "2026-11-26 17:49:26 IST"
     },
     "7SH30319701": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:48:54 IST"
+      "dispatched_at": "2026-11-25 04:48:54 IST",
+      "connect_sent_at": "2026-11-26 17:49:51 IST"
     },
     "jSHb9507498": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:49:19 IST"
+      "dispatched_at": "2026-11-25 04:49:19 IST",
+      "connect_sent_at": "2026-11-26 17:50:23 IST"
     },
     "LSH00999697": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:49:43 IST"
+      "dispatched_at": "2026-11-25 04:49:43 IST",
+      "connect_sent_at": "2026-11-26 17:50:52 IST"
     },
     "PSH46719881": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:50:09 IST"
+      "dispatched_at": "2026-11-25 04:50:09 IST",
+      "connect_sent_at": "2026-11-26 17:51:16 IST"
     },
     "wSHw9775633": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:50:33 IST"
+      "dispatched_at": "2026-11-25 04:50:33 IST",
+      "connect_sent_at": "2026-11-26 17:51:46 IST"
     },
     "OSH23113242": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:51:48 IST"
+      "dispatched_at": "2026-11-25 04:51:48 IST",
+      "connect_sent_at": "2026-11-26 17:52:16 IST"
     },
     "USHx4542512": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:52:11 IST"
+      "dispatched_at": "2026-11-25 04:52:11 IST",
+      "connect_sent_at": "2026-11-26 17:52:38 IST"
     },
     "9SHj1937582": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:52:30 IST"
+      "dispatched_at": "2026-11-25 04:52:30 IST",
+      "connect_sent_at": "2026-11-26 17:53:06 IST"
     },
     "sSH33886882": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:52:57 IST"
+      "dispatched_at": "2026-11-25 04:52:57 IST",
+      "connect_sent_at": "2026-11-26 17:20:09 IST"
     },
     "KSH21019658": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:53:19 IST"
+      "dispatched_at": "2026-11-25 04:53:19 IST",
+      "connect_sent_at": "2026-11-26 17:53:29 IST"
     },
     "pSH38724472": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:53:38 IST"
+      "dispatched_at": "2026-11-25 04:53:38 IST",
+      "connect_sent_at": "2026-11-26 17:54:01 IST"
     },
     "hSHe1805282": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:53:59 IST"
+      "dispatched_at": "2026-11-25 04:53:59 IST",
+      "connect_sent_at": "2026-11-26 17:54:25 IST"
     },
     "FSH37300057": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:54:19 IST"
+      "dispatched_at": "2026-11-25 04:54:19 IST",
+      "connect_sent_at": "2026-11-26 17:54:47 IST"
     },
     "OSHg9152970": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:54:44 IST"
+      "dispatched_at": "2026-11-25 04:54:44 IST",
+      "connect_sent_at": "2026-11-26 17:55:21 IST"
     },
     "4SHc3441287": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:55:04 IST"
+      "dispatched_at": "2026-11-25 04:55:04 IST",
+      "connect_sent_at": "2026-11-26 17:55:48 IST"
     },
     "hSH99368517": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:55:26 IST"
+      "dispatched_at": "2026-11-25 04:55:26 IST",
+      "connect_sent_at": "2026-11-26 17:56:09 IST"
     },
     "1SH01435000": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:55:51 IST"
+      "dispatched_at": "2026-11-25 04:55:51 IST",
+      "connect_sent_at": "2026-11-26 17:20:39 IST"
     },
     "KSH86583327": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:56:12 IST"
+      "dispatched_at": "2026-11-25 04:56:12 IST",
+      "connect_sent_at": "2026-11-26 17:56:33 IST"
     },
     "LSH67186168": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:56:38 IST"
+      "dispatched_at": "2026-11-25 04:56:38 IST",
+      "connect_sent_at": "2026-11-26 17:57:02 IST"
     },
     "sSHj6359183": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:57:03 IST"
+      "dispatched_at": "2026-11-25 04:57:03 IST",
+      "connect_sent_at": "2026-11-26 17:57:34 IST"
     },
     "jSH66700153": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:58:18 IST"
+      "dispatched_at": "2026-11-25 04:58:18 IST",
+      "connect_sent_at": "2026-11-26 17:57:56 IST"
     },
     "6SH56633157": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:58:40 IST"
+      "dispatched_at": "2026-11-25 04:58:40 IST",
+      "connect_sent_at": "2026-11-26 17:21:09 IST"
     },
     "9SH73659093": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:59:03 IST"
+      "dispatched_at": "2026-11-25 04:59:03 IST",
+      "connect_sent_at": "2026-11-26 17:58:18 IST"
     },
     "ESH04317312": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:59:26 IST"
+      "dispatched_at": "2026-11-25 04:59:26 IST",
+      "connect_sent_at": "2026-11-26 17:58:42 IST"
     },
     "eSH44209690": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 04:59:50 IST"
+      "dispatched_at": "2026-11-25 04:59:50 IST",
+      "connect_sent_at": "2026-11-26 17:59:17 IST"
     },
     "8SH37564018": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:00:10 IST"
+      "dispatched_at": "2026-11-25 05:00:10 IST",
+      "connect_sent_at": "2026-11-26 17:59:48 IST"
     },
     "kSH59009128": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:00:32 IST"
+      "dispatched_at": "2026-11-25 05:00:32 IST",
+      "connect_sent_at": "2026-11-26 18:00:13 IST"
     },
     "4SH76578339": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:00:57 IST"
+      "dispatched_at": "2026-11-25 05:00:57 IST",
+      "connect_sent_at": "2026-11-26 18:00:46 IST"
     },
     "9SH25650364": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:01:21 IST"
+      "dispatched_at": "2026-11-25 05:01:21 IST",
+      "connect_sent_at": "2026-11-26 18:01:09 IST"
     },
     "QSH93087694": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:01:46 IST"
+      "dispatched_at": "2026-11-25 05:01:46 IST",
+      "connect_sent_at": "2026-11-26 18:01:36 IST"
     },
     "zSH14035079": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:02:13 IST"
+      "dispatched_at": "2026-11-25 05:02:13 IST",
+      "connect_sent_at": "2026-11-26 18:02:03 IST"
     },
     "VSH97149322": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:02:38 IST"
+      "dispatched_at": "2026-11-25 05:02:38 IST",
+      "connect_sent_at": "2026-11-26 18:02:36 IST"
     },
     "aSH64778363": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:03:03 IST"
+      "dispatched_at": "2026-11-25 05:03:03 IST",
+      "connect_sent_at": "2026-11-26 18:03:00 IST"
     },
     "nSH06837867": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:03:28 IST"
+      "dispatched_at": "2026-11-25 05:03:28 IST",
+      "connect_sent_at": "2026-11-26 17:21:40 IST"
     },
     "tSH65305776": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:03:48 IST"
+      "dispatched_at": "2026-11-25 05:03:48 IST",
+      "connect_sent_at": "2026-11-26 18:03:34 IST"
     },
     "0SHt9897192": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:04:52 IST"
+      "dispatched_at": "2026-11-25 05:04:52 IST",
+      "connect_sent_at": "2026-11-26 18:04:09 IST"
     },
     "2SH96327754": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:05:12 IST"
+      "dispatched_at": "2026-11-25 05:05:12 IST",
+      "connect_sent_at": "2026-11-26 17:22:14 IST"
     },
     "VSH10407600": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:05:37 IST"
+      "dispatched_at": "2026-11-25 05:05:37 IST",
+      "connect_sent_at": "2026-11-26 18:04:37 IST"
     },
     "tSHa6233382": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:06:01 IST"
+      "dispatched_at": "2026-11-25 05:06:01 IST",
+      "connect_sent_at": "2026-11-26 18:05:13 IST"
     },
     "8SH27671372": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:06:24 IST"
+      "dispatched_at": "2026-11-25 05:06:24 IST",
+      "connect_sent_at": "2026-11-26 18:05:48 IST"
     },
     "ASH84033070": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:06:43 IST"
+      "dispatched_at": "2026-11-25 05:06:43 IST",
+      "connect_sent_at": "2026-11-26 18:06:10 IST"
     },
     "qSH25480044": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:07:08 IST"
+      "dispatched_at": "2026-11-25 05:07:08 IST",
+      "connect_sent_at": "2026-11-26 18:06:33 IST"
     },
     "4SHf8892492": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:07:29 IST"
+      "dispatched_at": "2026-11-25 05:07:29 IST",
+      "connect_sent_at": "2026-11-26 17:22:49 IST"
     },
     "vSH63566245": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:07:51 IST"
+      "dispatched_at": "2026-11-25 05:07:51 IST",
+      "connect_sent_at": "2026-11-26 18:07:08 IST"
     },
     "GSHt9454454": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:08:14 IST"
+      "dispatched_at": "2026-11-25 05:08:14 IST",
+      "connect_sent_at": "2026-11-26 18:07:34 IST"
     },
     "7SHn8631057": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:08:37 IST"
+      "dispatched_at": "2026-11-25 05:08:37 IST",
+      "connect_sent_at": "2026-11-26 18:08:07 IST"
     },
     "3SH75808784": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:08:55 IST"
+      "dispatched_at": "2026-11-25 05:08:55 IST",
+      "connect_sent_at": "2026-11-26 18:08:38 IST"
     },
     "nSHg5253151": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:09:16 IST"
+      "dispatched_at": "2026-11-25 05:09:16 IST",
+      "connect_sent_at": "2026-11-26 18:09:07 IST"
     },
     "qSH45067756": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:09:39 IST"
+      "dispatched_at": "2026-11-25 05:09:39 IST",
+      "connect_sent_at": "2026-11-26 18:09:35 IST"
     },
     "cSH07967414": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:09:59 IST"
+      "dispatched_at": "2026-11-25 05:09:59 IST",
+      "connect_sent_at": "2026-11-26 18:10:07 IST"
     },
     "4SH18899328": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:11:14 IST"
+      "dispatched_at": "2026-11-25 05:11:14 IST",
+      "connect_sent_at": "2026-11-26 18:10:39 IST"
     },
     "1SHb5766429": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:11:38 IST"
+      "dispatched_at": "2026-11-25 05:11:38 IST",
+      "connect_sent_at": "2026-11-26 18:11:01 IST"
     },
     "7SH11707261": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:11:59 IST"
+      "dispatched_at": "2026-11-25 05:11:59 IST",
+      "connect_sent_at": "2026-11-26 18:11:30 IST"
     },
     "5SHt4682072": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:12:20 IST"
+      "dispatched_at": "2026-11-25 05:12:20 IST",
+      "connect_sent_at": "2026-11-26 17:23:18 IST"
     },
     "xSH05147321": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:12:44 IST"
+      "dispatched_at": "2026-11-25 05:12:44 IST",
+      "connect_sent_at": "2026-11-26 18:11:56 IST"
     },
     "3SH46100695": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:13:06 IST"
+      "dispatched_at": "2026-11-25 05:13:06 IST",
+      "connect_sent_at": "2026-11-26 18:12:28 IST"
     },
     "3SH46915506": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:13:26 IST"
+      "dispatched_at": "2026-11-25 05:13:26 IST",
+      "connect_sent_at": "2026-11-26 18:12:58 IST"
     },
     "1SHn6075106": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:13:52 IST"
+      "dispatched_at": "2026-11-25 05:13:52 IST",
+      "connect_sent_at": "2026-11-26 18:13:23 IST"
     },
     "lSHc7574672": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:14:18 IST"
+      "dispatched_at": "2026-11-25 05:14:18 IST",
+      "connect_sent_at": "2026-11-26 18:13:49 IST"
     },
     "xSHi4752454": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:14:42 IST"
+      "dispatched_at": "2026-11-25 05:14:42 IST",
+      "connect_sent_at": "2026-11-26 18:14:11 IST"
     },
     "lSH45752529": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:15:09 IST"
+      "dispatched_at": "2026-11-25 05:15:09 IST",
+      "connect_sent_at": "2026-11-26 18:14:39 IST"
     },
     "bSHk0998012": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:15:34 IST"
+      "dispatched_at": "2026-11-25 05:15:34 IST",
+      "connect_sent_at": "2026-11-26 18:15:06 IST"
     },
     "3SH24865478": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:15:59 IST"
+      "dispatched_at": "2026-11-25 05:15:59 IST",
+      "connect_sent_at": "2026-11-26 18:15:42 IST"
     },
     "XSH02562044": {
       "connect_status": "skipped_quota",
@@ -2083,10 +2212,11 @@
       "dispatched_at": "2026-11-25 05:23:07 IST"
     },
     "QSH49456341": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:24:19 IST"
+      "dispatched_at": "2026-11-25 05:24:19 IST",
+      "connect_sent_at": "2026-11-26 17:23:44 IST"
     },
     "3SH78216070": {
       "connect_status": "skipped_quota",
@@ -2131,334 +2261,389 @@
       "dispatched_at": "2026-11-25 05:27:03 IST"
     },
     "4SH40093806": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:27:28 IST"
+      "dispatched_at": "2026-11-25 05:27:28 IST",
+      "connect_sent_at": "2026-11-26 18:26:21 IST"
     },
     "9SHc8973750": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:27:52 IST"
+      "dispatched_at": "2026-11-25 05:27:52 IST",
+      "connect_sent_at": "2026-11-26 18:26:46 IST"
     },
     "xSH34800274": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:28:12 IST"
+      "dispatched_at": "2026-11-25 05:28:12 IST",
+      "connect_sent_at": "2026-11-26 18:27:16 IST"
     },
     "pSH32656623": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:28:33 IST"
+      "dispatched_at": "2026-11-25 05:28:33 IST",
+      "connect_sent_at": "2026-11-26 18:27:41 IST"
     },
     "sSHm9538424": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:28:52 IST"
+      "dispatched_at": "2026-11-25 05:28:52 IST",
+      "connect_sent_at": "2026-11-26 17:24:12 IST"
     },
     "3SH05519810": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:29:17 IST"
+      "dispatched_at": "2026-11-25 05:29:17 IST",
+      "connect_sent_at": "2026-11-26 18:28:12 IST"
     },
     "pSH82355074": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:29:44 IST"
+      "dispatched_at": "2026-11-25 05:29:44 IST",
+      "connect_sent_at": "2026-11-26 18:28:42 IST"
     },
     "0SH46448579": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:30:44 IST"
+      "dispatched_at": "2026-11-25 05:30:44 IST",
+      "connect_sent_at": "2026-11-26 17:24:34 IST"
     },
     "uSHw3400150": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:31:09 IST"
+      "dispatched_at": "2026-11-25 05:31:09 IST",
+      "connect_sent_at": "2026-11-26 18:29:09 IST"
     },
     "7SHd7523976": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:31:32 IST"
+      "dispatched_at": "2026-11-25 05:31:32 IST",
+      "connect_sent_at": "2026-11-26 17:25:09 IST"
     },
     "QSH09911686": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:31:57 IST"
+      "dispatched_at": "2026-11-25 05:31:57 IST",
+      "connect_sent_at": "2026-11-26 17:25:42 IST"
     },
     "PSH19518475": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:32:21 IST"
+      "dispatched_at": "2026-11-25 05:32:21 IST",
+      "connect_sent_at": "2026-11-26 18:29:40 IST"
     },
     "5SHc4307475": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:32:43 IST"
+      "dispatched_at": "2026-11-25 05:32:43 IST",
+      "connect_sent_at": "2026-11-26 18:30:03 IST"
     },
     "qSH96701846": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:33:02 IST"
+      "dispatched_at": "2026-11-25 05:33:02 IST",
+      "connect_sent_at": "2026-11-26 18:30:26 IST"
     },
     "0SH99251600": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:33:23 IST"
+      "dispatched_at": "2026-11-25 05:33:23 IST",
+      "connect_sent_at": "2026-11-26 18:30:52 IST"
     },
     "jSHw9123501": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:33:44 IST"
+      "dispatched_at": "2026-11-25 05:33:44 IST",
+      "connect_sent_at": "2026-11-26 17:26:10 IST"
     },
     "4SH29533729": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:34:11 IST"
+      "dispatched_at": "2026-11-25 05:34:11 IST",
+      "connect_sent_at": "2026-11-26 18:31:22 IST"
     },
     "LSHa1626009": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:34:35 IST"
+      "dispatched_at": "2026-11-25 05:34:35 IST",
+      "connect_sent_at": "2026-11-26 18:31:55 IST"
     },
     "2SH67566209": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:34:54 IST"
+      "dispatched_at": "2026-11-25 05:34:54 IST",
+      "connect_sent_at": "2026-11-26 17:26:40 IST"
     },
     "hSH43053170": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:35:18 IST"
+      "dispatched_at": "2026-11-25 05:35:18 IST",
+      "connect_sent_at": "2026-11-26 18:32:27 IST"
     },
     "GSH26180901": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:35:43 IST"
+      "dispatched_at": "2026-11-25 05:35:43 IST",
+      "connect_sent_at": "2026-11-26 18:32:59 IST"
     },
     "YSH60373513": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:36:02 IST"
+      "dispatched_at": "2026-11-25 05:36:02 IST",
+      "connect_sent_at": "2026-11-26 17:27:12 IST"
     },
     "6SH58835165": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:37:14 IST"
+      "dispatched_at": "2026-11-25 05:37:14 IST",
+      "connect_sent_at": "2026-11-26 18:33:34 IST"
     },
     "5SHc2585184": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:37:39 IST"
+      "dispatched_at": "2026-11-25 05:37:39 IST",
+      "connect_sent_at": "2026-11-26 18:34:07 IST"
     },
     "oSH49136825": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:38:02 IST"
+      "dispatched_at": "2026-11-25 05:38:02 IST",
+      "connect_sent_at": "2026-11-26 17:27:46 IST"
     },
     "lSH37670606": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:38:23 IST"
+      "dispatched_at": "2026-11-25 05:38:23 IST",
+      "connect_sent_at": "2026-11-26 18:34:34 IST"
     },
     "ySH37901923": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:38:46 IST"
+      "dispatched_at": "2026-11-25 05:38:46 IST",
+      "connect_sent_at": "2026-11-26 18:34:58 IST"
     },
     "rSHg8494491": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:39:12 IST"
+      "dispatched_at": "2026-11-25 05:39:12 IST",
+      "connect_sent_at": "2026-11-26 18:35:26 IST"
     },
     "XSHx4958875": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:39:34 IST"
+      "dispatched_at": "2026-11-25 05:39:34 IST",
+      "connect_sent_at": "2026-11-26 18:35:56 IST"
     },
     "9SHd9033151": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:39:58 IST"
+      "dispatched_at": "2026-11-25 05:39:58 IST",
+      "connect_sent_at": "2026-11-26 18:36:27 IST"
     },
     "vSHw8332977": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:40:19 IST"
+      "dispatched_at": "2026-11-25 05:40:19 IST",
+      "connect_sent_at": "2026-11-26 17:04:37 IST"
     },
     "6SH30130541": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:40:39 IST"
+      "dispatched_at": "2026-11-25 05:40:39 IST",
+      "connect_sent_at": "2026-11-26 18:36:57 IST"
     },
     "OSH25513743": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:40:59 IST"
+      "dispatched_at": "2026-11-25 05:40:59 IST",
+      "connect_sent_at": "2026-11-26 18:37:28 IST"
     },
     "bSHa5604498": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:41:25 IST"
+      "dispatched_at": "2026-11-25 05:41:25 IST",
+      "connect_sent_at": "2026-11-26 18:37:55 IST"
     },
     "xSH72954787": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:41:49 IST"
+      "dispatched_at": "2026-11-25 05:41:49 IST",
+      "connect_sent_at": "2026-11-26 18:38:27 IST"
     },
     "7SH19579117": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:42:08 IST"
+      "dispatched_at": "2026-11-25 05:42:08 IST",
+      "connect_sent_at": "2026-11-26 17:28:08 IST"
     },
     "lSH46715047": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:42:35 IST"
+      "dispatched_at": "2026-11-25 05:42:35 IST",
+      "connect_sent_at": "2026-11-26 18:38:56 IST"
     },
     "VSHk6697095": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:43:48 IST"
+      "dispatched_at": "2026-11-25 05:43:48 IST",
+      "connect_sent_at": "2026-11-26 17:28:43 IST"
     },
     "JSH52106484": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:44:12 IST"
+      "dispatched_at": "2026-11-25 05:44:12 IST",
+      "connect_sent_at": "2026-11-26 18:39:29 IST"
     },
     "wSH12759506": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:44:32 IST"
+      "dispatched_at": "2026-11-25 05:44:32 IST",
+      "connect_sent_at": "2026-11-26 18:39:54 IST"
     },
     "fSH63418824": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:44:51 IST"
+      "dispatched_at": "2026-11-25 05:44:51 IST",
+      "connect_sent_at": "2026-11-26 18:40:24 IST"
     },
     "1SH11628738": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:45:18 IST"
+      "dispatched_at": "2026-11-25 05:45:18 IST",
+      "connect_sent_at": "2026-11-26 18:40:59 IST"
     },
     "7SHy7339022": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:45:43 IST"
+      "dispatched_at": "2026-11-25 05:45:43 IST",
+      "connect_sent_at": "2026-11-26 18:41:29 IST"
     },
     "KSH43692962": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:46:09 IST"
+      "dispatched_at": "2026-11-25 05:46:09 IST",
+      "connect_sent_at": "2026-11-26 18:42:00 IST"
     },
     "7SHi5377114": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:46:30 IST"
+      "dispatched_at": "2026-11-25 05:46:30 IST",
+      "connect_sent_at": "2026-11-26 18:42:29 IST"
     },
     "4SH96978514": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:46:50 IST"
+      "dispatched_at": "2026-11-25 05:46:50 IST",
+      "connect_sent_at": "2026-11-26 18:43:03 IST"
     },
     "QSH79873356": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:47:16 IST"
+      "dispatched_at": "2026-11-25 05:47:16 IST",
+      "connect_sent_at": "2026-11-26 17:29:16 IST"
     },
     "pSH63718866": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:47:39 IST"
+      "dispatched_at": "2026-11-25 05:47:39 IST",
+      "connect_sent_at": "2026-11-26 18:43:40 IST"
     },
     "5SHk7455993": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:47:58 IST"
+      "dispatched_at": "2026-11-25 05:47:58 IST",
+      "connect_sent_at": "2026-11-26 18:44:01 IST"
     },
     "oSHt9477380": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:48:18 IST"
+      "dispatched_at": "2026-11-25 05:48:18 IST",
+      "connect_sent_at": "2026-11-26 18:44:29 IST"
     },
     "KSHe5059417": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:48:37 IST"
+      "dispatched_at": "2026-11-25 05:48:37 IST",
+      "connect_sent_at": "2026-11-26 18:44:52 IST"
     },
     "YSH29487709": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:49:04 IST"
+      "dispatched_at": "2026-11-25 05:49:04 IST",
+      "connect_sent_at": "2026-11-26 18:45:23 IST"
     },
     "jSH93411985": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:50:24 IST"
+      "dispatched_at": "2026-11-25 05:50:24 IST",
+      "connect_sent_at": "2026-11-26 18:45:56 IST"
     },
     "nSH96923127": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:50:45 IST"
+      "dispatched_at": "2026-11-25 05:50:45 IST",
+      "connect_sent_at": "2026-11-26 18:46:20 IST"
     },
     "6SH45719946": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:51:04 IST"
+      "dispatched_at": "2026-11-25 05:51:04 IST",
+      "connect_sent_at": "2026-11-26 18:46:48 IST"
     },
     "2SH03986022": {
       "connect_status": "skipped_quota",
@@ -2467,10 +2652,11 @@
       "dispatched_at": "2026-11-25 05:51:24 IST"
     },
     "XSH89083278": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:51:43 IST"
+      "dispatched_at": "2026-11-25 05:51:43 IST",
+      "connect_sent_at": "2026-11-26 17:29:53 IST"
     },
     "vSHu5517182": {
       "connect_status": "skipped_quota",
@@ -2545,10 +2731,11 @@
       "dispatched_at": "2026-11-25 05:56:50 IST"
     },
     "aSH79082408": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 05:57:15 IST"
+      "dispatched_at": "2026-11-25 05:57:15 IST",
+      "connect_sent_at": "2026-11-26 17:30:25 IST"
     },
     "4SHx3229681": {
       "connect_status": "skipped_quota",
@@ -2623,10 +2810,11 @@
       "dispatched_at": "2026-11-25 06:01:57 IST"
     },
     "5SH07126084": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 06:03:07 IST"
+      "dispatched_at": "2026-11-25 06:03:07 IST",
+      "connect_sent_at": "2026-11-26 17:30:53 IST"
     },
     "iSHg3033485": {
       "connect_status": "skipped_quota",
@@ -2653,10 +2841,11 @@
       "dispatched_at": "2026-11-25 06:04:36 IST"
     },
     "3SHr7302290": {
-      "connect_status": "skipped_quota",
+      "connect_status": "connected",
       "chat_status": "delivered",
       "beacon_status": "touched",
-      "dispatched_at": "2026-11-25 06:04:56 IST"
+      "dispatched_at": "2026-11-25 06:04:56 IST",
+      "connect_sent_at": "2026-11-26 17:31:26 IST"
     },
     "uSHu8390938": {
       "connect_status": "skipped_quota",
