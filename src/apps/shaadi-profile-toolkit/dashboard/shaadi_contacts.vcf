@@ -4800,3 +4800,35 @@ Incoming Note: Hello, I liked your profile as well. It would be good to communic
 Profile: https://my.shaadi.com/profile?profileid=NSH23631585
 URL:https://my.shaadi.com/profile?profileid=NSH23631585
 END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+FN:Rishika Palli - Shaadi (Self)
+N:Rishika Palli;Shaadi;;;
+ORG:Shaadi.com Match;Kapu
+TITLE:Sr. Manager / Manager (M.Sc)
+TEL;TYPE=CELL,VOICE:+911125279001
+NOTE:PID: QSHw7591271
+Age: 28y, Height: 5ft 5in
+Loc: MYS | Visakhapatnam
+Greeting: Say: 'Hi Rishika,'
+Incoming Note: Hi! I received your interest the other day and liked your profile. Can we take this conversation ahead?
+Profile: https://my.shaadi.com/profile?profileid=QSHw7591271
+URL:https://my.shaadi.com/profile?profileid=QSHw7591271
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+FN:Simran Singh - Shaadi (Parent / Guardian)
+N:Simran Singh;Shaadi;;;
+ORG:Shaadi.com Match;Yadav
+TITLE:Team Member / Staff (M.Sc)
+TEL;TYPE=CELL,VOICE:+917416304787
+NOTE:PID: hSH99368517
+Age: 26y, Height: 5ft 3in
+Loc: Hyderabad, Telangana
+Greeting: Say: 'Hello Uncle & Aunty,'
+Incoming Note: Hi! We received your interest the other day and liked your profile. Can we take this conversation ahead?
+Profile: https://my.shaadi.com/profile?profileid=hSH99368517
+URL:https://my.shaadi.com/profile?profileid=hSH99368517
+END:VCARD
