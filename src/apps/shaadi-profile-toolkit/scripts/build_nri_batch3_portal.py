@@ -148,7 +148,7 @@ full_html = f"""<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Top 200 NRI Matches (Batch 2) — Pradeep Thallapelly</title>
+    <title>Top 200 NRI Matches (Batch 3) — Pradeep Thallapelly</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {{
@@ -574,13 +574,13 @@ full_html = f"""<!DOCTYPE html>
 </head>
 <body>
     <div class="header">
-        <h1>🌍 Top 200 NRI Matches (Batch 2: Ages 24–30) — High Acceptance Engine</h1>
+        <h1>🌍 Top 200 NRI Matches (Batch 3: Ages 22–30) — High Acceptance Engine</h1>
         <p>Curated for Pradeep Thallapelly (Senior Data Architect). Ranked by AI Acceptance Probability (Online status, Goud/Telugu alignment, MS/MBA tech careers in USA, UK, Canada, Australia, Germany, UAE). <strong>{with_photos_count} of 200 candidates have verified high-resolution photos!</strong></p>
         
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-num">200</div>
-                <div class="stat-lbl">Batch 2 Candidates</div>
+                <div class="stat-lbl">Batch 3 Candidates</div>
             </div>
             <div class="stat-card">
                 <div class="stat-num" style="color: #ec4899;">{with_photos_count}</div>
@@ -618,7 +618,7 @@ full_html = f"""<!DOCTYPE html>
 
         <div class="filter-bar">
             <span style="font-size: 12px; font-weight: 700; color: #9ca3af;">Filter by:</span>
-            <button class="filter-btn active" onclick="filterCards('all')">All 200 (Batch 2)</button>
+            <button class="filter-btn active" onclick="filterCards('all')">All 200 (Batch 3)</button>
             <button class="filter-btn" onclick="filterCards('photos')">📸 With Photos ({with_photos_count})</button>
             <button class="filter-btn" onclick="filterCards('usa')">🇺🇸 USA (66)</button>
             <button class="filter-btn" onclick="filterCards('uk')">🇬🇧 UK (36)</button>
