@@ -8,6 +8,7 @@ import random
 import argparse
 import urllib.request
 import urllib.error
+import subprocess
 from datetime import datetime
 try:
     from whatsapp_crm_sync import sync_contact_to_crm
