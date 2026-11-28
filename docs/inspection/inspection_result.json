@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-11-29 01:25:39 IST",
+  "workspace_root": "/home/upc/pradeep-workspace",
+  "is_ci": false,
+  "gates": {
+    "root_hygiene": {
+      "passed": true,
+      "details": "Root directory is pristine (0 loose HTML, Excel, CSV, or Parquet files)",
+      "warnings": []
+    },
+    "secret_isolation": {
+      "passed": true,
+      "details": "Zero live secrets exposed in Git tracking; .env strictly ignored; .env.example template present",
+      "warnings": []
+    },
+    "ai_gateways": {
+      "passed": true,
+      "details": "FastAPI Gateway (:8008) Online (92 aliases); OmniRoute (:20128) Active",
+      "warnings": []
+    },
+    "matrimony_rules": {
+      "passed": true,
+      "details": "Zero-Namaste outbound regex verified; SC/ST exclusion filter & DSHr9888940 whitelist verified",
+      "warnings": []
+    },
+    "skills_and_ckia": {
+      "passed": true,
+      "details": "508 skills indexed in .agents/skills; CKIA governance directives present in AGENTS.md",
+      "warnings": []
+    },
+    "documentation_integrity": {
+      "passed": true,
+      "details": "All 5 master inspection reports present in docs/inspection/reports/; Inspection Portal active",
+      "warnings": []
+    }
+  },
+  "summary": {
+    "total_gates": 6,
+    "passed": 6,
+    "failed": 0,
+    "warnings": 0
+  },
+  "status": "PASSED",
+  "elapsed_seconds": 0.773
+}

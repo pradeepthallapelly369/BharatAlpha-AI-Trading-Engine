@@ -180,11 +180,7 @@ html = html.replace('function finalizeAndApprove()', helper_js + '\n    function
 targets = [
     HTML_SRC,
     '/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/dashboard/goud_matrimony_portal.html',
-    '/home/upc/every_thing_claude/Shaadi_Goud_Portal.html',
-    '/home/upc/shaadi-worktree/Shaadi_Goud_Portal.html',
-    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html',
-    '/home/upc/shaadi-worktree/Shaadi_Suite_Portal.html',
-    '/home/upc/shaadi-worktree/index.html'
+    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html'
 ]
 
 for t in set(targets):

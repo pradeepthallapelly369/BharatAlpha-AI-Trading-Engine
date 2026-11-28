@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Git pre-commit hook: runs workspace inspection gate to prevent committing secrets or clutter
+set -e
+
+echo "Running Pre-Commit Enterprise Workspace Inspection Gate..."
+python3 src/tools/inspect_workspace.py --ci
+
+if [ $? -ne 0 ]; then
+    echo "Pre-commit gate failed! Please resolve issues before committing."
+    exit 1
+fi

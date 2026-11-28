@@ -14,6 +14,47 @@ This repo consolidates production-grade AI systems, agent architectures, career-
 
 ---
 
+## 🏛️ Enterprise Architecture Review & Technical Inspection Status
+
+[![Technical Inspection](https://img.shields.io/badge/Technical%20Inspection-100%25%20Passed-10b981?style=for-the-badge&logo=checkmarx)](docs/inspection/index.html)
+[![Security & Secrets](https://img.shields.io/badge/Security-Isolated%20.env%20%280%20Leaks%29-38bdf8?style=for-the-badge&logo=1password)](docs/inspection/reports/03_CODE_QUALITY_AND_SECURITY_AUDIT.md)
+[![Root Hygiene](https://img.shields.io/badge/Root%20Hygiene-Pristine%20%28768KB%29-10b981?style=for-the-badge)](docs/inspection/reports/04_WORKSPACE_CLEANUP_AND_REORGANIZATION_PLAN.md)
+[![AI Skills](https://img.shields.io/badge/AI%20Skills-508%20Modular%20%28CKIA%29-a855f7?style=for-the-badge&logo=probot)](docs/inspection/reports/02_AI_AGENT_AND_SKILLS_ECOSYSTEM_AUDIT.md)
+[![Dual Gateways](https://img.shields.io/badge/Gateways-FastAPI%20%3A8008%20%2B%20OmniRoute-f59e0b?style=for-the-badge)](docs/inspection/index.html)
+
+This workspace has undergone a comprehensive **Principal Architect Technical Inspection and Pre-Flight Audit** to ensure pristine repository hygiene, credential security, autonomous agent coordination, and business governance compliance.
+
+### 📊 Inspection Control Gates
+
+| Gate | Audit Area | Standard | Verified State |
+|---|---|---|---|
+| **1. Root Hygiene** | Root Directory | Zero loose HTML, CSV, Excel, or Parquet clutter | **✓ Pristine (768 KB footprint)** |
+| **2. Credential Isolation** | Security & Leaks | Zero PATs / API keys in version control | **✓ 100% Isolated in git-ignored `.env`** |
+| **3. Dual AI Gateways** | Telemetry & Health | FastAPI (:8008) & OmniRoute (:20128) online | **✓ Active (528 models, 92 aliases)** |
+| **4. Matrimony Invariants**| Business Governance | Zero-Namaste regex & SC/ST exclusion filter | **✓ Fatal Assertions & Whitelist Verified** |
+| **5. AI Agent Ecosystem** | CKIA Routing | 508 modular skills with Tiered Skill Routing | **✓ Embedded in `AGENTS.md`** |
+| **6. CI/CD Pre-Flight** | Quality Gates | Automated runner on pre-commit & GitHub Actions | **✓ `./inspect --ci` / `.githooks/` active** |
+
+### 🚀 Instant Pre-Flight CLI Runner
+
+Run the full multi-gate inspection locally at any time:
+```bash
+./inspect              # Interactive terminal verification (all 6 gates)
+make inspect           # Via standard UNIX Makefile
+make test-ci           # Strict CI automation check
+make portal            # Display Executive Inspection Portal
+```
+
+### 📑 Master Architecture & Audit Reports
+
+- 🌐 **Interactive Executive Portal:** [`docs/inspection/index.html`](docs/inspection/index.html)
+- 📦 **01 Master Repository Inventory:** [`docs/inspection/reports/01_MASTER_REPOSITORY_INVENTORY.md`](docs/inspection/reports/01_MASTER_REPOSITORY_INVENTORY.md) (65 Git repos, 42 apps)
+- 🤖 **02 AI Agent & Skills Ecosystem Audit:** [`docs/inspection/reports/02_AI_AGENT_AND_SKILLS_ECOSYSTEM_AUDIT.md`](docs/inspection/reports/02_AI_AGENT_AND_SKILLS_ECOSYSTEM_AUDIT.md) (508 skills, 34 plugins, 6 MCPs)
+- 🔒 **03 Code Quality & Security Audit:** [`docs/inspection/reports/03_CODE_QUALITY_AND_SECURITY_AUDIT.md`](docs/inspection/reports/03_CODE_QUALITY_AND_SECURITY_AUDIT.md) (PAT remediation, sanitizers)
+- 🧹 **04 Workspace Cleanup & Reorganization Blueprint:** [`docs/inspection/reports/04_WORKSPACE_CLEANUP_AND_REORGANIZATION_PLAN.md`](docs/inspection/reports/04_WORKSPACE_CLEANUP_AND_REORGANIZATION_PLAN.md) (Quarantine ledger)
+- 🏛️ **05 Centralized Knowledge Architecture (CKIA):** [`docs/inspection/reports/05_CENTRALIZED_KNOWLEDGE_AND_ORCHESTRATION_ARCHITECTURE.md`](docs/inspection/reports/05_CENTRALIZED_KNOWLEDGE_AND_ORCHESTRATION_ARCHITECTURE.md) (Tiered routing)
+
+
 ## What’s Inside (Structured)
 
 | Section | Contents |

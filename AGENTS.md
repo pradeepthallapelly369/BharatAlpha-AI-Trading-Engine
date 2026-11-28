@@ -22,3 +22,8 @@
 - **Verification Gates**: Always verify terminal execution and browser UI responsiveness before declaring tasks complete.
 - **Autonomy & Safety Gates**: Autonomously read files, make scoped edits, and run non-destructive tests. STOP and request confirmation before running destructive terminal commands (rm, dropping databases, git reset --hard, force pushes) or adding major external dependencies.
 - **Prompt Master Engine**: Use skill prompt-master (.agents/skills/prompt-master) to refine user requests into zero-token-waste, production-ready prompts whenever asked.
+
+## Centralized Architecture & Multi-Agent Orchestration
+- **Tiered Skill Routing**: Load core invariants (prompt-master, systematic-debugging, karpathy-guidelines, accidental-data-loss-prevention, using-superpowers) on initialization; load domain specialist clusters (Shaadi, GlobalCareer, Impeccable, REA) on-demand to preserve context budget.
+- **Git Worktree Isolation**: Autonomous feature sprints run in dedicated worktrees (.claude/worktrees/* or /home/upc/*-worktree) to eliminate git state collisions.
+- **Inspection Readiness**: Keep workspace root pristine. All loose dashboards belong in src/apps/*/dashboard/, data in lakehouse/ or data/, and historical backups in archive/. Credentials strictly confined to .env (with .env.example as public contract).

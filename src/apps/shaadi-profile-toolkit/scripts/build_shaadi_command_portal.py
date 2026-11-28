@@ -771,8 +771,6 @@ def main():
     dash_dir = os.path.join(WORKSPACE_DIR, "src/apps/shaadi-profile-toolkit/dashboard")
 
     targets = [
-        os.path.join(WORKSPACE_DIR, "index.html"),
-        os.path.join(WORKSPACE_DIR, "Shaadi_Suite_Portal.html"),
         os.path.join(dash_dir, "index.html"),
         os.path.join(dash_dir, "Shaadi_Suite_Portal.html"),
         os.path.join(docs_dir, "Shaadi_Suite_Portal.html")

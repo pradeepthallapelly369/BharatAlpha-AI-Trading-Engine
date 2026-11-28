@@ -10,6 +10,7 @@ archive/dev_envs/
 archive/dev_temp/
 archive/logs/
 archive/old_dirs/
+archive/root_duplicates_pre_inspection_*/
 # ─── Backward-compatibility root symlinks ─────────────────────────────────
 /GlobalCareer-AI-Engine
 /bharat_alpha

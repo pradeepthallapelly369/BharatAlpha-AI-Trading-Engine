@@ -1,0 +1,37 @@
+name: Enterprise Workspace Technical Inspection Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  preflight-inspection-gate:
+    name: Workspace Pre-Flight Architecture & Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute Inspection Gate
+        run: |
+          chmod +x ./inspect
+          ./inspect --ci --report docs/inspection/ci_inspection_result.json
+
+      - name: Upload Inspection Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: workspace-inspection-report
+          path: docs/inspection/ci_inspection_result.json
+          if-no-files-found: ignore
