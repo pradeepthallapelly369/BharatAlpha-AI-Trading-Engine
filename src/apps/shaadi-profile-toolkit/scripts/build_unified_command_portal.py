@@ -28,24 +28,7 @@ CLAUDE_DATA_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/
 
 OUT_PORTAL_PATHS = [
     os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html'),
-    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/shaadi_portal.html'),
-    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/index.html'),
-    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/dashboard.html'),
-    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html',
-    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/shaadi_portal.html',
-    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/index.html',
-    '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard/dashboard.html',
-    '/home/upc/Documents/Shaadi_Suite_Portal.html',
-    '/home/upc/Documents/shaadi_portal.html',
-    '/home/upc/Documents/dashboard.html',
-    os.path.join(WORKSPACE_ROOT, 'Shaadi_Suite_Portal.html'),
-    os.path.join(WORKSPACE_ROOT, 'shaadi_portal.html'),
-    os.path.join(WORKSPACE_ROOT, 'dashboard.html'),
-    os.path.join(WORKSPACE_ROOT, 'index.html'),
-    '/home/upc/every_thing_claude/Shaadi_Suite_Portal.html',
-    '/home/upc/every_thing_claude/shaadi_portal.html',
-    '/home/upc/every_thing_claude/dashboard.html',
-    '/home/upc/every_thing_claude/index.html'
+    os.path.join(WORKSPACE_ROOT, 'src/apps/shaadi-profile-toolkit/dashboard/index.html')
 ]
 
 def load_json(filename, default=None):
