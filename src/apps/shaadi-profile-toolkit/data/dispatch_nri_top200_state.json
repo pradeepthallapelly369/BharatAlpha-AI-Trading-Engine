@@ -1,0 +1,1605 @@
+{
+  "dispatched": {
+    "OSHx7790809": {
+      "name": "Nikitha Tadikonda",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "quota_exceeded: limit_exceeded",
+      "dispatched_at": "2026-11-26 22:46:35 IST"
+    },
+    "4SHr1730191": {
+      "name": "Gaddam Srilekha",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:46:55 IST"
+    },
+    "4SH25247391": {
+      "name": "Pranathi Ma",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:47:10 IST"
+    },
+    "2SH67731680": {
+      "name": "Aashi Kapoor",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:47:28 IST"
+    },
+    "3SH59869303": {
+      "name": "Shruti Mittal",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:47:48 IST"
+    },
+    "aSHw9527452": {
+      "name": "Anusha K",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:48:07 IST"
+    },
+    "sSH59313805": {
+      "name": "Harinisai Padamata",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:48:24 IST"
+    },
+    "qSHt7469538": {
+      "name": "SHt7469538 SHt7469538",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:48:42 IST"
+    },
+    "VSH21263197": {
+      "name": "Kashish Singh",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:49:02 IST"
+    },
+    "9SH72911014": {
+      "name": "Vinitha Ad",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:49:22 IST"
+    },
+    "ISH83252329": {
+      "name": "Bhavya Ahlawat",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:49:38 IST"
+    },
+    "eSHk7683651": {
+      "name": "Ankita Singh",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:49:59 IST"
+    },
+    "OSH93697844": {
+      "name": "Salabha Sathyabalan",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:50:12 IST"
+    },
+    "PSH80066370": {
+      "name": "Varsha Boora",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:50:29 IST"
+    },
+    "sSH87998580": {
+      "name": "SH87998580 SH87998580",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:50:49 IST"
+    },
+    "ySH86607420": {
+      "name": "Krishna Sri",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:51:04 IST"
+    },
+    "dSH97851135": {
+      "name": "Harshitha Velpula",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:51:17 IST"
+    },
+    "JSHp5268491": {
+      "name": "Unmeelya Na",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:51:34 IST"
+    },
+    "tSH85752589": {
+      "name": "Sravani Nk",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:51:53 IST"
+    },
+    "6SHa6158440": {
+      "name": "Sameeksha Meda",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:52:13 IST"
+    },
+    "7SH78325728": {
+      "name": "Harika Tirumalashetty",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:52:32 IST"
+    },
+    "7SHa5212111": {
+      "name": "Navya Manga",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:52:53 IST"
+    },
+    "mSHj2648025": {
+      "name": "SHj2648025 SHj2648025",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:53:06 IST"
+    },
+    "xSH53803638": {
+      "name": "Mounika Palisetti",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:53:22 IST"
+    },
+    "cSH81405848": {
+      "name": "Hasika Mallula",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:53:40 IST"
+    },
+    "8SH05814779": {
+      "name": "SH05814779 SH05814779",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:53:54 IST"
+    },
+    "5SHk6563610": {
+      "name": "Vemula Vindhya",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:54:14 IST"
+    },
+    "FSHi2589453": {
+      "name": "SHi2589453 SHi2589453",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:54:32 IST"
+    },
+    "dSH26522237": {
+      "name": "Vaishnavi Nalluri",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:54:51 IST"
+    },
+    "9SH71327436": {
+      "name": "Satyakrishna Vallabhu",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:55:07 IST"
+    },
+    "9SH67006324": {
+      "name": "Likitha Jagithyala",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:55:24 IST"
+    },
+    "zSH95275630": {
+      "name": "Sushmitha Murali",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:55:43 IST"
+    },
+    "oSHc6919774": {
+      "name": "Sai Bhargavi",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:56:03 IST"
+    },
+    "7SHz5424159": {
+      "name": "Soundarya Appaji",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:56:25 IST"
+    },
+    "RSH06310136": {
+      "name": "Kovarthini S",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:56:44 IST"
+    },
+    "BSH43677150": {
+      "name": "Kriti R",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:56:58 IST"
+    },
+    "pSH08162933": {
+      "name": "Shanti Rayudu",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:57:12 IST"
+    },
+    "ySH99362422": {
+      "name": "Kothapeta Divya",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:57:34 IST"
+    },
+    "NSHv9710322": {
+      "name": "Bhavani Bandhu",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:57:53 IST"
+    },
+    "nSH90497209": {
+      "name": "Bolla Mounika",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:58:10 IST"
+    },
+    "XSH88967820": {
+      "name": "Sanjana Gaund",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:58:30 IST"
+    },
+    "bSHz0479080": {
+      "name": "Deepika Gaddam",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:58:46 IST"
+    },
+    "qSH27534869": {
+      "name": "Riya Kansara",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:59:06 IST"
+    },
+    "3SH96656172": {
+      "name": "Julie Bhowmick",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:59:25 IST"
+    },
+    "KSH72722546": {
+      "name": "Hema Vasupalli",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 22:59:44 IST"
+    },
+    "4SH73056276": {
+      "name": "Shradha Verma",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:00:01 IST"
+    },
+    "uSH26458448": {
+      "name": "Smrithika Bura",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:00:20 IST"
+    },
+    "VSH65468964": {
+      "name": "Harini R",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:00:40 IST"
+    },
+    "7SH04482184": {
+      "name": "Bhavana B",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:00:58 IST"
+    },
+    "VSH28831242": {
+      "name": "Palak Tel",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:01:15 IST"
+    },
+    "1SH26477662": {
+      "name": "Puja Bharti",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:01:26 IST"
+    },
+    "zSH56347240": {
+      "name": "Unnati Bindal",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:01:43 IST"
+    },
+    "nSH13066864": {
+      "name": "Tanvi Ghodke",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:01:54 IST"
+    },
+    "DSHz9883135": {
+      "name": "Sankari Vanumamalai",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:02:13 IST"
+    },
+    "bSH27233619": {
+      "name": "Kasturi Ghule",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:02:29 IST"
+    },
+    "GSH43175711": {
+      "name": "Sneha Yogesh",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:02:48 IST"
+    },
+    "9SHj4684777": {
+      "name": "Milli Malhotra",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:03:07 IST"
+    },
+    "8SHf6812220": {
+      "name": "Gayana Jinde",
+      "country": "Sweden",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:03:22 IST"
+    },
+    "mSH77045588": {
+      "name": "Gayathri Menon",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:03:40 IST"
+    },
+    "zSH38388238": {
+      "name": "Smriti Ahuja",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:03:52 IST"
+    },
+    "YSH96422060": {
+      "name": "Divya Goyal",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:04:05 IST"
+    },
+    "5SHy8354996": {
+      "name": "Shruti Soni",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:04:22 IST"
+    },
+    "FSHg7319946": {
+      "name": "Krishna Yadav",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:04:41 IST"
+    },
+    "rSHj3267225": {
+      "name": "Usha Rani",
+      "country": "France",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:04:52 IST"
+    },
+    "SSH26781297": {
+      "name": "Jyotirmoyee Panda",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:05:10 IST"
+    },
+    "3SH70631564": {
+      "name": "Siddhi Singh",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:05:27 IST"
+    },
+    "9SH51986087": {
+      "name": "Aleena Kapoor",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:05:40 IST"
+    },
+    "YSHa1200738": {
+      "name": "Shambhavi Kumar",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:05:59 IST"
+    },
+    "5SHb4508565": {
+      "name": "Prabhavathi Ganasala",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:06:15 IST"
+    },
+    "fSH94222328": {
+      "name": "Yukti Khosla",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:06:29 IST"
+    },
+    "aSHe1772866": {
+      "name": "Kaushika Saravanan",
+      "country": "Germany",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:06:46 IST"
+    },
+    "0SHp5757982": {
+      "name": "Laxmidurga Ginugunta",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:07:02 IST"
+    },
+    "QSH97758670": {
+      "name": "Subashini Sridharan",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:07:15 IST"
+    },
+    "bSH40723369": {
+      "name": "Agalya Muthukrishnan",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:07:29 IST"
+    },
+    "9SH11656313": {
+      "name": "Janani V",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:07:46 IST"
+    },
+    "2SHq0981234": {
+      "name": "Sushmita Reddy",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:08:03 IST"
+    },
+    "gSH79909590": {
+      "name": "Sindhubarathi Seenivasan",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:08:18 IST"
+    },
+    "qSH41862033": {
+      "name": "Harshita Tibrewal",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:08:36 IST"
+    },
+    "ASHy6320735": {
+      "name": "Pakalapati Mansivarma",
+      "country": "Malaysia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:08:51 IST"
+    },
+    "4SHa2156019": {
+      "name": "Ankitasharma Ankita",
+      "country": "New Zealand",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:09:05 IST"
+    },
+    "6SHw9352580": {
+      "name": "Mahima Sivakumar",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:09:20 IST"
+    },
+    "ASH66019648": {
+      "name": "Rithanya Ashok Kumar",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:09:36 IST"
+    },
+    "KSHa4813585": {
+      "name": "Darshini Saravanan",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:09:52 IST"
+    },
+    "VSH69638539": {
+      "name": "SH69638539 SH69638539",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:10:04 IST"
+    },
+    "wSH70714375": {
+      "name": "Shreya Bhatia",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:10:17 IST"
+    },
+    "NSH64000525": {
+      "name": "Saloni Nagrik",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:10:28 IST"
+    },
+    "BSH34584486": {
+      "name": "Neha Bellad",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:10:46 IST"
+    },
+    "7SH57446833": {
+      "name": "Sejal Rana",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:11:02 IST"
+    },
+    "ZSH27480230": {
+      "name": "Shreya Mohan",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:11:17 IST"
+    },
+    "QSHq8787821": {
+      "name": "Jasmita Touti",
+      "country": "Italy",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:11:33 IST"
+    },
+    "1SH02623153": {
+      "name": "Shriya Vadugu",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:11:49 IST"
+    },
+    "vSH52087893": {
+      "name": "Riya Choudhury",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:12:03 IST"
+    },
+    "NSHt8742020": {
+      "name": "SHt8742020 SHt8742020",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:12:18 IST"
+    },
+    "ySH53784188": {
+      "name": "Devika Boban",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:12:34 IST"
+    },
+    "7SH73355583": {
+      "name": "Jayanti Shyamal",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:12:52 IST"
+    },
+    "DSH00336004": {
+      "name": "Trisha Sinha",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:13:04 IST"
+    },
+    "0SHw7621774": {
+      "name": "Sakshi Sinha",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:13:20 IST"
+    },
+    "uSH73216536": {
+      "name": "Divya T",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:13:34 IST"
+    },
+    "qSHo2405898": {
+      "name": "Mokshitha Vangamudi",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:13:51 IST"
+    },
+    "JSH48489910": {
+      "name": "SH48489910 SH48489910",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:14:08 IST"
+    },
+    "ISH60116485": {
+      "name": "Shangamithra Ravanan",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:14:22 IST"
+    },
+    "1SH58855741": {
+      "name": "Muskaan Bhatia",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:14:40 IST"
+    },
+    "2SH26058328": {
+      "name": "Trisha Ghosh",
+      "country": "Ireland",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:14:53 IST"
+    },
+    "ESH11950025": {
+      "name": "Aditi Chaudhary",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:15:04 IST"
+    },
+    "fSH62972747": {
+      "name": "Kritika Kanjani",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:15:18 IST"
+    },
+    "7SH80555819": {
+      "name": "Harshita Basavaboina",
+      "country": "Ireland",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:15:32 IST"
+    },
+    "dSH22351671": {
+      "name": "Sneha Mathiyalaghan",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:15:49 IST"
+    },
+    "6SH32663486": {
+      "name": "Shivani Naidu",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:16:06 IST"
+    },
+    "4SH38302071": {
+      "name": "Swetha Sundaram",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:16:23 IST"
+    },
+    "ASH03536951": {
+      "name": "Likhita Govindaraj",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:16:37 IST"
+    },
+    "LSHv9449051": {
+      "name": "Priyanka Shivani",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:16:53 IST"
+    },
+    "eSHf4923611": {
+      "name": "Tinna Guha",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:17:06 IST"
+    },
+    "4SH75249466": {
+      "name": "SH75249466 SH75249466",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:17:19 IST"
+    },
+    "gSH83306059": {
+      "name": "Aishwarya Muruganandam",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:17:37 IST"
+    },
+    "uSH04972880": {
+      "name": "Tanushree Varma",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:17:52 IST"
+    },
+    "9SH88899976": {
+      "name": "Dharshini Balasubramanian",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:18:07 IST"
+    },
+    "0SHg7436669": {
+      "name": "Samanvitha D",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:18:24 IST"
+    },
+    "8SH05981887": {
+      "name": "Manishapriyadarshini Rawla",
+      "country": "France",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:18:36 IST"
+    },
+    "LSHo7524218": {
+      "name": "Devika Prakash",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:18:47 IST"
+    },
+    "4SHy0170496": {
+      "name": "Suman Reddy",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:19:05 IST"
+    },
+    "VSH53950124": {
+      "name": "Madhumathi Mb",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:19:17 IST"
+    },
+    "cSHe4227813": {
+      "name": "Sakhi Aggrawal",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:19:33 IST"
+    },
+    "pSH55939641": {
+      "name": "Nishtha Bhimte",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:19:52 IST"
+    },
+    "MSH56291054": {
+      "name": "Arzoo Sehgal",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:20:10 IST"
+    },
+    "fSH96865566": {
+      "name": "Sanjana Balu",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:20:28 IST"
+    },
+    "4SHb2819589": {
+      "name": "Namitha Gopan",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:20:45 IST"
+    },
+    "VSHe9354294": {
+      "name": "Radha Uduthala",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:20:57 IST"
+    },
+    "9SH28677734": {
+      "name": "Sreeja Mannangath",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:21:11 IST"
+    },
+    "wSHa0969647": {
+      "name": "SHa0969647 SHa0969647",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:21:25 IST"
+    },
+    "7SH07020863": {
+      "name": "Kunti Sandanshi",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:21:44 IST"
+    },
+    "oSH93321850": {
+      "name": "Varsha Vijay",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:21:55 IST"
+    },
+    "kSH30805525": {
+      "name": "Shivani Yadav",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:22:09 IST"
+    },
+    "zSH98035217": {
+      "name": "SH98035217 SH98035217",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:22:25 IST"
+    },
+    "6SH71604437": {
+      "name": "Swaroopa Prakash",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:22:44 IST"
+    },
+    "iSH86094583": {
+      "name": "Ritika Rao",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:23:02 IST"
+    },
+    "sSH01968325": {
+      "name": "Vaishnavi Mendiratta",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:23:15 IST"
+    },
+    "2SH63420882": {
+      "name": "Pragya Gupta",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:23:33 IST"
+    },
+    "OSH66549097": {
+      "name": "SH66549097 SH66549097",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:23:45 IST"
+    },
+    "sSHc3494122": {
+      "name": "Tanisha Singh",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:23:57 IST"
+    },
+    "ESH08268495": {
+      "name": "Isha Singla",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:24:10 IST"
+    },
+    "4SH74697659": {
+      "name": "Namita Juneja",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:24:25 IST"
+    },
+    "tSH32590696": {
+      "name": "Raashi Bangera",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:24:43 IST"
+    },
+    "ZSH08901723": {
+      "name": "Aishwarya Kore",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:25:00 IST"
+    },
+    "hSH43996151": {
+      "name": "Saniya Puri",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:25:15 IST"
+    },
+    "qSH22797399": {
+      "name": "Yeshika Ganesh",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:25:30 IST"
+    },
+    "USH96847779": {
+      "name": "Preethi S",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:25:44 IST"
+    },
+    "1SHu7441100": {
+      "name": "Simakshi Mahajan",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:26:01 IST"
+    },
+    "9SH40274391": {
+      "name": "Radhika Kumar",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:26:14 IST"
+    },
+    "HSH01625889": {
+      "name": "SH01625889 SH01625889",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:26:29 IST"
+    },
+    "qSH53957236": {
+      "name": "Aditi Phopale",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:26:46 IST"
+    },
+    "0SH87871698": {
+      "name": "Shreenivedita Santhirajkumar",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:27:03 IST"
+    },
+    "TSH88431236": {
+      "name": "Kritika Sarin",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:27:16 IST"
+    },
+    "eSHx4324620": {
+      "name": "Ayushi Chauhan",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:27:28 IST"
+    },
+    "JSHn0984196": {
+      "name": "Kasthuribai Parameswaran",
+      "country": "Italy",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:27:40 IST"
+    },
+    "6SH96714409": {
+      "name": "Tanya Anandani",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:27:56 IST"
+    },
+    "iSH07614659": {
+      "name": "Mythreyi Pugazhendhi",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:28:10 IST"
+    },
+    "9SHv6230178": {
+      "name": "Darsana Kurup",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:28:25 IST"
+    },
+    "kSH90645284": {
+      "name": "Thosshni Thirgahrajah",
+      "country": "Malaysia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:28:38 IST"
+    },
+    "4SH95427424": {
+      "name": "Rajvi Bhalodi",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:28:54 IST"
+    },
+    "5SH33792794": {
+      "name": "Bhagya Sree Nagarajan",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:29:13 IST"
+    },
+    "RSH15037016": {
+      "name": "Chandana Pradeep",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:29:30 IST"
+    },
+    "4SH76928474": {
+      "name": "Lavanya Balakrishnan",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:29:42 IST"
+    },
+    "pSHj1127373": {
+      "name": "Divanshi Trivedi",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:29:58 IST"
+    },
+    "XSHb9263788": {
+      "name": "SHb9263788 SHb9263788",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:30:13 IST"
+    },
+    "vSH90954557": {
+      "name": "Jeevitha Pandiyan",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:30:29 IST"
+    },
+    "5SH20414348": {
+      "name": "Mansi Gupta",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:30:42 IST"
+    },
+    "4SHx7728313": {
+      "name": "Raveena Munnangi",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:31:01 IST"
+    },
+    "DSH70724262": {
+      "name": "Subhasri Thirumaran",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:31:17 IST"
+    },
+    "gSH99918864": {
+      "name": "Anusha Maran",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:31:35 IST"
+    },
+    "KSH91206047": {
+      "name": "Lakshmimanasa Manasa",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:31:52 IST"
+    },
+    "ySH42969302": {
+      "name": "Tiyasha Basu",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:32:09 IST"
+    },
+    "zSHv0271599": {
+      "name": "Anusha Advani",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:32:25 IST"
+    },
+    "1SHq8604583": {
+      "name": "Jasmita Malik",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:32:43 IST"
+    },
+    "4SHw5448829": {
+      "name": "Pragya Rana",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:32:56 IST"
+    },
+    "BSHf2995735": {
+      "name": "Shreya Kokare",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:33:12 IST"
+    },
+    "xSH85593740": {
+      "name": "Aditi A",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:33:26 IST"
+    },
+    "LSHf0114635": {
+      "name": "Agaliya Durai",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:33:39 IST"
+    },
+    "XSH69226278": {
+      "name": "Siddhi Poddar",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:33:52 IST"
+    },
+    "cSHw9057406": {
+      "name": "Khushboo Chetlani",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:34:05 IST"
+    },
+    "WSHg1463728": {
+      "name": "Niranjani Pandey",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:34:17 IST"
+    },
+    "aSH49793474": {
+      "name": "SH49793474 SH49793474",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:34:30 IST"
+    },
+    "CSH10891566": {
+      "name": "Neha Rajendran",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:34:48 IST"
+    },
+    "5SHa6799176": {
+      "name": "Sh Sangwan",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:35:04 IST"
+    },
+    "xSH71710906": {
+      "name": "Aditi Dube",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:35:22 IST"
+    },
+    "eSHo4444494": {
+      "name": "Nishma Acharya",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:35:36 IST"
+    },
+    "qSHk9060050": {
+      "name": "Jinal Solanki",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:35:48 IST"
+    },
+    "XSH35610071": {
+      "name": "Anuhya Patruni",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:36:07 IST"
+    },
+    "4SH52267696": {
+      "name": "Neha Patil Patil",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:36:23 IST"
+    },
+    "DSHp2555709": {
+      "name": "Minnu Mol C S",
+      "country": "Oman",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:36:41 IST"
+    },
+    "tSH73088972": {
+      "name": "Meenal Vohra",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:36:58 IST"
+    },
+    "USH06061943": {
+      "name": "Shreya Ghosh",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:37:10 IST"
+    },
+    "7SHt0982171": {
+      "name": "SHt0982171 SHt0982171",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:37:28 IST"
+    },
+    "tSH64774230": {
+      "name": "Kashish Agarwal",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:37:45 IST"
+    },
+    "jSH77779134": {
+      "name": "Swarna Yemparala",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:38:00 IST"
+    },
+    "4SH37115901": {
+      "name": "Garima Arora",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:38:11 IST"
+    },
+    "5SH55883113": {
+      "name": "Rhea Baveja",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:38:26 IST"
+    },
+    "DSHt8400764": {
+      "name": "SHt8400764 SHt8400764",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:38:41 IST"
+    },
+    "FSH23659798": {
+      "name": "Rhea Dutta",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:38:52 IST"
+    },
+    "9SH28385271": {
+      "name": "Sreelakshmi Sreedevi",
+      "country": "United Arab Emirates",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:39:09 IST"
+    },
+    "5SH12129759": {
+      "name": "Rachana Biju",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-26 23:39:20 IST"
+    }
+  },
+  "started_at": "2026-11-26 22:46:33 IST"
+}

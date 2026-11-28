@@ -1,0 +1,116 @@
+{
+  "run": "2026-11-27_0700",
+  "candidate": "Pradeep Thallapelly",
+  "target_band": "INR 1Cr+ / USD 120K+ (remote, contract, visa)",
+  "emails_sent": 0,
+  "roles_processed": 8,
+  "linkedin": {
+    "ran": false
+  },
+  "roles": [
+    {
+      "title": "Senior Data Engineer (Azure Databricks + dbt) | EU Remote Only \ud83c\uddea\ud83c\uddfa",
+      "company": "Valletta.Software | AI-Care",
+      "url": "https://www.linkedin.com/jobs/view/4487460846",
+      "match_score": 85,
+      "location": "",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/VallettaSoftware__AI-Care_Senior_Data_Engineer_Azure_Databricks__dbt__EU_Remote_Only_li_485"
+    },
+    {
+      "title": "Senior Data Engineer \u2013 Analytics Platform | AWS | Snowflake | dbt | Remote/Contract",
+      "company": "VentraGate",
+      "url": "https://www.linkedin.com/jobs/view/4486034233",
+      "match_score": 85,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/VentraGate_Senior_Data_Engineer__Analytics_Platform__AWS__Snowflake__db_li_-55"
+    },
+    {
+      "title": "Lead Power BI Developer / Data Engineer",
+      "company": "MACHINE LEARNING TECHNOLOGIES LLC",
+      "url": "https://www.linkedin.com/jobs/view/4494769968",
+      "match_score": 85,
+      "location": "Davenport, IA",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/MACHINE_LEARNING_TECHNOLOGIES_LLC_Lead_Power_BI_Developer__Data_Engineer_li_-12"
+    },
+    {
+      "title": "SAP BW/4HANA Analytics Senior Consultant | Freelance | English C1 Required | Remote Spain + Travel to Luxembourg | Valencia",
+      "company": "Sapindex",
+      "url": "https://www.linkedin.com/jobs/view/4493915812",
+      "match_score": 85,
+      "location": "Ribarroja, Valencian Community, Spain",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/Sapindex_SAP_BW4HANA_Analytics_Senior_Consultant__Freelance__English__li_611"
+    },
+    {
+      "title": "Power BI Architect - Senior Engineer - 1 Year Position",
+      "company": "Deseret Mutual Benefit Administrators (DMBA)",
+      "url": "https://www.linkedin.com/jobs/view/4494402532",
+      "match_score": 85,
+      "location": "Salt Lake City, UT",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/Deseret_Mutual_Benefit_Administrators_DMBA_Power_BI_Architect_-_Senior_Engineer_-_1_Year_Position_li_-26"
+    },
+    {
+      "title": "Senior Power BI | Microsoft Fabric Developer | W2",
+      "company": "CARE IT Services Inc",
+      "url": "https://www.linkedin.com/jobs/view/4494135572",
+      "match_score": 85,
+      "location": "Austin, TX",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/CARE_IT_Services_Inc_Senior_Power_BI__Microsoft_Fabric_Developer__W2_li_-80"
+    },
+    {
+      "title": "SAP BW/4HANA Analytics Senior Consultant | English C1 Required | Remote Spain + Occasional Travel to Luxembourg | Valencia",
+      "company": "Sapindex",
+      "url": "https://www.linkedin.com/jobs/view/4492946865",
+      "match_score": 85,
+      "location": "Ribarroja, Valencian Community, Spain",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/Sapindex_SAP_BW4HANA_Analytics_Senior_Consultant__English_C1_Required_li_238"
+    },
+    {
+      "title": "SAP BW/4HANA Analytics Senior Consultant | English C1 Required | Remote Spain + Occasional Travel to Luxembourg | Madrid",
+      "company": "Sapindex",
+      "url": "https://www.linkedin.com/jobs/view/4492943923",
+      "match_score": 85,
+      "location": "Madrid, Community of Madrid, Spain",
+      "region": null,
+      "salary": "$50 - $90/hr (Contract)",
+      "recipient": null,
+      "recipient_source": null,
+      "email_sent": false,
+      "asset_dir": "/home/upc/pradeep-workspace/src/apps/GlobalCareer-AI-Engine/applications/1CR_PLUS_HUNT/2026-11-27_0700/Sapindex_SAP_BW4HANA_Analytics_Senior_Consultant__English_C1_Required_li_584"
+    }
+  ]
+}
