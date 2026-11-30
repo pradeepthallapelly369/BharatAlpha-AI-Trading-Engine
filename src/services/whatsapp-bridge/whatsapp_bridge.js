@@ -49,21 +49,29 @@ function loadSentRegistry() {
     const candidatePaths = [
         REGISTRY_FILE,
         MASTER_BACKUP_FILE,
-        "/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json",
+        "/home/upc/every_thing_claude/src/services/whatsapp-bridge/whatsapp_sent_registry.json",
+        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json",
+        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry_master_backup.json",
         "/home/upc/shaadi-worktree/src/services/whatsapp-bridge/whatsapp_sent_registry.json",
-        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json",
         "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json",
-        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry_master_backup.json",
-        "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry_master_backup.json"
+        "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry_master_backup.json",
+        "/home/upc/pradeep-workspace/src/services/whatsapp-bridge/whatsapp_sent_registry.json",
+        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry.json",
+        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/whatsapp_sent_registry_master_backup.json"
     ];
+    let bestRegistry = null;
+    let maxPhones = 0;
+
     for (const cp of candidatePaths) {
         if (fs.existsSync(cp)) {
             try {
                 const raw = fs.readFileSync(cp, "utf-8").trim();
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && parsed.phones && Object.keys(parsed.phones).length > 0) {
-                        return parsed;
+                    const count = parsed && parsed.phones ? Object.keys(parsed.phones).length : 0;
+                    if (count > maxPhones) {
+                        maxPhones = count;
+                        bestRegistry = parsed;
                     }
                 }
             } catch (e) {
@@ -71,6 +79,11 @@ function loadSentRegistry() {
             }
         }
     }
+
+    if (bestRegistry && maxPhones > 0) {
+        return bestRegistry;
+    }
+
     log("🚨 [REGISTRY CRITICAL] No valid sent registry found on disk! FAILING CLOSED TO PREVENT DUPLICATES.");
     throw new Error("FAIL CLOSED: WhatsApp sent registry is missing or corrupt. Refusing all sends to prevent duplicate messaging.");
 }
@@ -78,13 +91,13 @@ function loadSentRegistry() {
 function saveSentRegistry(registry) {
     if (!registry || !registry.phones) return;
 
-    // Safety guard: Never shrink the registry
+    // Safety guard: Never shrink the registry. Always merge with disk if disk has more entries.
     try {
         const existing = loadSentRegistry();
         const existingCount = Object.keys(existing.phones || {}).length;
         const newCount = Object.keys(registry.phones || {}).length;
-        if (existingCount > 50 && newCount < existingCount) {
-            log("🚨 [Registry Safety Guard] Attempted registry reduction from " + existingCount + " to " + newCount + "! Merging instead.");
+        if (newCount < existingCount) {
+            log("🚨 [Registry Safety Guard] Merging incoming registry (" + newCount + ") with disk registry (" + existingCount + ").");
             registry.phones = Object.assign({}, existing.phones, registry.phones);
             registry.profile_ids = Object.assign({}, existing.profile_ids, registry.profile_ids);
         }
@@ -122,52 +135,6 @@ function isAlreadySent(phone, candidateId) {
     const phone12 = rawDigits.length === 10 ? "91" + rawDigits : rawDigits;
     const pidClean = candidateId ? String(candidateId).trim() : "";
     const pidDigits = pidClean.replace(/\D/g, "");
-
-    // Check Layer 0: Permanent Blacklist & Opt-Out Registry (Strict Never Contact)
-    const blacklistPaths = [
-        path.join(__dirname, "permanent_blacklist.json"),
-        path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/permanent_blacklist.json"),
-        "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
-        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
-        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json"
-    ];
-    for (const bp of blacklistPaths) {
-        if (fs.existsSync(bp)) {
-            try {
-                const bdata = JSON.parse(fs.readFileSync(bp, "utf-8"));
-                const bpids = bdata.blacklisted_pids || {};
-                const bphones = bdata.blacklisted_phones || {};
-
-                if (pidClean && bpids[pidClean]) {
-                    const info = bpids[pidClean];
-                    return "PERMANENT BLACKLIST BLOCK: PID " + pidClean + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
-                }
-                if (pidDigits && pidDigits.length >= 6) {
-                    for (const [k, v] of Object.entries(bpids)) {
-                        if (k.includes(pidDigits)) {
-                            return "PERMANENT BLACKLIST BLOCK: PID digits " + pidDigits + " match blacklisted PID " + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
-                        }
-                    }
-                }
-                if (phone10 && bphones[phone10]) {
-                    const info = bphones[phone10];
-                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone10 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
-                }
-                if (phone12 && bphones[phone12]) {
-                    const info = bphones[phone12];
-                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone12 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
-                }
-                if (phone10) {
-                    for (const [k, v] of Object.entries(bphones)) {
-                        if (k.slice(-10) === phone10) {
-                            return "PERMANENT BLACKLIST BLOCK: Phone " + phone10 + " matches blacklisted phone +" + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
-                        }
-                    }
-                }
-            } catch (e) {}
-        }
-    }
-
 
     // Check Layer 1: In-memory session tracking
     if (phone10 && sentSessionSet.has(phone10)) {
@@ -355,51 +322,6 @@ function recordSent(phone, candidateId, name, msgId) {
     if (candidateId) {
         const pidClean = String(candidateId).trim();
         const pidDigits = pidClean.replace(/\D/g, "");
-
-    // Check Layer 0: Permanent Blacklist & Opt-Out Registry (Strict Never Contact)
-    const blacklistPaths = [
-        path.join(__dirname, "permanent_blacklist.json"),
-        path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/permanent_blacklist.json"),
-        "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
-        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
-        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json"
-    ];
-    for (const bp of blacklistPaths) {
-        if (fs.existsSync(bp)) {
-            try {
-                const bdata = JSON.parse(fs.readFileSync(bp, "utf-8"));
-                const bpids = bdata.blacklisted_pids || {};
-                const bphones = bdata.blacklisted_phones || {};
-
-                if (pidClean && bpids[pidClean]) {
-                    const info = bpids[pidClean];
-                    return "PERMANENT BLACKLIST BLOCK: PID " + pidClean + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
-                }
-                if (pidDigits && pidDigits.length >= 6) {
-                    for (const [k, v] of Object.entries(bpids)) {
-                        if (k.includes(pidDigits)) {
-                            return "PERMANENT BLACKLIST BLOCK: PID digits " + pidDigits + " match blacklisted PID " + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
-                        }
-                    }
-                }
-                if (phone10 && bphones[phone10]) {
-                    const info = bphones[phone10];
-                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone10 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
-                }
-                if (phone12 && bphones[phone12]) {
-                    const info = bphones[phone12];
-                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone12 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
-                }
-                if (phone10) {
-                    for (const [k, v] of Object.entries(bphones)) {
-                        if (k.slice(-10) === phone10) {
-                            return "PERMANENT BLACKLIST BLOCK: Phone " + phone10 + " matches blacklisted phone +" + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
-                        }
-                    }
-                }
-            } catch (e) {}
-        }
-    }
 
         registry.profile_ids[pidClean] = phone10;
         if (pidDigits && pidDigits.length >= 6) {

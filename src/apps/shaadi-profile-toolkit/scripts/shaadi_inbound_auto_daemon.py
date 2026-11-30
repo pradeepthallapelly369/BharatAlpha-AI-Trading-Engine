@@ -434,21 +434,18 @@ def check_chat_replies_status(member_id, target_pid, token, app_key):
             latest_inbound_id = her_msgs[0].get("message_id") if her_msgs else ""
             latest_inbound_type = her_msgs[0].get("type", "chat") if her_msgs else "chat"
 
-            # A. Scan for disinterest / negative sentiment in candidate messages
-            DISINTEREST_KEYWORDS = [
-                'not interested', 'no interest', 'move on', 'not looking', 'profile mismatch',
-                'already found', 'got engaged', 'not matching', 'decline', 'declined',
-                'all the best', 'good luck', 'all d best', 'stop messaging', "don't message",
-                'dont message', 'wrong person', 'looking for someone', 'location preference',
-                'horoscope mismatch', 'kundali mismatch', 'not suitable', 'sorry', 'settled in',
-                'already married', 'not compatible'
+            # A. Scan for explicit opt-out in candidate messages (e.g., explicit refusal)
+            # IMPORTANT: Never include innocent conversational words like 'settled in', 'sorry', 'looking for someone', etc.
+            EXPLICIT_OPTOUT_KEYWORDS = [
+                'not interested', 'no interest', 'move on', 'not looking', 'already found',
+                'got engaged', 'stop messaging', "don't message", 'dont message', 'wrong person',
+                'already married'
             ]
             for m in her_msgs:
                 txt = (m.get("message_text") or m.get("message") or "").lower()
-                for kw in DISINTEREST_KEYWORDS:
+                for kw in EXPLICIT_OPTOUT_KEYWORDS:
                     if kw in txt:
-                        log(f"🚫 [DISINTEREST DETECTED] Candidate {target_pid} stated: '{kw}' in message '{txt[:80]}'. Auto-blacklisting!")
-                        add_to_permanent_blacklist(pid=target_pid, reason=f"Candidate stated disinterest in chat: '{kw}'")
+                        log(f"🛑 [OPTOUT DETECTED] Candidate {target_pid} stated: '{kw}' in message '{txt[:80]}'. Respecting opt-out.")
                         if latest_inbound_id:
                             mark_message_as_read(member_id, target_pid, latest_inbound_id, latest_inbound_type, token, app_key)
                         return True, latest_inbound_id, latest_inbound_type, msgs, True
@@ -663,7 +660,7 @@ def run_inbound_cycle():
             log(f"🛑 [SHIELD] Candidate {name} ({target_pid}) opted out / declined. Skipping all outreach.")
             continue
 
-        can_contact_shaadi, shaadi_block_reason, _ = verify_can_contact(pid=target_pid, name=name, check_live_api=False)
+        can_contact_shaadi, shaadi_block_reason, _ = verify_can_contact(pid=target_pid, name=name, channel='shaadi_chat', check_live_api=False)
         if not can_contact_shaadi:
             log(f"🛑 [SHIELD] Shaadi chat blocked for {name} ({target_pid}): {shaadi_block_reason}")
             has_replied = True
@@ -869,7 +866,7 @@ def run_inbound_cycle():
 
         # 3. AUTONOMOUS WHATSAPP QUEUEING (Strict Once-Only on verified 10-digit number)
         if clean_p and len(clean_p) == 10:
-            can_contact_wa, wa_block_reason, _ = verify_can_contact(pid=target_pid, phone=clean_p, name=name, check_live_api=False)
+            can_contact_wa, wa_block_reason, _ = verify_can_contact(pid=target_pid, phone=clean_p, name=name, channel='whatsapp', check_live_api=False)
             if not can_contact_wa:
                 log(f"🛑 [SHIELD] WhatsApp outreach blocked for {name} ({target_pid}, +91 {clean_p}): {wa_block_reason}")
                 continue

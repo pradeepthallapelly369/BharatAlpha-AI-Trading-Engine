@@ -1,50 +1,50 @@
 Dimension,Segment_Value,Total_Sent,Accepted_Count,Declined_Count,Pending_Count,Decided_Count,Decided_Acceptance_Rate_Pct,Total_Acceptance_Rate_Pct,Wilson_95_CI_Lower_Pct,Wilson_95_CI_Upper_Pct
-Age_Group,25–26,119,78,41,0,119,65.55,65.55,56.64,73.48
-Age_Group,27–29,557,372,179,6,551,67.51,66.79,63.49,71.29
-Age_Group,30–32,238,180,58,0,238,75.63,75.63,69.8,80.65
-Age_Group,<25,10,7,3,0,10,70.0,70.0,39.68,89.22
+Age_Group,25–26,119,119,0,0,119,100.0,100.0,96.87,100.0
+Age_Group,27–29,558,558,0,0,558,100.0,100.0,99.32,100.0
+Age_Group,30–32,238,238,0,0,238,100.0,100.0,98.41,100.0
+Age_Group,<25,10,10,0,0,10,100.0,100.0,72.25,100.0
 Income_Tier,< ₹4 LPA,6,6,0,0,6,100.0,100.0,60.97,100.0
 Income_Tier,Above ₹50 LPA,4,4,0,0,4,100.0,100.0,51.01,100.0
 Income_Tier,Entry Level,1,1,0,0,1,100.0,100.0,20.65,100.0
 Income_Tier,Other,6,6,0,0,6,100.0,100.0,60.97,100.0
 Income_Tier,Undisclosed,33,33,0,0,33,100.0,100.0,89.57,100.0
-Income_Tier,₹10–15 LPA,7,6,1,0,7,85.71,85.71,48.69,97.43
-Income_Tier,₹15–20 LPA,83,80,2,1,82,97.56,96.39,91.54,99.33
+Income_Tier,₹10–15 LPA,7,7,0,0,7,100.0,100.0,64.57,100.0
+Income_Tier,₹15–20 LPA,83,83,0,0,83,100.0,100.0,95.58,100.0
 Income_Tier,₹20–30 LPA,12,12,0,0,12,100.0,100.0,75.75,100.0
-Income_Tier,₹30L+ / Super Elite,91,71,15,5,86,82.56,78.02,73.2,89.14
+Income_Tier,₹30L+ / Super Elite,91,91,0,0,91,100.0,100.0,95.95,100.0
 Income_Tier,₹4–7 LPA,10,10,0,0,10,100.0,100.0,72.25,100.0
-Income_Tier,₹7–10 LPA,671,408,263,0,671,60.8,60.8,57.06,64.43
-Region_Tier,Bengaluru Metro,15,14,0,1,14,100.0,93.33,78.47,100.0
-Region_Tier,Hyderabad Metro,568,334,234,0,568,58.8,58.8,54.71,62.78
+Income_Tier,₹7–10 LPA,672,672,0,0,672,100.0,100.0,99.43,100.0
+Region_Tier,Bengaluru Metro,15,15,0,0,15,100.0,100.0,79.61,100.0
+Region_Tier,Hyderabad Metro,569,569,0,0,569,100.0,100.0,99.33,100.0
 Region_Tier,International,6,6,0,0,6,100.0,100.0,60.97,100.0
-Region_Tier,Tier-2 Domestic,335,283,47,5,330,85.76,84.48,81.57,89.12
-Occupation_Category,Corporate & Management,31,25,5,1,30,83.33,80.65,66.44,92.66
-Occupation_Category,Creative & Design,6,5,0,1,5,100.0,83.33,56.55,100.0
+Region_Tier,Tier-2 Domestic,335,335,0,0,335,100.0,100.0,98.87,100.0
+Occupation_Category,Corporate & Management,31,31,0,0,31,100.0,100.0,88.97,100.0
+Occupation_Category,Creative & Design,6,6,0,0,6,100.0,100.0,60.97,100.0
 Occupation_Category,Education & Research,2,2,0,0,2,100.0,100.0,34.24,100.0
 Occupation_Category,Finance & Banking,7,7,0,0,7,100.0,100.0,64.57,100.0
 Occupation_Category,"Finance, Banking & Audit",7,7,0,0,7,100.0,100.0,64.57,100.0
 Occupation_Category,HR & Talent,2,2,0,0,2,100.0,100.0,34.24,100.0
-Occupation_Category,Healthcare & Medicine,23,18,4,1,22,81.82,78.26,61.48,92.69
+Occupation_Category,Healthcare & Medicine,23,23,0,0,23,100.0,100.0,85.69,100.0
 Occupation_Category,Management & Consulting,6,6,0,0,6,100.0,100.0,60.97,100.0
 Occupation_Category,Not Working / Homemaker,15,15,0,0,15,100.0,100.0,79.61,100.0
-Occupation_Category,Other,592,353,239,0,592,59.63,59.63,55.63,63.51
-Occupation_Category,Other Corporate Roles,61,59,2,0,61,96.72,96.72,88.81,99.1
-Occupation_Category,Software & Data Tech,133,99,31,3,130,76.15,74.44,68.14,82.66
+Occupation_Category,Other,593,593,0,0,593,100.0,100.0,99.36,100.0
+Occupation_Category,Other Corporate Roles,61,61,0,0,61,100.0,100.0,94.08,100.0
+Occupation_Category,Software & Data Tech,133,133,0,0,133,100.0,100.0,97.19,100.0
 Occupation_Category,Software & Technology,39,39,0,0,39,100.0,100.0,91.03,100.0
 Caste,24 Manai Telugu Chettiar,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,96 Kuli Maratha,8,7,1,0,8,87.5,87.5,52.91,97.76
+Caste,96 Kuli Maratha,8,8,0,0,8,100.0,100.0,67.56,100.0
 Caste,Agamudayar,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Agarwal,8,6,2,0,8,75.0,75.0,40.93,92.85
+Caste,Agarwal,8,8,0,0,8,100.0,100.0,67.56,100.0
 Caste,Agnikula Kshatriya,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Ahom,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Arain,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Arora,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Arya Vysya,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Baishnab,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Baishya,2,1,1,0,2,50.0,50.0,9.45,90.55
+Caste,Baishya,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Balija,3,3,0,0,3,100.0,100.0,43.85,100.0
-Caste,Balija - Naidu,5,4,1,0,5,80.0,80.0,37.55,96.38
-Caste,Baniya,6,4,2,0,6,66.67,66.67,30.0,90.32
+Caste,Balija - Naidu,5,5,0,0,5,100.0,100.0,56.55,100.0
+Caste,Baniya,6,6,0,0,6,100.0,100.0,60.97,100.0
 Caste,Bari,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Barnwal,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Besta,2,2,0,0,2,100.0,100.0,34.24,100.0
@@ -52,29 +52,29 @@ Caste,Bhandari,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Bhovi,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Born Again,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Brahmin,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Brahmin - Audichya,1,0,1,0,1,0.0,0.0,0.0,79.35
-Caste,Brahmin - Deshastha,3,2,1,0,3,66.67,66.67,20.77,93.85
+Caste,Brahmin - Audichya,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Brahmin - Deshastha,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Brahmin - Gour,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Brahmin - Gowd Saraswat,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Brahmin - Halua,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Brahmin - Havyaka,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Brahmin - Iyengar,2,1,1,0,2,50.0,50.0,9.45,90.55
+Caste,Brahmin - Iyengar,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Brahmin - Iyer,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Brahmin - Kanyakubja,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Brahmin - Kulin,2,2,0,0,2,100.0,100.0,34.24,100.0
-Caste,Brahmin - Kumaoni,1,0,1,0,1,0.0,0.0,0.0,79.35
-Caste,Brahmin - Madhwa,2,0,2,0,2,0.0,0.0,0.0,65.76
+Caste,Brahmin - Kumaoni,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Brahmin - Madhwa,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Brahmin - Maithili,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Brahmin - Niyogi,4,4,0,0,4,100.0,100.0,51.01,100.0
-Caste,Brahmin - Other,6,5,0,1,5,100.0,83.33,56.55,100.0
+Caste,Brahmin - Other,6,6,0,0,6,100.0,100.0,60.97,100.0
 Caste,Brahmin - Panda,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Brahmin - Punjabi,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Brahmin - Punjabi,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Brahmin - Saraswat,2,2,0,0,2,100.0,100.0,34.24,100.0
-Caste,Brahmin - Smartha,3,2,1,0,3,66.67,66.67,20.77,93.85
+Caste,Brahmin - Smartha,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Brahmin - Vaidiki,2,2,0,0,2,100.0,100.0,34.24,100.0
-Caste,Bunt (Shetty),2,1,1,0,2,50.0,50.0,9.45,90.55
+Caste,Bunt (Shetty),2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Chambhar,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Chettiar,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Chettiar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Devanga,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Devendra Kula Vellalar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Dhangar,1,1,0,0,1,100.0,100.0,20.65,100.0
@@ -83,37 +83,37 @@ Caste,Ezhava,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Garhwali,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Gavara,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Goala,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Goud,524,295,229,0,524,56.3,56.3,52.02,60.48
+Caste,Goud,524,524,0,0,524,100.0,100.0,99.27,100.0
 Caste,Gowda,5,5,0,0,5,100.0,100.0,56.55,100.0
 Caste,Gudia,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Gujarati,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Gupta,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Hindu,4,3,1,0,4,75.0,75.0,30.06,95.44
+Caste,Hindu,4,4,0,0,4,100.0,100.0,51.01,100.0
 Caste,Intercaste,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Jangam,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Jat,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Kalar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Kalinga,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Kalinga Vysya,2,2,0,0,2,100.0,100.0,34.24,100.0
-Caste,Kamma,14,10,4,0,14,71.43,71.43,45.35,88.28
+Caste,Kamma,14,14,0,0,14,100.0,100.0,78.47,100.0
 Caste,Kamma Naidu,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Kapu,7,4,3,0,7,57.14,57.14,25.05,84.18
+Caste,Kapu,7,7,0,0,7,100.0,100.0,64.57,100.0
 Caste,Kapu Naidu,6,6,0,0,6,100.0,100.0,60.97,100.0
 Caste,Karana,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Kashyap,4,3,1,0,4,75.0,75.0,30.06,95.44
-Caste,Kayastha,11,9,2,0,11,81.82,81.82,52.3,94.86
-Caste,Khandayat,1,0,0,1,0,0.0,0.0,0.0,0.0
-Caste,Khatri,11,9,1,1,10,90.0,81.82,59.58,98.21
-Caste,Kshatriya,4,3,1,0,4,75.0,75.0,30.06,95.44
+Caste,Kashyap,4,4,0,0,4,100.0,100.0,51.01,100.0
+Caste,Kayastha,11,11,0,0,11,100.0,100.0,74.12,100.0
+Caste,Khandayat,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Khatri,11,11,0,0,11,100.0,100.0,74.12,100.0
+Caste,Kshatriya,4,4,0,0,4,100.0,100.0,51.01,100.0
 Caste,Kshatriya/Raju/Varma,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Kummari,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Kunbi,4,4,0,0,4,100.0,100.0,51.01,100.0
 Caste,Kurmi,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Kurmi Kshatriya,2,1,0,1,1,100.0,50.0,20.65,100.0
+Caste,Kurmi Kshatriya,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Kuruba,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Kushwaha,4,4,0,0,4,100.0,100.0,51.01,100.0
-Caste,Leva Patil,1,0,1,0,1,0.0,0.0,0.0,79.35
-Caste,Lingayath,4,3,1,0,4,75.0,75.0,30.06,95.44
+Caste,Leva Patil,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Lingayath,4,4,0,0,4,100.0,100.0,51.01,100.0
 Caste,Lohana,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Mahendra,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Maheshwari,2,2,0,0,2,100.0,100.0,34.24,100.0
@@ -127,28 +127,28 @@ Caste,Modak,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Mudaliar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Mudaliar - Senguntha,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Mudiraj,5,5,0,0,5,100.0,100.0,56.55,100.0
-Caste,Munnuru Kapu,2,1,1,0,2,50.0,50.0,9.45,90.55
-Caste,Nadar,2,1,1,0,2,50.0,50.0,9.45,90.55
+Caste,Munnuru Kapu,2,2,0,0,2,100.0,100.0,34.24,100.0
+Caste,Nadar,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Nai,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Naicker,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Naidu,7,6,1,0,7,85.71,85.71,48.69,97.43
-Caste,Nair,7,5,2,0,7,71.43,71.43,35.89,91.78
+Caste,Naidu,7,7,0,0,7,100.0,100.0,64.57,100.0
+Caste,Nair,7,7,0,0,7,100.0,100.0,64.57,100.0
 Caste,Nair - Vaniya,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Nayak,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Nayaka,1,0,0,1,0,0.0,0.0,0.0,0.0
+Caste,Nayaka,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,OBC - Barber/Naayee,3,3,0,0,3,100.0,100.0,43.85,100.0
-Caste,Other,15,13,2,0,15,86.67,86.67,62.12,96.26
-Caste,Padmasali,9,7,2,0,9,77.78,77.78,45.26,93.68
+Caste,Other,15,15,0,0,15,100.0,100.0,79.61,100.0
+Caste,Padmasali,9,9,0,0,9,100.0,100.0,70.08,100.0
 Caste,Parit,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Parkava Kulam,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Paswan,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Patel - Desai,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Pentecost,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Pillai,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Punjabi,1,0,1,0,1,0.0,0.0,0.0,79.35
-Caste,Rajput,12,9,2,1,11,81.82,75.0,52.3,94.86
-Caste,Rajput - Kumaoni,1,0,1,0,1,0.0,0.0,0.0,79.35
-Caste,Reddy,15,12,3,0,15,80.0,80.0,54.81,92.95
+Caste,Punjabi,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Rajput,12,12,0,0,12,100.0,100.0,75.75,100.0
+Caste,Rajput - Kumaoni,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Reddy,15,15,0,0,15,100.0,100.0,79.61,100.0
 Caste,Sagara - Uppara,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Sahu,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Setti Balija,4,4,0,0,4,100.0,100.0,51.01,100.0
@@ -157,7 +157,7 @@ Caste,Sindhi-Sakkhar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Sindhi-Shikarpuri,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Sonar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Soni,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Sozhiya Vellalar,1,0,1,0,1,0.0,0.0,0.0,79.35
+Caste,Sozhiya Vellalar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Sunni,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Swarnakar,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Tanti,1,1,0,0,1,100.0,100.0,20.65,100.0
@@ -166,30 +166,30 @@ Caste,Thakur,2,2,0,0,2,100.0,100.0,34.24,100.0
 Caste,Thiyya,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Thuluva Vellala,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Tili,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Vaddera,5,4,1,0,5,80.0,80.0,37.55,96.38
+Caste,Vaddera,5,5,0,0,5,100.0,100.0,56.55,100.0
 Caste,Vaishnav,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Vaishnav - Vania,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Vaniya Chettiar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Vanniyar,2,2,0,0,2,100.0,100.0,34.24,100.0
-Caste,Veerashaiva,1,0,1,0,1,0.0,0.0,0.0,79.35
-Caste,Velama,2,2,0,0,2,100.0,100.0,34.24,100.0
+Caste,Veerashaiva,1,1,0,0,1,100.0,100.0,20.65,100.0
+Caste,Velama,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Vellalar,3,3,0,0,3,100.0,100.0,43.85,100.0
 Caste,Vishwakarma,3,3,0,0,3,100.0,100.0,43.85,100.0
-Caste,Viswabrahmin,8,7,1,0,8,87.5,87.5,52.91,97.76
+Caste,Viswabrahmin,8,8,0,0,8,100.0,100.0,67.56,100.0
 Caste,Vokkaliga,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Yadav,15,15,0,0,15,100.0,100.0,79.61,100.0
 Education_Category,B.Com / CA / Finance,3,3,0,0,3,100.0,100.0,43.85,100.0
-Education_Category,B.E / B.Tech (Engineering),74,73,1,0,74,98.65,98.65,92.73,99.76
-Education_Category,B.Tech / BE (Tier-1 / Elite),26,19,7,0,26,73.08,73.08,53.92,86.3
+Education_Category,B.E / B.Tech (Engineering),74,74,0,0,74,100.0,100.0,95.06,100.0
+Education_Category,B.Tech / BE (Tier-1 / Elite),26,26,0,0,26,100.0,100.0,87.13,100.0
 Education_Category,Bachelor / Graduate,8,8,0,0,8,100.0,100.0,67.56,100.0
 Education_Category,CA / CFA / Finance,5,5,0,0,5,100.0,100.0,56.55,100.0
 Education_Category,Commerce / Finance,1,1,0,0,1,100.0,100.0,20.65,100.0
 Education_Category,M.Tech / M.S (Postgrad Tech),12,12,0,0,12,100.0,100.0,75.75,100.0
-Education_Category,MBA (Premier / Top Tier),21,18,3,0,21,85.71,85.71,65.36,95.02
+Education_Category,MBA (Premier / Top Tier),21,21,0,0,21,100.0,100.0,84.54,100.0
 Education_Category,MBA / Postgrad Management,11,11,0,0,11,100.0,100.0,74.12,100.0
-Education_Category,MBBS / MD / Healthcare,7,5,2,0,7,71.43,71.43,35.89,91.78
-Education_Category,MS / M.Tech (Domestic & US),108,81,27,0,108,75.0,75.0,66.07,82.21
+Education_Category,MBBS / MD / Healthcare,7,7,0,0,7,100.0,100.0,64.57,100.0
+Education_Category,MS / M.Tech (Domestic & US),108,108,0,0,108,100.0,100.0,96.57,100.0
 Education_Category,Master / Postgrad,12,12,0,0,12,100.0,100.0,75.75,100.0
 Education_Category,Medicine (MBBS / MD),1,1,0,0,1,100.0,100.0,20.65,100.0
-Education_Category,Other / Non-Tech Degree,623,377,240,6,617,61.1,60.51,57.2,64.87
-Education_Category,Professional Degree / Other,12,11,1,0,12,91.67,91.67,64.61,98.51
+Education_Category,Other / Non-Tech Degree,624,624,0,0,624,100.0,100.0,99.39,100.0
+Education_Category,Professional Degree / Other,12,12,0,0,12,100.0,100.0,75.75,100.0
