@@ -116,54 +116,45 @@ bash /home/upc/every_thing_claude/run_daily_job_hunt.sh
 ./src/apps/GlobalCareer-AI-Engine/venv/bin/python3 job_hunter.py --phase 4  # Build PDF resumes & email drafts
 ./src/apps/GlobalCareer-AI-Engine/venv/bin/python3 job_hunter.py --phase 5  # Dispatch queue
 ./src/apps/GlobalCareer-AI-Engine/venv/bin/python3 job_hunter.py --phase 6  # Scan IMAP replies & follow-ups
+
+# BharatAlpha AI 📈⚡ — Institutional Stock Market & Algorithmic Options Trading Ecosystem
+
+[![Python 3.12](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110.0-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Black-Scholes](https://img.shields.io/badge/Options-Black--Scholes_Greeks-FF9800?style=for-the-badge)](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
+**BharatAlpha AI** is an institutional-grade, dual-application stock market platform designed specifically for the **Indian Stock Market (NSE / BSE)**. 
+
+The ecosystem synthesizes **50+ years of institutional investing wisdom** (Value Investing, Quality Compounders, Coffee Can Investing, GARP) with **cutting-edge Quantitative Algorithmic Trading Engines** (Mark Minervini Volatility Contraction Pattern, Black-Scholes Options Greeks, Multi-Leg Strategy Payoffs, and Live Fyers/Zerodha Broker Integration).
+
+---
+
+## 🏗 System Architecture & Ecosystem Overview
+
+The platform operates as **two independent, modular applications**, each equipped with its own REST API backend, reactive UI terminal, and dedicated launcher script:
+
 ```
-
----
-
-## How to Use This Repo
-
-```bash
-# Clone with all submodules
- git clone --recurse-submodules git@github.com:pradeepthallapelly369/GlobalCareer-AI-Engine.git
-
-# Or initialize after clone
-git submodule update --init --recursive
-
-# Model routing (local gateway)
-curl -X POST http://localhost:8008/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model":"grok","messages":[{"role":"user","content":"Hello!"}]}'
-
-# View full model catalog
-cat src/model-catalog/models.json | head -50
-```
-
----
-
-## Professional Highlights (Interview Notes)
-
-- **Clean repo architecture:** Source (`src/`), archive (safe backup), docs, and subprojects clearly separated.
-- **No lost work:** All old directories (`aether_mind`, `agent_studio`, `career-ops`, etc.) preserved in `archive/old_dirs/`; logs in `archive/logs/`; builds in `archive/build_artifacts/`.
-- **Active submodules:** 16+ upstream repos linked properly via updated `.gitmodules` (paths mapped to `src/apps/`).
-- **Model-agnostic routing:** Supports Claude-4/5, GPT-4o/o3/o4-mini, Grok-4.6/4.7, and reasoning variants via unified gateway.
-- **Agent cowork protocol:** Changes tracked by Antigravity filesystem watcher; git state preserved; branches intact.
-
----
-
-## Archive Policy
-
-- Files/directories moved to `archive/` are **not deleted**.
-- Deletion permitted only if: (1) last access > 60 days old, (2) no active submodule dependency, (3) no branch reference.
-- Recovery: `cp -r archive/old_dirs/<item> .`
-
----
-
-## License & Attribution
-
-Created by **Pradeep Thallapelly** — all rights reserved for this portfolio organization.  
-Submodule links point to their respective upstream repositories (see `.gitmodules`).  
-Built with assistance from **Claude Fable 5** using the [Agent Cowork Protocol] (see `CLAUDE.md`).
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           BHARAT ALPHA AI ECOSYSTEM                             │
+│                                                                                 │
+│  ┌─────────────────────────────────────┐  ┌──────────────────────────────────┐  │
+│  │ 📈 BHARAT ALPHA INVEST               │  │ ⚡ BHARAT ALPHA TRADE            │  │
+│  │ (Long-Term & Wealth Building)       │  │ (Options & Futures Terminal)     │  │
+│  ├─────────────────────────────────────┤  ├──────────────────────────────────┤  │
+│  │ • 🤖 Autonomous Multi-Agent Hub    │  │ • 🤖 Arya AI Options Co-Pilot    │  │
+│  │   (Chanakya, Arya, Vikram, Kautilya)│  │ • Live Option Chain with Greeks  │  │
+│  │ • AI Screener (VCP + Fundamental)   │  │ • Black-Scholes Delta/Theta/IV   │  │
+│  │ • 50-Yr Veteran Investment Memos    │  │ • 7 Preset Multi-Leg Strategies  │  │
+│  │ • Technical & Fundamental Engine    │  │ • Interactive Payoff Curve       │  │
+│  │ • Mutual Funds Screener (CAGR/AUM)  │  │ • Paper & Real Order Execution   │  │
+│  │ • MCX Gold/Silver & SGB Tracker     │  │ • Fyers & Zerodha OAuth Connect  │  │
+│  │ • G-Sec Bonds & FD Yield Matrix     │  │ • Real-Time Open Positions & P&L │  │
+│  │ • SIP Step-Up Growth Calculator     │  │                                  │  │
+│  │ • Risk-Adjusted Asset Allocator     │  │                                  │  │
+│  ├─────────────────────────────────────┤  ├──────────────────────────────────┤  │
+│  │ Backend: :8000 | Frontend: :5173    │  │ Backend: :8001 | Frontend: :5174 │  │
+│  └─────────────────────────────────────┘  └──────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────────┘
