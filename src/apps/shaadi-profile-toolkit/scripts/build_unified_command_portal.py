@@ -525,7 +525,16 @@ def main():
 
     <!-- RIGHT ACTION PILLS -->
     <div class="flex items-center gap-3">
-      <a href="/analysis_portal.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Open Analysis Portal (Executive Decision Intelligence & BI Cockpit)">
+      <a href="parent_calling_sheet.html" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Parent Calling Sheet & Family Dossier">
+        <span>📞 Parent Calls</span>
+      </a>
+      <a href="kundali_card.html" class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Digital Kundali & Biodata Card">
+        <span>📜 Kundali</span>
+      </a>
+      <a href="replied_leads_triage.html" class="px-2.5 py-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="WhatsApp Replied Leads Triage">
+        <span>💬 Replied (100)</span>
+      </a>
+      <a href="analysis_portal.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Open Analysis Portal (Executive Decision Intelligence & BI Cockpit)">
         <span>📊 Analysis Portal</span>
       </a>
       <div id="metaCooldownPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 font-mono">

@@ -33,7 +33,7 @@ MASTER_FILES = [os.path.join(d, 'shaadi_outreach_master.json') for d in DATA_DIR
 SESSION_FILES = [os.path.join(d, 'shaadi_session.json') for d in DATA_DIRS]
 STATE_FILE = os.path.join(PRIMARY_DATA_DIR, 'daily_discovery_state.json')
 
-MEMBER_ID = 'MSHj5543545'
+# STRICT USER DIRECTIVE: MANUAL REVIEW ONLY - ZERO AUTO DISPATCH\nAUTO_DISPATCH = False\nMEMBER_ID = 'MSHj5543545'
 APP_KEY = '69c3f1c1ea31d60aa5516a439bb65949cf3f8a1330679fa7ff91fc9a5681b564'
 TOKEN = 'C1AB213EC5577362B1D3E746CA5676051793449185|MSHj5543545|'
 
@@ -165,10 +165,9 @@ def build_high_eq_message(first_name, occ, managed_by, location=''):
     return note
 
 def send_invitation(api_pid, fallback_pid, note, dry_run=False):
-    if dry_run:
-        log(f"  [DRY-RUN] Simulating invitation dispatch to {api_pid} (fallback: {fallback_pid})...")
-        time.sleep(0.5)
-        return True, "dry_run_success", api_pid
+    if not AUTO_DISPATCH or dry_run:
+        log(f"  [MANUAL-MODE] Skipping auto-dispatch for {api_pid}. Harvested for manual review per strict user directive.")
+        return False, "MANUAL_REVIEW_MODE_SKIPPED", api_pid
 
     pids_to_try = [api_pid]
     if fallback_pid and fallback_pid != api_pid:

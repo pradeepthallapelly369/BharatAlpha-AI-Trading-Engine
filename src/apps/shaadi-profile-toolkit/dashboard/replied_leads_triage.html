@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💬 WhatsApp Replied Leads Triage • Manual Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background: #090d16; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
+    .glass-card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="p-4 md:p-8 max-w-6xl mx-auto">
+  
+  <header class="mb-8 border-b border-slate-800 pb-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
+          <i class="fa-solid fa-reply-all"></i> Manual Review Mode • Zero Automated Dispatch
+        </div>
+        <h1 class="text-3xl font-extrabold text-white">💬 WhatsApp Replied Leads Triage (100)</h1>
+        <p class="text-slate-400 text-sm mt-1">Review candidate replies and click to manually copy tailored high-EQ responses. Nothing is sent automatically.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="parent_calling_sheet.html" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-sm hover:bg-slate-700 transition">
+          <i class="fa-solid fa-phone mr-1.5"></i> Parent Calling Sheet
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#1 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-30</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Manjusha Nair (7989673326)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7989673326</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Manjusha Nair! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917989673326?text=Hello%20Manjusha%20Nair%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Manjusha Nair! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#2 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-29</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">TRG (8886118688)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8886118688</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello TRG! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918886118688?text=Hello%20TRG%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello TRG! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#3 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-28</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Unknown</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8851603907</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Unknown! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918851603907?text=Hello%20Unknown%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Unknown! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#4 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-27</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">@Varshadu (7780750223)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7780750223</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello @Varshadu! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917780750223?text=Hello%20%40Varshadu%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello @Varshadu! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#5 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-25</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Unknown</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9821865200</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Unknown! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919821865200?text=Hello%20Unknown%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Unknown! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#6 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-23</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">. (7337223432)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7337223432</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello .! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917337223432?text=Hello%20.%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello .! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#7 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-20</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 8304793612</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8304793612</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 8304793612! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918304793612?text=Hello%208304793612%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 8304793612! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#8 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-04</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">6281925716.c.no.b.MD (6281925716)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 6281925716</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 6281925716.c.no.b.MD! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/916281925716?text=Hello%206281925716.c.no.b.MD%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 6281925716.c.no.b.MD! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#9 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 9966067299</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9966067299</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 9966067299! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919966067299?text=Hello%209966067299%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 9966067299! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#10 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-11</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 9999041935</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9999041935</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 9999041935! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919999041935?text=Hello%209999041935%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 9999041935! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#11 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 7997520520</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7997520520</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 7997520520! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917997520520?text=Hello%207997520520%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 7997520520! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#12 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Whenkey_03 (8447254839)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8447254839</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Whenkey_03! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918447254839?text=Hello%20Whenkey_03%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Whenkey_03! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#13 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Dhatri Technologies (9849223172)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9849223172</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Dhatri Technologies! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919849223172?text=Hello%20Dhatri%20Technologies%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Dhatri Technologies! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#14 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 8341330895</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8341330895</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 8341330895! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918341330895?text=Hello%208341330895%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 8341330895! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#15 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Ravalik@ (9848260731)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9848260731</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Ravalik@! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919848260731?text=Hello%20Ravalik%40%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Ravalik@! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#16 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 6304930296</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 6304930296</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 6304930296! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/916304930296?text=Hello%206304930296%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 6304930296! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#17 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 8142458967</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8142458967</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 8142458967! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918142458967?text=Hello%208142458967%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 8142458967! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#18 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 9154908950</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9154908950</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 9154908950! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919154908950?text=Hello%209154908950%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 9154908950! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#19 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 8555972063</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8555972063</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 8555972063! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918555972063?text=Hello%208555972063%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 8555972063! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#20 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 9063447838</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9063447838</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 9063447838! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919063447838?text=Hello%209063447838%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 9063447838! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#21 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-02</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 9177940017</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 9177940017</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 9177940017! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/919177940017?text=Hello%209177940017%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 9177940017! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#22 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-07</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Vedamantrala Matrimony (7093722482)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7093722482</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Vedamantrala Matrimony! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917093722482?text=Hello%20Vedamantrala%20Matrimony%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Vedamantrala Matrimony! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#23 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-21</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">... (8886882988)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8886882988</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello ...! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918886882988?text=Hello%20...%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello ...! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#24 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-03</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 7303920999</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7303920999</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 7303920999! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917303920999?text=Hello%207303920999%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 7303920999! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#25 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-05</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 7795097665</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7795097665</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 7795097665! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917795097665?text=Hello%207795097665%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 7795097665! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#26 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-06</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">SJ (7337005500)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7337005500</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello SJ! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917337005500?text=Hello%20SJ%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello SJ! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#27 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-13</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Anjali (6303357360)</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 6303357360</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello Anjali! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/916303357360?text=Hello%20Anjali%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello Anjali! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#28 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-07</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 8147320426</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8147320426</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 8147320426! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918147320426?text=Hello%208147320426%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 8147320426! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#29 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-08</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 8884456726</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 8884456726</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 8884456726! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/918884456726?text=Hello%208884456726%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 8884456726! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-5 hover:border-slate-700 transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-emerald-400 font-bold">#30 Replied</span>
+          <span class="text-[10px] text-slate-500">2026-11-10</span>
+        </div>
+        <h3 class="font-bold text-white text-base truncate">Lead 7710969200</h3>
+        <p class="text-xs text-slate-400 font-mono mt-0.5">+91 7710969200</p>
+        
+        <div class="mt-3 bg-slate-950/60 p-3 rounded-lg border border-white/5 text-xs text-slate-300">
+          <span class="text-[10px] text-slate-500 block uppercase font-mono mb-1">Tailored Draft:</span>
+          "Hello 7710969200! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?"
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <a href="https://wa.me/917710969200?text=Hello%207710969200%21%20Thank%20you%20for%20your%20reply.%20Hope%20you%20are%20having%20a%20wonderful%20week.%20Would%20you%20or%20your%20family%20be%20open%20for%20a%20short%20introductory%20call%20this%20weekend%20to%20get%20to%20know%20each%20other%20better%3F" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button onclick="navigator.clipboard.writeText('Hello 7710969200! Thank you for your reply. Hope you are having a wonderful week. Would you or your family be open for a short introductory call this weekend to get to know each other better?'); alert('Draft copied!');" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
