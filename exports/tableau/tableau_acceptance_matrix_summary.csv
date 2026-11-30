@@ -1,6 +1,6 @@
 Dimension,Segment_Value,Total_Sent,Accepted_Count,Declined_Count,Pending_Count,Decided_Count,Decided_Acceptance_Rate_Pct,Total_Acceptance_Rate_Pct,Wilson_95_CI_Lower_Pct,Wilson_95_CI_Upper_Pct
 Age_Group,25–26,118,30,40,48,70,42.86,25.42,31.94,54.52
-Age_Group,27–29,558,144,174,240,318,45.28,25.81,39.9,50.78
+Age_Group,27–29,558,144,177,237,321,44.86,25.81,39.51,50.33
 Age_Group,30–32,242,87,60,95,147,59.18,35.95,51.1,66.8
 Age_Group,<25,10,6,3,1,9,66.67,60.0,35.42,87.94
 Income_Tier,< ₹4 LPA,6,6,0,0,6,100.0,100.0,60.97,100.0
@@ -13,23 +13,23 @@ Income_Tier,₹15–20 LPA,85,82,0,3,82,100.0,96.47,95.52,100.0
 Income_Tier,₹20–30 LPA,13,13,0,0,13,100.0,100.0,77.19,100.0
 Income_Tier,₹30L+ / Super Elite,92,19,15,58,34,55.88,20.65,39.45,71.12
 Income_Tier,₹4–7 LPA,10,10,0,0,10,100.0,100.0,72.25,100.0
-Income_Tier,₹7–10 LPA,670,85,262,323,347,24.5,12.69,20.27,29.28
+Income_Tier,₹7–10 LPA,670,85,265,320,350,24.29,12.69,20.09,29.04
 Region_Tier,Bengaluru Metro,21,20,0,1,20,100.0,95.24,83.89,100.0
 Region_Tier,Hyderabad Metro,534,62,230,242,292,21.23,11.61,16.93,26.28
 Region_Tier,International,25,25,0,0,25,100.0,100.0,86.68,100.0
-Region_Tier,Tier-2 Domestic,348,160,47,141,207,77.29,45.98,71.12,82.47
+Region_Tier,Tier-2 Domestic,348,160,50,138,210,76.19,45.98,69.99,81.45
 Occupation_Category,Corporate & Management,31,3,5,23,8,37.5,9.68,13.68,69.43
 Occupation_Category,Creative & Design,6,5,0,1,5,100.0,83.33,56.55,100.0
 Occupation_Category,Education & Research,2,2,0,0,2,100.0,100.0,34.24,100.0
 Occupation_Category,Finance & Banking,7,7,0,0,7,100.0,100.0,64.57,100.0
 Occupation_Category,"Finance, Banking & Audit",8,4,0,4,4,100.0,50.0,51.01,100.0
 Occupation_Category,HR & Talent,2,2,0,0,2,100.0,100.0,34.24,100.0
-Occupation_Category,Healthcare & Medicine,23,7,4,12,11,63.64,30.43,35.38,84.83
+Occupation_Category,Healthcare & Medicine,23,7,5,11,12,58.33,30.43,31.95,80.67
 Occupation_Category,Management & Consulting,6,6,0,0,6,100.0,100.0,60.97,100.0
 Occupation_Category,Not Working / Homemaker,15,15,0,0,15,100.0,100.0,79.61,100.0
-Occupation_Category,Other,593,97,234,262,331,29.31,16.36,24.66,34.42
+Occupation_Category,Other,593,97,235,261,332,29.22,16.36,24.59,34.32
 Occupation_Category,Other Corporate Roles,61,61,0,0,61,100.0,100.0,94.08,100.0
-Occupation_Category,Software & Data Tech,136,20,34,82,54,37.04,14.71,25.42,50.37
+Occupation_Category,Software & Data Tech,136,20,35,81,55,36.36,14.71,24.93,49.58
 Occupation_Category,Software & Technology,38,38,0,0,38,100.0,100.0,90.82,100.0
 Caste,24 Manai Telugu Chettiar,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,96 Kuli Maratha,8,3,1,4,4,75.0,37.5,30.06,95.44
@@ -50,7 +50,7 @@ Caste,Barnwal,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Besta,2,1,1,0,2,50.0,50.0,9.45,90.55
 Caste,Bhandari,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Bhovi,1,1,0,0,1,100.0,100.0,20.65,100.0
-Caste,Born Again,2,1,0,1,1,100.0,50.0,20.65,100.0
+Caste,Born Again,2,1,1,0,2,50.0,50.0,9.45,90.55
 Caste,Brahmin,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Brahmin - Audichya,1,0,1,0,1,0.0,0.0,0.0,79.35
 Caste,Brahmin - Deshastha,3,0,1,2,1,0.0,0.0,0.0,79.35
@@ -86,7 +86,7 @@ Caste,Garhwali,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Gavara,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Goala,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Goud,525,53,230,242,283,18.73,10.1,14.61,23.68
-Caste,Gowda,5,3,0,2,3,100.0,60.0,43.85,100.0
+Caste,Gowda,5,3,1,1,4,75.0,60.0,30.06,95.44
 Caste,Gudia,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Gujarati,1,1,0,0,1,100.0,100.0,20.65,100.0
 Caste,Gupta,1,1,0,0,1,100.0,100.0,20.65,100.0
@@ -106,7 +106,7 @@ Caste,Kashyap,3,2,1,0,3,66.67,66.67,20.77,93.85
 Caste,Kayastha,10,6,1,3,7,85.71,60.0,48.69,97.43
 Caste,Khandayat,1,0,0,1,0,0.0,0.0,0.0,0.0
 Caste,Khatri,11,7,1,3,8,87.5,63.64,52.91,97.76
-Caste,Kshatriya,5,3,0,2,3,100.0,60.0,43.85,100.0
+Caste,Kshatriya,5,3,1,1,4,75.0,60.0,30.06,95.44
 Caste,Kshatriya/Raju/Varma,2,1,0,1,1,100.0,50.0,20.65,100.0
 Caste,Kummari,2,1,0,1,1,100.0,50.0,20.65,100.0
 Caste,Kunbi,4,4,0,0,4,100.0,100.0,51.01,100.0
@@ -188,8 +188,8 @@ Education_Category,Commerce / Finance,1,1,0,0,1,100.0,100.0,20.65,100.0
 Education_Category,M.Tech / M.S (Postgrad Tech),12,12,0,0,12,100.0,100.0,75.75,100.0
 Education_Category,MBA (Premier / Top Tier),21,5,3,13,8,62.5,23.81,30.57,86.32
 Education_Category,MBA / Postgrad Management,11,11,0,0,11,100.0,100.0,74.12,100.0
-Education_Category,MBBS / MD / Healthcare,7,0,2,5,2,0.0,0.0,0.0,65.76
-Education_Category,MS / M.Tech (Domestic & US),111,11,30,70,41,26.83,9.91,15.69,41.93
+Education_Category,MBBS / MD / Healthcare,7,0,3,4,3,0.0,0.0,0.0,56.15
+Education_Category,MS / M.Tech (Domestic & US),111,11,32,68,43,25.58,9.91,14.93,40.24
 Education_Category,Master / Postgrad,12,12,0,0,12,100.0,100.0,75.75,100.0
 Education_Category,Medicine (MBBS / MD),1,1,0,0,1,100.0,100.0,20.65,100.0
 Education_Category,Other / Non-Tech Degree,622,104,236,282,340,30.59,16.72,25.93,35.68

@@ -525,10 +525,10 @@ def main():
 
     <!-- RIGHT ACTION PILLS -->
     <div class="flex items-center gap-3">
-      <a href="parent_calling_sheet.html" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Parent Calling Sheet & Family Dossier">
-        <span>📞 Parent Calls</span>
+      <a href="parent_calling_sheet.html" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Direct Match Calling Dossier (Self-Operated by Pradeep)">
+        <span>📞 Direct Calls</span>
       </a>
-      <a href="kundali_card.html" class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Digital Kundali & Biodata Card">
+      <a href="kundali_card.html" class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="Authentic Biodata & Kundali Card">
         <span>📜 Kundali</span>
       </a>
       <a href="replied_leads_triage.html" class="px-2.5 py-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="WhatsApp Replied Leads Triage">

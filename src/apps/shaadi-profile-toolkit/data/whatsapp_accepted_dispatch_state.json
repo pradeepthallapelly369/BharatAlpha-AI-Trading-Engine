@@ -1,0 +1,1681 @@
+{
+  "batch": "WhatsApp Accepted High-EQ Engagement",
+  "total_target": 209,
+  "completed": 209,
+  "progress_pct": 100.0,
+  "dispatched": {
+    "hSH99368517": {
+      "name": "Simran Singh",
+      "phone": "7416304787",
+      "city": "",
+      "msg_id": "wa-bridge-hSH99368517-1796055870526",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:54:30 IST"
+    },
+    "QSHw7591271": {
+      "name": "Rishika Palli",
+      "phone": "1125279001",
+      "city": "",
+      "msg_id": "wa-bridge-QSHw7591271-1796055875827",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:54:35 IST"
+    },
+    "TSH47564470": {
+      "name": "Pranathi Gandham",
+      "phone": "8297047354",
+      "city": "",
+      "msg_id": "wa-bridge-TSH47564470-1796055880527",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:54:40 IST"
+    },
+    "XSH73523678": {
+      "name": "Shubhangi Anand",
+      "phone": "9546622066",
+      "city": "",
+      "msg_id": "wa-bridge-XSH73523678-1796055890148",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:54:50 IST"
+    },
+    "jSHf8159744": {
+      "name": "Anuradha Adireddy",
+      "phone": "7987803713",
+      "city": "",
+      "msg_id": "wa-bridge-jSHf8159744-1796055894750",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:54:54 IST"
+    },
+    "4SH19605867": {
+      "name": "Pompita Sil",
+      "phone": "7980222843",
+      "city": "",
+      "msg_id": "wa-bridge-4SH19605867-1796055901451",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:01 IST"
+    },
+    "rSH54219915": {
+      "name": "Hemangi Sawant",
+      "phone": "9967585632",
+      "city": "",
+      "msg_id": "wa-bridge-rSH54219915-1796055908252",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:08 IST"
+    },
+    "tSHi4661794": {
+      "name": "Shivani Sherry",
+      "phone": "9100555106",
+      "city": "",
+      "msg_id": "wa-bridge-tSHi4661794-1796055915152",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:15 IST"
+    },
+    "xSHk2220312": {
+      "name": "Nisha Das",
+      "phone": "9202569604",
+      "city": "",
+      "msg_id": "wa-bridge-xSHk2220312-1796055919953",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:19 IST"
+    },
+    "tSH09285695": {
+      "name": "Vyshnavi Vemula",
+      "phone": "9492046957",
+      "city": "",
+      "msg_id": "wa-bridge-tSH09285695-1796055924354",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:24 IST"
+    },
+    "CSH98051360": {
+      "name": "Nagma Putta",
+      "phone": "9849130035",
+      "city": "",
+      "msg_id": "wa-bridge-CSH98051360-1796055929755",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:29 IST"
+    },
+    "ZSHx5776157": {
+      "name": "Gayathri Kosuru",
+      "phone": "6304417669",
+      "city": "",
+      "msg_id": "wa-bridge-ZSHx5776157-1796055934655",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:34 IST"
+    },
+    "lSH14222486": {
+      "name": "Veda Mattaparthy",
+      "phone": "7075714415",
+      "city": "",
+      "msg_id": "wa-bridge-lSH14222486-1796055941056",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:41 IST"
+    },
+    "dSHm2187627": {
+      "name": "Sonali Pradhan",
+      "phone": "7207941819",
+      "city": "",
+      "msg_id": "wa-bridge-dSHm2187627-1796055945757",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:45 IST"
+    },
+    "PSH01253266": {
+      "name": "Veenu Thakral",
+      "phone": "9136436107",
+      "city": "",
+      "msg_id": "wa-bridge-PSH01253266-1796055950757",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:50 IST"
+    },
+    "mSH62498076": {
+      "name": "Suman Deep",
+      "phone": "7470430968",
+      "city": "",
+      "msg_id": "wa-bridge-mSH62498076-1796055956158",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:55:56 IST"
+    },
+    "1SH24390594": {
+      "name": "Elish Kumari",
+      "phone": "6201716432",
+      "city": "",
+      "msg_id": "wa-bridge-1SH24390594-1796055962659",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:02 IST"
+    },
+    "PSHp7985024": {
+      "name": "Payal Madavi",
+      "phone": "9479940244",
+      "city": "",
+      "msg_id": "wa-bridge-PSHp7985024-1796055968660",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:08 IST"
+    },
+    "kSH77493056": {
+      "name": "Anuradha Sikdar",
+      "phone": "9725506706",
+      "city": "",
+      "msg_id": "wa-bridge-kSH77493056-1796055974061",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:14 IST"
+    },
+    "1SHk1751678": {
+      "name": "Vuyyuru Swapnamadhuri",
+      "phone": "9014801425",
+      "city": "",
+      "msg_id": "wa-bridge-1SHk1751678-1796055979862",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:19 IST"
+    },
+    "USH18912447": {
+      "name": "Archana Hariharan",
+      "phone": "9367445669",
+      "city": "",
+      "msg_id": "wa-bridge-USH18912447-1796055986663",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:26 IST"
+    },
+    "VSHv5452993": {
+      "name": "Kamala Seerapu",
+      "phone": "9494331230",
+      "city": "",
+      "msg_id": "wa-bridge-VSHv5452993-1796055992263",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:32 IST"
+    },
+    "BSHj7915522": {
+      "name": "Jessy Goud",
+      "phone": "7095936635",
+      "city": "",
+      "msg_id": "wa-bridge-BSHj7915522-1796055998564",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:38 IST"
+    },
+    "3SHg1107469": {
+      "name": "Suman Gouda",
+      "phone": "7978329524",
+      "city": "",
+      "msg_id": "wa-bridge-3SHg1107469-1796056004865",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:44 IST"
+    },
+    "USHa9258906": {
+      "name": "Yamini Kavali",
+      "phone": "9347533471",
+      "city": "",
+      "msg_id": "wa-bridge-USHa9258906-1796056011869",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:51 IST"
+    },
+    "mSH30096160": {
+      "name": "Suchitra Mandal",
+      "phone": "9582616282",
+      "city": "",
+      "msg_id": "wa-bridge-mSH30096160-1796056018869",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:56:58 IST"
+    },
+    "uSH85381150": {
+      "name": "Archana Senpuriya",
+      "phone": "9691441088",
+      "city": "",
+      "msg_id": "wa-bridge-uSH85381150-1796056023070",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:03 IST"
+    },
+    "tSH58210091": {
+      "name": "Kavya Maruvada",
+      "phone": "7981355410",
+      "city": "",
+      "msg_id": "wa-bridge-tSH58210091-1796056027371",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:07 IST"
+    },
+    "vSHj4833641": {
+      "name": "Prs Rayapura",
+      "phone": "8600991980",
+      "city": "",
+      "msg_id": "wa-bridge-vSHj4833641-1796056032772",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:12 IST"
+    },
+    "fSHc6177396": {
+      "name": "Abburidivya Chowdary",
+      "phone": "1151259045",
+      "city": "",
+      "msg_id": "wa-bridge-fSHc6177396-1796056036972",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:16 IST"
+    },
+    "VSH80030590": {
+      "name": "Deepti Sewai",
+      "phone": "7999364013",
+      "city": "",
+      "msg_id": "wa-bridge-VSH80030590-1796056042873",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:22 IST"
+    },
+    "MSHy6375246": {
+      "name": "SHy6375246",
+      "phone": "1127706882",
+      "city": "",
+      "msg_id": "wa-bridge-MSHy6375246-1796056048874",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:28 IST"
+    },
+    "9SH06812113": {
+      "name": "Jayashree Togalla",
+      "phone": "9182234705",
+      "city": "",
+      "msg_id": "wa-bridge-9SH06812113-1796056054375",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:34 IST"
+    },
+    "USH10377851": {
+      "name": "Shaloo Gupta",
+      "phone": "8210838964",
+      "city": "",
+      "msg_id": "wa-bridge-USH10377851-1796056060476",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:40 IST"
+    },
+    "NSH01404411": {
+      "name": "Preeti Mallick",
+      "phone": "9811333176",
+      "city": "",
+      "msg_id": "wa-bridge-NSH01404411-1796056065377",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:45 IST"
+    },
+    "fSHd8571016": {
+      "name": "Dolly Singh",
+      "phone": "8266096860",
+      "city": "",
+      "msg_id": "wa-bridge-fSHd8571016-1796056071878",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:51 IST"
+    },
+    "gSH65270739": {
+      "name": "Neha B",
+      "phone": "7842375575",
+      "city": "",
+      "msg_id": "wa-bridge-gSH65270739-1796056077779",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:57:57 IST"
+    },
+    "oSH00305782": {
+      "name": "Amrutha Raja",
+      "phone": "9449111128",
+      "city": "",
+      "msg_id": "wa-bridge-oSH00305782-1796056083780",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:03 IST"
+    },
+    "ZSHx9526547": {
+      "name": "Yam K",
+      "phone": "7397439227",
+      "city": "",
+      "msg_id": "wa-bridge-ZSHx9526547-1796056090681",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:10 IST"
+    },
+    "ASHo2904831": {
+      "name": "Channamsetty Manasa",
+      "phone": "9059405110",
+      "city": "",
+      "msg_id": "wa-bridge-ASHo2904831-1796056094981",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:14 IST"
+    },
+    "kSH98935701": {
+      "name": "Ameesha Pawar",
+      "phone": "9272120010",
+      "city": "",
+      "msg_id": "wa-bridge-kSH98935701-1796056099482",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:19 IST"
+    },
+    "4SHm8753495": {
+      "name": "SHm8753495",
+      "phone": "6379967272",
+      "city": "",
+      "msg_id": "wa-bridge-4SHm8753495-1796056106483",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:26 IST"
+    },
+    "CSHf6311376": {
+      "name": "Soni Kumari",
+      "phone": "9308686695",
+      "city": "",
+      "msg_id": "wa-bridge-CSHf6311376-1796056110984",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:30 IST"
+    },
+    "RSHv4002716": {
+      "name": "Komal Kumari",
+      "phone": "7973022611",
+      "city": "",
+      "msg_id": "wa-bridge-RSHv4002716-1796056117885",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:37 IST"
+    },
+    "xSHt0887421": {
+      "name": "Gauri Sharma",
+      "phone": "6597701827",
+      "city": "",
+      "msg_id": "wa-bridge-xSHt0887421-1796056123586",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:43 IST"
+    },
+    "bSH26432234": {
+      "name": "Anandeshi Supriya",
+      "phone": "9652194849",
+      "city": "",
+      "msg_id": "wa-bridge-bSH26432234-1796056127687",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:47 IST"
+    },
+    "VSH82625512": {
+      "name": "Vijetha Kaja",
+      "phone": "8522054555",
+      "city": "",
+      "msg_id": "wa-bridge-VSH82625512-1796056133288",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:53 IST"
+    },
+    "xSH40862244": {
+      "name": "Yashika Seshaachalam",
+      "phone": "6374695946",
+      "city": "",
+      "msg_id": "wa-bridge-xSH40862244-1796056138289",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:58:58 IST"
+    },
+    "VSHm7440133": {
+      "name": "Sejal Sd",
+      "phone": "9371370824",
+      "city": "",
+      "msg_id": "wa-bridge-VSHm7440133-1796056143891",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:03 IST"
+    },
+    "2SH79104856": {
+      "name": "Shalini Verma",
+      "phone": "9821845760",
+      "city": "",
+      "msg_id": "wa-bridge-2SH79104856-1796056148992",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:08 IST"
+    },
+    "ASH95266183": {
+      "name": "Payal Maharathi",
+      "phone": "8260485436",
+      "city": "",
+      "msg_id": "wa-bridge-ASH95266183-1796056154793",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:14 IST"
+    },
+    "VSHt2758161": {
+      "name": "Bharti Agarwal",
+      "phone": "7890419166",
+      "city": "",
+      "msg_id": "wa-bridge-VSHt2758161-1796056161294",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:21 IST"
+    },
+    "aSHm4224533": {
+      "name": "Ishwari Pillay",
+      "phone": "9665670121",
+      "city": "",
+      "msg_id": "wa-bridge-aSHm4224533-1796056166995",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:26 IST"
+    },
+    "5SHr1801603": {
+      "name": "Aditi Pal",
+      "phone": "9002233055",
+      "city": "",
+      "msg_id": "wa-bridge-5SHr1801603-1796056173896",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:33 IST"
+    },
+    "2SH37397005": {
+      "name": "Pinisetti Raveena",
+      "phone": "7893934612",
+      "city": "",
+      "msg_id": "wa-bridge-2SH37397005-1796056179697",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:39 IST"
+    },
+    "2SH26497872": {
+      "name": "Himani Bhasin",
+      "phone": "9254732332",
+      "city": "",
+      "msg_id": "wa-bridge-2SH26497872-1796056184998",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:44 IST"
+    },
+    "BSH69520100": {
+      "name": "Sayani Ghosh",
+      "phone": "6290356259",
+      "city": "",
+      "msg_id": "wa-bridge-BSH69520100-1796056189799",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:49 IST"
+    },
+    "7SH79040680": {
+      "name": "Sridevi Subramanyam",
+      "phone": "9488046673",
+      "city": "",
+      "msg_id": "wa-bridge-7SH79040680-1796056194700",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 21:59:54 IST"
+    },
+    "xSHj9658153": {
+      "name": "Aneesha Kaushik",
+      "phone": "9212623372",
+      "city": "",
+      "msg_id": "wa-bridge-xSHj9658153-1796056200402",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:00 IST"
+    },
+    "2SH46791665": {
+      "name": "Gouthami Amr",
+      "phone": "6303801452",
+      "city": "",
+      "msg_id": "wa-bridge-2SH46791665-1796056204903",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:04 IST"
+    },
+    "oSH08997802": {
+      "name": "Sravani Bandapelly",
+      "phone": "8374115913",
+      "city": "",
+      "msg_id": "wa-bridge-oSH08997802-1796056210204",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:10 IST"
+    },
+    "0SH75695539": {
+      "name": "Sharmila Kumari",
+      "phone": "6207714946",
+      "city": "",
+      "msg_id": "wa-bridge-0SH75695539-1796056216606",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:16 IST"
+    },
+    "lSH02317589": {
+      "name": "Kusum Sharma",
+      "phone": "7832038878",
+      "city": "",
+      "msg_id": "wa-bridge-lSH02317589-1796056222407",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:22 IST"
+    },
+    "2SH56875279": {
+      "name": "Arundhati Roy",
+      "phone": "9433767628",
+      "city": "",
+      "msg_id": "wa-bridge-2SH56875279-1796056227908",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:27 IST"
+    },
+    "aSH92737850": {
+      "name": "Dhana Rasi Vanaparthi",
+      "phone": "9502302825",
+      "city": "",
+      "msg_id": "wa-bridge-aSH92737850-1796056233710",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:33 IST"
+    },
+    "XSH44701994": {
+      "name": "Sai Sowjanya",
+      "phone": "7981624542",
+      "city": "",
+      "msg_id": "wa-bridge-XSH44701994-1796056239513",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:39 IST"
+    },
+    "pSHu3070078": {
+      "name": "Divya Baratam",
+      "phone": "7287950969",
+      "city": "",
+      "msg_id": "wa-bridge-pSHu3070078-1796056245114",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:45 IST"
+    },
+    "9SH47845079": {
+      "name": "Sambhana Niharika",
+      "phone": "9014187858",
+      "city": "",
+      "msg_id": "wa-bridge-9SH47845079-1796056251617",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:51 IST"
+    },
+    "SSHc7991235": {
+      "name": "Anjani Singh",
+      "phone": "7828518125",
+      "city": "",
+      "msg_id": "wa-bridge-SSHc7991235-1796056257818",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:00:57 IST"
+    },
+    "CSH83613242": {
+      "name": "Sumona Mondal",
+      "phone": "8983946604",
+      "city": "",
+      "msg_id": "wa-bridge-CSH83613242-1796056264820",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:04 IST"
+    },
+    "6SH32550392": {
+      "name": "Darshitasingh Panwar",
+      "phone": "9753013153",
+      "city": "",
+      "msg_id": "wa-bridge-6SH32550392-1796056270621",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:10 IST"
+    },
+    "sSHn6168867": {
+      "name": "Muskan Kanojiya",
+      "phone": "6398961644",
+      "city": "",
+      "msg_id": "wa-bridge-sSHn6168867-1796056275723",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:15 IST"
+    },
+    "7SH60327047": {
+      "name": "Anubha Sahni",
+      "phone": "9301927552",
+      "city": "",
+      "msg_id": "wa-bridge-7SH60327047-1796056280224",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:20 IST"
+    },
+    "vSH17559973": {
+      "name": "Sunandita Sahoo",
+      "phone": "8480744664",
+      "city": "",
+      "msg_id": "wa-bridge-vSH17559973-1796056286825",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:26 IST"
+    },
+    "xSHz1458282": {
+      "name": "Sireeshha Babu",
+      "phone": "8019048737",
+      "city": "",
+      "msg_id": "wa-bridge-xSHz1458282-1796056291627",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:31 IST"
+    },
+    "HSH40495370": {
+      "name": "Harika Joy",
+      "phone": "9494376087",
+      "city": "",
+      "msg_id": "wa-bridge-HSH40495370-1796056298028",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:38 IST"
+    },
+    "0SH67111254": {
+      "name": "Priyanka Warkari",
+      "phone": "9175185036",
+      "city": "",
+      "msg_id": "wa-bridge-0SH67111254-1796056304129",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:44 IST"
+    },
+    "mSH44738235": {
+      "name": "Durgeswari Netam",
+      "phone": "7067163874",
+      "city": "",
+      "msg_id": "wa-bridge-mSH44738235-1796056309730",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:49 IST"
+    },
+    "ySHd9139892": {
+      "name": "Juli Dangi",
+      "phone": "8084857352",
+      "city": "",
+      "msg_id": "wa-bridge-ySHd9139892-1796056315431",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:55 IST"
+    },
+    "rSH16263953": {
+      "name": "Vaishnavi Medidhi",
+      "phone": "7569681558",
+      "city": "",
+      "msg_id": "wa-bridge-rSH16263953-1796056319632",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:01:59 IST"
+    },
+    "eSH45155423": {
+      "name": "Vidya Chandrashekarappa",
+      "phone": "9902201175",
+      "city": "",
+      "msg_id": "wa-bridge-eSH45155423-1796056326235",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:06 IST"
+    },
+    "tSH17084462": {
+      "name": "Madugula Sowmya",
+      "phone": "8639854341",
+      "city": "",
+      "msg_id": "wa-bridge-tSH17084462-1796056331336",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:11 IST"
+    },
+    "DSH69217707": {
+      "name": "Sonali Sah",
+      "phone": "9987485991",
+      "city": "",
+      "msg_id": "wa-bridge-DSH69217707-1796056337537",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:17 IST"
+    },
+    "3SHj8015955": {
+      "name": "Mahak Porwal",
+      "phone": "9926084800",
+      "city": "",
+      "msg_id": "wa-bridge-3SHj8015955-1796056343639",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:23 IST"
+    },
+    "zSH88793811": {
+      "name": "Kousalya Ramu",
+      "phone": "9840238687",
+      "city": "",
+      "msg_id": "wa-bridge-zSH88793811-1796056350340",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:30 IST"
+    },
+    "ZSH32278266": {
+      "name": "Sitamahalakshmi Kagitala",
+      "phone": "7675945079",
+      "city": "",
+      "msg_id": "wa-bridge-ZSH32278266-1796056356641",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:36 IST"
+    },
+    "USHr3219408": {
+      "name": "Nistha Bajpayi",
+      "phone": "9905721244",
+      "city": "",
+      "msg_id": "wa-bridge-USHr3219408-1796056363443",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:43 IST"
+    },
+    "OSH24435168": {
+      "name": "Nalisrujana Sharon",
+      "phone": "9059085904",
+      "city": "",
+      "msg_id": "wa-bridge-OSH24435168-1796056369044",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:49 IST"
+    },
+    "KSH36315999": {
+      "name": "Muthukarthika Mariappan",
+      "phone": "7708291663",
+      "city": "",
+      "msg_id": "wa-bridge-KSH36315999-1796056373245",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:53 IST"
+    },
+    "4SHp8622087": {
+      "name": "Sudipta Rani",
+      "phone": "9948648105",
+      "city": "",
+      "msg_id": "wa-bridge-4SHp8622087-1796056377247",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:02:57 IST"
+    },
+    "WSHi9100271": {
+      "name": "Akanksha Raam",
+      "phone": "9740733152",
+      "city": "",
+      "msg_id": "wa-bridge-WSHi9100271-1796056381648",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:01 IST"
+    },
+    "8SHc3269104": {
+      "name": "Shivani Pandilwar",
+      "phone": "7350984288",
+      "city": "",
+      "msg_id": "wa-bridge-8SHc3269104-1796056387052",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:07 IST"
+    },
+    "sSHd3138634": {
+      "name": "SHd3138634",
+      "phone": "6281720131",
+      "city": "",
+      "msg_id": "wa-bridge-sSHd3138634-1796056391853",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:11 IST"
+    },
+    "5SHw7726889": {
+      "name": "Rina Prusty",
+      "phone": "8249182483",
+      "city": "",
+      "msg_id": "wa-bridge-5SHw7726889-1796056398055",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:18 IST"
+    },
+    "2SH45547256": {
+      "name": "Samriddhi Kumari",
+      "phone": "7879667401",
+      "city": "",
+      "msg_id": "wa-bridge-2SH45547256-1796056403057",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:23 IST"
+    },
+    "QSH65666696": {
+      "name": "Monisha Pal",
+      "phone": "8609435956",
+      "city": "",
+      "msg_id": "wa-bridge-QSH65666696-1796056408058",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:28 IST"
+    },
+    "xSH58576508": {
+      "name": "Yogya Kalra",
+      "phone": "9210642452",
+      "city": "",
+      "msg_id": "wa-bridge-xSH58576508-1796056413660",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:33 IST"
+    },
+    "0SH89168533": {
+      "name": "Priyanka Dhangar",
+      "phone": "9623687249",
+      "city": "",
+      "msg_id": "wa-bridge-0SH89168533-1796056420361",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:40 IST"
+    },
+    "hSH13065867": {
+      "name": "Rohitha Challa",
+      "phone": "9959949960",
+      "city": "",
+      "msg_id": "wa-bridge-hSH13065867-1796056424563",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:44 IST"
+    },
+    "0SHd4892305": {
+      "name": "Swathi Goud",
+      "phone": "8247522314",
+      "city": "",
+      "msg_id": "wa-bridge-0SHd4892305-1796056429764",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:49 IST"
+    },
+    "ESH34480725": {
+      "name": "Manjusha Nair",
+      "phone": "7989673326",
+      "city": "",
+      "msg_id": "wa-bridge-ESH34480725-1796056434566",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:54 IST"
+    },
+    "wSH18329896": {
+      "name": "Ashwini Borkar",
+      "phone": "8668685508",
+      "city": "",
+      "msg_id": "wa-bridge-wSH18329896-1796056439668",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:03:59 IST"
+    },
+    "2SHr0720562": {
+      "name": "Shiwali Kusum",
+      "phone": "6204778519",
+      "city": "",
+      "msg_id": "wa-bridge-2SHr0720562-1796056446070",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:06 IST"
+    },
+    "qSHe0534765": {
+      "name": "Madhurta Yadav",
+      "phone": "9399098216",
+      "city": "",
+      "msg_id": "wa-bridge-qSHe0534765-1796056452771",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:12 IST"
+    },
+    "RSH94181344": {
+      "name": "Shubhiksha Thamodharan",
+      "phone": "9930102512",
+      "city": "",
+      "msg_id": "wa-bridge-RSH94181344-1796056458773",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:18 IST"
+    },
+    "5SH51939052": {
+      "name": "Harshavarthini Ganesan",
+      "phone": "8248094840",
+      "city": "",
+      "msg_id": "wa-bridge-5SH51939052-1796056465374",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:25 IST"
+    },
+    "uSH12231636": {
+      "name": "Sawalkar Janvhi",
+      "phone": "8369873133",
+      "city": "",
+      "msg_id": "wa-bridge-uSH12231636-1796056470576",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:30 IST"
+    },
+    "HSH52669144": {
+      "name": "Pooja Jantinakatti",
+      "phone": "9113991960",
+      "city": "",
+      "msg_id": "wa-bridge-HSH52669144-1796056477180",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:37 IST"
+    },
+    "qSHy4820399": {
+      "name": "SHy4820399",
+      "phone": "9873016903",
+      "city": "",
+      "msg_id": "wa-bridge-qSHy4820399-1796056482681",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:42 IST"
+    },
+    "jSH91219815": {
+      "name": "Vanmathi Ramu",
+      "phone": "8248020906",
+      "city": "",
+      "msg_id": "wa-bridge-jSH91219815-1796056487783",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:47 IST"
+    },
+    "ZSHa9160501": {
+      "name": "Nimmala Divya",
+      "phone": "9441404228",
+      "city": "",
+      "msg_id": "wa-bridge-ZSHa9160501-1796056492685",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:52 IST"
+    },
+    "dSH05683282": {
+      "name": "Barsha Nag",
+      "phone": "7365022816",
+      "city": "",
+      "msg_id": "wa-bridge-dSH05683282-1796056499287",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:04:59 IST"
+    },
+    "8SH43334374": {
+      "name": "Riya Naidu",
+      "phone": "9691991302",
+      "city": "",
+      "msg_id": "wa-bridge-8SH43334374-1796056506088",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:06 IST"
+    },
+    "9SH67006324": {
+      "name": "Likitha Jagithyala",
+      "phone": "8099912349",
+      "city": "",
+      "msg_id": "wa-bridge-9SH67006324-1796056513090",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:13 IST"
+    },
+    "FSH16299935": {
+      "name": "Kriti Deb",
+      "phone": "8638165650",
+      "city": "",
+      "msg_id": "wa-bridge-FSH16299935-1796056519191",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:19 IST"
+    },
+    "5SH74450635": {
+      "name": "Pritinanda Pl",
+      "phone": "9337654756",
+      "city": "",
+      "msg_id": "wa-bridge-5SH74450635-1796056524093",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:24 IST"
+    },
+    "GSHm1520936": {
+      "name": "Sushmitha Tg",
+      "phone": "8073481441",
+      "city": "",
+      "msg_id": "wa-bridge-GSHm1520936-1796056528595",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:28 IST"
+    },
+    "0SHc1949949": {
+      "name": "SHc1949949",
+      "phone": "7989454021",
+      "city": "",
+      "msg_id": "wa-bridge-0SHc1949949-1796056534197",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:34 IST"
+    },
+    "2SHp8047610": {
+      "name": "Chandni Aravind",
+      "phone": "9400715990",
+      "city": "",
+      "msg_id": "wa-bridge-2SHp8047610-1796056539798",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:39 IST"
+    },
+    "oSH80773135": {
+      "name": "Divya Dunga",
+      "phone": "7330901399",
+      "city": "",
+      "msg_id": "wa-bridge-oSH80773135-1796056546000",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:46 IST"
+    },
+    "GSH02002136": {
+      "name": "Krishnapriya Udayakumar",
+      "phone": "9645462574",
+      "city": "",
+      "msg_id": "wa-bridge-GSH02002136-1796056551802",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:51 IST"
+    },
+    "0SH94847311": {
+      "name": "Divyasri Koshike",
+      "phone": "7721848069",
+      "city": "",
+      "msg_id": "wa-bridge-0SH94847311-1796056557804",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:05:57 IST"
+    },
+    "3SH14425945": {
+      "name": "Chanchal Goud",
+      "phone": "8080065166",
+      "city": "",
+      "msg_id": "wa-bridge-3SH14425945-1796056562006",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:02 IST"
+    },
+    "YSHp3594455": {
+      "name": "Bhavana Choudhary",
+      "phone": "0109634703",
+      "city": "",
+      "msg_id": "wa-bridge-YSHp3594455-1796056566108",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:06 IST"
+    },
+    "CSHn3835884": {
+      "name": "Dhivya Goud",
+      "phone": "6305064177",
+      "city": "",
+      "msg_id": "wa-bridge-CSHn3835884-1796056571210",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:11 IST"
+    },
+    "zSH61298762": {
+      "name": "Ananthalakshmi Naragani",
+      "phone": "9966842628",
+      "city": "",
+      "msg_id": "wa-bridge-zSH61298762-1796056577811",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:17 IST"
+    },
+    "2SH58360459": {
+      "name": "Neha Mp",
+      "phone": "8589807588",
+      "city": "",
+      "msg_id": "wa-bridge-2SH58360459-1796056581913",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:21 IST"
+    },
+    "vSHo6238676": {
+      "name": "Ramya Bhanu",
+      "phone": "8523062663",
+      "city": "",
+      "msg_id": "wa-bridge-vSHo6238676-1796056588415",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:28 IST"
+    },
+    "cSHv4533501": {
+      "name": "Ramya Bandi",
+      "phone": "7989110923",
+      "city": "",
+      "msg_id": "wa-bridge-cSHv4533501-1796056593217",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:33 IST"
+    },
+    "4SHv3437160": {
+      "name": "Bandari Akhila",
+      "phone": "9392720264",
+      "city": "",
+      "msg_id": "wa-bridge-4SHv3437160-1796056598419",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:38 IST"
+    },
+    "OSH35198848": {
+      "name": "Srivalli Vaka",
+      "phone": "9553776685",
+      "city": "",
+      "msg_id": "wa-bridge-OSH35198848-1796056604921",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:44 IST"
+    },
+    "7SHn2945278": {
+      "name": "Poonam Devi",
+      "phone": "7007304668",
+      "city": "",
+      "msg_id": "wa-bridge-7SHn2945278-1796056609223",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:49 IST"
+    },
+    "CSHz2099764": {
+      "name": "Shivani Warkade",
+      "phone": "7972108789",
+      "city": "",
+      "msg_id": "wa-bridge-CSHz2099764-1796056615824",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:06:55 IST"
+    },
+    "9SH46173278": {
+      "name": "Rajeshwari Narote",
+      "phone": "7276578986",
+      "city": "",
+      "msg_id": "wa-bridge-9SH46173278-1796056621827",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:01 IST"
+    },
+    "OSHt7949338": {
+      "name": "Bhavani Goud",
+      "phone": "9381279193",
+      "city": "",
+      "msg_id": "wa-bridge-OSHt7949338-1796056627930",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:07 IST"
+    },
+    "jSH42036088": {
+      "name": "Sowmya Konchada",
+      "phone": "8637272120",
+      "city": "",
+      "msg_id": "wa-bridge-jSH42036088-1796056633735",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:13 IST"
+    },
+    "9SH75320774": {
+      "name": "Bhavana Murali",
+      "phone": "9441285296",
+      "city": "",
+      "msg_id": "wa-bridge-9SH75320774-1796056638637",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:18 IST"
+    },
+    "4SHa4346201": {
+      "name": "Chalasani Ammulya",
+      "phone": "7849042076",
+      "city": "",
+      "msg_id": "wa-bridge-4SHa4346201-1796056643639",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:23 IST"
+    },
+    "3SH18749420": {
+      "name": "Nandini Uikey",
+      "phone": "6268194604",
+      "city": "",
+      "msg_id": "wa-bridge-3SH18749420-1796056649241",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:29 IST"
+    },
+    "3SH33432868": {
+      "name": "Dharani Murala",
+      "phone": "9640794856",
+      "city": "",
+      "msg_id": "wa-bridge-3SH33432868-1796056653443",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:33 IST"
+    },
+    "9SHk1303825": {
+      "name": "Cp Goud",
+      "phone": "9848618001",
+      "city": "",
+      "msg_id": "wa-bridge-9SHk1303825-1796056659045",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:39 IST"
+    },
+    "xSH02850886": {
+      "name": "Janhavi Chandanwar",
+      "phone": "8208094249",
+      "city": "",
+      "msg_id": "wa-bridge-xSH02850886-1796056664347",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:44 IST"
+    },
+    "cSHo9457245": {
+      "name": "Lakshmi Lucky",
+      "phone": "8790366050",
+      "city": "",
+      "msg_id": "wa-bridge-cSHo9457245-1796056669649",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:49 IST"
+    },
+    "3SHy8340114": {
+      "name": "Chandana Priya",
+      "phone": "6302040568",
+      "city": "",
+      "msg_id": "wa-bridge-3SHy8340114-1796056674951",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:07:54 IST"
+    },
+    "mSH80191243": {
+      "name": "Akhila Adimoolam",
+      "phone": "7036110612",
+      "city": "",
+      "msg_id": "wa-bridge-mSH80191243-1796056681854",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:01 IST"
+    },
+    "7SH43536416": {
+      "name": "Ss Lakshmi",
+      "phone": "8428301577",
+      "city": "",
+      "msg_id": "wa-bridge-7SH43536416-1796056688356",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:08 IST"
+    },
+    "XSHa9381897": {
+      "name": "Archishaa Mishra",
+      "phone": "6307434552",
+      "city": "",
+      "msg_id": "wa-bridge-XSHa9381897-1796056695159",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:15 IST"
+    },
+    "rSH34366187": {
+      "name": "Yd Anusha",
+      "phone": "7569897963",
+      "city": "",
+      "msg_id": "wa-bridge-rSH34366187-1796056701162",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:21 IST"
+    },
+    "LSH99091111": {
+      "name": "Pooja Venkatesh",
+      "phone": "9743396701",
+      "city": "",
+      "msg_id": "wa-bridge-LSH99091111-1796056705163",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:25 IST"
+    },
+    "USH74355841": {
+      "name": "Devika Kudupudi",
+      "phone": "8108570049",
+      "city": "",
+      "msg_id": "wa-bridge-USH74355841-1796056709765",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:29 IST"
+    },
+    "ASH80924422": {
+      "name": "Barla Monika",
+      "phone": "9700106416",
+      "city": "",
+      "msg_id": "wa-bridge-ASH80924422-1796056714168",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:34 IST"
+    },
+    "6SH11687758": {
+      "name": "Shraddha Chaudhary",
+      "phone": "7218826156",
+      "city": "",
+      "msg_id": "wa-bridge-6SH11687758-1796056719770",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:39 IST"
+    },
+    "BSH78800381": {
+      "name": "Kumaripavani Gandham",
+      "phone": "9848151924",
+      "city": "",
+      "msg_id": "wa-bridge-BSH78800381-1796056724873",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:44 IST"
+    },
+    "TSHt1643529": {
+      "name": "Diya Bhattacharjee",
+      "phone": "8017171878",
+      "city": "",
+      "msg_id": "wa-bridge-TSHt1643529-1796056729775",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:49 IST"
+    },
+    "SSH85500095": {
+      "name": "Lavi Dewani",
+      "phone": "8871507012",
+      "city": "",
+      "msg_id": "wa-bridge-SSH85500095-1796056735578",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:08:55 IST"
+    },
+    "KSHd7623843": {
+      "name": "Lucky B",
+      "phone": "9892594913",
+      "city": "",
+      "msg_id": "wa-bridge-KSHd7623843-1796056740180",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:00 IST"
+    },
+    "nSH07510819": {
+      "name": "Sai Manasa",
+      "phone": "7416195147",
+      "city": "",
+      "msg_id": "wa-bridge-nSH07510819-1796056745882",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:05 IST"
+    },
+    "LSHb7685007": {
+      "name": "Bithiika Konwar",
+      "phone": "9326246824",
+      "city": "",
+      "msg_id": "wa-bridge-LSHb7685007-1796056751285",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:11 IST"
+    },
+    "wSH73281934": {
+      "name": "Anusha Kukkadam",
+      "phone": "9963128065",
+      "city": "",
+      "msg_id": "wa-bridge-wSH73281934-1796056757889",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:17 IST"
+    },
+    "USH43030303": {
+      "name": "Bhavana S",
+      "phone": "8217416700",
+      "city": "",
+      "msg_id": "wa-bridge-USH43030303-1796056761991",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:21 IST"
+    },
+    "1SH26784601": {
+      "name": "Sanjana Boddapati",
+      "phone": "9848005295",
+      "city": "",
+      "msg_id": "wa-bridge-1SH26784601-1796056766397",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:26 IST"
+    },
+    "jSHp1288282": {
+      "name": "Anuradha Mucholla",
+      "phone": "9581618124",
+      "city": "",
+      "msg_id": "wa-bridge-jSHp1288282-1796056771299",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:31 IST"
+    },
+    "2SH13505580": {
+      "name": "Bharathi Palaka",
+      "phone": "6309128846",
+      "city": "",
+      "msg_id": "wa-bridge-2SH13505580-1796056777402",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:37 IST"
+    },
+    "oSH56590911": {
+      "name": "Disha Shetty",
+      "phone": "9343648087",
+      "city": "",
+      "msg_id": "wa-bridge-oSH56590911-1796056784405",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:44 IST"
+    },
+    "6SH32770667": {
+      "name": "Devi Dk",
+      "phone": "9074355145",
+      "city": "",
+      "msg_id": "wa-bridge-6SH32770667-1796056789907",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:49 IST"
+    },
+    "WSH07157665": {
+      "name": "Keerthi Priya",
+      "phone": "8610228284",
+      "city": "",
+      "msg_id": "wa-bridge-WSH07157665-1796056796909",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:09:56 IST"
+    },
+    "FSH31941855": {
+      "name": "SH31941855",
+      "phone": "8757597217",
+      "city": "",
+      "msg_id": "wa-bridge-FSH31941855-1796056802712",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:02 IST"
+    },
+    "kSH63760192": {
+      "name": "Sampada Kumbhe",
+      "phone": "7387086166",
+      "city": "",
+      "msg_id": "wa-bridge-kSH63760192-1796056807414",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:07 IST"
+    },
+    "1SHp1480576": {
+      "name": "Harini Baskar",
+      "phone": "9495257128",
+      "city": "",
+      "msg_id": "wa-bridge-1SHp1480576-1796056812817",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:12 IST"
+    },
+    "3SH03836756": {
+      "name": "Neelima Vendra",
+      "phone": "9553002964",
+      "city": "",
+      "msg_id": "wa-bridge-3SH03836756-1796056817420",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:17 IST"
+    },
+    "iSHk2781955": {
+      "name": "SHk2781955",
+      "phone": "6379905469",
+      "city": "",
+      "msg_id": "wa-bridge-iSHk2781955-1796056821424",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:21 IST"
+    },
+    "4SHk4333978": {
+      "name": "Jahnavi Sahare",
+      "phone": "9704429369",
+      "city": "",
+      "msg_id": "wa-bridge-4SHk4333978-1796056828126",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:28 IST"
+    },
+    "6SH69367030": {
+      "name": "Deepika Raj",
+      "phone": "9246560450",
+      "city": "",
+      "msg_id": "wa-bridge-6SH69367030-1796056833828",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:33 IST"
+    },
+    "OSH51849538": {
+      "name": "Keerthi Sri",
+      "phone": "7774073606",
+      "city": "",
+      "msg_id": "wa-bridge-OSH51849538-1796056839733",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:39 IST"
+    },
+    "fSH02572425": {
+      "name": "Vijaya Laxmi",
+      "phone": "6304973943",
+      "city": "",
+      "msg_id": "wa-bridge-fSH02572425-1796056846135",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:46 IST"
+    },
+    "tSH63411409": {
+      "name": "Namratha Kola",
+      "phone": "9100214568",
+      "city": "",
+      "msg_id": "wa-bridge-tSH63411409-1796056853038",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:53 IST"
+    },
+    "3SHp9722806": {
+      "name": "Yagavi Jhanwar",
+      "phone": "6377582208",
+      "city": "",
+      "msg_id": "wa-bridge-3SHp9722806-1796056858641",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:10:58 IST"
+    },
+    "mSH00069197": {
+      "name": "Spandana Taruvu",
+      "phone": "9866199824",
+      "city": "",
+      "msg_id": "wa-bridge-mSH00069197-1796056863045",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:03 IST"
+    },
+    "5SHq1641206": {
+      "name": "Varshini Narsing",
+      "phone": "7406225661",
+      "city": "",
+      "msg_id": "wa-bridge-5SHq1641206-1796056867247",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:07 IST"
+    },
+    "3SHv3829694": {
+      "name": "Sadhana Panda",
+      "phone": "9437296017",
+      "city": "",
+      "msg_id": "wa-bridge-3SHv3829694-1796056874149",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:14 IST"
+    },
+    "8SHt7042178": {
+      "name": "Vidya Gowda",
+      "phone": "7090742564",
+      "city": "",
+      "msg_id": "wa-bridge-8SHt7042178-1796056880352",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:20 IST"
+    },
+    "KSHf2635754": {
+      "name": "Mani Chohan",
+      "phone": "7758835677",
+      "city": "",
+      "msg_id": "wa-bridge-KSHf2635754-1796056884955",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:24 IST"
+    },
+    "4SHw2642745": {
+      "name": "Akanksha Shandilya",
+      "phone": "6206252066",
+      "city": "",
+      "msg_id": "wa-bridge-4SHw2642745-1796056890360",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:30 IST"
+    },
+    "VSH42581639": {
+      "name": "Surekha Kusuma",
+      "phone": "8088144698",
+      "city": "",
+      "msg_id": "wa-bridge-VSH42581639-1796056895362",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:35 IST"
+    },
+    "oSHd6918311": {
+      "name": "Veeranki Lavanya",
+      "phone": "9490335158",
+      "city": "",
+      "msg_id": "wa-bridge-oSHd6918311-1796056899664",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:39 IST"
+    },
+    "qSH86106829": {
+      "name": "Mamta Paherwar",
+      "phone": "8106008896",
+      "city": "",
+      "msg_id": "wa-bridge-qSH86106829-1796056905366",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:45 IST"
+    },
+    "pSHr0261806": {
+      "name": "Suman Gouda",
+      "phone": "9483112504",
+      "city": "",
+      "msg_id": "wa-bridge-pSHr0261806-1796056911968",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:51 IST"
+    },
+    "ISH36097151": {
+      "name": "Geeta Battini",
+      "phone": "9154528884",
+      "city": "",
+      "msg_id": "wa-bridge-ISH36097151-1796056917571",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:11:57 IST"
+    },
+    "pSH43044498": {
+      "name": "Sreekavi G",
+      "phone": "9885622977",
+      "city": "",
+      "msg_id": "wa-bridge-pSH43044498-1796056923474",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:03 IST"
+    },
+    "TSH43949528": {
+      "name": "Anshika Yadav",
+      "phone": "7417774383",
+      "city": "",
+      "msg_id": "wa-bridge-TSH43949528-1796056929176",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:09 IST"
+    },
+    "qSHt8160299": {
+      "name": "Sree Lakshmi",
+      "phone": "9347422553",
+      "city": "",
+      "msg_id": "wa-bridge-qSHt8160299-1796056934281",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:14 IST"
+    },
+    "9SHd9033151": {
+      "name": "Shringi Prabhakar",
+      "phone": "9910853361",
+      "city": "",
+      "msg_id": "wa-bridge-9SHd9033151-1796056940684",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:20 IST"
+    },
+    "hSH43053170": {
+      "name": "Komire Radha",
+      "phone": "8639836780",
+      "city": "",
+      "msg_id": "wa-bridge-hSH43053170-1796056946892",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:26 IST"
+    },
+    "6SHn0238082": {
+      "name": "SHn0238082",
+      "phone": "9346806378",
+      "city": "",
+      "msg_id": "wa-bridge-6SHn0238082-1796056951596",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:31 IST"
+    },
+    "3SHn7223296": {
+      "name": "Lakshmi Rajeshwari",
+      "phone": "7207012655",
+      "city": "",
+      "msg_id": "wa-bridge-3SHn7223296-1796056958499",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:38 IST"
+    },
+    "lSHp7909833": {
+      "name": "Gaya Thri",
+      "phone": "7558110998",
+      "city": "",
+      "msg_id": "wa-bridge-lSHp7909833-1796056964102",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:44 IST"
+    },
+    "5SH05305361": {
+      "name": "Somya Goswami",
+      "phone": "9415133700",
+      "city": "",
+      "msg_id": "wa-bridge-5SH05305361-1796056968305",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:48 IST"
+    },
+    "FSHv3959483": {
+      "name": "Ranita Manna",
+      "phone": "9830266125",
+      "city": "",
+      "msg_id": "wa-bridge-FSHv3959483-1796056973108",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:53 IST"
+    },
+    "PSHw3124537": {
+      "name": "Varsha Dugga",
+      "phone": "8602987109",
+      "city": "",
+      "msg_id": "wa-bridge-PSHw3124537-1796056977710",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:12:57 IST"
+    },
+    "1SHc8037155": {
+      "name": "Vartika Gupta",
+      "phone": "9677119545",
+      "city": "",
+      "msg_id": "wa-bridge-1SHc8037155-1796056983812",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:03 IST"
+    },
+    "MSH38422763": {
+      "name": "Yeshwitha Kunchavarapu",
+      "phone": "7818959449",
+      "city": "Maidstone",
+      "msg_id": "wa-bridge-MSH38422763-1796056988915",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:08 IST"
+    },
+    "OSH81876105": {
+      "name": "Madhuri N",
+      "phone": "7660802385",
+      "city": "California City",
+      "msg_id": "wa-bridge-OSH81876105-1796056995320",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:15 IST"
+    },
+    "0SH18199597": {
+      "name": "Hardika Ohri",
+      "phone": "7442644586",
+      "city": "London",
+      "msg_id": "wa-bridge-0SH18199597-1796056999923",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:19 IST"
+    },
+    "9SH82883754": {
+      "name": "Shruti Shukla",
+      "phone": "9893438895",
+      "city": "London",
+      "msg_id": "wa-bridge-9SH82883754-1796057005326",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:25 IST"
+    },
+    "lSH03148819": {
+      "name": "Ananya Agrawal",
+      "phone": "9766772630",
+      "city": "",
+      "msg_id": "wa-bridge-lSH03148819-1796057010129",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:30 IST"
+    },
+    "VSH42925230": {
+      "name": "Madhushree Barik",
+      "phone": "7008557580",
+      "city": "",
+      "msg_id": "wa-bridge-VSH42925230-1796057017032",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:37 IST"
+    },
+    "NSH09421887": {
+      "name": "Madhu Alekhya",
+      "phone": "7032698919",
+      "city": "",
+      "msg_id": "wa-bridge-NSH09421887-1796057021836",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:41 IST"
+    },
+    "RSHt5097954": {
+      "name": "Chebolu Ramyasre",
+      "phone": "8688849855",
+      "city": "Rajahmundry",
+      "msg_id": "wa-bridge-RSHt5097954-1796057026741",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:46 IST"
+    },
+    "0SH02830097": {
+      "name": "Swarnanjali Goswamia",
+      "phone": "8116287270",
+      "city": "",
+      "msg_id": "wa-bridge-0SH02830097-1796057031044",
+      "status": "delivered",
+      "dispatched_at": "2026-11-30 22:13:51 IST"
+    }
+  },
+  "last_updated": "2026-11-30 22:13:51 IST"
+}

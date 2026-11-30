@@ -1,31 +1,35 @@
-# 📜 Pradeep Thallapelly • Official Kundali & Biodata Card
+# 📜 Pradeep Thallapelly • Official Biodata & Kundali Card
 
 ```text
 ॥ శ్రీ గణేశాయ నమః ॥ • ॥ శుభమస్తు ॥
 Matrimonial Biodata & Horoscope Summary
 ----------------------------------------
 Name: Pradeep Thallapelly
-Date of Birth: 13-May-1996
+Date of Birth: 13th May, 1996 (Age: 30)
 Time of Birth: 06:58 PM (18:58 IST)
 Place of Birth: Warangal, Telangana
 Height: 6'0" (183 cm)
-Community / Caste: Hindu Goud (Telugu)
-Gotram: Shiva Gothram
+Community / Caste: Telugu Goud (Caste No Bar)
+Habits & Diet: Pure Vegetarian, Non-smoker, Non-drinker (Teetotaler)
 ----------------------------------------
-Vedic Astrological Details (Lahiri):
-Janma Nakshatra: Uttara Bhadrapada (Pada 3)
-Rashi (Moon Sign): Meena Rashi (Pisces)
-Lagna (Ascendant): Vrischika Lagna (Scorpio)
-Manglik Status: Non-Manglik (Swakshetra Mars in 6th House)
+Vedic Astrological Details:
+Birth Star (Nakshatra): Krittika
+Moon Sign (Rashi): Vrishabh (Taurus)
+Manglik Status: Non-Manglik (No)
 ----------------------------------------
 Education & Profession:
-Education: B.Tech
-Profession: Senior Data Engineer (Remote • Hyderabad Base)
-Annual Income: INR 20–30 Lakhs LPA
+Education: B.A. Economics (Kakatiya University, Warangal)
+Profession: Senior Data Engineer / Data Migration Specialist (6.4+ Yrs Exp, 100% Remote)
+Annual Income: ₹20 Lakhs – ₹30 Lakhs per annum
 ----------------------------------------
-Family & Contact:
+Family Background:
+Father: Established Businessman
+Mother: Dedicated Homemaker
+Siblings: 1 Younger Brother (Working professional), 2 Elder Sisters (Married & settled)
 Native Place: Warangal, Telangana
 Current Residence: Hyderabad, Telangana
-Phone / WhatsApp: +91 8886551138
-Shaadi ID: MSHj5543545
+----------------------------------------
+Direct Contact:
+Phone / WhatsApp: +91 8886551138 (Pradeep)
+Shaadi ID: MSHj5543545 (Self-Operated)
 ```
