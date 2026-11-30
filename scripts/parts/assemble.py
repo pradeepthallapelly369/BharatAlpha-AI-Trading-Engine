@@ -1,6 +1,12 @@
 import json
 import os
+import sys
 import shutil
+
+# Ensure workspace root is in sys.path
+WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if WORKSPACE_DIR not in sys.path:
+    sys.path.insert(0, WORKSPACE_DIR)
 
 from scripts.parts.head import get_head
 from scripts.parts.header import get_header

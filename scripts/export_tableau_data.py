@@ -23,7 +23,7 @@ pm_rows = []
 tx_rows = []
 pending_rows = []
 
-today = date(2026, 11, 2)
+today = date.today()
 
 for idx, p in enumerate(profiles):
     pid = p.get('profile_id')
@@ -212,12 +212,14 @@ df_matrix = pd.DataFrame(matrix_rows)
 
 # 5. Funnel Stages Table
 funnel_rows = [
-    {'Stage_Number': 1, 'Stage_Name': 'Profiles Viewed', 'Volume': 5007, 'Conversion_From_Top_Pct': 100.0, 'Stage_Drop_Off_Pct': 0.0},
-    {'Stage_Number': 2, 'Stage_Name': 'Invitations Sent', 'Volume': 1270, 'Conversion_From_Top_Pct': 25.36, 'Stage_Drop_Off_Pct': 74.64},
-    {'Stage_Number': 3, 'Stage_Name': 'Accepted / Warm Connects', 'Volume': 30, 'Conversion_From_Top_Pct': 0.60, 'Stage_Drop_Off_Pct': 97.64},
-    {'Stage_Number': 4, 'Stage_Name': 'Conversations Started', 'Volume': 77, 'Conversion_From_Top_Pct': 1.54, 'Stage_Drop_Off_Pct': 0.0},
-    {'Stage_Number': 5, 'Stage_Name': 'Meaningful Engagements', 'Volume': 14, 'Conversion_From_Top_Pct': 0.28, 'Stage_Drop_Off_Pct': 81.82},
-    {'Stage_Number': 6, 'Stage_Name': 'Mutual Family Connects', 'Volume': 6, 'Conversion_From_Top_Pct': 0.12, 'Stage_Drop_Off_Pct': 57.14}
+    {
+        'Stage_Number': idx + 1,
+        'Stage_Name': f.get('stage_name', f'Stage {idx+1}'),
+        'Volume': f.get('volume', 0),
+        'Conversion_From_Top_Pct': f.get('conversion_pct', 0.0),
+        'Stage_Drop_Off_Pct': f.get('dropoff_pct', 0.0)
+    }
+    for idx, f in enumerate(funnel)
 ]
 df_funnel = pd.DataFrame(funnel_rows)
 
