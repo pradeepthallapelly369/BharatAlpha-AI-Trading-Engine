@@ -19,6 +19,7 @@ import re
 import glob
 import urllib.request
 import urllib.error
+from permanent_outreach_shield import get_all_excluded_pids, is_blacklisted
 from datetime import datetime
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -198,7 +199,9 @@ def main():
         except Exception:
             pass
 
-    log(f"Loaded {len(contacted)} already-contacted/curated profiles to STRICTLY exclude.")
+    # Incorporate full Permanent Exclusion Registry & Blacklist
+    contacted.update(get_all_excluded_pids())
+    log(f"Loaded {len(contacted)} already-contacted/curated/blacklisted profiles to STRICTLY exclude.")
 
     # 2. Collect NRI Candidate PIDs
     pool_pids = set()

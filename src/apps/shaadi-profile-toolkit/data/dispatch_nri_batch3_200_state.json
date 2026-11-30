@@ -1463,6 +1463,142 @@
       "chat_status": "delivered",
       "connect_status": "connect_code_400: member_contacted",
       "dispatched_at": "2026-11-29 00:00:00 IST"
+    },
+    "ASH72440258": {
+      "name": "Reeti Prajapati",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_contacted",
+      "dispatched_at": "2026-11-29 01:27:44 IST"
+    },
+    "XSH51140161": {
+      "name": "Varshitha Rs",
+      "country": "Germany",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_contacted",
+      "dispatched_at": "2026-11-29 01:27:57 IST"
+    },
+    "OSH79396363": {
+      "name": "Chitra Patidar",
+      "country": "France",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 01:28:08 IST"
+    },
+    "cSH31556385": {
+      "name": "Sheetal Hiremath",
+      "country": "Ireland",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: profile_declined",
+      "dispatched_at": "2026-11-29 01:28:18 IST"
+    },
+    "xSH63795974": {
+      "name": "Shrey Swades",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 01:28:31 IST"
+    },
+    "dSHp5000715": {
+      "name": "Ruchi Tamhane",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_contacted",
+      "dispatched_at": "2026-11-29 01:28:44 IST"
+    },
+    "7SH21509050": {
+      "name": "SH21509050 SH21509050",
+      "country": "Indonesia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_contacted",
+      "dispatched_at": "2026-11-29 01:28:55 IST"
+    },
+    "lSHo4669089": {
+      "name": "SHo4669089 SHo4669089",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: profile_declined",
+      "dispatched_at": "2026-11-29 01:29:08 IST"
+    },
+    "QSH49538202": {
+      "name": "Himanshi Nikhare",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: profile_declined",
+      "dispatched_at": "2026-11-29 01:29:18 IST"
+    },
+    "2SH94044174": {
+      "name": "Ritoma Ganguly",
+      "country": "Singapore",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: profile_declined",
+      "dispatched_at": "2026-11-29 01:29:28 IST"
+    },
+    "eSH10873397": {
+      "name": "SH10873397 SH10873397",
+      "country": "USA",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 01:29:39 IST"
+    },
+    "ySH64288575": {
+      "name": "Arunima Gupta",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 01:29:49 IST"
+    },
+    "ISHa9310218": {
+      "name": "Arya Shere",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_contacted",
+      "dispatched_at": "2026-11-29 01:29:59 IST"
+    },
+    "7SH72744953": {
+      "name": "Aditi Sinha",
+      "country": "United Kingdom",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 01:30:11 IST"
+    },
+    "9SH60594878": {
+      "name": "Ruchira Das",
+      "country": "South Africa",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_contacted",
+      "dispatched_at": "2026-11-29 01:30:22 IST"
+    },
+    "9SH58925295": {
+      "name": "SH58925295 SH58925295",
+      "country": "Canada",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_filtered_contacted",
+      "dispatched_at": "2026-11-29 01:30:34 IST"
+    },
+    "mSH42687977": {
+      "name": "Manni Singh",
+      "country": "Australia",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connect_code_400: member_contacted",
+      "dispatched_at": "2026-11-29 01:30:47 IST"
     }
   },
   "started_at": "2026-11-28 23:24:58 IST"

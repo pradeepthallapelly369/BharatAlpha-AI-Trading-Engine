@@ -16,6 +16,7 @@ import uuid
 import argparse
 import urllib.request
 import urllib.error
+from permanent_outreach_shield import verify_can_contact, record_outreach_sent
 from datetime import datetime
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -242,6 +243,24 @@ def main():
             continue
 
         log(f"\n[{idx}/{len(queue)}] 📤 [Score: {score}] Dispatching: {name} ({pid}) | {age}y | {country} ({city}) | {occ} | ⏱️ {last_online}")
+
+        # LEVEL 0: STRICT PERMANENT OUTREACH SHIELD (Never contact twice / never contact blacklisted)
+        can_contact, block_reason, _ = verify_can_contact(
+            pid=pid,
+            phone=c.get('Phone') or c.get('Clean_Phone') or '',
+            name=name,
+            check_live_api=not args.dry_run
+        )
+        if not can_contact:
+            log(f"   🛑 [SHIELD BLOCKED] Cannot contact {name} ({pid}): {block_reason}. Skipping candidate.")
+            if not args.dry_run:
+                state['dispatched'][pid] = {
+                    'name': name,
+                    'status': 'shield_blocked',
+                    'reason': block_reason,
+                    'blocked_at': datetime.now().isoformat()
+                }
+            continue
 
         # 1. Beacon Profile Touch
         b_ok, _ = send_beacon_touch(pid, dry_run=args.dry_run)

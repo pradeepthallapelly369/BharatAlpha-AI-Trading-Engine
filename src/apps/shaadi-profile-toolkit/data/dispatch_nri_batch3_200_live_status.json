@@ -1,10 +1,10 @@
 {
   "batch": "Batch 3 (NRI 200)",
-  "total_target": 200,
-  "completed": 183,
-  "progress_pct": 91.5,
-  "chats_delivered": 183,
-  "connects_delivered": 53,
-  "last_candidate": "Pallavi Dhake (KSH57231968)",
-  "last_updated": "2026-11-29 00:00:00 IST"
+  "total_target": 17,
+  "completed": 17,
+  "progress_pct": 100.0,
+  "chats_delivered": 17,
+  "connects_delivered": 5,
+  "last_candidate": "Manni Singh (mSH42687977)",
+  "last_updated": "2026-11-29 01:30:47 IST"
 }

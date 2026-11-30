@@ -1,0 +1,2467 @@
+{
+  "dispatched": {
+    "PSH86750780": {
+      "name": "Harshitha Jogish",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:01:54 IST"
+    },
+    "fSH17728859": {
+      "name": "Pavithra Palanisamy",
+      "country": "Japan",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:02:11 IST"
+    },
+    "KSH91890881": {
+      "name": "Mohana Priya",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:02:21 IST"
+    },
+    "zSH67821054": {
+      "name": "Yamini Ediga",
+      "country": "United Arab Emirates",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:02:33 IST"
+    },
+    "ISH68044743": {
+      "name": "Leena Lavanya",
+      "country": "Malaysia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:02:43 IST"
+    },
+    "tSH20077068": {
+      "name": "Likhitha Gopi",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:02:54 IST"
+    },
+    "9SH49004068": {
+      "name": "Harshini Kurupati",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:03:08 IST"
+    },
+    "8SH13089366": {
+      "name": "Prattikantham Sravani",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:03:20 IST"
+    },
+    "eSH49570829": {
+      "name": "Sree Krishna",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:03:32 IST"
+    },
+    "TSH72868208": {
+      "name": "SH72868208 SH72868208",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:03:42 IST"
+    },
+    "BSHf3972145": {
+      "name": "Namrata G",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:03:53 IST"
+    },
+    "HSHq7246104": {
+      "name": "Darsha Sravani",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:04:04 IST"
+    },
+    "9SH89073039": {
+      "name": "SH89073039 SH89073039",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:04:18 IST"
+    },
+    "OSH96025151": {
+      "name": "Ryali Alekhya",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:04:30 IST"
+    },
+    "NSH09421887": {
+      "name": "Madhu Alekhya",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:04:41 IST"
+    },
+    "OSHg2567353": {
+      "name": "Mokhsha Kotla",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:04:54 IST"
+    },
+    "1SHb9085173": {
+      "name": "Koppula Madhavi",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:05:06 IST"
+    },
+    "MSH60758858": {
+      "name": "Shireesha Gundeti",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:05:22 IST"
+    },
+    "5SH47273440": {
+      "name": "Sravanti Chinta",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:05:40 IST"
+    },
+    "eSHp1066593": {
+      "name": "Geetanjali Gowda",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:05:50 IST"
+    },
+    "sSH29832061": {
+      "name": "Gadde Venkatalaxmisaidurga",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:06:00 IST"
+    },
+    "3SH71649470": {
+      "name": "Sreekeerthe Beeram",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:06:11 IST"
+    },
+    "9SHe8416738": {
+      "name": "Shreya Kanukollu",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:06:23 IST"
+    },
+    "uSH56523558": {
+      "name": "Swetha Gopinath",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:06:35 IST"
+    },
+    "XSHi5685688": {
+      "name": "Rajyalakshmi Sareddy",
+      "country": "Singapore",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:06:46 IST"
+    },
+    "3SH40239203": {
+      "name": "Sowmya Kampara",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:06:59 IST"
+    },
+    "iSH15767499": {
+      "name": "Niharika Vijay",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:07:10 IST"
+    },
+    "7SH67845524": {
+      "name": "SH67845524 SH67845524",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:07:22 IST"
+    },
+    "hSH89429640": {
+      "name": "Aishvarya Mohan",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:07:34 IST"
+    },
+    "USH69154813": {
+      "name": "Srihitha Pakala",
+      "country": "France",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:07:48 IST"
+    },
+    "9SHb5503200": {
+      "name": "Vishika Aleti",
+      "country": "Malaysia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:07:58 IST"
+    },
+    "lSHa8093519": {
+      "name": "Surya Priyanka",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:08:12 IST"
+    },
+    "RSHf0057906": {
+      "name": "Sneha Ramesh",
+      "country": "United Arab Emirates",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:08:24 IST"
+    },
+    "ESH07879885": {
+      "name": "Aish Nambu",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:08:36 IST"
+    },
+    "2SHa9893608": {
+      "name": "SHa9893608 SHa9893608",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:08:49 IST"
+    },
+    "FSH21036639": {
+      "name": "Kavya Ravulapati",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:08:59 IST"
+    },
+    "9SH16067580": {
+      "name": "Sneha P",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:09:10 IST"
+    },
+    "4SH20153171": {
+      "name": "Kavyashree Saravanan",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:09:22 IST"
+    },
+    "rSHd9253942": {
+      "name": "Manga Bangaru",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:09:32 IST"
+    },
+    "MSH38422763": {
+      "name": "Yeshwitha Kunchavarapu",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:09:42 IST"
+    },
+    "5SHc4777481": {
+      "name": "Hemasree Marturu",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:09:55 IST"
+    },
+    "TSH59059717": {
+      "name": "Akshaya Ravichandran",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:10:07 IST"
+    },
+    "zSH41407188": {
+      "name": "Bhavisha Merchant",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:10:18 IST"
+    },
+    "1SH05489652": {
+      "name": "Jahnavi Konduru",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:10:30 IST"
+    },
+    "qSH09963193": {
+      "name": "Harsha Gorapalli",
+      "country": "Qatar",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:10:40 IST"
+    },
+    "ISH71827646": {
+      "name": "Sahana Bg",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:10:53 IST"
+    },
+    "jSH19458619": {
+      "name": "SH19458619 SH19458619",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:11:04 IST"
+    },
+    "8SH90699950": {
+      "name": "Sunidhi Thakur",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:11:14 IST"
+    },
+    "9SH00191178": {
+      "name": "Malini Nair",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:11:27 IST"
+    },
+    "CSH53574995": {
+      "name": "Rg Gayathri",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:11:39 IST"
+    },
+    "7SH15697431": {
+      "name": "Navya Vadlamudi",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:11:49 IST"
+    },
+    "ASH80503720": {
+      "name": "Vr Goel",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:12:01 IST"
+    },
+    "ISH34708489": {
+      "name": "SH34708489 SH34708489",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:12:12 IST"
+    },
+    "ESH18553852": {
+      "name": "Anu Sri",
+      "country": "France",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:12:26 IST"
+    },
+    "RSH05672013": {
+      "name": "Ramya Sree",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:12:36 IST"
+    },
+    "YSH55512234": {
+      "name": "Atharva Ranavade",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:12:45 IST"
+    },
+    "ASHe2934012": {
+      "name": "Nikita A",
+      "country": "Switzerland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:12:55 IST"
+    },
+    "BSHu7159475": {
+      "name": "SHu7159475 SHu7159475",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:13:07 IST"
+    },
+    "ASH99602294": {
+      "name": "M R Gayathri",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:13:19 IST"
+    },
+    "bSH68454488": {
+      "name": "Sruthi Chitrala",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:13:31 IST"
+    },
+    "MSH85575275": {
+      "name": "Prachi Dave",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:13:42 IST"
+    },
+    "TSH01102917": {
+      "name": "Muskan Mathur",
+      "country": "United Arab Emirates",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:13:54 IST"
+    },
+    "cSH00510435": {
+      "name": "Rakshitha Ravi",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:14:08 IST"
+    },
+    "iSH22801930": {
+      "name": "Ishani Pandey",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:14:21 IST"
+    },
+    "pSH73311160": {
+      "name": "Tejaswini Chintapalli",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:14:33 IST"
+    },
+    "8SH90116745": {
+      "name": "Aishwarya Guntupalli",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:14:44 IST"
+    },
+    "5SHe9422740": {
+      "name": "Chitra Patil",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:14:54 IST"
+    },
+    "6SH44887704": {
+      "name": "Kirtanya Ramachandran",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:15:06 IST"
+    },
+    "iSHm2750710": {
+      "name": "Sreejitha Vakkada",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:15:16 IST"
+    },
+    "ASH04519635": {
+      "name": "SH04519635 SH04519635",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:15:26 IST"
+    },
+    "iSH93795955": {
+      "name": "SH93795955 SH93795955",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:15:36 IST"
+    },
+    "vSH70776611": {
+      "name": "Geetanjali Bs",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:15:49 IST"
+    },
+    "0SH79293930": {
+      "name": "Niharika Dhapola",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:16:01 IST"
+    },
+    "ASH62312326": {
+      "name": "Annu Sharma",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:16:12 IST"
+    },
+    "gSH52911806": {
+      "name": "SH52911806 SH52911806",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:16:24 IST"
+    },
+    "fSHt7158587": {
+      "name": "SHt7158587 SHt7158587",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:16:34 IST"
+    },
+    "SSHb6677614": {
+      "name": "Smruthi Ranjith",
+      "country": "Poland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:16:46 IST"
+    },
+    "pSH58340431": {
+      "name": "Upasana Bhasin",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:16:58 IST"
+    },
+    "XSHq2430490": {
+      "name": "Gamana Yenigalla",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:17:11 IST"
+    },
+    "NSHj8346709": {
+      "name": "Supreetha Kumar",
+      "country": "Singapore",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:17:23 IST"
+    },
+    "NSH12003561": {
+      "name": "Vidhi Roy",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:17:35 IST"
+    },
+    "0SH71828509": {
+      "name": "Krishna Shah",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:17:45 IST"
+    },
+    "3SH28594167": {
+      "name": "Shreya Chavan",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:17:55 IST"
+    },
+    "pSH28380585": {
+      "name": "Oorja Sharma",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:18:06 IST"
+    },
+    "WSH42513446": {
+      "name": "Apoorva Joshi",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:18:19 IST"
+    },
+    "SSH18767800": {
+      "name": "Sreelakshmi Santhosh",
+      "country": "United Arab Emirates",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:18:31 IST"
+    },
+    "4SH75189707": {
+      "name": "Megha Sharma",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:18:44 IST"
+    },
+    "8SH85415595": {
+      "name": "Aditi Gawali",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:18:55 IST"
+    },
+    "aSH27032625": {
+      "name": "SH27032625 SH27032625",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:19:06 IST"
+    },
+    "uSH23162214": {
+      "name": "Mrunal Kulkarni",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:19:18 IST"
+    },
+    "RSH66956670": {
+      "name": "Krithika Rajesh",
+      "country": "Singapore",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:19:28 IST"
+    },
+    "pSH29039869": {
+      "name": "Aashritha Neeli",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:19:38 IST"
+    },
+    "8SH83553349": {
+      "name": "Vijji Menuka",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:19:51 IST"
+    },
+    "fSH11786426": {
+      "name": "Manmitha Pantangi",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:20:03 IST"
+    },
+    "cSHr0412176": {
+      "name": "Sowmya Na",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:20:14 IST"
+    },
+    "OSH81876105": {
+      "name": "Madhuri N",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:20:27 IST"
+    },
+    "2SHg4992425": {
+      "name": "SHg4992425 SHg4992425",
+      "country": "United Arab Emirates",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:20:39 IST"
+    },
+    "1SHm1468985": {
+      "name": "Penumudi Trisha",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:20:50 IST"
+    },
+    "vSHp0533797": {
+      "name": "Saranya Reddy",
+      "country": "Malaysia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:21:01 IST"
+    },
+    "9SH43218091": {
+      "name": "Anam Mirajkar",
+      "country": "Malaysia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:21:12 IST"
+    },
+    "ASHy2003693": {
+      "name": "Smriti Aisham",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:21:23 IST"
+    },
+    "tSH09698929": {
+      "name": "Simran Rana",
+      "country": "Malaysia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:21:35 IST"
+    },
+    "3SHk5632832": {
+      "name": "Hiba Siddiqui",
+      "country": "Malaysia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:21:47 IST"
+    },
+    "3SHo6451632": {
+      "name": "Mannat Kaur",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:21:59 IST"
+    },
+    "2SH51644432": {
+      "name": "SH51644432 SH51644432",
+      "country": "Malaysia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:22:11 IST"
+    },
+    "6SHn7574519": {
+      "name": "Vaidehi Gupta",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:22:23 IST"
+    },
+    "2SH52408663": {
+      "name": "Harshita Sharma",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:22:33 IST"
+    },
+    "pSHq3718474": {
+      "name": "Sanjana Soudamini",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:22:45 IST"
+    },
+    "FSH70966356": {
+      "name": "Jyothsna B",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:22:58 IST"
+    },
+    "7SH78072631": {
+      "name": "Aishani Patil",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:23:11 IST"
+    },
+    "6SHa6674294": {
+      "name": "Nikshitha Raja",
+      "country": "France",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:23:23 IST"
+    },
+    "wSH87368467": {
+      "name": "Anushka Bisht",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:23:34 IST"
+    },
+    "QSH86978686": {
+      "name": "Mrunmayee Kore",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:23:45 IST"
+    },
+    "3SHf7672304": {
+      "name": "SHf7672304 SHf7672304",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:23:56 IST"
+    },
+    "TSHg8728974": {
+      "name": "Garima Prasher",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:24:07 IST"
+    },
+    "7SH16610573": {
+      "name": "Aakriti Goel",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:24:18 IST"
+    },
+    "iSH16439281": {
+      "name": "Shreya Jayachandran",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:24:30 IST"
+    },
+    "1SH77937226": {
+      "name": "Shifali Shetty",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:24:42 IST"
+    },
+    "3SH46518567": {
+      "name": "Manu Manisha",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:24:54 IST"
+    },
+    "OSH42211995": {
+      "name": "Aditi Satpute",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:25:08 IST"
+    },
+    "5SHr5864170": {
+      "name": "SHr5864170 SHr5864170",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:25:19 IST"
+    },
+    "SSH73345945": {
+      "name": "Makkena Swetha",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:25:31 IST"
+    },
+    "2SH25916646": {
+      "name": "Parigi Jahnavi",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:25:43 IST"
+    },
+    "PSHa0644802": {
+      "name": "Aparna Bijulal",
+      "country": "Qatar",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:25:53 IST"
+    },
+    "TSH10436537": {
+      "name": "SH10436537 SH10436537",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:26:03 IST"
+    },
+    "dSH95232362": {
+      "name": "Aishwarya Yellishetty",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:26:17 IST"
+    },
+    "RSH00400550": {
+      "name": "Aishwarya Dharani",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:26:27 IST"
+    },
+    "aSH46181992": {
+      "name": "Ishikka Ahluwalia",
+      "country": "France",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:26:40 IST"
+    },
+    "3SH68204203": {
+      "name": "Sruthi Laxmi",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:26:52 IST"
+    },
+    "aSH28408713": {
+      "name": "Megala Ramasamy",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:27:02 IST"
+    },
+    "cSH02498899": {
+      "name": "Kohila Ramesh",
+      "country": "Singapore",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:27:14 IST"
+    },
+    "7SH61074814": {
+      "name": "Abantika Basak",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:27:27 IST"
+    },
+    "3SH93932849": {
+      "name": "Sreya Anantha",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:27:41 IST"
+    },
+    "2SH16461767": {
+      "name": "Vaishnavi Varadarajan",
+      "country": "Sweden",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:27:52 IST"
+    },
+    "3SH32813657": {
+      "name": "Manasi Paradkar",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:28:03 IST"
+    },
+    "ESH66116794": {
+      "name": "Rashi Asthana",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:28:15 IST"
+    },
+    "QSH59467944": {
+      "name": "Vrinda Guglani",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:28:27 IST"
+    },
+    "zSH25237827": {
+      "name": "Deeksha Reddy",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:28:41 IST"
+    },
+    "tSH25000783": {
+      "name": "Vasvi Bajaj",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:28:53 IST"
+    },
+    "9SH26132977": {
+      "name": "Tejasri Bathula",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:29:05 IST"
+    },
+    "NSH06356878": {
+      "name": "Priyanka Thawani",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:29:18 IST"
+    },
+    "FSH30670068": {
+      "name": "SH30670068 SH30670068",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:29:30 IST"
+    },
+    "gSH07137319": {
+      "name": "Kasha Singh",
+      "country": "Japan",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:29:43 IST"
+    },
+    "4SH33451558": {
+      "name": "Midula Seemapramod",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:29:55 IST"
+    },
+    "8SH28970399": {
+      "name": "Priya Surya",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:30:09 IST"
+    },
+    "fSH66713934": {
+      "name": "Varnika Toshniwal",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:30:18 IST"
+    },
+    "iSH14642113": {
+      "name": "Manali Yadav",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:30:30 IST"
+    },
+    "VSH36451805": {
+      "name": "Niranjana Sathish",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:30:41 IST"
+    },
+    "lSH45176662": {
+      "name": "Anjali Nair",
+      "country": "South Africa",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:30:52 IST"
+    },
+    "pSH02871782": {
+      "name": "Akshaya Kannapiran",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:31:04 IST"
+    },
+    "JSH16029608": {
+      "name": "SH16029608 SH16029608",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:31:15 IST"
+    },
+    "ISH57715747": {
+      "name": "Thusharikasree Peethala",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:31:25 IST"
+    },
+    "0SH79168541": {
+      "name": "Nikhitha Jonnalagadda",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:31:38 IST"
+    },
+    "6SH26709569": {
+      "name": "SH26709569 SH26709569",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:31:51 IST"
+    },
+    "sSH53929441": {
+      "name": "SH53929441 SH53929441",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:32:01 IST"
+    },
+    "5SHd2383752": {
+      "name": "Nithu Singh",
+      "country": "Ireland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:32:14 IST"
+    },
+    "0SH58283362": {
+      "name": "Anushka Gupta",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:32:27 IST"
+    },
+    "ESH20215138": {
+      "name": "Kruti Kattige",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:32:39 IST"
+    },
+    "QSHg1578933": {
+      "name": "Gajula Mounika",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:32:52 IST"
+    },
+    "ySHp6802411": {
+      "name": "Meera Nair",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:33:02 IST"
+    },
+    "5SH34163955": {
+      "name": "SH34163955 SH34163955",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:33:14 IST"
+    },
+    "XSH61455492": {
+      "name": "Amritha Madapur",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:33:26 IST"
+    },
+    "4SH22003014": {
+      "name": "Sumedha Goyal",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:33:36 IST"
+    },
+    "0SH21862880": {
+      "name": "Shreya Morgansgate",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:33:49 IST"
+    },
+    "0SH18199597": {
+      "name": "Hardika Ohri",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:34:01 IST"
+    },
+    "ySH23851033": {
+      "name": "Later Singh",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:34:12 IST"
+    },
+    "WSH15058143": {
+      "name": "Pallavi Singh",
+      "country": "Canada",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:34:25 IST"
+    },
+    "zSH69741794": {
+      "name": "Pragya Singh",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:34:36 IST"
+    },
+    "9SH56933000": {
+      "name": "Suparna Holla",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:34:49 IST"
+    },
+    "1SH77457567": {
+      "name": "Tanya A",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:35:01 IST"
+    },
+    "7SH54753607": {
+      "name": "Kavya Murli",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:35:14 IST"
+    },
+    "6SH61215581": {
+      "name": "Shiwani Sakharkar",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:35:25 IST"
+    },
+    "NSH45655489": {
+      "name": "Bijoyini Bose",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:35:36 IST"
+    },
+    "2SHg1342094": {
+      "name": "Nidhi Saxena",
+      "country": "United Arab Emirates",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:35:47 IST"
+    },
+    "wSH13827482": {
+      "name": "Marmika Shinde",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:35:57 IST"
+    },
+    "5SH38210469": {
+      "name": "SH38210469 SH38210469",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:36:09 IST"
+    },
+    "fSH49766041": {
+      "name": "SH49766041 SH49766041",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:36:20 IST"
+    },
+    "zSH33915549": {
+      "name": "SH33915549 SH33915549",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:36:32 IST"
+    },
+    "KSH15735317": {
+      "name": "Nandhini Rajendran",
+      "country": "Singapore",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:36:43 IST"
+    },
+    "DSH76092223": {
+      "name": "Ankita Mittal",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:36:56 IST"
+    },
+    "VSHo7509986": {
+      "name": "Divya Tu",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:37:07 IST"
+    },
+    "6SH53015317": {
+      "name": "Erica Garg",
+      "country": "Italy",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:37:18 IST"
+    },
+    "2SH21923725": {
+      "name": "Bhavani Koyeti",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:37:28 IST"
+    },
+    "RSH28869573": {
+      "name": "Srishti Maitra",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:37:38 IST"
+    },
+    "8SH06937067": {
+      "name": "Samiksha Negi",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:37:51 IST"
+    },
+    "QSH22142423": {
+      "name": "SH22142423 SH22142423",
+      "country": "Germany",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:38:01 IST"
+    },
+    "fSHb7440061": {
+      "name": "Teju Rudra",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:38:14 IST"
+    },
+    "LSH42611576": {
+      "name": "Vaishalli Gopal",
+      "country": "New Zealand",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:38:26 IST"
+    },
+    "RSH01476052": {
+      "name": "Chhavi Garg",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:38:38 IST"
+    },
+    "9SH82883754": {
+      "name": "Shruti Shukla",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:38:48 IST"
+    },
+    "DSHf9962568": {
+      "name": "Nivethaa Elangovan",
+      "country": "Australia",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "connected",
+      "dispatched_at": "2026-11-29 23:39:06 IST"
+    },
+    "ZSH69125665": {
+      "name": "Richa Singh",
+      "country": "Finland",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "quota_exceeded: limit_exceeded",
+      "dispatched_at": "2026-11-29 23:39:17 IST"
+    },
+    "CSH55386936": {
+      "name": "Kanika Nadkarni",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:39:28 IST"
+    },
+    "sSH39274121": {
+      "name": "Megha Sundara",
+      "country": "Japan",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:39:40 IST"
+    },
+    "PSH19332197": {
+      "name": "SH19332197 SH19332197",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:39:49 IST"
+    },
+    "wSH34692651": {
+      "name": "Daggupati Sindhura",
+      "country": "Qatar",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:39:59 IST"
+    },
+    "JSH31975800": {
+      "name": "Ramya Yegurla",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:40:12 IST"
+    },
+    "7SH47164656": {
+      "name": "Later Prabha",
+      "country": "USA",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:40:21 IST"
+    },
+    "DSHb7366283": {
+      "name": "Aishwarya Prasad",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:40:31 IST"
+    },
+    "4SH28529800": {
+      "name": "Mohana Saraswathi",
+      "country": "United Kingdom",
+      "connect_bucket": "not_contacted",
+      "beacon": "touched",
+      "chat_status": "delivered",
+      "connect_status": "skipped_quota",
+      "dispatched_at": "2026-11-29 23:40:40 IST"
+    }
+  },
+  "started_at": "2026-11-29 23:01:53 IST",
+  "readable_sent": {
+    "PSH86750780": {
+      "name": "Harshitha Jogish",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:43:37 IST"
+    },
+    "fSH17728859": {
+      "name": "Pavithra Palanisamy",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:43:54 IST"
+    },
+    "KSH91890881": {
+      "name": "Mohana Priya",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:44:03 IST"
+    },
+    "zSH67821054": {
+      "name": "Yamini Ediga",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:44:12 IST"
+    },
+    "ISH68044743": {
+      "name": "Leena Lavanya",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:44:20 IST"
+    },
+    "tSH20077068": {
+      "name": "Likhitha Gopi",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:44:28 IST"
+    },
+    "9SH49004068": {
+      "name": "Harshini Kurupati",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:44:35 IST"
+    },
+    "8SH13089366": {
+      "name": "Prattikantham Sravani",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:44:44 IST"
+    },
+    "eSH49570829": {
+      "name": "Sree Krishna",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:44:52 IST"
+    },
+    "TSH72868208": {
+      "name": "SH72868208 SH72868208",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:45:01 IST"
+    },
+    "BSHf3972145": {
+      "name": "Namrata G",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:45:09 IST"
+    },
+    "HSHq7246104": {
+      "name": "Darsha Sravani",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:45:17 IST"
+    },
+    "9SH89073039": {
+      "name": "SH89073039 SH89073039",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:45:26 IST"
+    },
+    "OSH96025151": {
+      "name": "Ryali Alekhya",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:45:35 IST"
+    },
+    "NSH09421887": {
+      "name": "Madhu Alekhya",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:45:44 IST"
+    },
+    "OSHg2567353": {
+      "name": "Mokhsha Kotla",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:45:53 IST"
+    },
+    "1SHb9085173": {
+      "name": "Koppula Madhavi",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:46:02 IST"
+    },
+    "MSH60758858": {
+      "name": "Shireesha Gundeti",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:46:09 IST"
+    },
+    "5SH47273440": {
+      "name": "Sravanti Chinta",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:46:18 IST"
+    },
+    "eSHp1066593": {
+      "name": "Geetanjali Gowda",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:46:27 IST"
+    },
+    "sSH29832061": {
+      "name": "Gadde Venkatalaxmisaidurga",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:46:35 IST"
+    },
+    "3SH71649470": {
+      "name": "Sreekeerthe Beeram",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:46:44 IST"
+    },
+    "9SHe8416738": {
+      "name": "Shreya Kanukollu",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:46:52 IST"
+    },
+    "uSH56523558": {
+      "name": "Swetha Gopinath",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:00 IST"
+    },
+    "XSHi5685688": {
+      "name": "Rajyalakshmi Sareddy",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:09 IST"
+    },
+    "3SH40239203": {
+      "name": "Sowmya Kampara",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:16 IST"
+    },
+    "iSH15767499": {
+      "name": "Niharika Vijay",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:24 IST"
+    },
+    "7SH67845524": {
+      "name": "SH67845524 SH67845524",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:32 IST"
+    },
+    "hSH89429640": {
+      "name": "Aishvarya Mohan",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:42 IST"
+    },
+    "USH69154813": {
+      "name": "Srihitha Pakala",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:50 IST"
+    },
+    "9SHb5503200": {
+      "name": "Vishika Aleti",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:47:58 IST"
+    },
+    "lSHa8093519": {
+      "name": "Surya Priyanka",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:48:06 IST"
+    },
+    "RSHf0057906": {
+      "name": "Sneha Ramesh",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:48:15 IST"
+    },
+    "ESH07879885": {
+      "name": "Aish Nambu",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:48:23 IST"
+    },
+    "2SHa9893608": {
+      "name": "SHa9893608 SHa9893608",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:48:33 IST"
+    },
+    "FSH21036639": {
+      "name": "Kavya Ravulapati",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:48:41 IST"
+    },
+    "9SH16067580": {
+      "name": "Sneha P",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:48:50 IST"
+    },
+    "4SH20153171": {
+      "name": "Kavyashree Saravanan",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:48:59 IST"
+    },
+    "rSHd9253942": {
+      "name": "Manga Bangaru",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:49:08 IST"
+    },
+    "MSH38422763": {
+      "name": "Yeshwitha Kunchavarapu",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:49:16 IST"
+    },
+    "5SHc4777481": {
+      "name": "Hemasree Marturu",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:49:24 IST"
+    },
+    "TSH59059717": {
+      "name": "Akshaya Ravichandran",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:49:32 IST"
+    },
+    "zSH41407188": {
+      "name": "Bhavisha Merchant",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:49:40 IST"
+    },
+    "1SH05489652": {
+      "name": "Jahnavi Konduru",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:49:47 IST"
+    },
+    "qSH09963193": {
+      "name": "Harsha Gorapalli",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:49:56 IST"
+    },
+    "ISH71827646": {
+      "name": "Sahana Bg",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:50:04 IST"
+    },
+    "jSH19458619": {
+      "name": "SH19458619 SH19458619",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:50:14 IST"
+    },
+    "8SH90699950": {
+      "name": "Sunidhi Thakur",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:50:21 IST"
+    },
+    "9SH00191178": {
+      "name": "Malini Nair",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:50:29 IST"
+    },
+    "CSH53574995": {
+      "name": "Rg Gayathri",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:50:38 IST"
+    },
+    "7SH15697431": {
+      "name": "Navya Vadlamudi",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:50:47 IST"
+    },
+    "ASH80503720": {
+      "name": "Vr Goel",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:50:55 IST"
+    },
+    "ISH34708489": {
+      "name": "SH34708489 SH34708489",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:51:04 IST"
+    },
+    "ESH18553852": {
+      "name": "Anu Sri",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:51:14 IST"
+    },
+    "RSH05672013": {
+      "name": "Ramya Sree",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:51:22 IST"
+    },
+    "YSH55512234": {
+      "name": "Atharva Ranavade",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:51:31 IST"
+    },
+    "ASHe2934012": {
+      "name": "Nikita A",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:51:41 IST"
+    },
+    "BSHu7159475": {
+      "name": "SHu7159475 SHu7159475",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:51:54 IST"
+    },
+    "ASH99602294": {
+      "name": "M R Gayathri",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:52:02 IST"
+    },
+    "bSH68454488": {
+      "name": "Sruthi Chitrala",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:52:11 IST"
+    },
+    "MSH85575275": {
+      "name": "Prachi Dave",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:52:20 IST"
+    },
+    "TSH01102917": {
+      "name": "Muskan Mathur",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:52:28 IST"
+    },
+    "cSH00510435": {
+      "name": "Rakshitha Ravi",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:52:35 IST"
+    },
+    "iSH22801930": {
+      "name": "Ishani Pandey",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:52:44 IST"
+    },
+    "pSH73311160": {
+      "name": "Tejaswini Chintapalli",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:52:53 IST"
+    },
+    "8SH90116745": {
+      "name": "Aishwarya Guntupalli",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:00 IST"
+    },
+    "5SHe9422740": {
+      "name": "Chitra Patil",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:08 IST"
+    },
+    "6SH44887704": {
+      "name": "Kirtanya Ramachandran",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:16 IST"
+    },
+    "iSHm2750710": {
+      "name": "Sreejitha Vakkada",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:26 IST"
+    },
+    "ASH04519635": {
+      "name": "SH04519635 SH04519635",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:33 IST"
+    },
+    "iSH93795955": {
+      "name": "SH93795955 SH93795955",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:42 IST"
+    },
+    "vSH70776611": {
+      "name": "Geetanjali Bs",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:50 IST"
+    },
+    "0SH79293930": {
+      "name": "Niharika Dhapola",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:53:59 IST"
+    },
+    "ASH62312326": {
+      "name": "Annu Sharma",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:54:07 IST"
+    },
+    "gSH52911806": {
+      "name": "SH52911806 SH52911806",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:54:15 IST"
+    },
+    "fSHt7158587": {
+      "name": "SHt7158587 SHt7158587",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:54:24 IST"
+    },
+    "SSHb6677614": {
+      "name": "Smruthi Ranjith",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:54:32 IST"
+    },
+    "pSH58340431": {
+      "name": "Upasana Bhasin",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:54:42 IST"
+    },
+    "XSHq2430490": {
+      "name": "Gamana Yenigalla",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:54:49 IST"
+    },
+    "NSHj8346709": {
+      "name": "Supreetha Kumar",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:54:59 IST"
+    },
+    "NSH12003561": {
+      "name": "Vidhi Roy",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:55:07 IST"
+    },
+    "0SH71828509": {
+      "name": "Krishna Shah",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:55:15 IST"
+    },
+    "3SH28594167": {
+      "name": "Shreya Chavan",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:55:23 IST"
+    },
+    "pSH28380585": {
+      "name": "Oorja Sharma",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:55:32 IST"
+    },
+    "WSH42513446": {
+      "name": "Apoorva Joshi",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:55:41 IST"
+    },
+    "SSH18767800": {
+      "name": "Sreelakshmi Santhosh",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:55:51 IST"
+    },
+    "4SH75189707": {
+      "name": "Megha Sharma",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:55:59 IST"
+    },
+    "8SH85415595": {
+      "name": "Aditi Gawali",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:56:08 IST"
+    },
+    "aSH27032625": {
+      "name": "SH27032625 SH27032625",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:56:16 IST"
+    },
+    "uSH23162214": {
+      "name": "Mrunal Kulkarni",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:56:24 IST"
+    },
+    "RSH66956670": {
+      "name": "Krithika Rajesh",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:56:33 IST"
+    },
+    "pSH29039869": {
+      "name": "Aashritha Neeli",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:56:43 IST"
+    },
+    "8SH83553349": {
+      "name": "Vijji Menuka",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:56:51 IST"
+    },
+    "fSH11786426": {
+      "name": "Manmitha Pantangi",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:57:00 IST"
+    },
+    "cSHr0412176": {
+      "name": "Sowmya Na",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:57:08 IST"
+    },
+    "OSH81876105": {
+      "name": "Madhuri N",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:57:16 IST"
+    },
+    "2SHg4992425": {
+      "name": "SHg4992425 SHg4992425",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:57:25 IST"
+    },
+    "1SHm1468985": {
+      "name": "Penumudi Trisha",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:58:24 IST"
+    },
+    "vSHp0533797": {
+      "name": "Saranya Reddy",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:58:41 IST"
+    },
+    "9SH43218091": {
+      "name": "Anam Mirajkar",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:58:50 IST"
+    },
+    "ASHy2003693": {
+      "name": "Smriti Aisham",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:58:58 IST"
+    },
+    "tSH09698929": {
+      "name": "Simran Rana",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:59:06 IST"
+    },
+    "3SHk5632832": {
+      "name": "Hiba Siddiqui",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:59:13 IST"
+    },
+    "3SHo6451632": {
+      "name": "Mannat Kaur",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:59:23 IST"
+    },
+    "2SH51644432": {
+      "name": "SH51644432 SH51644432",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:59:30 IST"
+    },
+    "6SHn7574519": {
+      "name": "Vaidehi Gupta",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:59:38 IST"
+    },
+    "2SH52408663": {
+      "name": "Harshita Sharma",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:59:46 IST"
+    },
+    "pSHq3718474": {
+      "name": "Sanjana Soudamini",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-29 23:59:54 IST"
+    },
+    "FSH70966356": {
+      "name": "Jyothsna B",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-30 00:00:01 IST"
+    },
+    "7SH78072631": {
+      "name": "Aishani Patil",
+      "bubbles_count": 4,
+      "status": "delivered",
+      "sent_at": "2026-11-30 00:00:10 IST"
+    }
+  }
+}
