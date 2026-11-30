@@ -9,6 +9,12 @@ import argparse
 import urllib.request
 import urllib.error
 import subprocess
+from permanent_outreach_shield import (
+    is_blacklisted,
+    add_to_permanent_blacklist,
+    verify_can_contact,
+    record_outreach_sent
+)
 from datetime import datetime
 try:
     from whatsapp_crm_sync import sync_contact_to_crm
@@ -186,6 +192,10 @@ def save_sent_registry(reg):
             log(f"Notice: Failed saving registry to {fpath}: {e}")
 
 def is_already_sent_history(phone=None, pid=None):
+    # Check Layer 0: Permanent Blacklist
+    bl_hit, bl_reason = is_blacklisted(pid=pid, phone=phone)
+    if bl_hit:
+        return True, f"PERMANENT BLACKLIST BLOCK: {bl_reason}"
     reg = load_sent_registry()
     wa_dispatched = load_json(WHATSAPP_DISPATCHED_FILE, default={})
     queue = load_json(WHATSAPP_QUEUE_FILE, default=[])
@@ -408,6 +418,11 @@ def fetch_live_accepted(member_id, token, app_key, max_pages=25):
     return all_accepted
 
 def check_chat_replies_status(member_id, target_pid, token, app_key):
+    # Check Permanent Blacklist
+    bl_hit, bl_reason = is_blacklisted(pid=target_pid)
+    if bl_hit:
+        return True, "", "chat", [], True
+
     url = f"https://ww4.shaadi.com/api/messages/{member_id}?recipient_ids={target_pid}&type=unified"
     req = urllib.request.Request(url, headers=get_headers(token, app_key), method="GET")
     try:
@@ -419,28 +434,46 @@ def check_chat_replies_status(member_id, target_pid, token, app_key):
             latest_inbound_id = her_msgs[0].get("message_id") if her_msgs else ""
             latest_inbound_type = her_msgs[0].get("type", "chat") if her_msgs else "chat"
 
-            def get_ts(m):
-                return str(m.get("time") or m.get("sent_time") or m.get("action_time") or "0")
+            # A. Scan for disinterest / negative sentiment in candidate messages
+            DISINTEREST_KEYWORDS = [
+                'not interested', 'no interest', 'move on', 'not looking', 'profile mismatch',
+                'already found', 'got engaged', 'not matching', 'decline', 'declined',
+                'all the best', 'good luck', 'all d best', 'stop messaging', "don't message",
+                'dont message', 'wrong person', 'looking for someone', 'location preference',
+                'horoscope mismatch', 'kundali mismatch', 'not suitable', 'sorry', 'settled in',
+                'already married', 'not compatible'
+            ]
+            for m in her_msgs:
+                txt = (m.get("message_text") or m.get("message") or "").lower()
+                for kw in DISINTEREST_KEYWORDS:
+                    if kw in txt:
+                        log(f"🚫 [DISINTEREST DETECTED] Candidate {target_pid} stated: '{kw}' in message '{txt[:80]}'. Auto-blacklisting!")
+                        add_to_permanent_blacklist(pid=target_pid, reason=f"Candidate stated disinterest in chat: '{kw}'")
+                        if latest_inbound_id:
+                            mark_message_as_read(member_id, target_pid, latest_inbound_id, latest_inbound_type, token, app_key)
+                        return True, latest_inbound_id, latest_inbound_type, msgs, True
 
-            latest_sent_ts = max((get_ts(m) for m in sent_replies), default="0")
-            latest_her_ts = max((get_ts(m) for m in her_msgs), default="0")
+            # B. Strict Once-Only Policy: If we have sent ANY chat message previously, NEVER send another!
+            if len(sent_replies) >= 1:
+                if latest_inbound_id:
+                    mark_message_as_read(member_id, target_pid, latest_inbound_id, latest_inbound_type, token, app_key)
+                return True, latest_inbound_id, latest_inbound_type, msgs, False
 
+            # C. If she has sent messages and we haven't replied yet, but haven't sent any chat
             if her_msgs:
-                # We have replied ONLY IF our latest sent chat is NEWER than her latest message
-                has_replied = (latest_sent_ts >= latest_her_ts and latest_sent_ts != "0")
-                return has_replied, latest_inbound_id, latest_inbound_type, msgs
+                return False, latest_inbound_id, latest_inbound_type, msgs, False
             else:
-                # If she has not sent any message yet (accepted without message), check if we already sent our acceptance follow-up
+                # If she has not sent any message yet (accepted without message), check if already replied
                 has_replied = any(
                     ("8886551138" in (m.get("message_text") or "") or
                      "WhatsApp" in (m.get("message_text") or "") or
                      "positive response" in (m.get("message_text") or ""))
                     for m in sent_replies
                 )
-                return has_replied, "", "chat", msgs
+                return has_replied, "", "chat", msgs, False
     except Exception as e:
         log(f"Error checking chat status for {target_pid}: {e}")
-        return False, "", "chat", []
+        return False, "", "chat", [], False
 
 def mark_message_as_read(member_id, target_pid, msg_id, msg_type, token, app_key):
     if not msg_id:
@@ -606,6 +639,12 @@ def run_inbound_cycle():
             if photos and isinstance(photos, list):
                 photo = photos[0].get('medium') or photos[0].get('small') or ''
 
+        # LEVEL 0: PERMANENT BLACKLIST SHIELD (Strict Never Contact)
+        bl_hit, bl_reason = is_blacklisted(pid=target_pid)
+        if bl_hit:
+            log(f"🚫 [SHIELD] Skipping blacklisted candidate {name} ({target_pid}): {bl_reason}")
+            continue
+
         # STRICT SC/ST EXCLUSION GATE:
         if is_sc_st(pb):
             log(f'-> [EXCLUDED_SC] Rejecting candidate {name} ({target_pid}) - Caste: {caste}/{sub_caste}. Auto-cancelling via API.')
@@ -613,8 +652,22 @@ def run_inbound_cycle():
             continue
 
         # 1. SHAADI CHAT AUTO-REPLY CHECK & DISPATCH
-        has_replied, inbound_msg_id, inbound_msg_type, msgs = check_chat_replies_status(member_id, target_pid, token, app_key)
-        
+        chat_check = check_chat_replies_status(member_id, target_pid, token, app_key)
+        has_replied = chat_check[0]
+        inbound_msg_id = chat_check[1]
+        inbound_msg_type = chat_check[2]
+        msgs = chat_check[3]
+        is_opted_out = chat_check[4] if len(chat_check) > 4 else False
+
+        if is_opted_out:
+            log(f"🛑 [SHIELD] Candidate {name} ({target_pid}) opted out / declined. Skipping all outreach.")
+            continue
+
+        can_contact_shaadi, shaadi_block_reason, _ = verify_can_contact(pid=target_pid, name=name, check_live_api=False)
+        if not can_contact_shaadi:
+            log(f"🛑 [SHIELD] Shaadi chat blocked for {name} ({target_pid}): {shaadi_block_reason}")
+            has_replied = True
+
         if not has_replied and target_pid not in shaadi_replies:
             log(f'Found pending Shaadi reply for: {name} ({target_pid})')
             if inbound_msg_id:
@@ -653,6 +706,7 @@ def run_inbound_cycle():
                     'message': chat_msg
                 }
                 save_json(AUTO_REPLIES_FILE, shaadi_replies)
+                record_outreach_sent(pid=target_pid, name=name, channel='shaadi_chat', batch='accepted_inbound')
 
         # 2. AUTOMATIC CONTACT UNMASKING & WHATSAPP CRM SYNCHRONIZATION
         # Unmasking accepted members costs 0 credits (100% free mutual exchange)
@@ -815,6 +869,11 @@ def run_inbound_cycle():
 
         # 3. AUTONOMOUS WHATSAPP QUEUEING (Strict Once-Only on verified 10-digit number)
         if clean_p and len(clean_p) == 10:
+            can_contact_wa, wa_block_reason, _ = verify_can_contact(pid=target_pid, phone=clean_p, name=name, check_live_api=False)
+            if not can_contact_wa:
+                log(f"🛑 [SHIELD] WhatsApp outreach blocked for {name} ({target_pid}, +91 {clean_p}): {wa_block_reason}")
+                continue
+
             already_sent_phone, phone_reason = is_already_sent_history(phone=clean_p, pid=target_pid)
             if already_sent_phone:
                 continue
@@ -885,6 +944,7 @@ def run_inbound_cycle():
                     'message': wa_template
                 }
                 save_json(WHATSAPP_DISPATCHED_FILE, wa_dispatched)
+                record_outreach_sent(pid=target_pid, phone=clean_p, name=name, channel='whatsapp', batch='accepted_inbound')
                 log(f'Successfully queued WhatsApp message for {name} ({target_pid}) at +91 {clean_p}.')
 
     # Rebuild portal if any new accepted profiles were added or updated

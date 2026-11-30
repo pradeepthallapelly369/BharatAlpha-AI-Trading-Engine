@@ -123,6 +123,52 @@ function isAlreadySent(phone, candidateId) {
     const pidClean = candidateId ? String(candidateId).trim() : "";
     const pidDigits = pidClean.replace(/\D/g, "");
 
+    // Check Layer 0: Permanent Blacklist & Opt-Out Registry (Strict Never Contact)
+    const blacklistPaths = [
+        path.join(__dirname, "permanent_blacklist.json"),
+        path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/permanent_blacklist.json"),
+        "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
+        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
+        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json"
+    ];
+    for (const bp of blacklistPaths) {
+        if (fs.existsSync(bp)) {
+            try {
+                const bdata = JSON.parse(fs.readFileSync(bp, "utf-8"));
+                const bpids = bdata.blacklisted_pids || {};
+                const bphones = bdata.blacklisted_phones || {};
+
+                if (pidClean && bpids[pidClean]) {
+                    const info = bpids[pidClean];
+                    return "PERMANENT BLACKLIST BLOCK: PID " + pidClean + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
+                }
+                if (pidDigits && pidDigits.length >= 6) {
+                    for (const [k, v] of Object.entries(bpids)) {
+                        if (k.includes(pidDigits)) {
+                            return "PERMANENT BLACKLIST BLOCK: PID digits " + pidDigits + " match blacklisted PID " + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
+                        }
+                    }
+                }
+                if (phone10 && bphones[phone10]) {
+                    const info = bphones[phone10];
+                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone10 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
+                }
+                if (phone12 && bphones[phone12]) {
+                    const info = bphones[phone12];
+                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone12 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
+                }
+                if (phone10) {
+                    for (const [k, v] of Object.entries(bphones)) {
+                        if (k.slice(-10) === phone10) {
+                            return "PERMANENT BLACKLIST BLOCK: Phone " + phone10 + " matches blacklisted phone +" + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+    }
+
+
     // Check Layer 1: In-memory session tracking
     if (phone10 && sentSessionSet.has(phone10)) {
         return "In-memory session set contains phone " + phone10;
@@ -309,6 +355,52 @@ function recordSent(phone, candidateId, name, msgId) {
     if (candidateId) {
         const pidClean = String(candidateId).trim();
         const pidDigits = pidClean.replace(/\D/g, "");
+
+    // Check Layer 0: Permanent Blacklist & Opt-Out Registry (Strict Never Contact)
+    const blacklistPaths = [
+        path.join(__dirname, "permanent_blacklist.json"),
+        path.join(__dirname, "../../apps/shaadi-profile-toolkit/data/permanent_blacklist.json"),
+        "/home/upc/shaadi-worktree/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
+        "/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json",
+        "/home/upc/pradeep-workspace/src/apps/shaadi-profile-toolkit/data/permanent_blacklist.json"
+    ];
+    for (const bp of blacklistPaths) {
+        if (fs.existsSync(bp)) {
+            try {
+                const bdata = JSON.parse(fs.readFileSync(bp, "utf-8"));
+                const bpids = bdata.blacklisted_pids || {};
+                const bphones = bdata.blacklisted_phones || {};
+
+                if (pidClean && bpids[pidClean]) {
+                    const info = bpids[pidClean];
+                    return "PERMANENT BLACKLIST BLOCK: PID " + pidClean + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
+                }
+                if (pidDigits && pidDigits.length >= 6) {
+                    for (const [k, v] of Object.entries(bpids)) {
+                        if (k.includes(pidDigits)) {
+                            return "PERMANENT BLACKLIST BLOCK: PID digits " + pidDigits + " match blacklisted PID " + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
+                        }
+                    }
+                }
+                if (phone10 && bphones[phone10]) {
+                    const info = bphones[phone10];
+                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone10 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
+                }
+                if (phone12 && bphones[phone12]) {
+                    const info = bphones[phone12];
+                    return "PERMANENT BLACKLIST BLOCK: Phone +" + phone12 + " is blacklisted (" + (info.name || 'N/A') + ": " + (info.reason || 'Opted out') + ")";
+                }
+                if (phone10) {
+                    for (const [k, v] of Object.entries(bphones)) {
+                        if (k.slice(-10) === phone10) {
+                            return "PERMANENT BLACKLIST BLOCK: Phone " + phone10 + " matches blacklisted phone +" + k + " (" + (v.name || 'N/A') + ": " + (v.reason || 'Opted out') + ")";
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+    }
+
         registry.profile_ids[pidClean] = phone10;
         if (pidDigits && pidDigits.length >= 6) {
             registry.profile_ids[pidDigits] = phone10;

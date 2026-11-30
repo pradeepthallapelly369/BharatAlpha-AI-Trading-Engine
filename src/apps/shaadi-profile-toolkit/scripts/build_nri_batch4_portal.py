@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""
+Generates the Executive NRI Batch 4 (Top 200) Review Portal
+- Mobile-responsive, luxury dark-mode aesthetics
+- High-resolution candidate photos with Lightbox Gallery modal & multi-photo browser
+- Dynamic country & Primary Inbox stats + live dispatch badges
+- Writes cleanly ONLY to dashboard/ directories (never pollutes src/ root)
+"""
+
+import os
+import json
+import html
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+TOOLKIT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
+DATA_FILE = os.path.join(TOOLKIT_DIR, 'data/nri_batch4_200_curated.json')
+STATE_FILE = os.path.join(TOOLKIT_DIR, 'data/dispatch_nri_batch4_200_state.json')
+HTML_FILE = os.path.join(TOOLKIT_DIR, 'dashboard/nri_batch4_portal.html')
+MAIN_DASH_DIR = '/home/upc/every_thing_claude/src/apps/shaadi-profile-toolkit/dashboard'
+
+
+def get_flag(country):
+    c = (country or '').lower()
+    if 'usa' in c or 'united states' in c:
+        return '🇺🇸'
+    if 'uk' in c or 'united kingdom' in c or 'england' in c or 'scotland' in c:
+        return '🇬🇧'
+    if 'canada' in c:
+        return '🇨🇦'
+    if 'australia' in c:
+        return '🇦🇺'
+    if 'germany' in c:
+        return '🇩🇪'
+    if 'ireland' in c:
+        return '🇮🇪'
+    if 'emirates' in c or 'uae' in c or 'dubai' in c:
+        return '🇦🇪'
+    if 'singapore' in c:
+        return '🇸🇬'
+    if 'malaysia' in c:
+        return '🇲🇾'
+    if 'france' in c:
+        return '🇫🇷'
+    if 'netherlands' in c:
+        return '🇳🇱'
+    if 'sweden' in c:
+        return '🇸🇪'
+    if 'new zealand' in c:
+        return '🇳🇿'
+    return '🌍'
+
+
+def main():
+    if not os.path.exists(DATA_FILE):
+        raise FileNotFoundError(f"Curated dataset missing: {DATA_FILE}")
+
+    with open(DATA_FILE, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+
+    candidates = data.get('candidates', [])
+    dispatched_map = {}
+    if os.path.exists(STATE_FILE):
+        try:
+            with open(STATE_FILE, 'r', encoding='utf-8') as f:
+                raw_disp = json.load(f).get('dispatched', {})
+                if isinstance(raw_disp, dict):
+                    dispatched_map = raw_disp
+        except Exception:
+            pass
+
+    total_count = len(candidates)
+    with_photos_count = sum(1 for c in candidates if c.get('Photo_Count', 0) > 0)
+    primary_count = sum(1 for c in candidates if c.get('Connect_Bucket') == 'not_contacted')
+    online_count = sum(
+        1 for c in candidates
+        if 'online' in (c.get('Last_Online') or '').lower() or 'min' in (c.get('Last_Online') or '').lower()
+    )
+
+    usa_count = sum(1 for c in candidates if 'usa' in (c.get('Country') or '').lower() or 'united states' in (c.get('Country') or '').lower())
+    uk_count = sum(1 for c in candidates if 'kingdom' in (c.get('Country') or '').lower() or (c.get('Country') or '').lower() == 'uk')
+    can_count = sum(1 for c in candidates if 'canada' in (c.get('Country') or '').lower())
+    aus_count = sum(1 for c in candidates if 'australia' in (c.get('Country') or '').lower())
+    ger_count = sum(1 for c in candidates if 'germany' in (c.get('Country') or '').lower())
+    uae_count = sum(1 for c in candidates if any(k in (c.get('Country') or '').lower() for k in ['emirates', 'uae', 'dubai']))
+
+    cards_html = []
+    for idx, c in enumerate(candidates, 1):
+        pid = c['Profile_ID']
+        name = html.escape(c['Name'])
+        age = c['Age']
+        country = html.escape(c['Country'])
+        city = html.escape(c['City'])
+        caste = html.escape(c['Caste'])
+        occ = html.escape(c['Occupation'])
+        edu = html.escape(c['Education'])
+        employer = html.escape(c['Employer'] or 'Corporate Enterprise')
+        score = c['Acceptance_Score']
+        gunas = c.get('Kundali_Score')
+        photo = c.get('Main_Photo') or 'https://img2.shaadi.com/imgs/profiles/450-photo-request-female.png'
+        photo_count = c.get('Photo_Count', 0)
+        all_photos = c.get('Photos', [])
+        if not all_photos and 'photo-request' not in photo:
+            all_photos = [photo]
+        photos_json = json.dumps(all_photos)
+
+        last_online = html.escape(c.get('Last_Online', 'Recently active'))
+        is_online = 'online' in last_online.lower() or 'min' in last_online.lower()
+        is_goud = c.get('Is_Goud', False)
+        is_primary = c.get('Connect_Bucket') == 'not_contacted'
+        has_photo = photo_count > 0
+        flag = get_flag(c['Country'])
+        note = html.escape(c['Personalized_Note'])
+        shaadi_url = c['Shaadi_URL']
+
+        disp_info = dispatched_map.get(pid)
+        if disp_info:
+            c_stat = disp_info.get('connect_status', '')
+            if c_stat == 'connected':
+                delivery_badge = '<span class="status-badge status-delivered">✅ Connect + Chat Sent</span>'
+            elif disp_info.get('chat_status') == 'delivered':
+                delivery_badge = '<span class="status-badge status-delivered">💬 Chat Delivered</span>'
+            else:
+                delivery_badge = '<span class="status-badge status-ready">📤 Processed</span>'
+        else:
+            delivery_badge = '<span class="status-badge status-ready">⚡ Ready to Dispatch</span>'
+
+        online_badge = f'<span class="badge badge-online">🟢 {last_online}</span>' if is_online else f'<span class="badge badge-activity">⏱️ {last_online}</span>'
+        goud_badge = '<span class="badge badge-goud">👑 GOUD COMMUNITY</span>' if is_goud else f'<span class="badge badge-caste">🤝 {caste}</span>'
+        inbox_badge = '<span class="badge badge-primary">📥 Primary Inbox</span>' if is_primary else '<span class="badge badge-activity">Filter Queue</span>'
+        astro_badge = f'<span class="badge badge-goud">✨ {gunas}/36 Gunas</span>' if isinstance(gunas, (int, float)) else ''
+        photo_badge = f'<span class="photo-count-pill">📸 {photo_count} Photos</span>' if photo_count > 1 else ('<span class="photo-count-pill">📸 1 Photo</span>' if photo_count == 1 else '<span class="photo-count-pill photo-req">🔒 Photo Requested</span>')
+
+        card = f"""
+        <div class="profile-card" id="card-{pid}" data-country="{country}" data-goud="{str(is_goud).lower()}" data-online="{str(is_online).lower()}" data-photo="{str(has_photo).lower()}" data-primary="{str(is_primary).lower()}">
+            <div class="card-header">
+                <span class="rank-tag">#{idx}</span>
+                <span class="score-pill">🔥 Match Score: {score}</span>
+            </div>
+            <div class="photo-wrapper" onclick="openGallery('{pid}')">
+                <img src="{photo}" alt="{name}" class="profile-img" loading="lazy" onerror="this.onerror=null; this.src='https://img2.shaadi.com/imgs/profiles/450-photo-request-female.png'">
+                <div class="photo-gradient"></div>
+                <div class="photo-top-bar">
+                    {photo_badge}
+                    <span class="country-tag">{flag} {country}</span>
+                </div>
+                <div class="photo-bottom-bar">
+                    {delivery_badge}
+                    <button class="zoom-btn" onclick="event.stopPropagation(); openGallery('{pid}')">🔍 View Gallery</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <h3 class="candidate-name">{name} <span class="age-pill">{age} yrs</span></h3>
+                <div class="location-text">📍 {city}, {country}</div>
+                <div class="badges-row">
+                    {inbox_badge}
+                    {goud_badge}
+                    {online_badge}
+                    {astro_badge}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🎓 Education:</span>
+                    <span class="detail-val" title="{edu}">{edu}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">💼 Career:</span>
+                    <span class="detail-val" title="{occ}">{occ}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🏢 Employer:</span>
+                    <span class="detail-val" title="{employer}">{employer}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">👨‍👩‍👧 Managed By:</span>
+                    <span class="detail-val">{html.escape(c['Managed_By'])}</span>
+                </div>
+                <div class="note-box">
+                    <div class="note-header">💌 High-EQ Personalized Note:</div>
+                    <div class="note-text">{note}</div>
+                </div>
+                <div class="action-buttons">
+                    <a href="{shaadi_url}" target="_blank" class="btn btn-view">🔗 Shaadi Profile</a>
+                    <button class="btn btn-copy" id="btn-copy-{pid}" onclick="copyNote('{pid}')">📋 Copy Note</button>
+                </div>
+            </div>
+            <script type="application/json" id="photos-data-{pid}">{photos_json}</script>
+        </div>
+        """
+        cards_html.append(card)
+
+    full_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top {total_count} NRI Matches (Batch 4) — Pradeep Thallapelly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {{
+            --bg-base: #090d16; --bg-card: #111827; --accent-pink: #ec4899;
+            --accent-gold: #f59e0b; --accent-blue: #3b82f6; --accent-green: #10b981;
+            --border-color: #1f2937; --text-main: #f9fafb; --text-muted: #9ca3af;
+        }}
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{ font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-base); color: var(--text-main); padding: 24px; min-height: 100vh; }}
+        .header {{ max-width: 1400px; margin: 0 auto 28px; background: linear-gradient(135deg, #131d31 0%, #1a102f 100%); border: 1px solid #2d3748; border-radius: 16px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }}
+        .header h1 {{ font-size: 26px; font-weight: 800; background: linear-gradient(90deg, #f472b6, #ec4899, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }}
+        .header p {{ color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }}
+        .stats-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin-bottom: 24px; }}
+        .stat-card {{ background: rgba(17, 24, 39, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; text-align: center; }}
+        .stat-num {{ font-size: 24px; font-weight: 800; margin-bottom: 4px; }}
+        .stat-lbl {{ font-size: 11px; text-transform: uppercase; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; }}
+        .filter-bar {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); }}
+        .filter-btn {{ background: #1f2937; color: #d1d5db; border: 1px solid #374151; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }}
+        .filter-btn:hover {{ background: #374151; color: #fff; }}
+        .filter-btn.active {{ background: var(--accent-pink); color: #fff; border-color: var(--accent-pink); box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35); }}
+        .cards-grid {{ max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }}
+        .profile-card {{ background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; }}
+        .profile-card:hover {{ transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.6); border-color: #374151; }}
+        .card-header {{ display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #0f172a; border-bottom: 1px solid #1e293b; }}
+        .rank-tag {{ font-weight: 800; color: #9ca3af; font-size: 12px; }}
+        .score-pill {{ background: rgba(236, 72, 153, 0.15); color: #f472b6; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid rgba(236, 72, 153, 0.3); }}
+        .photo-wrapper {{ position: relative; width: 100%; height: 340px; background: #070e1c; cursor: pointer; overflow: hidden; }}
+        .profile-img {{ width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s ease; display: block; }}
+        .photo-wrapper:hover .profile-img {{ transform: scale(1.04); }}
+        .photo-gradient {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(7, 11, 20, 0.9) 100%); pointer-events: none; }}
+        .photo-top-bar, .photo-bottom-bar {{ position: absolute; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }}
+        .photo-top-bar {{ top: 10px; }}
+        .photo-bottom-bar {{ bottom: 10px; }}
+        .photo-count-pill, .country-tag {{ background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2); }}
+        .photo-count-pill.photo-req {{ background: rgba(239, 68, 68, 0.4); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }}
+        .status-badge {{ font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 12px; backdrop-filter: blur(8px); }}
+        .status-delivered {{ background: rgba(16, 185, 129, 0.3); border: 1px solid rgba(16, 185, 129, 0.6); color: #6ee7b7; }}
+        .status-ready {{ background: rgba(59, 130, 246, 0.3); border: 1px solid rgba(59, 130, 246, 0.6); color: #93c5fd; }}
+        .zoom-btn {{ background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 3px 9px; border-radius: 12px; font-size: 10px; font-weight: 700; cursor: pointer; }}
+        .card-body {{ padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }}
+        .candidate-name {{ font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }}
+        .age-pill {{ font-size: 12px; background: #374151; padding: 2px 8px; border-radius: 6px; color: #e5e7eb; }}
+        .location-text {{ font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }}
+        .badges-row {{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }}
+        .badge {{ font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }}
+        .badge-primary {{ background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }}
+        .badge-goud {{ background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }}
+        .badge-caste {{ background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }}
+        .badge-online {{ background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }}
+        .badge-activity {{ background: #1e293b; color: #94a3b8; border: 1px solid #334155; }}
+        .detail-row {{ display: flex; font-size: 12px; margin-bottom: 6px; }}
+        .detail-label {{ width: 85px; color: var(--text-muted); flex-shrink: 0; }}
+        .detail-val {{ color: #e5e7eb; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+        .note-box {{ background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; margin-top: 12px; margin-bottom: 14px; }}
+        .note-header {{ font-size: 11px; font-weight: 700; color: #60a5fa; margin-bottom: 4px; }}
+        .note-text {{ font-size: 11px; color: #94a3b8; max-height: 70px; overflow-y: auto; white-space: pre-wrap; line-height: 1.4; }}
+        .action-buttons {{ display: flex; gap: 8px; margin-top: auto; }}
+        .btn {{ flex: 1; text-align: center; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; }}
+        .btn-view {{ background: #2563eb; color: #fff; }}
+        .btn-copy {{ background: #374151; color: #e5e7eb; }}
+        .lightbox-overlay {{ position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94); z-index: 10000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }}
+        .lightbox-close {{ position: absolute; top: 20px; right: 24px; font-size: 32px; color: #fff; cursor: pointer; background: rgba(255,255,255,0.1); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }}
+        .lightbox-content {{ position: relative; max-width: 90vw; max-height: 84vh; display: flex; flex-direction: column; align-items: center; }}
+        .lightbox-img {{ max-width: 85vw; max-height: 74vh; border-radius: 12px; object-fit: contain; }}
+        .lightbox-nav {{ position: absolute; top: 48%; transform: translateY(-50%); background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 26px; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }}
+        .lightbox-prev {{ left: -68px; }}
+        .lightbox-next {{ right: -68px; }}
+        .lightbox-caption {{ margin-top: 14px; color: #f3f4f6; font-size: 16px; font-weight: 700; text-align: center; }}
+        .lightbox-dots {{ display: flex; gap: 8px; margin-top: 10px; }}
+        .lightbox-dot {{ width: 12px; height: 12px; border-radius: 50%; background: #4b5563; cursor: pointer; }}
+        .lightbox-dot.active {{ background: var(--accent-pink); transform: scale(1.2); }}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌍 Top {total_count} NRI Matches (Batch 4: Ages 22–30) — Live Uncontacted Engine</h1>
+        <p>Curated from live Shaadi NRI search feeds with zero overlap against Batches 1–3 (600 profiles). Strictly verified active &amp; connectable. <strong>{primary_count}/{total_count} land in Primary Inbox</strong> and <strong>{with_photos_count}/{total_count} have verified photos</strong>.</p>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-num">{total_count}</div><div class="stat-lbl">Batch 4 Candidates</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #60a5fa;">{primary_count}</div><div class="stat-lbl">Primary Inbox 📥</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #ec4899;">{with_photos_count}</div><div class="stat-lbl">With Real Photos 📸</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #60a5fa;">{usa_count}</div><div class="stat-lbl">USA 🇺🇸</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #c084fc;">{uk_count}</div><div class="stat-lbl">UK 🇬🇧</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #38bdf8;">{can_count}</div><div class="stat-lbl">Canada 🇨🇦</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #f472b6;">{aus_count}</div><div class="stat-lbl">Australia 🇦🇺</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #fbbf24;">{ger_count}</div><div class="stat-lbl">Germany 🇩🇪</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #34d399;">{uae_count}</div><div class="stat-lbl">UAE 🇦🇪</div></div>
+            <div class="stat-card"><div class="stat-num" style="color: #10b981;">{online_count}</div><div class="stat-lbl">Online / Active 🟢</div></div>
+        </div>
+        <div class="filter-bar">
+            <span style="font-size: 12px; font-weight: 700; color: #9ca3af;">Filter by:</span>
+            <button class="filter-btn active" onclick="filterCards('all', this)">All ({total_count})</button>
+            <button class="filter-btn" onclick="filterCards('primary', this)">📥 Primary Inbox ({primary_count})</button>
+            <button class="filter-btn" onclick="filterCards('photos', this)">📸 With Photos ({with_photos_count})</button>
+            <button class="filter-btn" onclick="filterCards('usa', this)">🇺🇸 USA ({usa_count})</button>
+            <button class="filter-btn" onclick="filterCards('uk', this)">🇬🇧 UK ({uk_count})</button>
+            <button class="filter-btn" onclick="filterCards('can', this)">🇨🇦 Canada ({can_count})</button>
+            <button class="filter-btn" onclick="filterCards('aus', this)">🇦🇺 Australia ({aus_count})</button>
+            <button class="filter-btn" onclick="filterCards('ger', this)">🇩🇪 Germany ({ger_count})</button>
+            <button class="filter-btn" onclick="filterCards('uae', this)">🇦🇪 UAE ({uae_count})</button>
+        </div>
+    </div>
+    <div class="cards-grid" id="cardsGrid">
+        {''.join(cards_html)}
+    </div>
+    <div class="lightbox-overlay" id="lightboxModal" onclick="closeGallery()">
+        <div class="lightbox-close" onclick="closeGallery()">&times;</div>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" onclick="navigateGallery(-1)">&#10094;</button>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="Candidate Photo">
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" onclick="navigateGallery(1)">&#10095;</button>
+            <div class="lightbox-caption" id="lightboxCaption">Photo 1 of 1</div>
+            <div class="lightbox-dots" id="lightboxDots"></div>
+        </div>
+    </div>
+    <script>
+        let currentGalleryPhotos = [], currentPhotoIndex = 0, currentCandidateName = '';
+        function openGallery(pid) {{
+            const dataElem = document.getElementById('photos-data-' + pid);
+            try {{ currentGalleryPhotos = dataElem ? JSON.parse(dataElem.textContent) : []; }} catch(e) {{ currentGalleryPhotos = []; }}
+            const card = document.getElementById('card-' + pid);
+            if (!currentGalleryPhotos.length) {{
+                const img = card.querySelector('.profile-img');
+                if (img) currentGalleryPhotos = [img.src];
+            }}
+            currentCandidateName = card.querySelector('.candidate-name').innerText;
+            currentPhotoIndex = 0;
+            renderGalleryPhoto();
+            document.getElementById('lightboxModal').style.display = 'flex';
+        }}
+        function renderGalleryPhoto() {{
+            if (!currentGalleryPhotos.length) return;
+            document.getElementById('lightboxImg').src = currentGalleryPhotos[currentPhotoIndex];
+            document.getElementById('lightboxCaption').innerText = `${{currentCandidateName}} • Photo ${{currentPhotoIndex + 1}} of ${{currentGalleryPhotos.length}}`;
+            document.getElementById('lightboxPrev').style.display = currentGalleryPhotos.length > 1 ? 'flex' : 'none';
+            document.getElementById('lightboxNext').style.display = currentGalleryPhotos.length > 1 ? 'flex' : 'none';
+            const dots = document.getElementById('lightboxDots');
+            dots.innerHTML = '';
+            if (currentGalleryPhotos.length > 1) {{
+                currentGalleryPhotos.forEach((_, idx) => {{
+                    const dot = document.createElement('div');
+                    dot.className = 'lightbox-dot' + (idx === currentPhotoIndex ? ' active' : '');
+                    dot.onclick = () => {{ currentPhotoIndex = idx; renderGalleryPhoto(); }};
+                    dots.appendChild(dot);
+                }});
+            }}
+        }}
+        function navigateGallery(step) {{
+            if (currentGalleryPhotos.length <= 1) return;
+            currentPhotoIndex = (currentPhotoIndex + step + currentGalleryPhotos.length) % currentGalleryPhotos.length;
+            renderGalleryPhoto();
+        }}
+        function closeGallery() {{ document.getElementById('lightboxModal').style.display = 'none'; }}
+        document.addEventListener('keydown', (e) => {{
+            if (document.getElementById('lightboxModal').style.display === 'flex') {{
+                if (e.key === 'Escape') closeGallery();
+                if (e.key === 'ArrowLeft') navigateGallery(-1);
+                if (e.key === 'ArrowRight') navigateGallery(1);
+            }}
+        }});
+        function filterCards(type, btnEl) {{
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            document.querySelectorAll('.profile-card').forEach(c => {{
+                const country = c.getAttribute('data-country').toLowerCase();
+                const hasPhoto = c.getAttribute('data-photo') === 'true';
+                const isPrimary = c.getAttribute('data-primary') === 'true';
+                if (type === 'all') c.style.display = 'flex';
+                else if (type === 'primary') c.style.display = isPrimary ? 'flex' : 'none';
+                else if (type === 'photos') c.style.display = hasPhoto ? 'flex' : 'none';
+                else if (type === 'usa') c.style.display = country.includes('usa') || country.includes('united states') ? 'flex' : 'none';
+                else if (type === 'uk') c.style.display = country.includes('kingdom') || country === 'uk' ? 'flex' : 'none';
+                else if (type === 'can') c.style.display = country.includes('canada') ? 'flex' : 'none';
+                else if (type === 'aus') c.style.display = country.includes('australia') ? 'flex' : 'none';
+                else if (type === 'ger') c.style.display = country.includes('germany') ? 'flex' : 'none';
+                else if (type === 'uae') c.style.display = country.includes('emirates') || country.includes('uae') || country.includes('dubai') ? 'flex' : 'none';
+            }});
+        }}
+        function copyNote(pid) {{
+            const card = document.getElementById('card-' + pid);
+            navigator.clipboard.writeText(card.querySelector('.note-text').innerText);
+            const btn = document.getElementById('btn-copy-' + pid);
+            btn.innerText = '✅ Copied!';
+            setTimeout(() => btn.innerText = '📋 Copy Note', 2000);
+        }}
+    </script>
+</body>
+</html>
+"""
+
+    for target_dir in {os.path.dirname(HTML_FILE), MAIN_DASH_DIR}:
+        os.makedirs(target_dir, exist_ok=True)
+        out_path = os.path.join(target_dir, 'nri_batch4_portal.html')
+        with open(out_path, 'w', encoding='utf-8') as f:
+            f.write(full_html)
+    print(f"✅ Generated NRI Batch 4 Portal: {HTML_FILE}")
+
+
+if __name__ == '__main__':
+    main()

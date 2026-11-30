@@ -20,6 +20,7 @@ import time
 import random
 import argparse
 import urllib.request
+from permanent_outreach_shield import verify_can_contact, record_outreach_sent
 from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -214,6 +215,12 @@ def main():
     for i, c in enumerate(target_batch, 1):
         pid = c['pid']
         name = c['name']
+
+        # LEVEL 0: STRICT PERMANENT OUTREACH SHIELD
+        can_contact, block_reason, _ = verify_can_contact(pid=pid, name=name, check_live_api=True)
+        if not can_contact:
+            log(f"[{i}/{len(target_batch)}] 🛑 [SHIELD BLOCKED] Skipping {name} ({pid}): {block_reason}")
+            continue
         note = build_bespoke_message(c)
 
         payload = {
@@ -241,6 +248,7 @@ def main():
                     delivered_count += 1
                     sent_ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
                     log(f"[{i}/{len(target_batch)}] ✅ 200 OK: Invite delivered to {name} ({pid}) [{c.get('occupation')}, {c.get('city')}]")
+                    record_outreach_sent(pid=pid, name=name, channel="shaadi_connect", batch="elite_33_gunas")
                     
                     new_rec = {
                         'Index': len(contacted_pids) + delivered_count,

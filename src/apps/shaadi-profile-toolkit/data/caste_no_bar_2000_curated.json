@@ -4547,7 +4547,9 @@
     "Family_Type": "Nuclear",
     "Cohort": "Tier 1: Global & Super Elite (> ₹30L - ₹1Cr+)",
     "Tier_Badge": "Global / 30L+",
-    "Shaadi_URL": "https://www.shaadi.com/profile?profileid=wSH00634432"
+    "Shaadi_URL": "https://www.shaadi.com/profile?profileid=wSH00634432",
+    "Status": "Declined_Blacklisted",
+    "Blacklisted": true
   },
   {
     "PID": "KSHa4813585",

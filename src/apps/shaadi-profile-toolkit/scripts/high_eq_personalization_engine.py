@@ -97,21 +97,24 @@ def extract_bio_theme(about_text, is_self=True):
 
 def extract_career_hook(occ, comp, edu):
     combo = f"{occ} {comp} {edu}".lower()
-    if any(k in combo for k in ['doctor', 'physician', 'surgeon', 'mbbs', 'md', 'dentist', 'bds', 'pediatrician', 'radiologist', 'pharma']):
+    has = lambda pat: bool(re.search(pat, combo))
+    if has(r'\b(doctor|physician|surgeon|mbbs|md|dentist|bds|pediatrician|radiologist|pharma|pharmacist|nurse|medical)\b'):
         return "The compassion, clinical dedication, and resilience demanded by a career in healthcare is something I hold in the highest personal regard."
-    if any(k in combo for k in ['lawyer', 'advocate', 'legal', 'law', 'llb', 'llm', 'judiciary']):
+    if has(r'\b(human resources|hr|people operations|talent acquisition|recruiter)\b'):
+        return "Working closely with people, organizational culture, and empathy in HR is something I genuinely admire."
+    if has(r'\b(lawyer|advocate|legal|law|llb|llm|judiciary)\b'):
         return "Building a legal foundation demands sharp analytical clarity, intellectual depth, and integrity—qualities I deeply admire."
-    if any(k in combo for k in ['ca', 'chartered', 'finance', 'banking', 'investment', 'audit', 'tax', 'analyst', 'cpa']):
+    if has(r'\b(ca|chartered accountant|finance|banking|investment|audit|tax|financial analyst|cpa)\b'):
         return "Mastering financial strategy and fiscal leadership requires immense discipline, diligence, and precision, which genuinely stood out."
-    if any(k in combo for k in ['ux', 'ui', 'designer', 'product designer', 'creative', 'architect']):
+    if has(r'\b(ux|ui|designer|product designer|creative|architect)\b'):
         return "Working at the intersection of human empathy, visual craftsmanship, and real-world problem solving is a discipline I truly appreciate."
-    if any(k in combo for k in ['founder', 'entrepreneur', 'director', 'business owner', 'cxo', 'leadership']):
+    if has(r'\b(founder|entrepreneur|director|business owner|cxo|leadership)\b'):
         return "Spearheading an enterprise takes bold vision, resilience, and independent leadership that I have immense respect for."
-    if any(k in combo for k in ['professor', 'scientist', 'researcher', 'academic', 'faculty', 'phd']):
+    if has(r'\b(professor|scientist|researcher|academic|faculty|phd)\b'):
         return "A commitment to higher academic inquiry, intellectual rigor, and knowledge creation is something I deeply value."
-    if any(k in combo for k in ['not working', 'non working', 'homemaker', 'seeking job', 'none']):
+    if has(r'\b(not working|non working|homemaker|seeking job|none)\b'):
         return "A grounded foundation in education, cultured family values, and humility are qualities I hold in the highest personal regard."
-    if any(k in combo for k in ['software', 'developer', 'engineer', 'tech', 'data', 'cloud', 'ai', 'devops', 'product manager']):
+    if has(r'\b(software|developer|engineer|engineering|tech|data scientist|data analyst|data engineer|cloud|ai|devops|product manager)\b'):
         return "Coming from an enterprise technology architecture background myself, I truly respect the dedication and creative problem-solving that engineering demands."
     return "Your focused professional trajectory and commitment to excellence in your field genuinely stood out."
 
