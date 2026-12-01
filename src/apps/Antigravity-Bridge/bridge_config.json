@@ -1,0 +1,19 @@
+{
+    "system_name": "Antigravity Central Multi-Agent Bridge",
+    "version": "1.0.0",
+    "active_worktrees": [
+        "globalcareer-engine",
+        "shaadi-engine",
+        "ai-shorts-automation"
+    ],
+    "collaboration_protocols": {
+        "shared_memory": "/home/upc/.claude/projects/-home-upc-pradeep-workspace/memory/",
+        "agent_sync_channel": "antigravity-central-bus",
+        "execution_mode": "multi-agent parallel DAG"
+    },
+    "routing_rules": {
+        "career_engine": "globalcareer-engine",
+        "matrimonial_engine": "shaadi-engine",
+        "media_engine": "ai-shorts-automation"
+    }
+}

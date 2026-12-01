@@ -1,0 +1,23 @@
+{
+    "hub_name": "Antigravity Central Orchestration Hub",
+    "version": "1.0.0",
+    "active_agents": [
+        {
+            "name": "globalcareer-engine",
+            "status": "active",
+            "focus": "Remote Job & Recruiter Outreach"
+        },
+        {
+            "name": "shaadi-engine",
+            "status": "active",
+            "focus": "Matchmaking & Outreach"
+        },
+        {
+            "name": "ai-shorts-automation",
+            "status": "active",
+            "focus": "Content & Video Pipeline"
+        }
+    ],
+    "bridge_mode": "centralized_sync",
+    "last_sync": "2026-11-30 22:38:22"
+}
