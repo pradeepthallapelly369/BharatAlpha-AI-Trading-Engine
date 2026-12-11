@@ -19,6 +19,7 @@ import random
 import logging
 import sqlite3
 import smtplib
+import ssl
 import argparse
 import urllib.parse
 from datetime import datetime
@@ -316,16 +317,21 @@ class LinkedInContractHunter:
         </html>
         """
 
+        gmail_user = os.environ.get("GMAIL_SMTP_USER", "depradeep64@gmail.com")
+        gmail_pw = os.environ.get("GMAIL_SMTP_PASSWORD", SMTP_APP_PASSWORD).replace(" ", "")
+
         msg = MIMEMultipart("alternative")
         msg["Subject"] = f"🎯 LinkedIn Job Report: {total_jobs} Contract & Freelance Roles ({scan_time})"
-        msg["From"] = f"LinkedIn Contract Hunter <{SMTP_EMAIL}>"
+        msg["From"] = f"LinkedIn Contract Hunter <{gmail_user}>"
+        msg["Reply-To"] = self.target_email
         msg["To"] = self.target_email
         msg.attach(MIMEText(html_content, "html"))
 
         try:
-            with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-                server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
-                server.sendmail(SMTP_EMAIL, self.target_email, msg.as_string())
+            with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as server:
+                server.starttls(context=ssl.create_default_context())
+                server.login(gmail_user, gmail_pw)
+                server.sendmail(gmail_user, self.target_email, msg.as_string())
             logger.info(f"✅ Successfully delivered contract report to Outlook ({self.target_email})!")
         except Exception as e:
             logger.error(f"❌ Failed to dispatch email to Outlook: {e}")
@@ -345,7 +351,6 @@ class LinkedInContractHunter:
             headless=self.headless,
             args=["--no-sandbox", "--disable-dev-shm-usage", "--start-maximized"],
             no_viewport=True if not self.headless else False,
-            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
         )
         self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
 
@@ -370,7 +375,7 @@ class LinkedInContractHunter:
             self.page.goto(search_url, wait_until="domcontentloaded", timeout=35000)
             human_delay(3, 5)
 
-            cards = self.page.locator(".job-card-container, div[data-job-id]").all()
+            cards = self.page.locator(".job-card-container, div[data-job-id], a[href*='/jobs/view/']").all()
             logger.info(f"   Found {len(cards)} Easy Apply job cards")
 
             processed = 0
@@ -382,11 +387,11 @@ class LinkedInContractHunter:
                     card.click()
                     human_delay(2, 4)
 
-                    title_elem = self.page.locator(".job-details-jobs-unified-top-card__job-title, h1.t-24").first
+                    title_elem = self.page.locator(".job-details-jobs-unified-top-card__job-title, h1.t-24, h1").first
                     title = title_elem.inner_text().strip() if title_elem.count() > 0 else f"Job {i+1}"
                     logger.info(f"\n👉 [{processed+1}/{limit}] Inspecting Easy Apply: {title}")
 
-                    apply_btn = self.page.locator("button.jobs-apply-button").first
+                    apply_btn = self.page.locator("button.jobs-apply-button, button:has-text('Easy Apply'), a:has-text('Easy Apply')").first
                     if apply_btn.count() == 0 or not apply_btn.is_visible():
                         logger.info("   No Easy Apply button visible for this card. Skipping.")
                         continue

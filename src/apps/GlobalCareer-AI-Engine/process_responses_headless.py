@@ -8,7 +8,7 @@ import os
 import csv
 import json
 
-TRACKER_FILE = "GlobalCareer-AI-Engine/data/outreach_tracking.csv"
+TRACKER_FILE = "GlobalCareer-AI-Engine/data/new_outreach_log.csv"
 INBOX_FILE = "GlobalCareer-AI-Engine/data/simulated_inbox.json"
 
 def process_responses():

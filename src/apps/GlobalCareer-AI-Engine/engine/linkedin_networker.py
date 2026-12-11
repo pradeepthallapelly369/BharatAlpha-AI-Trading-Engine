@@ -107,7 +107,6 @@ def run_networker(daily_limit: int = 12, headless: bool = False, dry_run: bool =
             headless=headless,
             args=["--start-maximized", "--no-sandbox", "--disable-dev-shm-usage"],
             no_viewport=True if not headless else False,
-            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
         )
         page = browser.pages[0] if browser.pages else browser.new_page()
         
@@ -139,7 +138,11 @@ def run_networker(daily_limit: int = 12, headless: bool = False, dry_run: bool =
                 human_delay(1, 2)
 
             # Locate people cards
-            buttons = page.locator("button:has-text('Connect')").all()
+            buttons = page.locator(
+                "button:has-text('Connect'), "
+                "a[aria-label*='Invite '][aria-label*=' to connect'], "
+                "button[aria-label*='Invite '][aria-label*=' to connect']"
+            ).all()
             print(f"   Found {len(buttons)} available Connect buttons on Page 1")
 
             for btn in buttons:

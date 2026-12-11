@@ -58,7 +58,8 @@ def check_linkedin_session() -> bool:
                 args=["--no-sandbox", "--disable-dev-shm-usage"]
             )
             page = browser.pages[0] if browser.pages else browser.new_page()
-            page.goto("https://www.linkedin.com/feed/", timeout=20000)
+            page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=25000)
+            time.sleep(2)
             logged_in = "feed" in page.url and "login" not in page.url and "checkpoint" not in page.url
             browser.close()
             return logged_in
