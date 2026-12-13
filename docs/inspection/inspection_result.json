@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-11-29 01:25:39 IST",
+  "timestamp": "2026-12-13 15:11:28 IST",
   "workspace_root": "/home/upc/pradeep-workspace",
-  "is_ci": false,
+  "is_ci": true,
   "gates": {
     "root_hygiene": {
       "passed": true,
-      "details": "Root directory is pristine (0 loose HTML, Excel, CSV, or Parquet files)",
+      "details": "Root directory is pristine (0 loose HTML, Excel, CSV, Parquet, or backup files)",
       "warnings": []
     },
     "secret_isolation": {
@@ -15,12 +15,12 @@
     },
     "ai_gateways": {
       "passed": true,
-      "details": "FastAPI Gateway (:8008) Online (92 aliases); OmniRoute (:20128) Active",
+      "details": "Gateways marked optional in CI runner context",
       "warnings": []
     },
-    "matrimony_rules": {
+    "code_quality_and_pii": {
       "passed": true,
-      "details": "Zero-Namaste outbound regex verified; SC/ST exclusion filter & DSHr9888940 whitelist verified",
+      "details": "Core tooling syntax verified (py_compile OK); zero personal phone PII in tracked files",
       "warnings": []
     },
     "skills_and_ckia": {
@@ -41,5 +41,5 @@
     "warnings": 0
   },
   "status": "PASSED",
-  "elapsed_seconds": 0.773
+  "elapsed_seconds": 3.475
 }

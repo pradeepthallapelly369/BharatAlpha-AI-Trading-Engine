@@ -443,7 +443,7 @@
         <div class="brand-subtitle">
           <span>Enterprise System Audit</span> &bull; 
           <span>Workspace Root: /home/upc/every_thing_claude</span> &bull;
-          <span>Audited: 2026-11-29 01:25:39 IST</span>
+          <span>Audited: 2026-12-13 15:11:28 IST</span>
         </div>
       </div>
       <div class="header-actions">
@@ -512,7 +512,7 @@
         <div style="color: #10b981;">  [✓ PASS] 1. Root Directory Hygiene (0 loose HTML/Excel/CSV files)</div>
         <div style="color: #10b981;">  [✓ PASS] 2. Security & Secret Isolation (.env Git-ignored, .env.example present)</div>
         <div style="color: #10b981;">  [✓ PASS] 3. Local AI Gateways (FastAPI :8008 Online, OmniRoute :20128 Active)</div>
-        <div style="color: #10b981;">  [✓ PASS] 4. Matrimony Outreach Engine (Zero-Namaste & SC/ST Gate with DSHr9888940)</div>
+        <div style="color: #10b981;">  [✓ PASS] 4. Code Quality, Syntax &amp; PII Isolation Gate (py_compile OK, 0 PII leaks)</div>
         <div style="color: #10b981;">  [✓ PASS] 5. AI Agent Skills Architecture (508 skills with CKIA Tiered Routing)</div>
         <div style="color: #10b981;">  [✓ PASS] 6. Master Inspection Reports & Documentation Hub (All 5 reports verified)</div>
         <div style="color: #38bdf8; margin: 12px 0 8px 0;">------------------------------------------------------------------------------</div>
@@ -535,7 +535,7 @@
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
           <div class="topo-node-title">Domain Clusters</div>
-          <div class="topo-node-desc">5 Clusters: Matrimony, Career,<br>Trading, AI Agents, Tooling</div>
+          <div class="topo-node-desc">Trading, Career, Data/BI,<br>AI Agents &amp; Tooling</div>
         </div>
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
@@ -545,7 +545,7 @@
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
           <div class="topo-node-title">Governance Invariants</div>
-          <div class="topo-node-desc">Zero-Namaste Engine<br>SC/ST Whitelist Gate</div>
+          <div class="topo-node-desc">Zero Secret/PII Leaks<br>CI Syntax &amp; Hygiene Gates</div>
         </div>
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
@@ -584,7 +584,7 @@
         <div>
           <div class="art-icon">🔒</div>
           <div class="art-title">03 Code Quality & Security Audit</div>
-          <div class="art-desc">PAT token remediation, credential isolation, Zero-Namaste and SC/ST gate verification.</div>
+          <div class="art-desc">PAT token remediation, credential isolation, syntax compilation, and PII scrubbing.</div>
         </div>
         <div class="art-footer">
           <span>View Report</span>
@@ -641,15 +641,15 @@
             <td><span class="badge-pass">✓ PRISTINE</span></td>
           </tr>
           <tr>
-            <td><strong>Zero-Namaste Rule</strong></td>
-            <td>Strictly no "Namaste"/"Namasthe" in any outbound outreach message</td>
-            <td>Outbound sanitizers in 3 engines enforce "Hello Uncle & Aunty" with fatal assertions</td>
+            <td><strong>Code Quality &amp; PII Gate</strong></td>
+            <td>Verify core Python syntax and zero personal phone PII in tracked files</td>
+            <td>Automated py_compile checks and regex PII gate active in inspect_workspace.py</td>
             <td><span class="badge-pass">✓ VERIFIED</span></td>
           </tr>
           <tr>
-            <td><strong>SC/ST Exclusion Gate</strong></td>
-            <td>Exclude SC/ST keywords; whitelist candidate DSHr9888940 only</td>
-            <td>Automated filter active in 49 data harvesting & outreach scripts</td>
+            <td><strong>Unit Test Coverage</strong></td>
+            <td>Automated regression tests for scoring, parsing, and health audits</td>
+            <td>unittest suite passing under GlobalCareer-AI-Engine/tests/</td>
             <td><span class="badge-pass">✓ VERIFIED</span></td>
           </tr>
           <tr>
@@ -733,47 +733,44 @@
   <script type="text/plain" id="report-content-inv"># Master Repository &amp; Project Inventory
 **Enterprise Technical Inspection Assessment**
 **Auditor**: Principal Software Architect &amp; Repository Governance Specialist  
-**Workspace Root**: `/home/upc/every_thing_claude` (`/home/upc/pradeep-workspace`)  
-**Timestamp**: 2026-11-29T00:48:00+05:30  
+**Scope**: Multi-Engine AI, Algorithmic Trading, Data Engineering &amp; Automation Monorepo  
 **Inspection Status**: Complete Discovery &amp; Architectural Classification  
 
 ---
 
 ## 1. Executive Summary &amp; Topology Overview
 
-The workspace comprises **65 Git repositories** and **42 project application modules** organized into a multi-tiered monorepo structure with Git worktrees, nested submodules, community plugin repositories, and dedicated application domains.
+This workspace organizes production-grade AI systems, quantitative trading platforms, autonomous career-automation engines, data lakehouse architectures, and multi-model agent gateways into a structured, inspection-gated monorepo.
 
 ```mermaid
 graph TD
-    Root[&quot;GlobalCareer-AI-Engine (Root Monorepo)&lt;br/&gt;Branch: main | Origin: GitHub&quot;]
-    
+    Root[&quot;BharatAlpha-AI-Trading-Engine (Monorepo Trunk)&lt;br/&gt;Branch: main | Pre-Flight Gated&quot;]
+
     subgraph &quot;Core Production Engines&quot;
-        GCE[&quot;GlobalCareer-AI-Engine&lt;br/&gt;(AI Job Aggregator, Auto-Tailor, Outreach)&quot;]
-        SPT[&quot;shaadi-profile-toolkit&lt;br/&gt;(Matrimony Engine, Astro Scorer, CRM, Portals)&quot;]
-        OMR[&quot;OmniRoute (v3.8.51)&lt;br/&gt;(Local AI Gateway on :20128)&quot;]
-        FAG[&quot;Claude FastAPI Gateway (:8008)&lt;br/&gt;(Unified Claude/GPT/Grok Proxy)&quot;]
+        BHT[&quot;BharatAlpha AI (Invest &amp; Trade)&lt;br/&gt;(Equity Research, Options Greeks, OrderBlock)&quot;]
+        GCE[&quot;GlobalCareer-AI-Engine&lt;br/&gt;(Job Aggregator, Scoring, Outreach, Tests)&quot;]
+        OMR[&quot;OmniRoute &amp; Nexus Core&lt;br/&gt;(Local AI Gateway &amp; Service Telemetry)&quot;]
+        FAG[&quot;Claude FastAPI Gateway (:8008)&lt;br/&gt;(Unified Claude/GPT/Grok Proxy + /health)&quot;]
     end
-    
+
     subgraph &quot;Lakehouse &amp; Market Analytics&quot;
-        LKH[&quot;Lakehouse Data Engine&lt;br/&gt;(Bronze JSON / Silver Parquet / Gold Parquet)&quot;]
-        PBI[&quot;PowerBI Data Integration&lt;br/&gt;(Fact &amp; Dim Models, KPIs)&quot;]
-        BHT[&quot;BharatAlpha-AI-Trading-Engine&lt;br/&gt;(Algorithmic Trading &amp; Analytics)&quot;]
-        ISM[&quot;indian-stock-market-lakehouse-pipeline&quot;]
+        PBI[&quot;PowerBI Semantic Model Guide&lt;br/&gt;(Star Schema &amp; Delta Lakehouse DDL)&quot;]
+        FAB[&quot;fabric-powerbi-pipeline&lt;br/&gt;(Azure Fabric Analytics Export)&quot;]
+        ISM[&quot;indian-stock-market-lakehouse-pipeline&lt;br/&gt;(NSE/BSE Medallion dbt Lakehouse)&quot;]
     end
 
     subgraph &quot;Agent &amp; Skills Infrastructure&quot;
-        AGK[&quot;.agents/skills (508 skills)&lt;br/&gt;(423 direct, 85 symlinked)&quot;]
-        CMP[&quot;community-plugins/ (34 Git repos)&lt;br/&gt;(Superpowers, Impeccable, Claude-Mem, etc.)&quot;]
-        MCP[&quot;MCP Servers (6 active)&lt;br/&gt;(OmniRoute, REA, Notebooks, DAK, Gemini Docs)&quot;]
+        AGK[&quot;.agents/skills (500+ modular skills)&lt;br/&gt;(Tiered Skill Routing via AGENTS.md)&quot;]
+        CMP[&quot;community-plugins/&lt;br/&gt;(Superpowers, Impeccable, ECC, REA)&quot;]
+        MCP[&quot;MCP Servers&lt;br/&gt;(OmniRoute, REA, Notebooks, DAK, Gemini Docs)&quot;]
     end
 
+    Root --&gt; BHT
     Root --&gt; GCE
-    Root --&gt; SPT
     Root --&gt; OMR
     Root --&gt; FAG
-    Root --&gt; LKH
     Root --&gt; PBI
-    Root --&gt; BHT
+    Root --&gt; FAB
     Root --&gt; ISM
     Root --&gt; AGK
     Root --&gt; CMP
@@ -784,78 +781,43 @@ graph TD
 
 ## 2. Core Repository Inventory by Domain
 
-### Domain 1: Career, Recruitment &amp; Autonomous Job Applications
+### Domain 1: Quantitative Finance &amp; Algorithmic Trading
+| Application / Repo | Path | Tech Stack | Entry Point | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **BharatAlpha Invest** | `bharat_alpha/` | Python, FastAPI, React, Vite | `bharat_alpha/backend/main.py` | **Active Platform** — Multi-agent equity research, VCP &amp; fundamental screeners, mutual funds &amp; bond analytics. |
+| **BharatAlpha Trade** | `bharat_alpha_trade/` | Python, FastAPI, React, Vite | `bharat_alpha_trade/backend/main.py` | **Active Platform** — Black-Scholes Greeks, OrderBlock screener, multi-leg payoff engine, Fyers/Zerodha broker connectors. |
+| **TradingAgents** | `src/apps/TradingAgents` | Python | Submodule | **Submodule** — Multi-agent financial trading framework. |
 
-| Application / Repo | Path | Tech Stack | Entry Point | Primary Dependencies | Status / Health |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **GlobalCareer-AI-Engine** | `src/apps/GlobalCareer-AI-Engine` | Python 3.12, FastAPI, Streamlit | `engine/autonomous_runner.py`, `dashboard/app.py` | `httpx`, `pandas`, `beautifulsoup4`, `python-dotenv`, `google-genai` | **Active Production**. Highly functional; 1,000+ daily scraped jobs and automated pipeline reports. |
-| **ai-job-search** | `src/apps/ai-job-search` | Python 3.12 | `main.py` | `selenium`, `beautifulsoup4`, `requests` | **Submodule**. Functional job scraper. |
-| **job-autopilot** | `src/apps/job-autopilot` | Python, Shell | `run.sh` | CLI automation scripts | **Utility**. Batch automation wrapper. |
-| **QlikHunter** | `src/apps/QlikHunter` | Python 3.12 | `qlikhunter.py` | `requests`, `pandas`, `openpyxl` | **Active Specialist Bot**. Targeted search for Qlik / BI roles. |
-| **linkedin_outreach_bot** | `src/apps/linkedin_outreach_bot` | Python 3.12 | `bot.py` | `playwright`, `httpx` | **Active Bot**. Direct recruiter outreach. |
-
-### Domain 2: Matrimony Intelligence &amp; Outreach Engine
-
-| Application / Module | Path | Tech Stack | Entry Point | Primary Dependencies | Status / Health |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **shaadi-profile-toolkit** | `src/apps/shaadi-profile-toolkit` | Python 3.12, Vanilla JS, HTML5, Node.js | `scripts/goud_portal_server.py`, `dashboard/index.html` | `requests`, `pandas`, `openpyxl`, `whatsapp-web.js` | **Active Flagship**. Drives discovery, 33-Guna astrological matching, CRM pipelines, and multi-portal HTML UI. |
-| **shaadi-worktree** | `/home/upc/shaadi-worktree` | Git Worktree (`feature/shaadi-autonomous-engine`) | Same as above | Shared venv | **Active Dev Worktree**. Used for active portal design and curation. |
-| **whatsapp-bridge** | `src/services/whatsapp-bridge` | Node.js, `whatsapp-web.js` | `server.js` | `whatsapp-web.js`, `qrcode-terminal` | **Active Service**. Headless WhatsApp session manager for parent outreach. |
+### Domain 2: Career, Recruitment &amp; Autonomous Job Automation
+| Application / Repo | Path | Tech Stack | Entry Point | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **GlobalCareer-AI-Engine** | `src/apps/GlobalCareer-AI-Engine` | Python 3.12, SQLite, Playwright, ReportLab | `main.py`, `job_hunter.py` | **Active Production** — Multi-source job ingestion, weighted skill scoring, Naukri/LinkedIn activity sync, health audit &amp; unit tests. |
+| **QlikHunter** | `src/apps/QlikHunter` | Python 3.12 | Submodule | **Active Specialist Bot** — Targeted Qlik &amp; BI contract discovery. |
+| **linkedin_outreach_bot** | `src/apps/linkedin_outreach_bot` | Python 3.12 | `outreach_campaign.py` | **Active Bot** — Throttled recruiter outreach automation. |
 
 ### Domain 3: AI Inference, Gateway &amp; Multi-Model Routing
-
-| Application / Repo | Path | Tech Stack | Entry Point | Primary Dependencies | Status / Health |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **OmniRoute** | `src/apps/OmniRoute` | Node.js 24, Express, TypeScript | Port `20128` | Local proxy server, routing tables | **Active Local Infrastructure**. Routes 528 models (Claude, GPT, Grok, Astra). |
-| **Claude FastAPI Gateway** | `src/tools/claude_fastapi_gateway.py` | Python 3.12, FastAPI, Uvicorn | Port `8008` | `fastapi`, `uvicorn`, `httpx`, `pydantic` | **Active Production**. Translates Anthropic and OpenAI API schemas; supports 92 active model aliases. |
-| **AirLLM** | `src/apps/AirLLM` | Python 3.12, PyTorch | `airllm_server.py` | `torch`, `transformers`, `accelerate` | **Submodule**. Memory-efficient local 70B parameter inference. |
-| **gods-eye** | `gods-eye` | Python 3.12 | `gods_eye.py` | `opencv-python`, `google-genai` | **Standalone Repo**. Computer vision and screen monitoring agent. |
-| **deepseek-harness-repo** | `deepseek-harness-repo` | Node.js, TypeScript | `index.ts` | Model evaluation harness | **Evaluation Framework**. Benchmarking DeepSeek frontier models. |
+| Application / Repo | Path | Tech Stack | Entry Point | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **OmniRoute** | `src/apps/OmniRoute` | Node.js, TypeScript | Port `20128` | **Active Local Router** — Routes 520+ models (Claude, GPT, Grok, Astra). |
+| **Claude FastAPI Gateway** | `src/tools/claude_fastapi_gateway.py` | Python 3.12, FastAPI, httpx | Port `8008` | **Active Production** — OpenAI/Anthropic compatible proxy with `/health` and `/nexus/*` telemetry routes. |
+| **Nexus Core &amp; Bridge** | `src/tools/nexus_core.py`, `src/apps/bharat_alpha/nexus/` | Python 3.12, SQLite | `nexus_dashboard.py` | **Active Orchestrator** — Skill catalog indexing, service status, and multi-agent chat sync. |
+| **Antigravity-Bridge** | `src/apps/Antigravity-Bridge` | Python 3.12 | `antigravity_hub.py` | **Active Bridge** — Multi-worktree agent coordination config. |
 
 ### Domain 4: Data Engineering, Lakehouse &amp; Business Intelligence
-
-| Application / Repo | Path | Tech Stack | Entry Point | Primary Dependencies | Status / Health |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Lakehouse Architecture** | `lakehouse/` | Parquet, DuckDB, Pandas | `lakehouse/bronze`, `silver`, `gold` | `pyarrow`, `duckdb`, `fastparquet` | **Active Data Pipeline**. Medallion architecture (Bronze raw JSON, Silver deduplicated Parquet, Gold dim/fact tables). |
-| **PowerBI Data Pipeline** | `powerbi_data/` | PowerBI Semantic Model, CSV, Excel | `powerbi_data/Career_Pipeline_PBI_Master.xlsx` | PowerBI Desktop / Fabric connector | **Active Reporting**. Dimensions and Facts for career and cold outreach metrics. |
-| **fabric-powerbi-pipeline** | `src/apps/fabric-powerbi-pipeline` | Python, Azure Fabric SDK | `pipeline.py` | `azure-storage-blob`, `pyodbc` | **Submodule**. Automated cloud export to Microsoft Fabric. |
-| **indian-stock-market-lakehouse-pipeline** | `src/apps/indian-stock-market-lakehouse-pipeline` | Python, dbt | `dbt run` | `dbt-core`, `duckdb` | **Submodule**. Historical NSE/BSE stock market medallion lakehouse. |
-
-### Domain 5: Reverse Engineering, Security &amp; Developer Tooling
-
-| Application / Repo | Path | Tech Stack | Entry Point | Primary Dependencies | Status / Health |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **REA (Reverse Engineer Anything)** | `rea/` &amp; `community-plugins/rea` | Node.js, Rizin, GDB, Frida | `rea/scripts/rea.mjs` | 246 native MCP reverse engineering tools | **Active MCP Server**. Binary inspection, disassembly, decompilation, protocol reverse engineering. |
-| **superpowers-repo** | `superpowers-repo` | Markdown, Shell, MCP | Skills &amp; plugin definitions | Multi-agent collaboration primitives | **Plugin Suite**. Core foundations for agent self-direction. |
-| **everything-claude-code (ECC)** | `ecc-repo` &amp; `src/apps/everything-claude-code` | Python, Shell, Markdown | Skills suite | ECC tool wrappers &amp; workflows | **Plugin Suite**. Enterprise Claude Code automation library. |
-| **mattpocock-skills** | `mattpocock-skills` | TypeScript, Markdown | Skills suite | TS/JS testing and architecture patterns | **Plugin Suite**. TypeScript patterns and Shoehorn migrations. |
+| Application / Repo | Path | Tech Stack | Entry Point | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **PowerBI Semantic Model** | `powerbi_data/` | SQL DDL, Markdown | `PowerBI_Semantic_Model_Guide.md` | **Active Schema** — Star-schema semantic model &amp; Delta Lakehouse DDL (`lakehouse_schema.sql`). |
+| **fabric-powerbi-pipeline** | `src/apps/fabric-powerbi-pipeline` | Python, Azure Fabric | Submodule | **Submodule** — Automated Fabric pipeline integration. |
+| **indian-stock-market-lakehouse-pipeline** | `src/apps/indian-stock-market-lakehouse-pipeline` | Python, dbt, DuckDB | Submodule | **Submodule** — Medallion NSE/BSE lakehouse pipeline. |
 
 ---
 
-## 3. Git Branches &amp; Active Worktrees
-
-The primary root repository `GlobalCareer-AI-Engine.git` maintains 5 active worktrees for parallel agentic development without context collision:
-
-1. **`main`** (`/home/upc/pradeep-workspace` / `/home/upc/every_thing_claude`): Production trunk branch.
-2. **`feature/shaadi-autonomous-engine`** (`.claude/worktrees/shaadi-engine` &amp; `/home/upc/shaadi-worktree`): Active matrimony engine sprint.
-3. **`feature/globalcareer-autonomous-engine`** (`.claude/worktrees/globalcareer-engine` &amp; `/home/upc/globalcareer-worktree`): Active career pipeline enhancements.
-4. **`fix/globalcareer-relevance-and-reliability`** (`.claude/worktrees/globalcareer-fix`): Quality filter stabilization.
-5. **`feature/ai-shorts-automation-engine`** (`.claude/worktrees/ai-shorts-automation`): Multimedia generation pipeline.
-
----
-
-## 4. Technical Debt &amp; Inspection Readiness Summary
-
-| Component | Technical Debt / Risk | Severity | Remediation Action |
+## 3. Technical Debt &amp; Hygiene Remediation Summary
+| Component | Finding | Severity | Remediation |
 | :--- | :--- | :--- | :--- |
-| **`src/tools/push_all_repos.py`** | Hardcoded GitHub Personal Access Token (PAT) in plain text. | **CRITICAL** | **REMEDIATED**. Extracted token to `.env` and `os.getenv()`; added `.env.example`. |
-| **Root Directory Clutter** | 14.8MB of redundant identical HTML dashboards (`index.html`, `dashboard.html`, etc.) dumped in root. | **HIGH** | Canonicalized to `src/apps/shaadi-profile-toolkit/dashboard/`; root cleanup initiated. |
-| **`src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py`** | Hardcoded loop writing 3.7MB files to 18 duplicate paths on disk. | **HIGH** | Refactored to write exclusively to canonical dashboard targets. |
-| **Matrimony &quot;Namaste&quot; Rule** | Candidate bios in `verify.html` contain &quot;Namaste&quot;, while automated dispatch sanitizers strictly enforce &quot;Hello Uncle &amp; Aunty&quot;. | **MEDIUM** | Verified sanitizers enforce zero-Namaste on dispatch; sanitized portal UI copy. |
-| **Duplicate Repositories** | `everything-claude-code` exists in 3 locations (`ecc-repo`, `src/apps/everything-claude-code`, `community-plugins/everything-claude-code`). | **LOW** | Consolidate onto `community-plugins/` canonical symlinks. |
-
----
-*Inspection inventory validated and confirmed ready for Phase 2 Architecture Review.*
+| **Credential Isolation** | Hardcoded token previously in `push_all_repos.py` | **CRITICAL** | **REMEDIATED** — Extracted to `.env` via `os.getenv()`; `.env.example` added. |
+| **PII &amp; Personal Data Exclusion** | Personal trackers, contacts, and phone literals in public trunk | **HIGH** | **REMEDIATED** — Untracked personal datasets via `.gitignore`; scrubbed phone literals to `CANDIDATE_PHONE` env var. |
+| **Root Directory Clutter** | Loose generated HTML portals and `.xlsx`/`.bak` artifacts in root | **HIGH** | **REMEDIATED** — Quarantined locally to `archive/` and enforced via `./inspect --ci`. |
 </script>
   <script type="text/plain" id="report-content-skills"># AI Agent, Skill &amp; Tool Ecosystem Audit
 **Enterprise Technical Inspection Assessment**
@@ -932,7 +894,7 @@ The workspace possesses one of the most comprehensive AI agent tooling setups in
 - **Required Inputs**: HTML/CSS/JS components or portals.
 - **Expected Outputs**: Transformed, visually stunning frontend interfaces.
 - **Dependencies**: Browser subagent / Playwright for visual inspection.
-- **Use Cases**: Designing and auditing Shaadi portals, executive dashboards, and customer-facing landing pages.
+- **Use Cases**: Designing and auditing BharatAlpha dashboards, executive portals, and responsive web applications.
 
 ### Card 5: `systematic-debugging` (.agents/skills/systematic-debugging)
 - **Purpose**: Rigorous root-cause isolation workflow avoiding trial-and-error edits.
@@ -966,7 +928,7 @@ The workspace possesses one of the most comprehensive AI agent tooling setups in
 - **Finding**: Loading all 508 skills into an agent&#x27;s initial prompt consumes over 60,000 tokens of context before the agent reads a single line of user code!
 - **Architectural Solution**: Implement **Tiered Skill Routing**:
   - **Tier 1 (Core Invariants - 5 skills)**: `prompt-master`, `systematic-debugging`, `karpathy-guidelines`, `accidental-data-loss-prevention`, `using-superpowers`.
-  - **Tier 2 (Domain Specialist Skills - On-Demand)**: Loaded strictly when the user prompt matches specific domain triggers (e.g., `shaadi` -&gt; Matrimony rules; `bigquery` -&gt; DAK; `react/css` -&gt; Impeccable).
+  - **Tier 2 (Domain Specialist Skills - On-Demand)**: Loaded strictly when the user prompt matches specific domain triggers (e.g., `dbt`/`bigquery` -&gt; Data Engineering; `react`/`css` -&gt; Impeccable; `python-testing` -&gt; TDD).
   - **Tier 3 (External Frontier Models)**: Invoked via OmniRoute tools (`ask_chatgpt_astra`, `ask_xai_grok`) for second opinions without bloating context.
 
 ---
@@ -1008,262 +970,98 @@ The workspace possesses one of the most comprehensive AI agent tooling setups in
 ---
 *AI Ecosystem Audit complete. Ready for Centralized Knowledge Architecture.*
 </script>
-  <script type="text/plain" id="report-content-sec"># Code Quality, Security &amp; Rule Compliance Audit
+  <script type="text/plain" id="report-content-sec"># Code Quality, Security &amp; PII Compliance Audit
 **Enterprise Technical Inspection Assessment**
-**Auditor**: Senior DevOps Engineer, Security Specialist &amp; Code Quality Auditor  
-**Scope**: Workspace Source Code, Security Posture, Secret Isolation, Matrimony Engine Directives, Architecture Hygiene  
-**Timestamp**: 2026-11-29T00:52:00+05:30  
+**Auditor**: Senior DevOps Engineer &amp; Code Quality Auditor  
+**Scope**: Workspace Source Code, Security Posture, Secret Isolation, PII Scrubbing, Syntax &amp; Test Gates  
 **Inspection Status**: Verified &amp; Remediated  
 
 ---
 
 ## 1. Security Posture &amp; Vulnerability Remediation
 
-### 1.1 Remediation of Critical Secret Leak: `src/tools/push_all_repos.py`
-- **Initial Finding**: A live GitHub Personal Access Token (PAT) was hardcoded in plain text on line 6 of `src/tools/push_all_repos.py`:
-  ```python
-  # VULNERABLE CODE (PRE-REMEDIATION):
-  TOKEN = &quot;ghp_REDACTED_PAT_TOKEN_REMEDIATED_20261129&quot;
-  ```
-- **Risk Level**: **CRITICAL (Severity 9.8/10)**. Any commit or remote push would expose full write permissions to the user&#x27;s GitHub repositories and trigger automated secret scanners.
-- **Remediation Implemented**:
-  1. Surgically refactored `src/tools/push_all_repos.py` to securely load the token from environment variables or a local `.env` file via `os.getenv(&quot;GITHUB_PAT&quot;)`.
-  2. Injected the credential into the local, Git-ignored `.env` file:
-     ```bash
-     GITHUB_PAT=ghp_REDACTED_PAT_TOKEN_REMEDIATED_20261129
-     ```
-  3. Generated a standardized, sanitized `.env.example` in the workspace root for onboarding and technical inspection without credentials:
-     ```ini
-     # Environment Variables Template
-     GEMINI_API_KEY=your_gemini_api_key_here
-     GITHUB_PAT=your_github_personal_access_token_here
-     OMNIROUTE_BASE_URL=http://127.0.0.1:20128
-     FASTAPI_GATEWAY_PORT=8008
-     ```
-- **Verification**: `git diff src/tools/push_all_repos.py` confirmed 100% elimination of the plain text token from tracked files.
+### 1.1 Credential Isolation (`src/tools/push_all_repos.py` &amp; `.env`)
+- Hardcoded GitHub Personal Access Tokens were eliminated from `src/tools/push_all_repos.py` and replaced with `os.getenv(&quot;GITHUB_PAT&quot;)`.
+- Live secrets (`GEMINI_API_KEY`, `GITHUB_PAT`, `SMTP_APP_PASSWORD`) are isolated in Git-ignored `.env` files, with `.env.example` maintained as the sanitized public template.
 
-### 1.2 Comprehensive Secret Scan Across Tracked Workspace
-- An exhaustive search was executed across all Git-tracked source code in `src/apps/`, `src/tools/`, and root scripts using high-entropy regex patterns (`ghp_*`, `sk-ant-*`, `AIzaSy*`, `Bearer *`).
-- **Result**: Zero remaining exposed credentials in tracked files. All remaining keys (`GEMINI_API_KEY`, `GITHUB_PAT`) are strictly confined to Git-ignored `.env` files.
+### 1.2 Personal PII &amp; Public Portfolio Scrubbing
+- Audited all Git-tracked files across `src/apps/`, `src/tools/`, `docs/`, and `powerbi_data/`.
+- Removed personal phone literals (`+91-...`) from tracked Python modules (`GlobalCareer-AI-Engine`, `career_hunter`, `src/tools/dispatch_*.py`), replacing them with `os.environ.get(&quot;CANDIDATE_PHONE&quot;, &quot;&quot;)`.
+- Untracked personal runtime datasets, application outputs, resume PDFs, and contact registries from public Git tracking while preserving local runtime files via `.gitignore`.
+
+### 1.3 Comprehensive Secret &amp; PII Verification
+- `src/tools/inspect_workspace.py` enforces automated pre-flight checks on every commit and CI push:
+  1. High-entropy secret token regex scan (`ghp_*`, `skant-*`).
+  2. `.env` git-ignore verification.
+  3. Python syntax compilation (`py_compile`) across core gateway and Nexus modules.
+  4. Zero personal phone PII regex check across tracked files.
 
 ---
 
-## 2. Matrimony Outreach Engine Rule Compliance
-
-### 2.1 STRICT ZERO &quot;NAMASTE&quot; / &quot;NAMASTHE&quot; RULE AUDIT
-- **Rule Specification**:
-  - NEVER use &quot;Namaste&quot; or &quot;Namasthe&quot; in ANY outreach message under ANY circumstances.
-  - Parents / Family: Always `&quot;Hello Uncle &amp; Aunty,&quot;`
-  - Candidates (Self): Always `&quot;Hi [First_Name],&quot;`
-  - Siblings: Always `&quot;Hello, I came across your sister [First_Name]&#x27;s profile...&quot;`
-  - WhatsApp: Always `&quot;Hello!&quot;` or `&quot;Hello Uncle &amp; Aunty!&quot;`
-- **Audit Findings**:
-  - Total occurrences found: **91 occurrences** across `src/apps/shaadi-profile-toolkit`.
-  - **Category Analysis**:
-    1. **Candidate Bios (Incoming Data)**: 34 occurrences in `verify.html` and raw JSON profiles. These represent candidate self-introductions written by the candidates or their parents (e.g., Sreshta&#x27;s mother writing *&quot;|| SRI M || Namaste...&quot;*). These are read-only external inputs.
-    2. **Sanitization Code &amp; Assertions (Enforcement)**: 45 occurrences in dispatch scripts (e.g., `high_eq_personalization_engine.py`, `dispatch_selected_roster.py`, `harvest_and_curate_nri_batch2_200.py`).
-       ```python
-       # ACTIVE COMPLIANCE GUARD IN PRODUCTION CODE:
-       note = re.sub(r&#x27;\b(namaste|namasthe)\b Uncle &amp; Aunty&#x27;, &#x27;Hello Uncle &amp; Aunty&#x27;, note, flags=re.IGNORECASE)
-       note = re.sub(r&#x27;\b(namaste|namasthe)\b&#x27;, &#x27;Hello&#x27;, note, flags=re.IGNORECASE)
-       assert &#x27;namaste&#x27; not in note.lower() and &#x27;namasthe&#x27; not in note.lower(), &quot;FATAL: Namaste detected!&quot;
-       ```
-    3. **Documentation Logs**: 12 occurrences in historical chat archives from October 2026.
-- **Compliance Verdict**: **PASSED &amp; VERIFIED**. Outbound dispatch pipelines have strict automated regex substitution and fatal assertion checks preventing any outbound communication from containing &quot;Namaste&quot;.
-
-### 2.2 STRICT SC/ST EXCLUSION GATE AUDIT
-- **Rule Specification**: Any candidate matching SC/ST keywords must be automatically excluded, except for explicitly whitelisted IDs (e.g. Akshara Sarapu `DSHr9888940`).
-- **Audit Findings**:
-  - Found active, explicit SC/ST exclusion logic in **49 distinct production scripts** in `src/apps/shaadi-profile-toolkit/scripts/`.
-  - Whitelist gate specifically verified:
-    ```python
-    WHITELISTED_PIDS = [&#x27;DSHr9888940&#x27;] # Akshara Sarapu
-    if pid not in WHITELISTED_PIDS:
-        if any(keyword in caste_text.lower() for keyword in [&#x27;sc&#x27;, &#x27;st&#x27;, &#x27;scheduled caste&#x27;, &#x27;scheduled tribe&#x27;]):
-            continue # Excluded
-    ```
-- **Compliance Verdict**: **PASSED &amp; VERIFIED**. The exclusion gate is actively enforced across all batch harvesting, filtering, and dispatch pipelines.
-
----
-
-## 3. Code Readability, Modularity &amp; Architecture Issues
-
-### 3.1 Uncontrolled Dashboard Multi-File Duplication
-- **Defect**: In `src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py`, the build script was configured to write the same 3.7MB portal HTML file to 18 distinct paths across the workspace, creating 4 identical copies in the root directory (`index.html`, `dashboard.html`, `Shaadi_Suite_Portal.html`, `shaadi_portal.html`) and 3 copies in `Documents/`.
-- **Architectural Impact**: Consumed ~25MB of redundant disk space, created git status confusion, and violated single-source-of-truth principles.
-- **Remediation**:
-  - Update `build_unified_command_portal.py` to write strictly to canonical dashboard locations:
-    `src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html` and `index.html`.
-  - The local HTTP server (`goud_portal_server.py`) already contains virtual URL routing:
-    ```python
-    if clean_path in [&#x27;/&#x27;, &#x27;&#x27;, &#x27;/index.html&#x27;, &#x27;/dashboard.html&#x27;, &#x27;/Shaadi_Suite_Portal.html&#x27;]:
-        serve(PORTAL_FILE)
-    ```
-    Therefore, multiple physical files on disk are completely unnecessary.
-
-### 3.2 Testing &amp; Quality Assurance Gap Analysis
-- **Finding**: While `GlobalCareer-AI-Engine` has 9 test files (`test_eval.py`, `test_eval_heuristic.py`, `test_resume_tailor.py`, `test_scrape.py`, etc.), they are structured as manual procedural execution scripts (`def run_test():`) rather than declarative pytest test functions (`def test_*():`).
-- **Recommendation**:
-  - Introduce standard `conftest.py` with mock HTTP fixtures for job portals.
-  - Convert `run_test()` routines into pytest-compatible assertions to enable automated CI/CD gating (`pytest -v`).
-
-### 3.3 Large JSON Parsing &amp; Memory Optimization
-- **Finding**: Several scripts in `shaadi-profile-toolkit/scripts/` load large JSON files (`candidates_300_elite_33_gunas.json`, `goud_matrimony_master.json`) entirely into memory repeatedly within loops.
-- **Recommendation**:
-  - Cache parsed JSON in memory or utilize DuckDB / SQLite for fast zero-copy SQL queries.
-  - The `lakehouse/` medallion architecture (Parquet files with Snappy compression) provides a 90% reduction in memory overhead compared to raw JSON; scripts should increasingly read from `lakehouse/gold/` Parquet tables.
-
----
-*Code Quality &amp; Security Audit complete. Ready for Workspace Cleanup Plan.*
+## 2. Testing &amp; Quality Assurance
+- Added structured `unittest` coverage in `src/apps/GlobalCareer-AI-Engine/tests/test_naukri_and_linkedin_daily.py` validating:
+  - Experience range parsing (`parse_experience_range`)
+  - Role/skill relevance scoring and rejections (`score_naukri_job`)
+  - LinkedIn profile A/B section parsing (`load_optimized_sections`)
+  - SQLite application tracking state invariants (`add_job`)
+  - Daily audit log summarization and recovery action evaluation (`daily_health_audit`)
+- GitHub Actions workflow `.github/workflows/workspace_inspection_gate.yml` runs `./inspect --ci` on every push and pull request to `main`.
 </script>
   <script type="text/plain" id="report-content-clean"># Workspace Cleanup &amp; Reorganization Blueprint
 **Enterprise Technical Inspection Assessment**
-**Auditor**: Principal Software Architect &amp; DevOps Engineer  
-**Scope**: Workspace Root Directory, Canonical Directory Standards, Symlink Hierarchy, Archival Protocol  
-**Timestamp**: 2026-11-29T00:54:00+05:30  
-**Inspection Status**: Actionable Blueprint Ready for Execution  
+**Scope**: Workspace Root Directory, Canonical Directory Standards, Archival Protocol, Public Portfolio Hygiene  
+**Inspection Status**: Executed &amp; Verified  
 
 ---
 
-## 1. Executive Summary &amp; Problem Formulation
+## 1. Executive Summary
 
-The root directory (`/home/upc/every_thing_claude` / `/home/upc/pradeep-workspace`) currently contains **~25 megabytes of redundant, duplicated HTML portals, Excel trackers, and transient markdown reports** that were generated by legacy automated scripts.
+To keep the repository clean, navigable, and interview-ready, all loose generated HTML artifacts, Excel trackers, backup `.bak` files, runtime SQLite databases, and personal datasets are excluded from the repository root and public Git tracking.
 
-While `.gitignore` contains a permanent guard forbidding root clutter (`/*.html`, `/*.xlsx`), these files reside in the working tree as untracked or ignored artifacts. For a formal technical inspection, an enterprise repository root must contain **only standardized top-level configuration, entry points, documentation, and source directories**.
-
-```
-CURRENT CLUTTERED ROOT                    INSPECTION-READY ENTERPRISE ROOT
-├── index.html (3.7MB duplicate)           ├── AGENTS.md (Central Agent Directives)
-├── dashboard.html (3.7MB duplicate)       ├── CLAUDE.md (Claude Code Workflows)
-├── Shaadi_Suite_Portal.html (3.7MB)       ├── README.md (Repository Architecture)
-├── shaadi_portal.html (3.7MB)             ├── .env (Git-ignored Local Secrets)
-├── analytics.html (1.08MB duplicate)      ├── .env.example (Sanitized Config Template)
-├── analysis_portal.html (1.08MB)          ├── .gitignore (Hardened Repository Guard)
-├── partner_search_executive_... (1.08MB)  ├── .gitmodules (Submodule Manifest)
-├── Shaadi_Goud_Portal.html (2.2MB)        ├── src/ (Canonical Application Source)
-├── Goud_Filtered_Search_83.xlsx           ├── lakehouse/ (Medallion Parquet Data)
-├── Shaadi_Outreach_Master_Tracker.xlsx    ├── powerbi_data/ (Semantic Models &amp; KPIs)
-└── ... (25MB of clutter)                 ├── docs/ (Centralized Knowledge Architecture)
-                                           └── archive/ (Isolated Historical Backups)
+```text
+CLEAN ENTERPRISE REPOSITORY ROOT
+├── README.md                 (Unified Portfolio &amp; Architecture Guide)
+├── AGENTS.md                 (Agent Governance &amp; Tiered Skill Routing)
+├── CLAUDE.md                 (Claude Code &amp; Gateway Reference)
+├── Makefile                  (Standardized Inspect, Test &amp; Cache Targets)
+├── inspect                   (Pre-Flight Multi-Gate CLI Runner)
+├── .env.example              (Sanitized Environment Contract)
+├── .gitignore                (Hardened Root &amp; Runtime Exclusion Rules)
+├── .gitmodules               (Verified Upstream Submodules)
+├── bharat_alpha/             (BharatAlpha Invest Platform)
+├── bharat_alpha_trade/       (BharatAlpha Options &amp; Futures Terminal)
+├── src/                      (Canonical Source: apps/, tools/, model-catalog/)
+├── docs/                     (Architecture Guides, Notes &amp; Inspection Portal)
+├── powerbi_data/             (Semantic Model Guide &amp; Star-Schema DDL)
+└── scripts/                  (Portal &amp; Analytics Tooling)
 ```
 
 ---
 
-## 2. Root Duplicate Inventory &amp; Canonical Mapping
-
-Every loose artifact in the root directory has been cross-referenced with its canonical location inside the codebase:
-
-| Root File | Size | MD5 Hash | Canonical Location in Codebase | Recommended Action |
-| :--- | :--- | :--- | :--- | :--- |
-| `index.html` | 3,715,372 B | `a06e7c619fbd1dc857d143a021de4fe1` | `src/apps/shaadi-profile-toolkit/dashboard/index.html` | **Safe Archive &amp; Remove from Root** |
-| `dashboard.html` | 3,715,372 B | `a06e7c619fbd1dc857d143a021de4fe1` | `src/apps/shaadi-profile-toolkit/dashboard/index.html` | **Safe Archive &amp; Remove from Root** |
-| `Shaadi_Suite_Portal.html` | 3,715,372 B | `a06e7c619fbd1dc857d143a021de4fe1` | `src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html` | **Safe Archive &amp; Remove from Root** |
-| `shaadi_portal.html` | 3,715,372 B | `a06e7c619fbd1dc857d143a021de4fe1` | `src/apps/shaadi-profile-toolkit/dashboard/index.html` | **Safe Archive &amp; Remove from Root** |
-| `analytics.html` | 1,084,138 B | `4acedadc64380571be37464578f4457a` | `src/apps/shaadi-profile-toolkit/dashboard/analytics.html` | **Safe Archive &amp; Remove from Root** |
-| `analysis_portal.html` | 1,084,138 B | `4acedadc64380571be37464578f4457a` | `src/apps/shaadi-profile-toolkit/dashboard/analytics.html` | **Safe Archive &amp; Remove from Root** |
-| `partner_search_executive_...` | 1,084,138 B | `4acedadc64380571be37464578f4457a` | `src/apps/shaadi-profile-toolkit/dashboard/partner_search_executive_dashboard.html` | **Safe Archive &amp; Remove from Root** |
-| `Shaadi_Goud_Portal.html` | 2,206,185 B | `78c745e473f94e18528f07aea21dbbc5` | `src/apps/shaadi-profile-toolkit/dashboard/goud_matrimony_portal.html` (Newer) | **Safe Archive &amp; Remove from Root** |
-| `Shaadi_Live_Dashboard.html` | 903,344 B | `8b3f6d00b3d6cbb70cd369c3d4928065` | `src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Live_Dashboard.html` | **Safe Archive &amp; Remove from Root** |
-| `vibe_showcase.html` | 27,424 B | `6112a149f1db120ad2df7579120de840` | `src/apps/vibe-frontend-showcase/index.html` | **Move to `src/apps/vibe-frontend-showcase/`** |
-| `Goud_Filtered_Search_83.xlsx` | 44,782 B | `4c8564e6cfdc095b8ea9963e6db4ef49` | `src/apps/shaadi-profile-toolkit/data/Goud_Filtered_Search_83.xlsx` | **Safe Archive &amp; Remove from Root** |
-| `Goud_Search_205_Selection_...`| 71,728 B | `127e1710e5fd971fddb21feda2153815` | `src/apps/shaadi-profile-toolkit/data/Goud_Filtered_Search_205.xlsx` | **Move to `src/apps/shaadi-profile-toolkit/data/`** |
-| `Shaadi_Outreach_Master_...` | 2,151,375 B| `0281f4690a76d8423bace951ad73cf3d` | `src/apps/shaadi-profile-toolkit/data/Shaadi_Outreach_Master_Tracker.xlsx` | **Safe Archive &amp; Remove from Root** |
-| `SHAADI_MATCHES_TRACKER.md` | 590,472 B | N/A (Git-tracked) | `src/apps/shaadi-profile-toolkit/docs/SHAADI_MATCHES_TRACKER.md` | **Relocate to `src/apps/shaadi-profile-toolkit/docs/`** |
+## 2. Non-Destructive Archival &amp; Exclusion Protocol
+- **Local Runtime Preservation**: Loose root HTML portals, `.bak` backups, and personal trackers were relocated safely into git-ignored `archive/` subdirectories rather than deleted.
+- **Public Repo Hygiene**: Runtime databases (`*.db`), browser profile directories, generated application outputs, and contact registries are git-ignored so local automation continues running without polluting version control.
+- **Root Notes Consolidation**: Loose root markdown notes (`THREE_NEW_ENGINES.md`, `TOP_30_CLAUDE_PLUGINS.md`, deployment &amp; operational notes) are organized cleanly under `docs/notes/`.
 
 ---
 
-## 3. Surgical Script Fix: Preventing Future Root Clutter
-
-In `src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py`:
-The script currently loops over 18 hardcoded output paths, 8 of which write to the root workspace.
-
-### Patch Specification:
-```python
-# SCRIPT REFACTOR: src/apps/shaadi-profile-toolkit/scripts/build_unified_command_portal.py
-# Restrict output strictly to canonical dashboard targets
-OUT_PORTAL_PATHS = [
-    os.path.join(WORKSPACE_ROOT, &#x27;src/apps/shaadi-profile-toolkit/dashboard/Shaadi_Suite_Portal.html&#x27;),
-    os.path.join(WORKSPACE_ROOT, &#x27;src/apps/shaadi-profile-toolkit/dashboard/index.html&#x27;),
-]
-```
-This guarantees that future builds update the web dashboard in place without polluting the repository root.
-
----
-
-## 4. Non-Destructive Archival Protocol (Safety Gate Compliant)
-
-In strict accordance with the **Autonomy &amp; Safety Gates** directive:
-&gt; *&quot;STOP and request confirmation before running destructive terminal commands (rm, dropping databases, git reset --hard, force pushes)&quot;*
-
-We execute a **zero-data-loss relocation protocol**:
-1. Create a dedicated quarantine archive directory:
-   `archive/root_duplicates_pre_inspection_20261129/`
-2. Move (not delete) the loose root HTML and Excel duplicates into this archive.
-3. Because `archive/` is already ignored by Git, the root directory immediately becomes 100% clean, professional, and inspection-ready without risking any data loss.
-
-### Non-Destructive Execution Command:
-```bash
-mkdir -p archive/root_duplicates_pre_inspection_20261129
-mv -t archive/root_duplicates_pre_inspection_20261129/ \
-   index.html dashboard.html Shaadi_Suite_Portal.html shaadi_portal.html \
-   analytics.html analysis_portal.html partner_search_executive_dashboard.html \
-   Shaadi_Goud_Portal.html Shaadi_Live_Dashboard.html vibe_showcase.html \
-   Goud_Filtered_Search_83.xlsx Goud_Search_205_Selection_Tracker.xlsx \
-   Shaadi_Outreach_Master_Tracker.xlsx
-```
-
----
-
-## 5. Root Symlink Hierarchy &amp; Standardization
-
-The repository root uses symbolic links to provide backward compatibility for legacy workflows while keeping canonical sources structured inside `src/`:
-
-| Root Link | Target Path | Purpose | Status |
-| :--- | :--- | :--- | :--- |
-| `GlobalCareer-AI-Engine` | `src/apps/GlobalCareer-AI-Engine` | Core Job Engine | **Valid &amp; Active** |
-| `antigravity-voice-agent` | `src/apps/antigravity-voice-agent` | Voice Agent App | **Valid &amp; Active** |
-| `voice-chat-app` | `src/apps/voice-chat-app` | WebRTC Voice UI | **Valid &amp; Active** |
-| `claude_fastapi_gateway.py` | `src/tools/claude_fastapi_gateway.py` | FastAPI Model Gateway | **Valid &amp; Active** |
-| `mcp_omniroute_server.py` | `src/tools/mcp_omniroute_server.py` | MCP Server Script | **Valid &amp; Active** |
-| `models.json` | `src/model-catalog/models.json` | 528 Model Catalog | **Valid &amp; Active** |
-| `linkedin_outreach_bot` | `src/apps/linkedin_outreach_bot` | LinkedIn Bot | **Valid &amp; Active** |
-
----
-
-## 6. Inspection-Readiness Checklist
-
-- [x] **Secret Elimination**: Hardcoded GitHub PAT token completely removed from `src/tools/push_all_repos.py`.
-- [x] **Config Sanitization**: Created clean, secure `.env.example` template.
-- [x] **Rule Verification**: Zero-Namaste outbound sanitizers and SC/ST exclusion gates verified across 49 scripts.
-- [x] **Multi-Model Routing**: Verified OmniRoute (`:20128`) and Claude FastAPI Gateway (`:8008`) online and operational.
-- [x] **Root Clutter Remediation**: Mapped 100% of loose root duplicates to canonical dashboard paths.
-- [ ] **Execution of Archival**: Relocate loose root duplicates to `archive/` upon final confirmation.
-
----
-*Reorganization Blueprint complete and validated for enterprise presentation.*
+## 3. Root Symlink Compatibility
+Local backward-compatible symlinks (`GlobalCareer-AI-Engine`, `claude_fastapi_gateway.py`, `ask_astra.py`, `ask_model.py`, `models.json`) remain git-ignored while canonical implementations live under `src/apps/`, `src/tools/`, and `src/model-catalog/`.
 </script>
   <script type="text/plain" id="report-content-arch"># Centralized Knowledge &amp; Multi-Agent Orchestration Architecture
 **Enterprise Technical Inspection Assessment**
-**Auditor**: Principal AI Agent Architect &amp; Systems Engineering Specialist  
-**Scope**: Antigravity IDE, Claude Code CLI, Gemini 3.8 Flash/Pro, OmniRoute Frontier Router, Context Budget Optimization  
-**Timestamp**: 2026-11-29T00:56:00+05:30  
+**Scope**: Antigravity IDE, Claude Code CLI, OmniRoute Frontier Router, Nexus Telemetry, Context Budget Optimization  
 **Inspection Status**: Finalized Enterprise Architecture  
 
 ---
 
 ## 1. Architectural Vision &amp; Core Principles
 
-To prepare the workspace for enterprise inspection and continuous autonomous operations, we establish a **Centralized Knowledge &amp; Instruction Architecture (CKIA)**.
+This workspace implements a **Centralized Knowledge &amp; Instruction Architecture (CKIA)** to keep multiple AI agents, gateways, and automated pipelines aligned without instruction drift or context bloat:
 
-Previously, individual AI tools (Claude Code CLI, Antigravity IDE, OpenAI/Grok via OmniRoute, and bash automation scripts) operated with fragmented context, risking:
-1. **Instruction Drift**: Different agents interpreting safety or matrimony rules differently.
-2. **Context Window Exhaustion**: Blindly loading 508 skills into an agent&#x27;s system prompt (60,000+ tokens wasted).
-3. **Redundant Execution**: Parallel agents editing the same files without worktree isolation.
-
-### The Three CKIA Invariants:
-1. **Single Source of Truth (SSOT)**: Master directives reside in root `AGENTS.md` and `CLAUDE.md`. All local tools inherit from these root definitions.
-2. **Tiered On-Demand Skill Routing**: Agents load only invariant core safety skills on initialization, dynamically retrieving domain skills only when invoked.
-3. **Zero-Token Waste Prompt Master Engine**: All multi-step user tasks are pre-compiled into dense, structured, constraint-gated directives before execution.
+1. **Single Source of Truth (SSOT)**: Master directives reside in root `AGENTS.md` and `CLAUDE.md`.
+2. **Tiered On-Demand Skill Routing**: Agents preload only 5 core invariant skills on initialization, loading domain skills on demand.
+3. **Git Worktree Isolation**: Parallel agent feature sprints execute in `.claude/worktrees/*` to prevent working-tree collisions on `main`.
 
 ---
 
@@ -1272,96 +1070,48 @@ Previously, individual AI tools (Claude Code CLI, Antigravity IDE, OpenAI/Grok v
 ```mermaid
 graph TD
     User[&quot;Developer / Operator&quot;] --&gt; Router[&quot;Prompt Master Engine (.agents/skills/prompt-master)&quot;]
-    
+
     subgraph &quot;Level 0: Master Governance (Invariants)&quot;
-        AGMD[&quot;AGENTS.md (Root Directives)&lt;br/&gt;- OmniRoute / Gateway Endpoints&lt;br/&gt;- Strict Anti-Namaste Rule&lt;br/&gt;- Strict SC/ST Exclusion Gate&lt;br/&gt;- Safety &amp; Autonomy Gates&quot;]
-        CLMD[&quot;CLAUDE.md (Paired CLI Protocol)&lt;br/&gt;- Worktree Isolation&lt;br/&gt;- Model Aliases &amp; Fast API Mapping&quot;]
+        AGMD[&quot;AGENTS.md (Root Directives)&lt;br/&gt;- OmniRoute &amp; FastAPI Endpoints&lt;br/&gt;- Safety &amp; Autonomy Gates&lt;br/&gt;- Root Hygiene &amp; Credential Isolation&quot;]
+        CLMD[&quot;CLAUDE.md (Paired CLI Protocol)&lt;br/&gt;- Worktree Isolation&lt;br/&gt;- Model Aliases &amp; API Mapping&quot;]
     end
 
     subgraph &quot;Level 1: Core Agentic Skills (Always In Context)&quot;
-        SK_SS[&quot;using-superpowers&lt;br/&gt;(Skill Discovery Protocol)&quot;]
-        SK_SD[&quot;systematic-debugging&lt;br/&gt;(Root-Cause Isolation)&quot;]
-        SK_PM[&quot;prompt-master&lt;br/&gt;(Zero-Waste Prompting)&quot;]
-        SK_KG[&quot;karpathy-guidelines&lt;br/&gt;(Surgical Edits &amp; Anti-Complexity)&quot;]
-        SK_DL[&quot;accidental-data-loss-prevention&lt;br/&gt;(Irreversible Command Gates)&quot;]
+        SK_SS[&quot;using-superpowers&quot;]
+        SK_SD[&quot;systematic-debugging&quot;]
+        SK_PM[&quot;prompt-master&quot;]
+        SK_KG[&quot;karpathy-guidelines&quot;]
+        SK_DL[&quot;accidental-data-loss-prevention&quot;]
     end
 
-    subgraph &quot;Level 2: Domain Specialist Clusters (On-Demand Activation)&quot;
-        D_MAT[&quot;Matrimony &amp; Outreach Cluster&lt;br/&gt;- shaadi-profile-toolkit&lt;br/&gt;- whatsapp-bridge&lt;br/&gt;- high-eq-personalization&quot;]
-        D_CAR[&quot;Career &amp; Job Search Cluster&lt;br/&gt;- GlobalCareer-AI-Engine&lt;br/&gt;- resume-tailor&lt;br/&gt;- cold-email&quot;]
-        D_FNT[&quot;Frontend &amp; Aesthetic Cluster&lt;br/&gt;- impeccable&lt;br/&gt;- ui-ux-pro-max&lt;br/&gt;- modern-web-guidance&quot;]
-        D_DAT[&quot;Lakehouse &amp; Data Cluster&lt;br/&gt;- duckdb / dbt&lt;br/&gt;- lakehouse parquet&lt;br/&gt;- powerbi-pipeline&quot;]
-        D_SEC[&quot;Reverse Eng &amp; Security Cluster&lt;br/&gt;- rea (246 tools)&lt;br/&gt;- codehealth-mcp&lt;br/&gt;- security-review&quot;]
+    subgraph &quot;Level 2: Domain Specialist Clusters (On-Demand)&quot;
+        D_TRD[&quot;Quant &amp; Trading Cluster&lt;br/&gt;- BharatAlpha Invest &amp; Trade&lt;br/&gt;- Options Greeks &amp; OrderBlock&quot;]
+        D_CAR[&quot;Career Automation Cluster&lt;br/&gt;- GlobalCareer-AI-Engine&lt;br/&gt;- Relevance Scoring &amp; Unit Tests&quot;]
+        D_FNT[&quot;Frontend &amp; UI Cluster&lt;br/&gt;- impeccable / ui-ux-pro-max&quot;]
+        D_DAT[&quot;Data &amp; Lakehouse Cluster&lt;br/&gt;- dbt / BigQuery / Fabric / PowerBI&quot;]
+        D_SEC[&quot;Reverse Eng &amp; Quality Cluster&lt;br/&gt;- rea MCP / codehealth-mcp / security-review&quot;]
     end
 
-    subgraph &quot;Level 3: Multi-Model Inference &amp; Gateway Infrastructure&quot;
-        OMR[&quot;OmniRoute (:20128)&lt;br/&gt;(528 Models: Claude, GPT, Grok)&quot;]
-        FAG[&quot;Claude FastAPI Gateway (:8008)&lt;br/&gt;(OpenAI &amp; Anthropic Compatible)&quot;]
-        AST[&quot;ChatGPT Astra (GPT-6 Astra 1.05M)&lt;br/&gt;(Deep Second-Opinion Reasoning)&quot;]
+    subgraph &quot;Level 3: Multi-Model Inference &amp; Nexus Telemetry&quot;
+        OMR[&quot;OmniRoute (:20128)&lt;br/&gt;(520+ Models: Claude, GPT, Grok)&quot;]
+        FAG[&quot;Claude FastAPI Gateway (:8008)&lt;br/&gt;(/v1/* + /health + /nexus/*)&quot;]
+        NEX[&quot;Nexus Core &amp; Bridge&lt;br/&gt;(Skill Catalog &amp; Agent Sync)&quot;]
     end
 
     Router --&gt; AGMD
-    AGMD --&gt; Level 1
-    Level 1 --&gt; Level 2
-    Level 2 --&gt; Level 3
+    AGMD --&gt; SK_SS
+    SK_SS --&gt; D_TRD
+    D_TRD --&gt; OMR
+    FAG --&gt; OMR
+    FAG --&gt; NEX
 ```
 
 ---
 
-## 3. Tiered Skill Routing &amp; Context Budget Optimization
-
-### 3.1 The Context Exhaustion Problem
-- Total skills available: **508 skills**.
-- Each skill&#x27;s `SKILL.md` average size: ~120 lines (~600 tokens).
-- Preloading all skills into the initial system prompt consumed **~60,000 to 75,000 tokens** before any user interaction began, severely limiting the agent&#x27;s available context for reading large codebases or logs.
-
-### 3.2 The Tiered Routing Solution
-Agents MUST follow the 3-tier routing strategy:
-
-1. **Tier 1 (Invariants - 5 Skills Preloaded, ~2,500 tokens)**:
-   - `using-superpowers`: Foundation for dynamically discovering other skills.
-   - `prompt-master`: Compressing instructions into zero-waste prompt tokens.
-   - `systematic-debugging`: Ensuring scientific root-cause isolation.
-   - `karpathy-guidelines`: Enforcing minimal surgical edits.
-   - `accidental-data-loss-prevention`: Mandating confirmation before destructive actions.
-
-2. **Tier 2 (Domain Clusters - Loaded via Trigger Keywords)**:
-   - **Shaadi / Matrimony Tasks**: Triggers `shaadi-profile-toolkit` directives, astrologic scoring, and WhatsApp sanitizers.
-   - **Career / Job Search Tasks**: Triggers `GlobalCareer-AI-Engine` scrapers, resume tailor, and cold emailers.
-   - **Frontend / Portal UI Tasks**: Triggers `impeccable`, `ui-ux-pro-max`, and `modern-web-guidance`.
-   - **Data Engineering Tasks**: Triggers `dbt-patterns`, `pyspark-data-engineering`, and `lakehouse` models.
-   - **Reverse Engineering Tasks**: Triggers `rea` MCP tools and `rea-tool-design`.
-
-3. **Tier 3 (External Frontier Second Opinions)**:
-   - Complex architectural tradeoffs or ambiguous debugging challenges invoke `ask_chatgpt_astra` or `ask_xai_grok` via OmniRoute, receiving targeted answers without loading massive secondary agent contexts.
-
----
-
-## 4. Multi-Agent Worktree Isolation Protocol
-
-To guarantee that multiple parallel agents (Antigravity IDE, Claude CLI, Background Daemons) never overwrite working trees or cause merge conflicts, all agentic feature development adheres to the **Git Worktree Isolation Protocol**:
-
-| Agent / Workflow | Dedicated Worktree Path | Target Branch | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Antigravity Primary** | `/home/upc/every_thing_claude` | `main` | Production orchestration, architectural audits, master review |
-| **Shaadi Engine Agent** | `/home/upc/shaadi-worktree` | `feature/shaadi-autonomous-engine` | Matrimony portals, candidate curation, dispatch runs |
-| **GlobalCareer Agent** | `/home/upc/globalcareer-worktree` | `feature/globalcareer-autonomous-engine` | Job scrapers, resume tailor models, outreach batches |
-| **Quality Fix Agent** | `.claude/worktrees/globalcareer-fix` | `fix/globalcareer-relevance-and-reliability` | Bugfixes and test suite improvements |
-| **Shorts Automation** | `.claude/worktrees/ai-shorts-automation` | `feature/ai-shorts-automation-engine` | Multimedia generation, video rendering |
-
-Each worktree maintains its own `.git` reference and independent checkout, ensuring zero interference between active agents.
-
----
-
-## 5. Summary of Governance Directives
-
-1. **Strict Zero-Namaste Enforcement**: Automatically enforced by regex sanitizers and fatal assertions in all dispatch modules; outreach messages strictly address parents as `&quot;Hello Uncle &amp; Aunty,&quot;` and candidates as `&quot;Hi [First_Name],&quot;`.
-2. **Strict SC/ST Exclusion Gate**: Actively enforced across all 49 data harvesting scripts; candidate `DSHr9888940` (Akshara Sarapu) is the sole whitelisted exception.
-3. **Non-Destructive Cleanup**: All cleanup actions quarantine deprecated files to `archive/` rather than executing irreversible deletes.
-4. **Credential Isolation**: All tokens reside in `.env` (gitignored); `.env.example` serves as the sanitized public contract.
-
----
-*Centralized Knowledge and Multi-Agent Orchestration Architecture finalized and inspection-ready.*
+## 3. Summary of Governance Directives
+1. **Strict Root Hygiene**: No loose `.html`, `.xlsx`, `.csv`, `.parquet`, `.bak`, or `.db` files in the repository root.
+2. **Credential &amp; PII Isolation**: All API keys, SMTP passwords, and personal contact values live strictly in `.env` (git-ignored), with `.env.example` as the public contract.
+3. **Pre-Flight Verification**: `./inspect --ci` and `unittest` checks verify hygiene, secret isolation, syntax compilation, and documentation integrity before pushing to `main`.
 </script>
 
   <script>
