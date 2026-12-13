@@ -165,3 +165,4 @@ linkedin_outreach_bot
 .claude/
 *.tmp*
 *.pid
+src/apps/naukri_chrome_data/

@@ -85,8 +85,8 @@ I saw the {role} opening ({lead.get('posted_date', '')}) — {jd_line}
 That is core work for me: 6+ years building Qlik Sense dashboards and load scripts with SQL-backed pipelines, plus Databricks/dbt migration experience (legacy Qlik -> Databricks SQL & dbt Core, ~30% latency reduction).
 
 A few quick facts:
-- Based in Hyderabad, India (IST) with 4-5 hrs daily overlap with US Eastern; happy to flex for a contract.
-- Available immediately (0-day notice) for remote B2B/C2C or Contract Independent work; also open to W2 via your agency where applicable.
+- Based in Hyderabad, India (IST); I overlap 4-5 hrs daily with US Eastern and can flex my hours for a contract.
+- Available immediately (0-day notice) for remote B2B/C2C or Contract Independent (1099) work; also open to W2 via your agency (EOR) where applicable.
 - Resume attached. Portfolio: {CANDIDATE['portfolio']}
 
 Could you share the rate band, work arrangement (remote/hybrid/on-site), and engagement type (W2 / 1099 / B2B) for this role? A 10-minute call suits me any time this week.

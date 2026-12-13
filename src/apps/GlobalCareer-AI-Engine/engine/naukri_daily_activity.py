@@ -14,6 +14,7 @@ import sys
 import json
 import time
 import random
+import hashlib
 import sqlite3
 import logging
 import argparse
@@ -25,7 +26,7 @@ PROJECT_ROOT = os.path.dirname(CURRENT_DIR)
 sys.path.insert(0, PROJECT_ROOT)
 
 from config.settings import CANDIDATE, DB_PATH, LOGS_DIR
-from engine.application_tracker import init_db, add_job
+from engine.application_tracker import init_db, add_job, update_status
 from connect_naukri import NAUKRI_CHROME_DATA_DIR, _clear_singleton_lock
 
 os.makedirs(LOGS_DIR, exist_ok=True)
@@ -306,7 +307,9 @@ def _extract_recommended_cards(page) -> List[Dict[str, Any]]:
 
 def _record_naukri_job(job: Dict[str, Any], score: int, matched: List[str], status: str) -> None:
     raw_id = job.get("url") or f"{job['title']}_{job['company']}"
-    job_id = f"naukri_{abs(hash(raw_id))}"
+    digest = hashlib.sha1(raw_id.encode("utf-8")).hexdigest()[:16]
+    job_id = f"naukri_{digest}"
+    reason = f"Skills: {', '.join(matched)} | Exp: {job.get('exp_text', '')}"
     add_job({
         "id": job_id,
         "title": job["title"],
@@ -318,11 +321,13 @@ def _record_naukri_job(job: Dict[str, Any], score: int, matched: List[str], stat
         "currency": "INR",
         "job_type": "Naukri Recommended",
         "match_score": score,
-        "eval_reason": f"Skills: {', '.join(matched)} | Exp: {job.get('exp_text', '')}",
+        "eval_reason": reason,
         "status": status,
         "source": "Naukri Recommended",
         "tags": ", ".join(matched),
     })
+    if status == "Applied":
+        update_status(job_id, "Applied", notes=reason)
 
 
 def apply_recommended_jobs(

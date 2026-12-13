@@ -167,9 +167,9 @@ def generate_cold_email_content(job: Dict[str, Any]) -> Dict[str, str]:
 I came across the {title} opening ({location}) and was immediately excited — my background in modern data architectures and enterprise analytics aligns directly with what you are scaling.
 
 Quick highlights:
-• 6+ years as Senior Data Engineer & BI Technical Lead delivering 100+ production models across banking and enterprise clients.
-• Currently Technical Lead migrating legacy Qlik models to Databricks SQL & dbt Core, cutting query latency by 30% and using AI-agent validation to prevent schema drift.
-• Certified Qlik Sense Data Architect & Databricks practitioner, with full UK/EU and 4-5 hours US Eastern overlap.
+• 6+ years as Senior Data Engineer & BI Technical Lead delivering production Qlik and BI models across enterprise clients.
+• Experience migrating legacy Qlik models to Databricks SQL & dbt Core, cutting query latency by ~30%.
+• Qlik Sense Data Architect & Databricks practitioner, with full UK/EU and 4-5 hours US Eastern overlap.
 • Available for international remote B2B contracts (USD / EUR) or remote roles.
 
 I would love to connect for a brief 10-minute chat to discuss how I can accelerate {company}'s data deliverables. My portfolio and verified credentials are at {CANDIDATE['portfolio']}.

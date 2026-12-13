@@ -1,0 +1,3 @@
+- [Email Dispatch Preference](memory/email-dispatch-preference.md) — Always send outreach via Gmail SMTP and CC Outlook professional inbox.
+- [Professional Links Preference](memory/professional-links-preference.md) — Always include GitHub and LinkedIn links in all job applications.
+- [Global Outreach Template Standard](memory/global-outreach-template-standard.md) — Master standard for all outbound emails combining Gmail, Outlook CC, and full professional links.

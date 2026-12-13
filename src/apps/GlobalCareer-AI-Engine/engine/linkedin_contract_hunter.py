@@ -364,87 +364,118 @@ class LinkedInContractHunter:
             except Exception: pass
         logger.info("🔒 Browser closed.")
 
-    def run_interactive_easy_apply(self, query: str = "Qlik Sense", limit: int = 3, dry_run: bool = True):
-        """Launches browser to search and step through Easy Apply contract jobs."""
+    def _process_easy_apply_on_current_page(self, title_hint: str, dry_run: bool = True) -> bool:
+        """Clicks Easy Apply on the currently loaded job details pane/page and steps through the modal."""
+        title_elem = self.page.locator(".job-details-jobs-unified-top-card__job-title, h1.t-24, h1").first
+        title = title_elem.inner_text().strip() if title_elem.count() > 0 else title_hint
+
+        apply_btn = self.page.locator(
+            "button.jobs-apply-button, button:has-text('Easy Apply'), "
+            "a[aria-label*='Easy Apply'], button[aria-label*='Easy Apply'], "
+            "[role='button']:has-text('Easy Apply')"
+        ).first
+        if apply_btn.count() == 0 or not apply_btn.is_visible():
+            logger.info(f"   No Easy Apply button visible for '{title}'. Skipping.")
+            return False
+
+        apply_btn.click(force=True)
+        human_delay(2, 3)
+
+        modal = self.page.locator(".jobs-easy-apply-modal, dialog[open], div[role='dialog']").first
+        if modal.count() == 0 or not modal.is_visible():
+            logger.info(f"   Modal did not open for '{title}'. Skipping.")
+            return False
+
+        step = 1
+        while step <= 6:
+            logger.info(f"   Modal Step {step}...")
+            human_delay(1, 2)
+
+            submit_btn = modal.locator("button:has-text('Submit application')").first
+            review_btn = modal.locator("button:has-text('Review')").first
+            next_btn = modal.locator("button:has-text('Next')").first
+
+            if submit_btn.count() > 0 and submit_btn.is_visible():
+                if dry_run:
+                    logger.info(f"   🛡️ [DRY-RUN SAFE MODE] Reached final submission screen for '{title}'. Safely skipping submission.")
+                else:
+                    submit_btn.click(force=True)
+                    human_delay(3, 4)
+                    logger.info(f"   🎉 Live application submitted for '{title}'!")
+                break
+            elif review_btn.count() > 0 and review_btn.is_visible():
+                review_btn.click(force=True)
+                human_delay(2, 3)
+            elif next_btn.count() > 0 and next_btn.is_visible():
+                next_btn.click(force=True)
+                human_delay(2, 3)
+            else:
+                break
+            step += 1
+
+        dismiss_btn = modal.locator("button[aria-label='Dismiss']").first
+        if dismiss_btn.count() > 0 and dismiss_btn.is_visible():
+            dismiss_btn.click(force=True)
+            human_delay(1, 2)
+            discard_btn = self.page.locator("button[data-control-name='discard_application_confirm_btn'], button:has-text('Discard')").first
+            if discard_btn.count() > 0 and discard_btn.is_visible():
+                discard_btn.click(force=True)
+        return True
+
+    def run_interactive_easy_apply(
+        self,
+        query: str = "Qlik Sense",
+        limit: int = 3,
+        dry_run: bool = True,
+        job_urls: Optional[List[str]] = None,
+    ):
+        """Launches browser to step through Easy Apply jobs via scouted URLs or search queries."""
         logger.info(f"🚀 Starting Interactive Easy Apply Flow (Query='{query}', limit={limit}, dry_run={dry_run}, headless={self.headless})")
         self.start_browser()
         try:
-            encoded_q = urllib.parse.quote(query)
-            search_url = f"https://www.linkedin.com/jobs/search/?keywords={encoded_q}&f_JT=C&f_WT=2&f_AL=true"
-            logger.info(f"🔎 Navigating to LinkedIn Easy Apply search: {search_url}")
-            self.page.goto(search_url, wait_until="domcontentloaded", timeout=35000)
-            human_delay(3, 5)
-
-            cards = self.page.locator(".job-card-container, div[data-job-id], a[href*='/jobs/view/']").all()
-            logger.info(f"   Found {len(cards)} Easy Apply job cards")
-
             processed = 0
-            for i, card in enumerate(cards):
+
+            # 1. Try direct scouted LinkedIn job URLs first (more reliable than search layout)
+            for idx, url in enumerate(job_urls or []):
                 if processed >= limit:
                     break
-                try:
-                    card.scroll_into_view_if_needed()
-                    card.click()
-                    human_delay(2, 4)
-
-                    title_elem = self.page.locator(".job-details-jobs-unified-top-card__job-title, h1.t-24, h1").first
-                    title = title_elem.inner_text().strip() if title_elem.count() > 0 else f"Job {i+1}"
-                    logger.info(f"\n👉 [{processed+1}/{limit}] Inspecting Easy Apply: {title}")
-
-                    apply_btn = self.page.locator("button.jobs-apply-button, button:has-text('Easy Apply'), a:has-text('Easy Apply')").first
-                    if apply_btn.count() == 0 or not apply_btn.is_visible():
-                        logger.info("   No Easy Apply button visible for this card. Skipping.")
-                        continue
-
-                    apply_btn.click()
-                    human_delay(2, 3)
-
-                    modal = self.page.locator(".jobs-easy-apply-modal, div[role='dialog']").first
-                    if not modal.is_visible():
-                        logger.info("   Modal did not open. Skipping.")
-                        continue
-
-                    # Step through modal steps
-                    step = 1
-                    while step <= 6:
-                        logger.info(f"   Modal Step {step}...")
-                        human_delay(1, 2)
-
-                        submit_btn = modal.locator("button:has-text('Submit application')").first
-                        review_btn = modal.locator("button:has-text('Review')").first
-                        next_btn = modal.locator("button:has-text('Next')").first
-
-                        if submit_btn.is_visible():
-                            if dry_run:
-                                logger.info(f"   🛡️ [DRY-RUN SAFE MODE] Reached final submission screen for '{title}'. Safely skipping submission.")
-                            else:
-                                submit_btn.click()
-                                human_delay(3, 4)
-                                logger.info(f"   🎉 Live application submitted for '{title}'!")
-                            break
-                        elif review_btn.is_visible():
-                            review_btn.click()
-                            human_delay(2, 3)
-                        elif next_btn.is_visible():
-                            next_btn.click()
-                            human_delay(2, 3)
-                        else:
-                            break
-                        step += 1
-
-                    # Dismiss modal safely
-                    dismiss_btn = modal.locator("button[aria-label='Dismiss']").first
-                    if dismiss_btn.count() > 0 and dismiss_btn.is_visible():
-                        dismiss_btn.click()
-                        human_delay(1, 2)
-                        discard_btn = self.page.locator("button[data-control-name='discard_application_confirm_btn']").first
-                        if discard_btn.count() > 0 and discard_btn.is_visible():
-                            discard_btn.click()
-
-                    processed += 1
-                except Exception as e:
-                    logger.warning(f"   Error processing job card {i}: {e}")
+                if not url or "linkedin.com/jobs" not in url:
                     continue
+                try:
+                    logger.info(f"\n👉 [{processed+1}/{limit}] Inspecting scouted URL: {url}")
+                    self.page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                    human_delay(3, 5)
+                    if self._process_easy_apply_on_current_page(f"Scouted Job {idx+1}", dry_run=dry_run):
+                        processed += 1
+                except Exception as e:
+                    logger.warning(f"   Error processing scouted URL: {e}")
+
+            # 2. Fallback to multi-query Easy Apply search if limit not reached
+            queries = [query] + [q for q in ["Data Engineer", "Power BI", "Qlik"] if q.lower() != query.lower()]
+            for q in queries:
+                if processed >= limit:
+                    break
+                encoded_q = urllib.parse.quote(q)
+                search_url = f"https://www.linkedin.com/jobs/search/?keywords={encoded_q}&f_AL=true"
+                logger.info(f"🔎 Navigating to LinkedIn Easy Apply search: {search_url}")
+                self.page.goto(search_url, wait_until="domcontentloaded", timeout=35000)
+                human_delay(4, 6)
+
+                cards = self.page.locator(".job-card-container, div[data-job-id], a[href*='/jobs/view/'], a[href*='currentJobId=']").all()
+                logger.info(f"   Found {len(cards)} Easy Apply job card candidates for '{q}'")
+
+                for i, card in enumerate(cards):
+                    if processed >= limit:
+                        break
+                    try:
+                        card.scroll_into_view_if_needed()
+                        card.click(force=True)
+                        human_delay(2, 4)
+                        if self._process_easy_apply_on_current_page(f"{q} Job {i+1}", dry_run=dry_run):
+                            processed += 1
+                    except Exception as e:
+                        logger.warning(f"   Error processing job card {i}: {e}")
+                        continue
 
             logger.info(f"\n✅ Interactive Easy Apply session finished. Processed: {processed} roles.")
         finally:

@@ -200,7 +200,11 @@ def engage_with_feed(page, max_likes: int = 3, dry_run: bool = False) -> int:
         page.mouse.wheel(0, 700)
         time.sleep(2)
         like_buttons = page.locator(
-            "button[aria-label*='React Like'], button[aria-label='Like'], button:has-text('Like')"
+            "button[aria-label='Reaction button state: no reaction'], "
+            "button[aria-label*='Reaction button state: no'], "
+            "button[aria-label*='React Like'], "
+            "button[aria-label='Like'], "
+            "button:has-text('Like')"
         ).all()
         for btn in like_buttons:
             if liked >= max_likes:
