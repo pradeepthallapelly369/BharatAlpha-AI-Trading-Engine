@@ -15,7 +15,7 @@ OUTPUT_FILE = os.path.join(WORKSPACE_ROOT, "docs/inspection/index.html")
 report_files = [
     ("inv", "01 Master Repository Inventory", "docs/inspection/reports/01_MASTER_REPOSITORY_INVENTORY.md", "📦", "Complete catalog of all 65 Git repositories and 42 projects mapped across 5 technical domains."),
     ("skills", "02 AI Agent & Skills Ecosystem Audit", "docs/inspection/reports/02_AI_AGENT_AND_SKILLS_ECOSYSTEM_AUDIT.md", "🤖", "Exhaustive audit of 508 skills, 34 community plugins, 6 MCP servers, and prompt routers."),
-    ("sec", "03 Code Quality & Security Audit", "docs/inspection/reports/03_CODE_QUALITY_AND_SECURITY_AUDIT.md", "🔒", "PAT token remediation, credential isolation, Zero-Namaste and SC/ST gate verification."),
+    ("sec", "03 Code Quality & Security Audit", "docs/inspection/reports/03_CODE_QUALITY_AND_SECURITY_AUDIT.md", "🔒", "PAT token remediation, credential isolation, syntax compilation, and PII scrubbing."),
     ("clean", "04 Workspace Cleanup & Reorganization Blueprint", "docs/inspection/reports/04_WORKSPACE_CLEANUP_AND_REORGANIZATION_PLAN.md", "🧹", "Root quarantine mapping table, non-destructive archival protocol, and symlink hierarchy."),
     ("arch", "05 Centralized Knowledge & Orchestration Architecture", "docs/inspection/reports/05_CENTRALIZED_KNOWLEDGE_AND_ORCHESTRATION_ARCHITECTURE.md", "🏛️", "Tiered skill routing, multi-agent worktree isolation, and single-source-of-truth governance.")
 ]
@@ -555,7 +555,7 @@ html_content = f"""<!DOCTYPE html>
         <div style="color: #10b981;">  [✓ PASS] 1. Root Directory Hygiene (0 loose HTML/Excel/CSV files)</div>
         <div style="color: #10b981;">  [✓ PASS] 2. Security & Secret Isolation (.env Git-ignored, .env.example present)</div>
         <div style="color: #10b981;">  [✓ PASS] 3. Local AI Gateways (FastAPI :8008 Online, OmniRoute :20128 Active)</div>
-        <div style="color: #10b981;">  [✓ PASS] 4. Matrimony Outreach Engine (Zero-Namaste & SC/ST Gate with DSHr9888940)</div>
+        <div style="color: #10b981;">  [✓ PASS] 4. Code Quality, Syntax &amp; PII Isolation Gate (py_compile OK, 0 PII leaks)</div>
         <div style="color: #10b981;">  [✓ PASS] 5. AI Agent Skills Architecture (508 skills with CKIA Tiered Routing)</div>
         <div style="color: #10b981;">  [✓ PASS] 6. Master Inspection Reports & Documentation Hub (All 5 reports verified)</div>
         <div style="color: #38bdf8; margin: 12px 0 8px 0;">------------------------------------------------------------------------------</div>
@@ -578,7 +578,7 @@ html_content = f"""<!DOCTYPE html>
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
           <div class="topo-node-title">Domain Clusters</div>
-          <div class="topo-node-desc">5 Clusters: Matrimony, Career,<br>Trading, AI Agents, Tooling</div>
+          <div class="topo-node-desc">Trading, Career, Data/BI,<br>AI Agents &amp; Tooling</div>
         </div>
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
@@ -588,7 +588,7 @@ html_content = f"""<!DOCTYPE html>
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
           <div class="topo-node-title">Governance Invariants</div>
-          <div class="topo-node-desc">Zero-Namaste Engine<br>SC/ST Whitelist Gate</div>
+          <div class="topo-node-desc">Zero Secret/PII Leaks<br>CI Syntax &amp; Hygiene Gates</div>
         </div>
         <div class="topo-arrow">➔</div>
         <div class="topo-node">
@@ -645,15 +645,15 @@ html_content += f"""    </div>
             <td><span class="badge-pass">✓ PRISTINE</span></td>
           </tr>
           <tr>
-            <td><strong>Zero-Namaste Rule</strong></td>
-            <td>Strictly no "Namaste"/"Namasthe" in any outbound outreach message</td>
-            <td>Outbound sanitizers in 3 engines enforce "Hello Uncle & Aunty" with fatal assertions</td>
+            <td><strong>Code Quality &amp; PII Gate</strong></td>
+            <td>Verify core Python syntax and zero personal phone PII in tracked files</td>
+            <td>Automated py_compile checks and regex PII gate active in inspect_workspace.py</td>
             <td><span class="badge-pass">✓ VERIFIED</span></td>
           </tr>
           <tr>
-            <td><strong>SC/ST Exclusion Gate</strong></td>
-            <td>Exclude SC/ST keywords; whitelist candidate DSHr9888940 only</td>
-            <td>Automated filter active in 49 data harvesting & outreach scripts</td>
+            <td><strong>Unit Test Coverage</strong></td>
+            <td>Automated regression tests for scoring, parsing, and health audits</td>
+            <td>unittest suite passing under GlobalCareer-AI-Engine/tests/</td>
             <td><span class="badge-pass">✓ VERIFIED</span></td>
           </tr>
           <tr>

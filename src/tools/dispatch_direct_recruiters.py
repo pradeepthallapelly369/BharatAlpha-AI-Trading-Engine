@@ -166,7 +166,6 @@ Best regards,
 
 Pradeep Thallapelly
 Senior Data Engineer & Technical Lead
-📱 +91-8886551138
 📧 pradeep.thallapelly369@outlook.com
 🔗 LinkedIn: https://linkedin.com/in/pradeep-thallapelly-890b17312
 """
@@ -195,7 +194,6 @@ Senior Data Engineer & Technical Lead
       <p style="margin:0; font-weight:700; color:#1e293b; font-size:15px;">Pradeep Thallapelly</p>
       <p style="margin:2px 0 6px 0; color:#64748b; font-size:13px;">Senior Data Engineer | Technical Lead</p>
       <p style="margin:0; font-size:13px; color:#334155;">
-        📱 +91-8886551138 &nbsp;|&nbsp; 
         📧 <a href="mailto:pradeep.thallapelly369@outlook.com" style="color:#0284c7; text-decoration:none;">pradeep.thallapelly369@outlook.com</a><br>
         🔗 <a href="https://linkedin.com/in/pradeep-thallapelly-890b17312" style="color:#0284c7; text-decoration:none;">LinkedIn Profile</a>
       </p>

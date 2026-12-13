@@ -58,7 +58,8 @@ def check_linkedin_session() -> bool:
                 args=["--no-sandbox", "--disable-dev-shm-usage"]
             )
             page = browser.pages[0] if browser.pages else browser.new_page()
-            page.goto("https://www.linkedin.com/feed/", timeout=20000)
+            page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=25000)
+            time.sleep(2)
             logged_in = "feed" in page.url and "login" not in page.url and "checkpoint" not in page.url
             browser.close()
             return logged_in
@@ -124,7 +125,8 @@ def run_daily_autopilot(easy_apply_limit: int = 5, network_limit: int = 10, dry_
     if is_authenticated:
         logger.info(f"\n🤖 Running Easy Apply batch (Limit: {easy_apply_limit}, Dry-Run: {dry_run})...")
         try:
-            hunter.run_interactive_easy_apply(query="Databricks", limit=easy_apply_limit, dry_run=dry_run)
+            scouted_urls = [j.get("url", "") for j in high_matches if "linkedin.com/jobs" in j.get("url", "")]
+            hunter.run_interactive_easy_apply(query="Databricks", limit=easy_apply_limit, dry_run=dry_run, job_urls=scouted_urls)
         except Exception as e:
             logger.error(f"Error during Easy Apply execution: {e}")
 

@@ -85,7 +85,7 @@ html += """</tbody>
   <h3 style="margin-top:0; color:#38bdf8;">📋 Standard Easy Apply Cheat-Sheet for Pradeep</h3>
   <ul style="line-height:1.8; margin-bottom:0;">
     <li><strong>Full Name:</strong> Pradeep Thallapelly</li>
-    <li><strong>Phone:</strong> +91-8886551138 | <strong>Email:</strong> pradeep.thallapelly369@outlook.com</li>
+    <li><strong>Email:</strong> pradeep.thallapelly369@outlook.com</li>
     <li><strong>Location:</strong> Hyderabad, India (Remote Ready / Full US & EU Overlap)</li>
     <li><strong>Notice Period:</strong> Immediate / 15 Days</li>
     <li><strong>Total Relevant Experience:</strong> 6.4 Years</li>

@@ -1,0 +1,22 @@
+{
+    "hub_name": "Antigravity Central Orchestration Hub",
+    "version": "1.0.0",
+    "active_agents": [
+        {
+            "name": "bharat-alpha",
+            "status": "active",
+            "focus": "Institutional Equity Research & Algorithmic Options Trading"
+        },
+        {
+            "name": "globalcareer-engine",
+            "status": "active",
+            "focus": "Autonomous Job Sourcing, Relevance Scoring & Outreach"
+        },
+        {
+            "name": "nexus-gateway",
+            "status": "active",
+            "focus": "Unified Multi-Model AI Routing & Telemetry"
+        }
+    ],
+    "bridge_mode": "centralized_sync"
+}

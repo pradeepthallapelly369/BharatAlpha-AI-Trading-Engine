@@ -141,14 +141,10 @@ def run_scan():
                 email_data["subject"] = clean_subject
                 email_data["to"] = company_email
                 
-                # Compose professional direct application pitch
-                base_body = email_data.get("body", "")
+                # ONE body only: the tailored cover letter replaces the generic
+                # pitch (never concatenated — two sign-offs read as a draft).
                 if tailored and tailored.get("cover_letter_markdown"):
-                    email_data["body"] = (
-                        f"{base_body}\n\n"
-                        f"--- Tailored Application & Cover Note ---\n\n"
-                        f"{tailored.get('cover_letter_markdown', '')}"
-                    )
+                    email_data["body"] = tailored["cover_letter_markdown"]
                 
                 logger.info(f"   🚀 Dispatching direct application to {company_email} for {job.get('company')}...")
                 success = send_cold_email(email_data, to_address=company_email, cc=[TARGET_EMAIL])

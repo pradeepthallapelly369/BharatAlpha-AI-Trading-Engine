@@ -73,7 +73,7 @@ The workspace possesses one of the most comprehensive AI agent tooling setups in
 - **Required Inputs**: HTML/CSS/JS components or portals.
 - **Expected Outputs**: Transformed, visually stunning frontend interfaces.
 - **Dependencies**: Browser subagent / Playwright for visual inspection.
-- **Use Cases**: Designing and auditing Shaadi portals, executive dashboards, and customer-facing landing pages.
+- **Use Cases**: Designing and auditing BharatAlpha dashboards, executive portals, and responsive web applications.
 
 ### Card 5: `systematic-debugging` (.agents/skills/systematic-debugging)
 - **Purpose**: Rigorous root-cause isolation workflow avoiding trial-and-error edits.
@@ -107,7 +107,7 @@ The workspace possesses one of the most comprehensive AI agent tooling setups in
 - **Finding**: Loading all 508 skills into an agent's initial prompt consumes over 60,000 tokens of context before the agent reads a single line of user code!
 - **Architectural Solution**: Implement **Tiered Skill Routing**:
   - **Tier 1 (Core Invariants - 5 skills)**: `prompt-master`, `systematic-debugging`, `karpathy-guidelines`, `accidental-data-loss-prevention`, `using-superpowers`.
-  - **Tier 2 (Domain Specialist Skills - On-Demand)**: Loaded strictly when the user prompt matches specific domain triggers (e.g., `shaadi` -> Matrimony rules; `bigquery` -> DAK; `react/css` -> Impeccable).
+  - **Tier 2 (Domain Specialist Skills - On-Demand)**: Loaded strictly when the user prompt matches specific domain triggers (e.g., `dbt`/`bigquery` -> Data Engineering; `react`/`css` -> Impeccable; `python-testing` -> TDD).
   - **Tier 3 (External Frontier Models)**: Invoked via OmniRoute tools (`ask_chatgpt_astra`, `ask_xai_grok`) for second opinions without bloating context.
 
 ---

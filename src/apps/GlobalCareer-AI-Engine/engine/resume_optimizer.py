@@ -145,7 +145,7 @@ Respond strictly in valid JSON with key names:
 def generate_heuristic_resume(job_title, company, jd_text, country_info, dossier, error_msg=""):
     name = dossier["candidate"].get("name", "Pradeep Thallapelly")
     email = dossier["candidate"].get("email", "pradeep.thallapelly369@outlook.com")
-    phone = dossier["candidate"].get("phone", "+91-8886551138")
+    phone = dossier["candidate"].get("phone", os.environ.get("CANDIDATE_PHONE", ""))
     linkedin = dossier["candidate"].get("linkedin", "https://linkedin.com/in/pradeep-thallapelly-890b17312")
     github = dossier["candidate"].get("github", "https://github.com/pradeepthallapelly369")
 

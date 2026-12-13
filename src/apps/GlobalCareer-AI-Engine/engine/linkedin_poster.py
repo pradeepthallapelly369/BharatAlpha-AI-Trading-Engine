@@ -49,6 +49,21 @@ POST_TOPICS = [
         "theme": "Zero-Downtime Cutover in Banking",
         "hook": "Never let business analysts validate warehouse migrations in Excel spreadsheets.",
         "takeaway": "Manual dashboard visual comparisons double your migration timeline and miss edge-case variance. Automated column-level testing is non-negotiable."
+    },
+    {
+        "theme": "Qlik Set Analysis to dbt Incremental Models",
+        "hook": "Translating Qlik Set Analysis into cloud SQL breaks when teams ignore grain boundaries.",
+        "takeaway": "Keep expression overrides out of final BI visuals whenever possible. Push business logic into tested dbt intermediate models so Power BI, Databricks, and Qlik stay consistent."
+    },
+    {
+        "theme": "BigQuery & Fabric Cross-Cloud Delivery",
+        "hook": "Multi-cloud analytics fails when every team owns a different definition of active customer.",
+        "takeaway": "Standardizing metrics in a version-controlled semantic layer before building dashboards saves weeks of stakeholder reconciliation."
+    },
+    {
+        "theme": "CI/CD for Informatica IICS & dbt Pipelines",
+        "hook": "If your data pipeline deployments still depend on manual clicks in a UI, Friday releases will hurt.",
+        "takeaway": "GitHub Actions + automated dbt schema tests turn risky BI/ETL releases into predictable 5-minute deployments."
     }
 ]
 
@@ -127,7 +142,6 @@ def publish_to_linkedin(post_data: Dict[str, str], headless: bool = True, dry_ru
                 headless=headless,
                 args=["--start-maximized", "--no-sandbox", "--disable-dev-shm-usage"],
                 no_viewport=True if not headless else False,
-                user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
             )
             page = browser.pages[0] if browser.pages else browser.new_page()
             page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=25000)
@@ -140,13 +154,20 @@ def publish_to_linkedin(post_data: Dict[str, str], headless: bool = True, dry_ru
 
             # Click "Start a post"
             print("🚀 Opening LinkedIn post creator...")
-            start_post_btn = page.locator("button:has-text('Start a post'), button.share-box-feed-entry__trigger, div.share-box-feed-entry__top-bar button").first
+            start_post_btn = page.locator(
+                "div[aria-label='Start a post'], "
+                "a[href*='shareActive'], "
+                "[role='button']:has-text('Start a post'), "
+                "button:has-text('Start a post'), "
+                "button.share-box-feed-entry__trigger, "
+                "div.share-box-feed-entry__top-bar button"
+            ).first
             if start_post_btn.count() > 0 and start_post_btn.is_visible():
                 start_post_btn.click()
                 time.sleep(3)
 
                 # Find editor
-                editor = page.locator("div.share-creation-state__text-editor, div[role='textbox'], div[aria-label*='talk about']").first
+                editor = page.locator("div.share-creation-state__text-editor, div[role='textbox'], div[contenteditable='true'], div[aria-label*='talk about']").first
                 if editor.is_visible():
                     editor.fill(text)
                     time.sleep(3)
@@ -157,6 +178,7 @@ def publish_to_linkedin(post_data: Dict[str, str], headless: bool = True, dry_ru
                         post_btn.click()
                         time.sleep(5)
                         print("🎉 Successfully published daily post to LinkedIn!")
+                        engage_with_feed(page, max_likes=3, dry_run=dry_run)
                         browser.close()
                         return True
             
@@ -167,6 +189,46 @@ def publish_to_linkedin(post_data: Dict[str, str], headless: bool = True, dry_ru
     except Exception as e:
         print(f"⚠️ Error during LinkedIn post publishing: {e}")
         return False
+
+
+def engage_with_feed(page, max_likes: int = 3, dry_run: bool = False) -> int:
+    """Safely likes a small number of feed posts to boost daily LinkedIn profile activity."""
+    liked = 0
+    try:
+        page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=25000)
+        time.sleep(3)
+        page.mouse.wheel(0, 700)
+        time.sleep(2)
+        like_buttons = page.locator(
+            "button[aria-label='Reaction button state: no reaction'], "
+            "button[aria-label*='Reaction button state: no'], "
+            "button[aria-label*='React Like'], "
+            "button[aria-label='Like'], "
+            "button:has-text('Like')"
+        ).all()
+        for btn in like_buttons:
+            if liked >= max_likes:
+                break
+            try:
+                if not btn.is_visible():
+                    continue
+                aria = (btn.get_attribute("aria-pressed") or "").lower()
+                if aria == "true":
+                    continue
+                if dry_run:
+                    liked += 1
+                    continue
+                btn.scroll_into_view_if_needed()
+                time.sleep(1)
+                btn.click()
+                liked += 1
+                time.sleep(random.uniform(2.0, 4.0))
+            except Exception:
+                continue
+        print(f"👍 Daily feed engagement: {'simulated' if dry_run else 'liked'} {liked} post(s).")
+    except Exception as e:
+        print(f"⚠️ Feed engagement notice: {e}")
+    return liked
 
 if __name__ == "__main__":
     import argparse

@@ -68,12 +68,16 @@ def add_job(job_dict):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     job_id = job_dict.get("id", "")
+    status = job_dict.get("status", "Discovered")
+    applied_date = job_dict.get("applied_date") or (
+        datetime.now().strftime("%Y-%m-%d") if status == "Applied" else None
+    )
 
     cursor.execute("""
         INSERT OR IGNORE INTO applications (
             id, title, company, location, region, url, salary, currency, job_type,
-            match_score, eval_reason, status, source, tags, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            match_score, eval_reason, status, source, applied_date, tags, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         job_id,
         job_dict.get("title", ""),
@@ -82,12 +86,13 @@ def add_job(job_dict):
         job_dict.get("region", ""),
         job_dict.get("url", ""),
         job_dict.get("salary", ""),
-        "USD",
-        job_dict.get("type", "Remote"),
+        job_dict.get("currency", "USD"),
+        job_dict.get("job_type") or job_dict.get("type", "Remote"),
         job_dict.get("match_score", 75),
         job_dict.get("eval_reason", ""),
-        "Discovered",
+        status,
         job_dict.get("source", ""),
+        applied_date,
         str(job_dict.get("tags", [])),
         datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     ))

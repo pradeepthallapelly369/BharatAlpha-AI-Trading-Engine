@@ -9,6 +9,10 @@ __pycache__/
 venv/
 .venv/
 
+# Browser session profiles (cookies/tokens)
+naukri_chrome_data/
+chrome_data/
+
 # Data
 data/
 logs/

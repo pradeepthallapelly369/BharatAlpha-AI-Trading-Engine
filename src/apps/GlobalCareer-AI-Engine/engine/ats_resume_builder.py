@@ -26,7 +26,7 @@ CANDIDATE_DATA = {
     "name": "PRADEEP THALLAPELLY",
     "headline": "Senior BI Developer | Data Engineer | Technical Lead — Remote / Distributed Teams",
     "availability": "Open to Work: Contract  |  Full-Time  |  Consulting  —  Remote",
-    "phone": "+91-8886551138",
+    "phone": os.environ.get("CANDIDATE_PHONE", ""),
     "email": "pradeep.thallapelly369@outlook.com",
     "linkedin": "linkedin.com/in/pradeep-thallapelly-890b17312",
     "linkedin_url": "https://linkedin.com/in/pradeep-thallapelly-890b17312",

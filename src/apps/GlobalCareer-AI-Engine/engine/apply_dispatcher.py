@@ -175,7 +175,9 @@ def dispatch_applications(live=False, max_limit=MAX_PER_DAY):
                     msg["Cc"] = target_reply
                     msg["Subject"] = f"Application: {title} (Remote C2C | 6.4 Yrs - dbt, Databricks, SQL) - Pradeep Thallapelly"
 
-                    body_text = f"Hi {company} Hiring Team,\n\nI am writing regarding the remote {title} opening. My 6.4 years as Senior Data Engineer & Technical Lead (dbt, Databricks, SQL, BigQuery, Qlik) aligns directly with your deliverables.\n\nMy tailored resume is attached. Immediate availability for remote contracts with US/EU time zone overlap.\n\nBest regards,\nPradeep Thallapelly\n+91-8886551138 | pradeep.thallapelly369@outlook.com"
+                    phone = os.environ.get("CANDIDATE_PHONE", "")
+                    contact_line = f"{phone} | pradeep.thallapelly369@outlook.com" if phone else "pradeep.thallapelly369@outlook.com"
+                    body_text = f"Hi {company} Hiring Team,\n\nI am writing regarding the remote {title} opening. My 6.4 years as Senior Data Engineer & Technical Lead (dbt, Databricks, SQL, BigQuery, Qlik) aligns directly with your deliverables.\n\nMy tailored resume is attached. Immediate availability for remote contracts with US/EU time zone overlap.\n\nBest regards,\nPradeep Thallapelly\n{contact_line}"
                     msg.attach(MIMEText(body_text, "plain"))
 
                     if pdf_path:
@@ -210,7 +212,7 @@ def dispatch_applications(live=False, max_limit=MAX_PER_DAY):
             # Web Form / Portal Queue Path
             print(f"  [{idx}] 🌐 Web Portal Application: {company} ({title})")
             print(f"       🔗 URL: {role['url']}")
-            print(f"       📝 Prefilled: Resume={pdf_path} | Phone=+91-8886551138 | Email={target_reply}")
+            print(f"       📝 Prefilled: Resume={pdf_path} | Email={target_reply}")
             queued_manual.append({
                 "title": title,
                 "company": company,

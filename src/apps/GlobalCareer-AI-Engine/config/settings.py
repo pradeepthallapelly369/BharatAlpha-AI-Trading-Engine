@@ -26,7 +26,7 @@ CANDIDATE = {
     "name": "Pradeep Thallapelly",
     "title": "Senior BI Developer | Data Engineer | Technical Lead",
     "email": "pradeep.thallapelly369@outlook.com",
-    "phone": "+91-8886551138",
+    "phone": os.environ.get("CANDIDATE_PHONE", ""),
     "linkedin": "https://linkedin.com/in/pradeep-thallapelly-890b17312",
     "github": "https://github.com/pradeepthallapelly369",
     "portfolio": "https://pradeepthallapelly369.github.io",

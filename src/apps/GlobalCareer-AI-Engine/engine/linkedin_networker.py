@@ -107,7 +107,6 @@ def run_networker(daily_limit: int = 12, headless: bool = False, dry_run: bool =
             headless=headless,
             args=["--start-maximized", "--no-sandbox", "--disable-dev-shm-usage"],
             no_viewport=True if not headless else False,
-            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
         )
         page = browser.pages[0] if browser.pages else browser.new_page()
         
@@ -139,7 +138,11 @@ def run_networker(daily_limit: int = 12, headless: bool = False, dry_run: bool =
                 human_delay(1, 2)
 
             # Locate people cards
-            buttons = page.locator("button:has-text('Connect')").all()
+            buttons = page.locator(
+                "button:has-text('Connect'), "
+                "a[aria-label*='Invite '][aria-label*=' to connect'], "
+                "button[aria-label*='Invite '][aria-label*=' to connect']"
+            ).all()
             print(f"   Found {len(buttons)} available Connect buttons on Page 1")
 
             for btn in buttons:
@@ -166,20 +169,26 @@ def run_networker(daily_limit: int = 12, headless: bool = False, dry_run: bool =
                     print(f"\n👉 [{total_sent+1}/{daily_limit}] Reaching out to: {name}")
                     btn.scroll_into_view_if_needed()
                     human_delay(1, 2)
-                    btn.click()
+                    try:
+                        btn.click(timeout=3000)
+                    except Exception:
+                        try:
+                            btn.dispatch_event("click")
+                        except Exception:
+                            btn.click(force=True, timeout=3000)
                     human_delay(2, 3)
 
-                    # Click "Add a note"
+                    # Click "Add a note" if available, otherwise fall back to "Send without a note"
                     add_note_btn = page.locator("button:has-text('Add a note'), button[aria-label*='Add a note']").first
                     if add_note_btn.count() > 0 and add_note_btn.is_visible():
-                        add_note_btn.click()
+                        add_note_btn.click(force=True)
                         human_delay(1, 2)
 
                         textbox = page.locator("textarea[name='message'], textarea#custom-message").first
                         if textbox.count() > 0 and textbox.is_visible():
                             note = build_200char_note(first_name=first_name)
                             print(f"   📝 Note [{len(note)}/200 chars]: {note}")
-                            
+
                             textbox.fill(note)
                             human_delay(2, 4)
 
@@ -187,20 +196,39 @@ def run_networker(daily_limit: int = 12, headless: bool = False, dry_run: bool =
                             if dry_run:
                                 print(f"   🛡️ [DRY RUN] Would send note to {name}. Safely canceling modal.")
                                 dismiss_btn = page.locator("button[aria-label='Dismiss']").first
-                                if dismiss_btn.is_visible(): dismiss_btn.click()
+                                if dismiss_btn.is_visible():
+                                    dismiss_btn.click(force=True)
                             else:
                                 if send_btn.is_visible() and send_btn.is_enabled():
-                                    send_btn.click()
+                                    send_btn.click(force=True)
                                     print(f"   ✅ Successfully sent tailored connection note to: {name}!")
                                     record_lead(lead_id, name, "", query, note, status="Invited")
                                     total_sent += 1
-                                    human_delay(8, 16) # Safe delay between invites
+                                    human_delay(8, 16)
                         else:
                             dismiss_btn = page.locator("button[aria-label='Dismiss']").first
-                            if dismiss_btn.is_visible(): dismiss_btn.click()
+                            if dismiss_btn.is_visible():
+                                dismiss_btn.click(force=True)
                     else:
-                        dismiss_btn = page.locator("button[aria-label='Dismiss']").first
-                        if dismiss_btn.is_visible(): dismiss_btn.click()
+                        send_no_note = page.locator(
+                            "button[aria-label*='Send without a note'], button:has-text('Send without a note'), button:has-text('Send now')"
+                        ).first
+                        if send_no_note.count() > 0 and send_no_note.is_visible():
+                            if dry_run:
+                                print(f"   🛡️ [DRY RUN] Would send direct invite (no note) to {name}. Safely canceling modal.")
+                                dismiss_btn = page.locator("button[aria-label='Dismiss']").first
+                                if dismiss_btn.is_visible():
+                                    dismiss_btn.click(force=True)
+                            else:
+                                send_no_note.click(force=True)
+                                print(f"   ✅ Successfully sent direct connection request to: {name}!")
+                                record_lead(lead_id, name, "", query, "(Direct - no note option)", status="Invited")
+                                total_sent += 1
+                                human_delay(8, 16)
+                        else:
+                            dismiss_btn = page.locator("button[aria-label='Dismiss']").first
+                            if dismiss_btn.is_visible():
+                                dismiss_btn.click(force=True)
 
                 except Exception as e:
                     # Dismiss any hanging dialog

@@ -73,7 +73,7 @@ class WorkspaceInspector:
         }
 
     def test_root_hygiene(self):
-        forbidden_exts = [".html", ".xlsx", ".csv", ".parquet", ".zip", ".tar.gz"]
+        forbidden_exts = [".html", ".xlsx", ".csv", ".parquet", ".zip", ".tar.gz", ".bak", ".db", ".log"]
         violations = []
         for item in os.listdir(WORKSPACE_ROOT):
             p = os.path.join(WORKSPACE_ROOT, item)
@@ -84,7 +84,7 @@ class WorkspaceInspector:
 
         passed = len(violations) == 0
         details = (
-            "Root directory is pristine (0 loose HTML, Excel, CSV, or Parquet files)"
+            "Root directory is pristine (0 loose HTML, Excel, CSV, Parquet, or backup files)"
             if passed
             else f"Violations found in root: {violations}"
         )
@@ -165,43 +165,46 @@ class WorkspaceInspector:
         self.record_gate("ai_gateways", passed, details, warnings)
         return passed, details, warnings
 
-    def test_matrimony_rules(self):
-        # 1. Zero-Namaste Rule
-        sample_text = "Namaste Uncle & Aunty, we loved the profile."
-        sanitized = re.sub(
-            r"\b(namaste|namasthe)\b\s*Uncle & Aunty",
-            "Hello Uncle & Aunty",
-            sample_text,
-            flags=re.IGNORECASE,
+    def test_code_quality_and_pii(self):
+        warnings = []
+        # 1. Verify syntax compilation of core tooling modules
+        core_tools = [
+            "src/tools/inspect_workspace.py",
+            "src/tools/claude_fastapi_gateway.py",
+            "src/tools/nexus_core.py",
+            "src/tools/nexus_dashboard.py",
+            "src/tools/nexus_chat_bridge.py",
+        ]
+        compile_failures = []
+        for rel in core_tools:
+            abs_p = os.path.join(WORKSPACE_ROOT, rel)
+            if os.path.exists(abs_p):
+                rc, _, err = run_cmd(f'"{sys.executable}" -m py_compile "{abs_p}"')
+                if rc != 0:
+                    compile_failures.append(f"{rel}: {err}")
+
+        if compile_failures:
+            details = f"Python syntax compilation errors: {compile_failures}"
+            self.record_gate("code_quality_and_pii", False, details)
+            return False, details, warnings
+
+        # 2. Verify zero personal phone PII in Git-tracked files
+        _, pii_out, _ = run_cmd(
+            'git grep -n -E "\\+91[- ]?[0-9]{10}" -- :!*.example'
         )
-        sanitized = re.sub(r"\b(namaste|namasthe)\b", "Hello", sanitized, flags=re.IGNORECASE)
-        if "namaste" in sanitized.lower() or "namasthe" in sanitized.lower():
-            details = "Zero-Namaste outbound regex sanitizer failed unit test"
-            self.record_gate("matrimony_rules", False, details)
-            return False, details, []
+        if pii_out:
+            details = f"Personal phone PII detected in tracked files:\n{pii_out}"
+            self.record_gate("code_quality_and_pii", False, details)
+            return False, details, warnings
 
-        # 2. SC/ST Exclusion Gate with Whitelist Gate
-        whitelisted = ["DSHr9888940"]
+        # 3. Verify pre-commit hook presence
+        hook_path = os.path.join(WORKSPACE_ROOT, ".githooks", "pre-commit")
+        if not os.path.exists(hook_path):
+            warnings.append(".githooks/pre-commit hook file is missing")
 
-        def eval_caste(pid, caste):
-            if pid in whitelisted:
-                return True
-            if any(kw in caste.lower() for kw in ["sc", "st", "scheduled caste", "scheduled tribe"]):
-                return False
-            return True
-
-        test1 = eval_caste("REGULAR_01", "Hindu - SC - Madiga") == False
-        test2 = eval_caste("DSHr9888940", "Hindu - SC - Madiga") == True
-        test3 = eval_caste("REGULAR_02", "Hindu - Goud") == True
-
-        passed = test1 and test2 and test3
-        details = (
-            "Zero-Namaste outbound regex verified; SC/ST exclusion filter & DSHr9888940 whitelist verified"
-            if passed
-            else "SC/ST exclusion filter or whitelist gate failed logic test"
-        )
-        self.record_gate("matrimony_rules", passed, details)
-        return passed, details, []
+        details = "Core tooling syntax verified (py_compile OK); zero personal phone PII in tracked files"
+        self.record_gate("code_quality_and_pii", True, details, warnings)
+        return True, details, warnings
 
     def test_skills_and_ckia(self):
         skills_dir = os.path.join(WORKSPACE_ROOT, ".agents/skills")
@@ -258,7 +261,7 @@ class WorkspaceInspector:
         self.test_root_hygiene()
         self.test_secret_isolation()
         self.test_gateways()
-        self.test_matrimony_rules()
+        self.test_code_quality_and_pii()
         self.test_skills_and_ckia()
         self.test_documentation_integrity()
 
@@ -289,7 +292,7 @@ class WorkspaceInspector:
             "root_hygiene": "1. Root Directory Hygiene & Clutter Check",
             "secret_isolation": "2. Security & Secret Leak Audit (Tracked Files)",
             "ai_gateways": "3. Local AI Gateways & Telemetry Health",
-            "matrimony_rules": "4. Matrimony Outreach Engine Rule Compliance",
+            "code_quality_and_pii": "4. Code Quality, Syntax & PII Isolation Gate",
             "skills_and_ckia": "5. AI Agent Skills & MCP Server Architecture",
             "documentation_integrity": "6. Master Inspection Reports & Documentation Hub",
         }

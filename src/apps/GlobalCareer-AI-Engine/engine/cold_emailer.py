@@ -20,8 +20,11 @@ import ssl
 import logging
 import sqlite3
 import requests
+import html as _html
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.mime.base import MIMEBase
+from email import encoders
 from datetime import datetime
 from typing import List, Dict, Any, Optional
 
@@ -35,6 +38,96 @@ GMAIL_SMTP_HOST = os.environ.get("GMAIL_SMTP_HOST", "smtp.gmail.com")
 GMAIL_SMTP_PASSWORD = os.environ.get("GMAIL_SMTP_PASSWORD", SMTP_APP_PASSWORD).replace(" ", "")
 
 logger = logging.getLogger("GlobalCareer")
+
+# ── Resume attachment (mandatory) ────────────────────────────────────────────
+# Every application must carry the resume PDF. The file is hardlinked in two
+# locations (repo-root src/apps/profile/... and the app's profile/ dir), so
+# try both, plus an explicit $RESUME_PATH override.
+def find_resume_path() -> Optional[str]:
+    env_path = os.environ.get("RESUME_PATH")
+    if env_path and os.path.isfile(env_path):
+        return env_path
+    here = os.path.dirname(os.path.abspath(__file__))  # engine/
+    app_root = os.path.dirname(here)                    # GlobalCareer-AI-Engine/
+    candidates = [
+        os.path.join(app_root, "profile", "Pradeep_Thallapelly_Resume.pdf"),
+        os.path.join(app_root, "..", "..", "profile", "Pradeep_Thallapelly_Resume.pdf"),
+        os.path.join(app_root, "..", "..", "..", "profile", "Pradeep_Thallapelly_Resume.pdf"),
+    ]
+    for c in candidates:
+        if os.path.isfile(c):
+            return os.path.abspath(c)
+    return None
+
+RESUME_PATH = find_resume_path()
+
+# ── Markdown-lite → safe HTML ────────────────────────────────────────────────
+# Bodies are authored as plain text with light markdown (**bold**, - bullets,
+# bare URLs/emails). Convert to HTML safely: escape first, then re-introduce
+# only our own tags. Never interpolate raw body text into HTML unescaped.
+_URL_RE = re.compile(r'https?://[^\s<>"\')]+')
+_EMAIL_RE = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+_BOLD_RE = re.compile(r'\*\*(.+?)\*\*', re.DOTALL)
+_BULLET_RE = re.compile(r'^[-•]\s+(.*)$')
+
+def _inline_markup(text: str) -> str:
+    """Escape HTML, then linkify URLs/emails and apply **bold**."""
+    out = _html.escape(text, quote=False)
+    out = _URL_RE.sub(
+        lambda m: f'<a href="{m.group(0)}" style="color:#2563eb;text-decoration:none;">{m.group(0)}</a>',
+        out)
+    out = _EMAIL_RE.sub(
+        lambda m: f'<a href="mailto:{m.group(0)}" style="color:#2563eb;text-decoration:none;">{m.group(0)}</a>',
+        out)
+    out = _BOLD_RE.sub(r'<strong>\1</strong>', out)
+    return out
+
+def body_to_html(body: str) -> str:
+    """Convert a plain-text/markdown-lite email body into styled HTML.
+    Paragraphs split on blank lines; consecutive '- '/•' lines become one <ul>;
+    single newlines inside a paragraph become <br>."""
+    blocks = re.split(r'\n\s*\n', body.strip())
+    parts = []
+    for block in blocks:
+        lines = block.split('\n')
+        # Render a block line-by-line so mixed blocks (heading + bullets,
+        # the common cover-letter pattern) still get proper <ul>/<li> markup.
+        buf = []       # pending plain lines
+        bullet_buf = []  # pending bullet texts
+        def flush_plain():
+            if buf:
+                parts.append('<br>'.join(_inline_markup(ln) for ln in buf))
+                buf.clear()
+        def flush_bullets():
+            if bullet_buf:
+                items = ''.join(
+                    f'<li style="margin:4px 0;">{_inline_markup(t)}</li>'
+                    for t in bullet_buf)
+                parts.append(f'<ul style="margin:8px 0 8px 18px;padding:0;">{items}</ul>')
+                bullet_buf.clear()
+        for ln in lines:
+            m = _BULLET_RE.match(ln.strip())
+            if m:
+                flush_plain()
+                bullet_buf.append(m.group(1))
+            else:
+                flush_bullets()
+                buf.append(ln)
+        flush_plain()
+        flush_bullets()
+    inner = '<br><br>'.join(parts)
+    return (
+        '<div style="font-family:\'Segoe UI\',Helvetica,Arial,sans-serif;'
+        'font-size:15px;color:#0f172a;line-height:1.65;max-width:650px;">'
+        f'{inner}</div>'
+    )
+
+def has_resume_attachment(msg) -> bool:
+    """True when the message carries at least one attachment part."""
+    for part in msg.walk():
+        if part.get_content_disposition() == 'attachment':
+            return True
+    return False
 
 def extract_recruiter_email_from_text(text: str) -> Optional[str]:
     """Scans job description or text for recruiter contact emails."""
@@ -74,9 +167,9 @@ def generate_cold_email_content(job: Dict[str, Any]) -> Dict[str, str]:
 I came across the {title} opening ({location}) and was immediately excited — my background in modern data architectures and enterprise analytics aligns directly with what you are scaling.
 
 Quick highlights:
-• 6+ years as Senior Data Engineer & BI Technical Lead delivering 100+ production models across banking and enterprise clients.
-• Currently Technical Lead migrating legacy Qlik models to Databricks SQL & dbt Core, cutting query latency by 30% and using AI-agent validation to prevent schema drift.
-• Certified Qlik Sense Data Architect & Databricks practitioner, with full UK/EU and 4-5 hours US Eastern overlap.
+• 6+ years as Senior Data Engineer & BI Technical Lead delivering production Qlik and BI models across enterprise clients.
+• Experience migrating legacy Qlik models to Databricks SQL & dbt Core, cutting query latency by ~30%.
+• Qlik Sense Data Architect & Databricks practitioner, with full UK/EU and 4-5 hours US Eastern overlap.
 • Available for international remote B2B contracts (USD / EUR) or remote roles.
 
 I would love to connect for a brief 10-minute chat to discuss how I can accelerate {company}'s data deliverables. My portfolio and verified credentials are at {CANDIDATE['portfolio']}.
@@ -112,7 +205,7 @@ def send_cold_email(email_data: Dict[str, str], to_address: Optional[str] = None
         logger.debug(f"No recipient email found for {email_data.get('company')}.")
         return False
 
-    msg = MIMEMultipart("alternative")
+    msg = MIMEMultipart("mixed")
     msg["Subject"] = email_data["subject"]
     # Sender displays Pradeep Thallapelly, replies route directly to his Outlook mail
     msg["From"] = f"Pradeep Thallapelly <{SMTP_EMAIL}>"
@@ -122,24 +215,38 @@ def send_cold_email(email_data: Dict[str, str], to_address: Optional[str] = None
     if cc_list:
         msg["Cc"] = ", ".join(cc_list)
 
-    # Plain text
-    msg.attach(MIMEText(email_data["body"], "plain"))
+    # Plain text + HTML alternative (HTML is markdown-aware & escaped)
+    alt = MIMEMultipart("alternative")
+    alt.attach(MIMEText(email_data["body"], "plain"))
+    alt.attach(MIMEText(body_to_html(email_data["body"]), "html"))
+    msg.attach(alt)
 
-    # HTML version
-    html_body = email_data["body"].replace("\n", "<br>")
-    html_content = f"""
-    <div style="font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;color:#0f172a;line-height:1.6;max-width:650px;">
-        {html_body}
-    </div>
-    """
-    msg.attach(MIMEText(html_content, "html"))
+    # Resume attachment — MANDATORY. Refuse to send without it.
+    resume = email_data.get("resume_path") or RESUME_PATH
+    if not resume or not os.path.isfile(resume):
+        logger.error(
+            f"❌ Refusing to send to {recipient}: resume PDF not found "
+            f"(looked at {resume!r}; set RESUME_PATH). Every application must "
+            f"carry the attached resume."
+        )
+        return False
+    with open(resume, "rb") as fh:
+        part = MIMEBase("application", "pdf")
+        part.set_payload(fh.read())
+    encoders.encode_base64(part)
+    part.add_header("Content-Disposition", "attachment",
+                    filename=os.path.basename(resume))
+    msg.attach(part)
+    if not has_resume_attachment(msg):
+        logger.error(f"❌ Refusing to send to {recipient}: resume attachment missing from message.")
+        return False
 
     # HR / recruiter cold email: Gmail SMTP (Outlook sending auth is unavailable —
     # Outlook stays as Reply-To and CC so every reply and copy lands in the inbox)
     try:
         with smtplib.SMTP(GMAIL_SMTP_HOST, 587, timeout=30) as smtp:
             smtp.starttls(context=ssl.create_default_context())
-            smtp.login(GMAIL_SMTP_USER, SMTP_APP_PASSWORD)
+            smtp.login(GMAIL_SMTP_USER, GMAIL_SMTP_PASSWORD)
             smtp.send_message(msg)
         
         logger.info(f"📧 Cold email dispatched to HR ({recipient}) for {email_data.get('company')}!")

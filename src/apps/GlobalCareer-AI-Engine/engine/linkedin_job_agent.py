@@ -224,7 +224,7 @@ def easy_apply(page, job_url, live=False, resume_path=RESUME_PDF):
                         continue
                     low = label.lower()
                     if "phone" in low:
-                        f.fill("+91-8886551138")
+                        f.fill(os.environ.get("CANDIDATE_PHONE", ""))
                     elif "year" in low and "experience" in low:
                         f.fill("6")
                     elif "email" in low:

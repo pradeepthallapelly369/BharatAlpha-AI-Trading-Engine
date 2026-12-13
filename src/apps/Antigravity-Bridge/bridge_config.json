@@ -1,0 +1,18 @@
+{
+    "system_name": "Antigravity Central Multi-Agent Bridge",
+    "version": "1.0.0",
+    "active_worktrees": [
+        "globalcareer-engine",
+        "bharat-alpha",
+        "ai-shorts-automation"
+    ],
+    "collaboration_protocols": {
+        "agent_sync_channel": "antigravity-central-bus",
+        "execution_mode": "multi-agent parallel DAG"
+    },
+    "routing_rules": {
+        "trading_engine": "bharat-alpha",
+        "career_engine": "globalcareer-engine",
+        "media_engine": "ai-shorts-automation"
+    }
+}

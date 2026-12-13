@@ -212,7 +212,6 @@ def generate_markdown_report(matched_jobs):
 ## 📋 Standard Easy Apply Cheat-Sheet for Pradeep
 When applying on LinkedIn UI, use these pre-filled answers:
 - **Full Name:** Pradeep Thallapelly
-- **Phone:** +91-8886551138
 - **Email:** pradeep.thallapelly369@outlook.com
 - **Current Location:** Hyderabad, India (Remote Ready)
 - **Notice Period:** Immediate / 15 Days
