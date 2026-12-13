@@ -307,7 +307,7 @@ def execute_cold_outreach(limit=25):
                 f"Best regards,\n"
                 f"Pradeep Thallapelly\n"
                 f"Senior Data Engineer & Technical Lead\n"
-                f"+91-8886551138 | pradeep.thallapelly369@outlook.com\n"
+                f"{os.environ.get('CANDIDATE_PHONE', 'Remote-Ready')} | pradeep.thallapelly369@outlook.com\n"
                 f"LinkedIn: https://linkedin.com/in/pradeep-thallapelly-890b17312\n"
                 f"Portfolio: https://pradeepthallapelly369.github.io"
             )

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Quick CLI runner for Workspace Technical Inspection & Governance Gate
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "${SCRIPT_DIR}/src/tools/inspect_workspace.py" "$@"

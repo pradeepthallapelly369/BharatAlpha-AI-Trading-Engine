@@ -3,21 +3,20 @@
     "version": "1.0.0",
     "active_agents": [
         {
+            "name": "bharat-alpha",
+            "status": "active",
+            "focus": "Institutional Equity Research & Algorithmic Options Trading"
+        },
+        {
             "name": "globalcareer-engine",
             "status": "active",
-            "focus": "Remote Job & Recruiter Outreach"
+            "focus": "Autonomous Job Sourcing, Relevance Scoring & Outreach"
         },
         {
-            "name": "shaadi-engine",
+            "name": "nexus-gateway",
             "status": "active",
-            "focus": "Matchmaking & Outreach"
-        },
-        {
-            "name": "ai-shorts-automation",
-            "status": "active",
-            "focus": "Content & Video Pipeline"
+            "focus": "Unified Multi-Model AI Routing & Telemetry"
         }
     ],
-    "bridge_mode": "centralized_sync",
-    "last_sync": "2026-11-30 22:38:22"
+    "bridge_mode": "centralized_sync"
 }

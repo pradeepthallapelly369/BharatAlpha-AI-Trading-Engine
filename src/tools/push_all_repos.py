@@ -3,7 +3,21 @@ import os
 import subprocess
 import sys
 
-TOKEN = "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"
+def load_local_env():
+    env_file = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), '.env')
+    if os.path.exists(env_file):
+        with open(env_file, 'r') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#') and '=' in line:
+                    k, v = line.split('=', 1)
+                    os.environ.setdefault(k.strip(), v.strip())
+
+load_local_env()
+TOKEN = os.getenv("GITHUB_PAT") or os.getenv("GITHUB_TOKEN")
+if not TOKEN:
+    print("ERROR: GITHUB_PAT or GITHUB_TOKEN environment variable not set. Please set it in .env or environment.")
+    sys.exit(1)
 USER = "pradeepthallapelly369"
 EMAIL = "pradeepthallapelly369@gmail.com"
 NAME = "Pradeep Thallapelly"

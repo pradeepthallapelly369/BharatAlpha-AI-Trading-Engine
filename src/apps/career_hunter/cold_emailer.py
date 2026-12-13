@@ -61,7 +61,6 @@ I am immediately available for remote contract engagements (C2C / W2 / Fixed-Ter
 <p>Best regards,<br>
 <strong>Pradeep Thallapelly</strong><br>
 Senior Data Engineer | Technical Lead<br>
-📱 +91-8886551138<br>
 ✉️ <a href="mailto:{REPLY_TO}">{REPLY_TO}</a><br>
 🔗 <a href="https://linkedin.com/in/pradeep-thallapelly-890b17312">linkedin.com/in/pradeep-thallapelly-890b17312</a><br>
 📍 Open to Remote — Global / US & EU Overlap
@@ -88,7 +87,6 @@ My detailed resume is attached (Pradeep_Thallapelly_Resume_DE.docx). I look forw
 Best regards,
 Pradeep Thallapelly
 Senior Data Engineer | Technical Lead
-Phone: +91-8886551138
 Email: {REPLY_TO}
 LinkedIn: https://linkedin.com/in/pradeep-thallapelly-890b17312
 """

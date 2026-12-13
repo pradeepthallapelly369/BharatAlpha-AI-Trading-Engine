@@ -16,6 +16,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 import httpx
 
+# ==========================================
+# NEXUS CENTRAL ECOSYSTEM INTEGRATION
+# ==========================================
+import sys
+sys.path.insert(0, '/home/upc/every_thing_claude')
+from src.tools.nexus_core import (
+    get_ecosystem_status,
+    search_skills,
+    load_skills_catalog,
+    control_service,
+    sync_all_community_plugins
+)
+
+
 app = FastAPI(
     title="OmniRoute AI Gateway (Claude, GPT, Grok)",
     description="Unified API Gateway connecting Claude, OpenAI GPT, and xAI Grok frontier models.",
@@ -227,6 +241,87 @@ def root():
             "/v1/messages (POST)"
         ]
     }
+
+
+
+
+@app.get('/health')
+async def health_check():
+    '''Enhanced self-diagnosis endpoint for Claude Fable & Antigravity.'''
+    import socket
+    omniroute_ok = False
+    try:
+        with socket.create_connection(('127.0.0.1', 20128), timeout=0.5):
+            omniroute_ok = True
+    except Exception:
+        omniroute_ok = False
+
+    eco = get_ecosystem_status()
+    active_svcs = [s['name'] for s in eco['services'] if s['healthy']]
+
+    return {
+        'status': 'healthy' if omniroute_ok else 'degraded',
+        'gateway': 'online',
+        'omniroute_connected': omniroute_ok,
+        'omniroute_url': OMNIROUTE_BASE_URL,
+        'active_services_count': len(active_svcs),
+        'active_services': active_svcs,
+        'skills_indexed': eco['skills_count'],
+        'worktrees': [
+            {'name': w['name'], 'branch': w.get('branch'), 'dirty': w.get('dirty_count', 0)}
+            for w in eco['worktrees']
+        ],
+        'timestamp': eco['timestamp']
+    }
+
+
+@app.get('/nexus/status')
+def nexus_status():
+    '''Returns the full real-time Nexus ecosystem telemetry payload.'''
+    return get_ecosystem_status()
+
+
+@app.get('/nexus/skills')
+def nexus_skills(q: Optional[str] = None, category: Optional[str] = None):
+    '''Search across all 508 indexed agent skills.'''
+    return search_skills(query=q, category=category)
+
+
+@app.get('/nexus/skills/{skill_name}')
+def nexus_skill_detail(skill_name: str):
+    '''Dynamic Skill Retriever: Returns full SKILL.md content for on-demand injection.'''
+    catalog = load_skills_catalog()
+    target_skill = next((s for s in catalog if s['name'].lower() == skill_name.lower()), None)
+    if not target_skill:
+        raise HTTPException(status_code=404, detail=f'Skill {skill_name} not found in Nexus catalog.')
+    file_path = target_skill['path']
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail=f'Skill file {file_path} does not exist on disk.')
+    with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+        content = f.read()
+    return {
+        'name': target_skill['name'],
+        'category': target_skill['category'],
+        'description': target_skill['description'],
+        'path': file_path,
+        'content': content
+    }
+
+
+@app.post('/nexus/service/{action}/{service_id}')
+def nexus_service_control(action: str, service_id: str):
+    '''Direct service control for Claude Fable (start, stop, restart, status).'''
+    if action not in ['start', 'stop', 'restart', 'status']:
+        raise HTTPException(status_code=400, detail='Invalid action.')
+    success, msg = control_service(service_id, action)
+    return {'success': success, 'service': service_id, 'action': action, 'message': msg}
+
+
+@app.post('/nexus/sync')
+def nexus_sync_plugins():
+    '''Trigger parallel pull & sync across all 33 community plugins.'''
+    results = sync_all_community_plugins()
+    return {'status': 'success', 'synced_count': len(results), 'results': results}
 
 
 @app.get("/v1/models")

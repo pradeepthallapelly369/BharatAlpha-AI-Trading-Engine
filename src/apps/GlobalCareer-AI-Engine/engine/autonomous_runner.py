@@ -322,7 +322,7 @@ def easy_apply(page, job_url, live=True, resume=RESUME_PDF):
                     low = label.lower()
                     val = None
                     if "phone" in low:
-                        val = "+91-8886551138"
+                        val = os.environ.get("CANDIDATE_PHONE", "")
                     elif "email" in low:
                         val = "pradeep.thallapelly369@outlook.com"
                     elif "name" in low and "company" not in low:

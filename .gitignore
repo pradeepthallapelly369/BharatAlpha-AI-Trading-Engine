@@ -1,4 +1,3 @@
-
 *$py.class
 agent_archives/
 /AirLLM
@@ -10,6 +9,7 @@ archive/dev_envs/
 archive/dev_temp/
 archive/logs/
 archive/old_dirs/
+archive/root_duplicates_pre_inspection_*/
 # ─── Backward-compatibility root symlinks ─────────────────────────────────
 /GlobalCareer-AI-Engine
 /bharat_alpha
@@ -165,4 +165,52 @@ linkedin_outreach_bot
 .claude/
 *.tmp*
 *.pid
+# Additional ignores from origin/main
+.env.development.local
+.env.test.local
+.env.production.local
+push_all_repos.*
+
+# ─── Root Symlinks & Local Runtime Tools ───────────────────────────────────
+/ask_astra.py
+/ask_model.py
+
+# ─── Personal, Runtime, PII & Portfolio Exclusions (Keep Local Only) ───────
+archive/
+exports/
+lakehouse/
+downloads/
+*.bak
+*.db
+nexus_store.db
+naukri_chrome_data/
 src/apps/naukri_chrome_data/
+src/apps/shaadi-profile-toolkit/
+src/apps/shaadi-matchmaker/
+src/apps/drone_show/__pycache__/
+src/apps/profile/
+src/services/whatsapp-bridge/
+.agents/skills/shaadi-outreach-engine/
+src/apps/GlobalCareer-AI-Engine/applications/
+src/apps/GlobalCareer-AI-Engine/data/
+src/apps/GlobalCareer-AI-Engine/profile/
+src/apps/GlobalCareer-AI-Engine/GlobalCareer_AI_Engine_Master_Documentation.pdf
+src/apps/career_hunter/data/
+src/apps/career_hunter/profile.json
+src/apps/career_hunter/jobs_matched_*.md
+src/nri_batch3_portal.html
+scripts/parts/
+scripts/cloud/
+scripts/build_curated_view.py
+scripts/dashboard_server.py
+scripts/export_tableau_data.py
+scripts/generate_pdf_report.py
+scripts/reconcile_executive_analytics.py
+scripts/run_master_hourly_automation.sh
+powerbi_data/*.csv
+powerbi_data/*.xlsx
+powerbi_data/delta_lakehouse/dim_contacts/
+powerbi_data/delta_lakehouse/dim_date/
+powerbi_data/delta_lakehouse/dim_jobs/
+powerbi_data/delta_lakehouse/fact_applications/
+powerbi_data/delta_lakehouse/fact_cold_emails/
