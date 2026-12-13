@@ -17,6 +17,7 @@ GMAIL_SMTP_USER = os.environ.get('GMAIL_SMTP_USER', 'depradeep64@gmail.com')
 GMAIL_SMTP_HOST = os.environ.get('GMAIL_SMTP_HOST', 'smtp.gmail.com')
 GMAIL_SMTP_PASSWORD = os.environ.get('GMAIL_SMTP_PASSWORD', '').replace(' ', '')
 TARGET_EMAIL = os.environ.get('TARGET_EMAIL', 'pradeep.thallapelly369@outlook.com')
+CANDIDATE_PHONE = os.environ.get('CANDIDATE_PHONE', '')
 
 RESUME_PATH = '/home/upc/Documents/Resumes/Pradeep_Thallapelly_Resume_6Y_BI_Data_Engineer.pdf'
 
@@ -25,7 +26,7 @@ RECIPIENTS_CC = ['hr@autovyn.in', 'pradeep.thallapelly369@outlook.com']
 
 SUBJECT = 'Application: Qlik Sense Developer — Pradeep Thallapelly (6+ YoE | Qlik Sense Enterprise, Data Modeling & ETL)'
 
-BODY_TEXT = """Dear Bharti Kushwah & AUTOVYN Hiring Team,
+BODY_TEXT = f"""Dear Bharti Kushwah & AUTOVYN Hiring Team,
 
 I hope this email finds you well.
 
@@ -46,13 +47,13 @@ I would welcome the opportunity to connect for a brief 10–15 minute conversati
 Best regards,
 Pradeep Thallapelly
 Senior BI Developer | Data Engineer | Technical Lead
-📱 +91-8886551138
+📱 {CANDIDATE_PHONE}
 📧 pradeep.thallapelly369@outlook.com
 🔗 LinkedIn: https://linkedin.com/in/pradeep-thallapelly-890b17312
 🐙 GitHub: https://github.com/pradeepthallapelly369
 """
 
-HTML_BODY = """<!DOCTYPE html>
+HTML_BODY = f"""<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
@@ -82,7 +83,7 @@ HTML_BODY = """<!DOCTYPE html>
         Best regards,<br>
         <strong>Pradeep Thallapelly</strong><br>
         <span style="color: #64748b;">Senior BI Developer | Data Engineer | Technical Lead</span><br>
-        📱 +91-8886551138<br>
+        📱 {CANDIDATE_PHONE}<br>
         📧 <a href="mailto:pradeep.thallapelly369@outlook.com" style="color: #2563eb;">pradeep.thallapelly369@outlook.com</a><br>
         🔗 LinkedIn: <a href="https://linkedin.com/in/pradeep-thallapelly-890b17312" style="color: #2563eb;">linkedin.com/in/pradeep-thallapelly-890b17312</a><br>
         🐙 GitHub: <a href="https://github.com/pradeepthallapelly369" style="color: #2563eb;">github.com/pradeepthallapelly369</a>
