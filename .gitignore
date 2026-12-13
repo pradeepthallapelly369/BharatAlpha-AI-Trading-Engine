@@ -187,7 +187,7 @@ naukri_chrome_data/
 src/apps/naukri_chrome_data/
 src/apps/shaadi-profile-toolkit/
 src/apps/shaadi-matchmaker/
-src/apps/drone_show/
+src/apps/drone_show/__pycache__/
 src/apps/profile/
 src/services/whatsapp-bridge/
 .agents/skills/shaadi-outreach-engine/

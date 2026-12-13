@@ -1,7 +1,7 @@
 # 📊 Power BI Dashboard Modeling & Architecture Guide
 **Dataset**: Global Career AI Engine — Career Pipeline Master  
 **Candidate**: Pradeep Thallapelly (Senior Data Engineer & Technical Lead — 6.4+ YoE)  
-**Last Refresh**: 2026-12-13 14:33:44 IST
+**Last Refresh**: 2026-12-13 20:34:03 IST
 
 ---
 
