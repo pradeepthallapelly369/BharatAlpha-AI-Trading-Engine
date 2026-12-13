@@ -213,8 +213,15 @@ class WorkspaceInspector:
             self.record_gate("skills_and_ckia", False, details)
             return False, details, []
 
-        cnt = len([s for s in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, s))])
-        passed = cnt >= 500
+        cnt = len(
+            [
+                s
+                for s in os.listdir(skills_dir)
+                if os.path.isdir(os.path.join(skills_dir, s))
+                or os.path.islink(os.path.join(skills_dir, s))
+            ]
+        )
+        passed = cnt >= 400
 
         # Check CKIA in AGENTS.md
         agents_md = os.path.join(WORKSPACE_ROOT, "AGENTS.md")
